@@ -162,18 +162,6 @@ foundations-leninism | Curious how heirs summarise the man they inherit
 problems-leninism | Reading a ruler's speeches with history as footnotes
 dialectical-historical | Looking for the shortest version of a theory that ran half the world
 history-cpsu | Learning to spot history edited by the winner
-childhood-boyhood-youth | Remembering childhood and blushing at who you were
-war-and-peace | Life feels bigger than your plans
-anna-karenina | Caught between what you feel and what people say
-resurrection | You want to repair an old wrong and don't know how
-notes-underground | Thinking so much that nothing ever happens
-crime-punishment | You have an excellent reason to do the wrong thing
-the-idiot | Taken for a fool because you're too kind
-demons | Watching a group get swept away by an idea
-brothers-karamazov | Angry at your father, at God, or at yourself
-no-longer-human | Always joking so nobody asks
-the-setting-sun | Times have changed and the old ways no longer work
-run-melos | A promise turns heavy halfway there
 golden-pavilion | You worship something so much you can't live
 confessions-mask | You feel you're playing the person others expect
 sailor-fell | Your childhood hero turns out to be ordinary
@@ -287,3 +275,15 @@ hell-screen | You love your work too much
 kappa | You feel that it is the world that is odd
 spiders-thread | You were given help and fear sharing it
 koya-holy-man | You are tempted to stay somewhere lovely and dangerous
+no-longer-human | Always joking so nobody asks
+the-setting-sun | The old life is over and the new one isn't in sight yet
+run-melos | You made a promise and want to give up halfway
+notes-underground | Thinking so much that nothing ever happens
+crime-punishment | You have an excellent reason to do the wrong thing
+the-idiot | Taken for a fool because you're too kind
+demons | Watching a group get swept away by an idea
+brothers-karamazov | Angry at your father, at God, or at yourself
+war-and-peace | Life feels bigger than your plans
+anna-karenina | Caught between what you feel and what people say
+resurrection | You want to repair an old wrong and don't know how
+childhood-boyhood-youth | Remembering childhood and blushing at who you were

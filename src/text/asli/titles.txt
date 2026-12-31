@@ -60,18 +60,6 @@ foundations-leninism | ru | Об основах ленинизма
 problems-leninism | ru | Вопросы ленинизма
 dialectical-historical | ru | О диалектическом и историческом материализме
 history-cpsu | ru | История ВКП(б). Краткий курс
-childhood-boyhood-youth | ru | Детство. Отрочество. Юность
-war-and-peace | ru | Война и мир
-anna-karenina | ru | Анна Каренина
-resurrection | ru | Воскресение
-notes-underground | ru | Записки из подполья
-crime-punishment | ru | Преступление и наказание
-the-idiot | ru | Идиот
-demons | ru | Бесы
-brothers-karamazov | ru | Братья Карамазовы
-no-longer-human | ja | 人間失格
-the-setting-sun | ja | 斜陽
-run-melos | ja | 走れメロス
 golden-pavilion | ja | 金閣寺
 confessions-mask | ja | 仮面の告白
 sailor-fell | ja | 午後の曳航
@@ -114,3 +102,15 @@ hell-screen | ja | 地獄変
 kappa | ja | 河童
 spiders-thread | ja | 蜘蛛の糸
 koya-holy-man | ja | 高野聖
+no-longer-human | ja | 人間失格
+the-setting-sun | ja | 斜陽
+run-melos | ja | 走れメロス
+notes-underground | ru | Записки из подполья
+crime-punishment | ru | Преступление и наказание
+the-idiot | ru | Идиот
+demons | ru | Бесы
+brothers-karamazov | ru | Братья Карамазовы
+war-and-peace | ru | Война и мир
+anna-karenina | ru | Анна Каренина
+resurrection | ru | Воскресение
+childhood-boyhood-youth | ru | Детство. Отрочество. Юность
