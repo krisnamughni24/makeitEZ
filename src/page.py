@@ -33,7 +33,7 @@ lain=collections.defaultdict(list)
 for o in out: lain[o['b']].append(o)
 belum=[i for i in ids if i not in en]
 DATA=[dict(id=d['id'],b=d['b'],a=d['a'],t=d['t'],s=d['s'],n=1+len(lain[d['id']])) for d in buku]
-s=s.replace('/*DATA*/','const DATA=['+',\n'.join(J(d) for d in DATA)+'];').replace('/*BAHASA*/','const TEMA_EN='+J(EN_TEMA)+',SIT='+J(terjemah.SITUASI)+',ASLI='+J(terjemah.JUDUL)+',ADA=new Set('+J(sorted(b for v in asli.values() for b in v))+'),BELUM=new Set('+J(belum)+');')
+s=s.replace('/*DATA*/','const DATA=['+',\n'.join(J(d) for d in DATA)+'];').replace('/*BAHASA*/','const TEMA_EN='+J(EN_TEMA)+',SIT='+J(terjemah.SITUASI)+',NUSANTARA=new Set('+J([k for k in TEMA if k in 'sejarah iman karya pramoedya tohari hamka awal lubis mangun'.split()])+'),TERBIT='+J(terjemah.TERBIT)+',ASLI='+J(terjemah.JUDUL)+',ADA=new Set('+J(sorted(b for v in asli.values() for b in v))+'),BELUM=new Set('+J(belum)+');')
 # One idea: [concept, academic, headline, plain, thing to try, own reference, caveat], without the empty tail
 def baris(*v):
     v=[x or 0 for x in v]

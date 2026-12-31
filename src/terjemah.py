@@ -4,7 +4,7 @@ import glob,os,re
 from buku import T
 petik=lambda x:re.sub(r'(^|[\s(])"',r'\1“',x).replace('"','”').replace("'",'’')
 def dua(f): return [[y.strip() for y in x.split('|')] for x in open(T+f,encoding='utf8') if x.strip()]
-SITUASI={i:petik(s) for i,s in dua('en/situations.txt')}; JUDUL={i:[l,t] for i,l,t in dua('asli/titles.txt')}
+SITUASI={i:petik(s) for i,s in dua('en/situations.txt')}; JUDUL={i:[l,t] for i,l,t in dua('asli/titles.txt')}; TERBIT={i:petik(t) for i,t in dua('en/judul.txt')}  # English titles of Indonesian books
 KOMISI='Komisi Komite Sentral PKUS(B)'
 def cite(ak,nama):
     if KOMISI in ak: return 'Commission of the Central Committee of the CPSU(B), 1938/1939'
@@ -27,7 +27,7 @@ def blok(pola,lewat,isian):
     return B,bad
 def muat(ideas,nama):
     """ideas: id -> list of Indonesian academic texts, in order. Returns (english, {lang: originals})"""
-    en,b1=blok('en/*.txt','situations.txt',4); asli,b2=blok('asli/*.txt','titles.txt',2); bad=b1+b2; per={}
+    en,b1=blok('en/*.txt',('situations.txt','judul.txt'),4); asli,b2=blok('asli/*.txt','titles.txt',2); bad=b1+b2; per={}
     for kind,B in(('en',en),('asli',asli)):
         for i,v in list(B.items()):
             if i not in ideas: bad.append((i,'unknown book')); del B[i]; continue

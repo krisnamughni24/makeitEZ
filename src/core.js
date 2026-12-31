@@ -13,7 +13,7 @@ let saved=new Set(store.get("saved",[])),baca=store.get("baca",{}),catatan=store
 const L=(i,e)=>st.lang==="en"?e:i,tema=k=>L(THEMES[k],TEMA_EN[k]),kalau=d=>L(d.s,SIT[d.id]),TEKS={},minta={};
 const BHS={ru:["Русский","Rusia","Russian"],ja:["日本語","Jepang","Japanese"],de:["Deutsch","Jerman","German"],fr:["Français","Prancis","French"],da:["Dansk","Denmark","Danish"],sv:["Svenska","Swedia","Swedish"],grc:["Ἑλληνική","Yunani Kuno","Ancient Greek"],la:["Latina","Latin","Latin"]};
 const ambilBerkas=f=>minta[f]??=fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{delete minta[f];toast(L("Terjemahan gagal dimuat. Coba lagi sebentar.","The translation didn't load. Try again in a moment."));return null});
-const pustaka=r=>L(r,r.replace(/Karya asli terbit/g,"Original work published").replace(/Kumpulan pertama terbit/g,"First collected").replace(/Ditulis (\d+), terbit/g,"Written $1, published").replace(/Catatan (\d+) sampai (\d+), disusun dan diterbitkan orang lain sejak/g,"Notes from $1 to $2, compiled and published by others from").replace(/ sampai /g," to "));
+const pustaka=r=>L(r,r.replace(/Karya asli terbit sebagai cerita bersambung/g,"Original work serialized").replace(/Karya asli terbit/g,"Original work published").replace(/Karya asli disampaikan sebagai makalah/g,"Original paper presented").replace(/Kumpulan pertama terbit/g,"First collected").replace(/Ditulis (\d+), terbit/g,"Written $1, published").replace(/Catatan (\d+) sampai (\d+), disusun dan diterbitkan orang lain sejak/g,"Notes from $1 to $2, compiled and published by others from").replace(/ sampai /g," to "));
 /* What the left page shows: the original language when it is wanted and exists */
 const isi=x=>{const [l]=ASLI[x.bk.id]||[],t=st.asli&&TEKS[x.bk.id]?.[x.i-1];return t?{k:t[0],ak:t[1],l}:{k:x.k,ak:x.ak,l:x.l}};
 const siapkan=async d=>{const [l]=ASLI[d.id]||[];if(!st.asli||!ADA.has(d.id)||TEKS[d.id])return false;const m=await ambilBerkas(`data/asli-${d.t}.json`);if(!m)return false;for(const b in m)TEKS[b]=m[b].g;if(l==="ja"&&!$("fj")){const e=document.createElement("link");e.id="fj";e.rel="stylesheet";e.href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&display=swap";document.head.append(e)}return true};
@@ -32,7 +32,7 @@ async function bacaTema(t){const b=st.lang;if(TIBA[b].has(t))return true;const e
 /* An idea's id is its book's id, plus its number from the second one on */
 const pecah=id=>{if(BUKU[id])return[BUKU[id],1];const m=id.match(/^(.+)-(\d+)$/),d=m&&BUKU[m[1]];return d&&+m[2]<=d.n?[d,+m[2]]:null},ide=id=>{const p=pecah(id);return p&&BY[p[0].id]?.[p[1]-1]};
 const milikku=()=>[...new Set([...saved,...Object.keys(catatan)])].filter(pecah);
-const cariDi=x=>x.hay??=[x.bk.b,x.bk.a,x.i===1?x.bk.s+" "+SIT[x.bk.id]:"",ASLI[x.bk.id]?.[1]||"",x.own?x.ref:"",x.k,x.ak,x.h,x.ez,x.c||"",tema(x.bk.t)].join(" ").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").toLowerCase();
+const cariDi=x=>x.hay??=[x.bk.b,x.bk.a,x.i===1?x.bk.s+" "+SIT[x.bk.id]:"",ASLI[x.bk.id]?.[1]||TERBIT[x.bk.id]||"",x.own?x.ref:"",x.k,x.ak,x.h,x.ez,x.c||"",tema(x.bk.t)].join(" ").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").toLowerCase();
 const prog=id=>baca[id]||{i:0,s:[]};
 const CEK='<svg viewBox="0 0 16 16" fill="none" stroke="#1b1c45" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.500 3.300 3.300L13 4.500"/></svg>';
 
