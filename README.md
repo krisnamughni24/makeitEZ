@@ -49,6 +49,10 @@ python3 src/page.py
 
 `buku.py` prints a `BAD` line for each formatting mistake. `page.py` lists headlines that are used twice.
 
+## How the shelf fills itself
+
+`shelf()` in `src/app.js` measures every title, gives each book the thickness its title needs, and fills the case from left to right in category order. A category starts where the last one stopped, marked by a small label on the board. The packing is loosened slightly, with up to two extra objects, until the last row is full. Nothing has to be placed by hand when a book is added.
+
 ## Test
 
 ```bash

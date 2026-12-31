@@ -15,25 +15,54 @@ const CEK='<svg viewBox="0 0 16 16" fill="none" stroke="#1b1c45" stroke-width="2
 
 /* ---- Shelf ---- */
 const surname=a=>/^Harvard/.test(a)?"HBR":a==="World Bank"?a:a.split(/,| dkk/)[0].replace(/ \(.*/,"").trim().split(" ").pop(),gaya=d=>[0,1,3,2,0,3,1][URUT.indexOf(d)%7];
-const LEBAR=104,pendek=d=>d.id==="armstrong"?"Handbook of HRM Practice":d.b.length>48?d.b.split(":")[0]:d.b;
-function spine(d,side,label,kn){const i=URUT.indexOf(d),n=pendek(d).length,w=Math.max(...pendek(d).split(" ").map(x=>x.length)),f=Math.min(w>11?23:w>8?27:34,n<10?34:n<13?28:n<19?27:n<27?22:n<36?19:n<45?17:16),h=314-[0,26,10,44,18,34][i%6],p=prog(d.id),ada=BY[d.id].some(x=>saved.has(x.id));
-  return`<li style="--h:${h}px;--f:${f}px;--z:${-[4,16,9,22,6,13,18][i%7]}px" data-t="${d.t}">${label?`<span class="label${kn?" kn":""}" aria-hidden="true">${THEMES[d.t]}</span>`:""}<a class="sp s${gaya(d)} ${side}${ada?" ada":""}" style="--pw:${[96,90,100,93,87][i%5]}%;--pm:${[0,5,0,2,8][i%5]}%" href="#${d.id}" data-b="${d.id}" aria-label="${d.b}, ${plain(d.a)}. Tema ${THEMES[d.t]}${p.done?". Sudah selesai":p.i?`. Sampai gagasan ${p.i}`:""}"><b>${pendek(d)}</b><small>${surname(d.a)}</small>${p.done?`<span class="ok">${CEK}</span>`:""}${ada||p.i&&!p.done?'<i class="pt"></i>':""}</a></li>`}
+const PENDEK={armstrong:"Handbook of HRM Practice",happiness:"Happiness","uses-history":"Uses and Disadvantages of History","david-strauss":"David Strauss",bentham:"Principles of Morals and Legislation","oecd-soe":"OECD Guidelines on SOE Governance"},pendek=d=>PENDEK[d.id]||(d.b.length>34?d.b.split(/:| \(/)[0]:d.b);
+/* Titles are measured, so a book is only as thick as its title needs */
+const kanvas=document.createElement("canvas").getContext("2d"),lebar=(s,f)=>{kanvas.font=f;return kanvas.measureText(s).width},nama=d=>lebar(surname(d.a),"500 10px Gabarito");
+const baris2=(t,f,max)=>{const l=[""];for(const w of t.split(" ")){const c=l.at(-1),n=c?c+" "+w:w;if(lebar(n,f)<=max||!c)l[l.length-1]=n;else l.push(w)}return Math.max(...l.map(x=>lebar(x,f)))<=max?l.length:99};
+const huruf=(d,s)=>[1,2].includes(gaya(d))?`700 ${s}px Gabarito`:`600 ${s}px "STIX Two Text"`;
+const TINGGI=[156,140,150,130,146,136,152,126,144],PJG=168,SEKAT=13;let ingat={};
+const simpan=(k,d,f)=>({...(ingat[k+d.id]??=f(d,URUT.indexOf(d),pendek(d))??{x:1})});
+/* A standing book: height, thickness and type size */
+const tegak=d=>simpan("t",d,(d,i,t)=>{const p=nama(d)+(gaya(d)===3?34:26),kata=Math.max(...t.split(" ").map(x=>lebar(x,huruf(d,12)))),h=Math.max(TINGGI[i*5%9],Math.min(160,Math.ceil(kata+p+3)));let m;
+  for(const s of [18,16,15,14,13,12.5,12]){const n=baris2(t,huruf(d,s),h-p-2);if(n>4)continue;const w=Math.ceil(n*s*1.06+(n>1?6:9));if(!m||w<m.w-3)m={w,s};if(n===1)break}
+  m??={w:60,s:12};return{d,h,s:m.s,w:Math.max(24,m.w+[0,2,1,3,0][i%5])}});
+/* A book lying flat, or null when its title needs more than two lines */
+const rebah=d=>{const u=simpan("r",d,(d,i,t)=>{const r=PJG*.9-nama(d)-(gaya(d)===3?32:27);for(const s of [15,14,13,12.5])if(baris2(t,huruf(d,s),r)===1)return{d,s,h:25+[0,3,1][i%3]};return baris2(t,huruf(d,12.5),r)<3?{d,s:12.5,h:35}:null});return u.x?null:u};
+const label=(d,k="")=>`<span class="label${k}" aria-hidden="true">${THEMES[d.t]}</span>`;
+const spine=(u,side,lab="")=>{const d=u.d,p=prog(d.id),ada=BY[d.id].some(x=>saved.has(x.id)),i=URUT.indexOf(d);
+  return`<li class="bk" style="--h:${u.h}px;${u.w?`--w:${u.w.toFixed(1)}px;`:""}--f:${u.s}px;--z:${-[2,8,4,11,3,6,9][i%7]}px" data-t="${d.t}">${lab}<a class="sp s${gaya(d)} ${side}" href="#${d.id}" data-b="${d.id}" aria-label="${d.b}, ${plain(d.a)}. Tema ${THEMES[d.t]}${p.done?". Sudah selesai":p.i?`. Sampai gagasan ${p.i}`:""}"><b>${pendek(d)}</b><small>${surname(d.a)}</small>${p.done?`<span class="ok">${CEK}</span>`:""}${ada||p.i&&!p.done?'<i class="pt"></i>':""}</a></li>`};
+const BENDA={tanaman:'<svg viewBox="0 0 64 120" width="58" height="109" aria-hidden="true"><path d="M31 74C30 52 20 40 6 36c1 20 9 32 25 38Zm2-2c-2-26 3-44 18-56 6 24 0 44-18 56Zm0 2c4-14 13-21 27-22-3 15-12 22-27 22ZM30 70C24 48 21 30 26 8c12 16 13 40 4 62Z" fill="#2f9e5b"/><path d="M31 74C24 58 16 46 6 36m27 36c3-22 9-40 18-56m-18 58c8-10 16-17 27-22M30 70C31 48 30 28 26 8" stroke="#1d6b3c" stroke-width="1.600" fill="none"/><path d="M12 74h40l-5 44a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2Z" fill="#fff"/><path d="M38 74h14l-5 44a2 2 0 0 1-2 2h-8Z" fill="#c9cdf3"/><path d="M10 70h44v9H10Z" fill="#eef0ff"/><path d="M40 70h14v9H40Z" fill="#b9bfee"/></svg>',
+mug:'<svg viewBox="0 0 74 100" width="64" height="86"><g><path d="M17 50 9 9 18 7l9 43Z" fill="#a6f07c"/><path d="m9 9 2-7 5-1 2 6Z" fill="#1b1c45"/><path d="M30 50V4h9v46Z" fill="#ffb3d6"/><path d="M30 6V0l9 2v4Z" fill="#1b1c45"/><path d="m42 50 8-38 9 2-8 38Z" fill="#ffe84d"/><path d="m50 12 3-7 5 2 1 7Z" fill="#1b1c45"/></g><path d="M56 60h6a10 10 0 0 1 0 24h-8" fill="none" stroke="#dfe2ff" stroke-width="6"/><path d="M8 44h50v48a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8Z" fill="#fff"/><path d="M44 44h14v48a8 8 0 0 1-8 8h-6Z" fill="#c9cdf3"/><path d="M8 62h50v7H8Z" fill="#ff7fb2"/></svg>',
+bola:'<svg viewBox="0 0 66 92" width="58" height="81"><path d="M20 86h26v6H20Zm10-12h6v14h-6Z" fill="#fff"/><path d="M52 12a33 33 0 0 1-26 58" fill="none" stroke="#dfe2ff" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="36" r="27" fill="#8ee8ee"/><path d="M14 16c8-4 15 0 13 7s-9 5-10 12-8 5-12 2c0-8 3-16 9-21Zm21 14c7-3 16 1 21 7-1 8-5 15-11 20-6-2-6-9-10-13s-5-11 0-14Z" fill="#2f9e5b"/><path d="M36 10a27 27 0 0 1-4 53c14-1 25-13 25-27S48 12 36 10Z" fill="#1b1c45" opacity=".16"/></svg>',
+jam:'<svg viewBox="0 0 70 84" width="62" height="74"><path d="m14 76-6 8m48-8 6 8" stroke="#1b1c45" stroke-width="5" stroke-linecap="round"/><circle cx="35" cy="46" r="32" fill="#ffbe6b"/><path d="M35 14a32 32 0 0 1 0 64c14-8 20-20 20-32S49 22 35 14Z" fill="#d98f35"/><circle cx="35" cy="46" r="24" fill="#fff"/><path d="M35 30v16l11 7" stroke="#1b1c45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M13 17a12 12 0 0 1 14-9M57 17A12 12 0 0 0 43 8" stroke="#1b1c45" stroke-width="7" stroke-linecap="round"/></svg>'};
+const benda=k=>`<li class="benda" aria-hidden="true">${BENDA[k]}</li>`,lapang={tanaman:66,mug:72,jam:70,bola:66};
 let tata="";
 const lolos=(l,k)=>(!st.lem||st.lem===l.id)&&(!st.theme||st.theme===k);
-/* Fill rows with whole categories where they fit; a category longer than a row is split evenly */
-function susun(groups,cap){const g=groups.flatMap(b=>{const n=Math.ceil(b.length/cap),o=[];for(let i=0;i<n;i++)o.push(b.slice(Math.round(i*b.length/n),Math.round((i+1)*b.length/n)));return o}),N=g.length,best=Array(N+1).fill(null);best[N]={c:0};
-  for(let i=N-1;i>=0;i--)for(let j=i,n=0;j<N&&(n+=g[j].length)<=cap;j++){const c=(cap-n)**2+best[j+1].c;if(!best[i]||c<best[i].c)best[i]={c,j:j+1}}
-  const rows=[];for(let i=0;i<N;i=best[i].j)rows.push(g.slice(i,best[i].j).flat());return rows}
-function shelf(force){const w=$("pentas").clientWidth-parseFloat(getComputedStyle($("pentas")).paddingLeft)*2,phone=innerWidth<700,
-  L=LEMARI.map(l=>({l,g:Object.keys(l.t).filter(k=>lolos(l,k)).map(k=>DATA.filter(d=>d.t===k)).filter(b=>b.length)})).filter(x=>x.g.length),cap=phone?0:Math.max(8,Math.min(18,Math.floor((w-44)/56)));
-  const key=[phone,cap,st.lem,st.theme].join();if(!force&&key===tata)return;tata=key;
-  const kepala=x=>L.length>1||st.lem?`<h2>${x.l.nama} <small>${x.g.flat().length} buku</small></h2>`:"<h2 hidden></h2>";
-  const baris=(r,n)=>{const bw=Math.min(LEBAR,(w-44)/r.length);return`<div class="baris" style="--py:${Math.max(-92,108-100*n)}%;z-index:${40-n}"><i class="dinding"></i><i class="langit"></i><i class="lantai"></i><i class="sisi a"></i><i class="sisi b"></i><div class="tepi"></div><ul${bw>84?' style="--zf:1.08"':""}>${r.map((d,i)=>spine(d,(i+.5)*bw+22<w/2?"ka":"ki",!i||r[i-1].t!==d.t,(r.length-i)*bw<230)).join("")}</ul><i class="tiang a"></i><i class="tiang b"></i></div>`};
-  $("rak").innerHTML=L.map(x=>`<section class="lemari">${kepala(x)}${phone?x.g.map(r=>`<div class="tema" data-t="${r[0].t}"><h3>${THEMES[r[0].t]}</h3><ul>${r.map(d=>spine(d,"")).join("")}</ul></div>`).join(""):susun(x.g,cap).map(baris).join("")}</section>`).join("")}
+/* Fill bay after bay in category order. A category starts wherever the last one stopped; now and then a bay ends with a flat pile or a household object. */
+function isiRak(L,W,pakai,nb,lebih=0){const taruh={...(nb===1?{3:"mug",9:"tanaman",16:"jam"}:{2:"tanaman",7:"mug",13:"jam"}),...(lebih?{10:"bola"}:0),...(lebih>1?{18:"tanaman"}:0)},bay=[];let i=0,akhir=-2;
+  while(i<L.length){const b=bay.length,ob=taruh[b],isi=[],pile=[];let sisa=pakai-(ob?lapang[ob]:0);
+    const ambil=()=>{while(i<L.length){const u=tegak(L[i]);if(u.w>sisa)return;sisa-=u.w;isi.push(u);i++}};
+    if(!ob&&b-akhir>=(nb===1?4:3)&&L.length-i>9){sisa-=PJG+4;ambil();let t=0;while(i<L.length){const u=rebah(L[i]);if(!u||t+u.h>146)break;t+=u.h;pile.push(u);i++}
+      if(t<100){i-=pile.length;pile.length=0;sisa+=PJG+4;ambil()}else akhir=b}else ambil();
+    bay.push({isi,pile,ob,sisa:sisa+W-pakai})}
+  return bay}
+function shelf(force){const el=$("pentas"),w=el.clientWidth-parseFloat(getComputedStyle(el).paddingLeft)*2,nb=innerWidth>=1100?3:innerWidth>=700?2:1,key=[nb,w,st.lem,st.theme].join();if(!force&&key===tata)return;tata=key;
+  const L=LEMARI.flatMap(l=>Object.keys(l.t).filter(k=>lolos(l,k)).flatMap(k=>DATA.filter(d=>d.t===k))),W=Math.floor((w-SEKAT*(nb+1))/nb);
+  /* Try looser packings and up to two more objects, and keep the one whose last row ends fullest */
+  let bay=isiRak(L,W,W,nb);const N=Math.ceil(bay.length/nb)*nb;
+  let rugi=1e9;if(N>nb)for(let k=0;k<3;k++)for(let p=W;p>W*.8;p-=2){const c=isiRak(L,W,p,nb,k),r=c.at(-1).sisa+(W-p)*.5+k*12;if(c.length===N&&r<rugi){rugi=r;bay=c}}
+  /* A short selection gets a narrower case instead of empty bays */
+  const kol=Math.min(nb,bay.length),lw=SEKAT+kol*(W+SEKAT),ujung=bay.at(-1),rows=[];let lalu="";for(let n=0;n<bay.length;n+=kol)rows.push(bay.slice(n,n+kol));while(rows.at(-1).length<kol)rows.at(-1).push(null);
+  $("rak").innerHTML=`<div class="almari"${kol<nb?` style="width:${lw}px"`:""}>${rows.map((r,n)=>`<div class="baris" style="--py:${Math.max(-95,102-100*n)}%;z-index:${60-n}"><i class="dinding"></i><i class="langit"></i><i class="lantai"></i><i class="sisi a"></i><i class="sisi b"></i><div class="tepi"></div><div class="isi">${r.map((q,k)=>{
+    const mulai=SEKAT+k*(W+SEKAT),sekat=k<kol-1?`<i class="sekat ${mulai+W<lw/2?"ka":"ki"}"></i>`:"";if(!q)return`<ul style="width:${W}px"></ul>${sekat}`;
+    const longgar=q===ujung&&q.sisa>90,tambah=q.isi.length&&!longgar?q.sisa/q.isi.length:0;let x=mulai,o="";
+    for(const u of q.isi){u.w+=tambah;o+=spine(u,x+u.w/2<lw/2?"ka":"ki",u.d.t!==lalu?label(u.d,x-mulai+lebar(THEMES[u.d.t],"700 10.5px Gabarito")+14>W?" kn":""):"");lalu=u.d.t;x+=u.w}
+    if(q.pile.length){const baru=q.pile.find(u=>u.d.t!==lalu);o+=`<li class="tumpuk"${baru?` data-t="${baru.d.t}"`:""}>${baru?label(baru.d," kn"):""}<ul>${[...q.pile].reverse().map(u=>spine(u,"")).join("")}</ul></li>`;lalu=q.pile.at(-1).d.t}
+    return`<ul style="width:${W}px">${o}${q.ob?benda(q.ob):longgar?benda("tanaman"):""}</ul>${sekat}`}).join("")}</div><i class="tiang a"></i><i class="tiang b"></i></div>`).join("")}</div>`}
 let undian=shuffle(DATA).slice(0,3);
 function home(){
   const chip=(a,on,v)=>`<button type="button" ${a} aria-pressed="${on}"><span>${v}</span></button>`,l0=LEMARI.find(l=>l.id===st.lem);
-  $("saring").innerHTML=`<div>${chip('data-l=""',!st.lem,"Semua rak")}${LEMARI.map(l=>chip(`data-l="${l.id}"`,st.lem===l.id,l.nama)).join("")}</div>`+(l0&&Object.keys(l0.t).length>1?`<div>${Object.entries(l0.t).map(([k,v])=>chip(`data-t="${k}"`,st.theme===k,v)).join("")}</div>`:"");
+  $("saring").innerHTML=`<div>${chip('data-l=""',!st.lem,`Semua ${DATA.length} buku`)}${LEMARI.map(l=>chip(`data-l="${l.id}"`,st.lem===l.id,l.nama)).join("")}</div>`+(l0&&Object.keys(l0.t).length>1?`<div>${Object.entries(l0.t).map(([k,v])=>chip(`data-t="${k}"`,st.theme===k,v)).join("")}</div>`:"");
   shelf(true);
   const l=Object.entries(baca).filter(([id,p])=>BUKU[id]&&p.i&&!p.done).sort((a,b)=>b[1].at-a[1].at)[0];
   $("slip").innerHTML=(l?`<a class="lj" href="#${l[0]}-${l[1].i}">Lanjut dari gagasan ${l[1].i}<small>${BUKU[l[0]].b}</small></a>`:"")+undian.slice(0,l?2:3).map(d=>`<a href="#${d.id}" data-tarik="${d.id}" data-t="${d.t}">${d.s}<small>${d.b}</small></a>`).join("");
@@ -105,8 +134,8 @@ function draw(){const r=st.q?{v:"cari"}:baca_alamat(here);kini=r;document.body.d
   const rak=r.v==="rak";$("isi").hidden=rak;$("depan").hidden=!rak;$("isi").innerHTML=html;hitung();if(rak)home();if(r.v==="buka")tepian(r.d,r.i);if(r.v==="selesai")kartu()}
 const tengah=r=>[r.left+r.width/2,r.top+r.height/2];
 /* The book travels between its slot on the shelf and your hand */
-function terbang(d,slot,rest,pulang){const w=rest.width,h=rest.height,o=$("terbang");o.innerHTML=box(d);const b=o.firstChild,k=b.firstChild,[ax,ay]=tengah(slot),[bx,by]=tengah(rest),s=slot.height/h;b.style.cssText+=`;--bw:${w}px;left:${rest.left}px;top:${rest.top}px`;
-  const far={transform:`translate(${ax-bx}px,${ay-by}px) scale(${s})`},near={transform:"none"},mid={transform:`translate(${(ax-bx)*.32}px,${(ay-by)*.32-34}px) scale(${Math.max(1.06,s)})`,offset:.55},pg={transform:"rotateX(0deg) rotateY(90deg)"},dp={transform:"rotateX(5deg) rotateY(27deg)"};
+function terbang(d,slot,rest,pulang){const w=rest.width,h=rest.height,o=$("terbang");o.innerHTML=box(d);const b=o.firstChild,k=b.firstChild,[ax,ay]=tengah(slot),[bx,by]=tengah(rest),rebah=slot.width>slot.height,s=(rebah?slot.width:slot.height)/h,putar=rebah?" rotate(-90deg)":" rotate(0deg)";b.style.cssText+=`;--bw:${w}px;left:${rest.left}px;top:${rest.top}px`;
+  const far={transform:`translate(${ax-bx}px,${ay-by}px) scale(${s})${putar}`},near={transform:"none"},mid={transform:`translate(${(ax-bx)*.32}px,${(ay-by)*.32-34}px) scale(${Math.max(1.06,s)}) rotate(0deg)`,offset:.55},pg={transform:"rotateX(0deg) rotateY(90deg)"},dp={transform:"rotateX(5deg) rotateY(27deg)"};
   const t={duration:pulang?560:860,easing:"cubic-bezier(.35,.02,.2,1)",fill:"both"},q=[far,mid,near];b.animate(pulang?[near,{...mid,offset:.45},far]:q,t);return k.animate(pulang?[dp,pg]:[pg,{...pg,offset:.18},dp],t).finished}
 async function route(first){const to=decodeURIComponent(location.hash.slice(1)),was=here,lama=kini,next=baca_alamat(to);if(lama.v==="rak"&&!$("depan").hidden)homeY=scrollY;
   if($("laci").open)$("laci").close();$("q").value=st.q="";cap=60;
@@ -152,13 +181,15 @@ $("q").addEventListener("input",e=>{if(kini.v==="rak")homeY=scrollY;st.q=e.targe
 addEventListener("hashchange",()=>route());
 
 /* Shelf: hover card and a slight lean toward the pointer */
-const tip=$("tip"),show=e=>{const a=e.target.closest(".sp");if(!a||innerWidth<700||(e.type==="pointerover"&&e.pointerType==="touch"))return;const d=BUKU[a.dataset.b],r=a.closest("li").getBoundingClientRect();
-  tip.innerHTML=`Buka kalau<b>${d.s}</b><i>${d.b}</i>${d.a}`;tip.hidden=false;const h=tip.offsetHeight,up=r.top-h-26>0;
-  tip.style.left=Math.max(12,Math.min(innerWidth-288,r.left+r.width/2-136))+scrollX+"px";tip.style.top=(up?r.top-h-26:r.bottom+36)+scrollY+"px"},hide=()=>{tip.hidden=true};
+let condong=0;const tip=$("tip"),show=e=>{const a=e.target.closest(".sp");if(!a||innerWidth<700||(e.type==="pointerover"&&e.pointerType==="touch"))return;const d=BUKU[a.dataset.b],r=a.closest("li").getBoundingClientRect();
+  tip.dataset.t=d.t;tip.innerHTML=`<b>${d.b}</b><small>${d.a}</small><p>${d.s}</p>`;tip.hidden=false;const h=tip.offsetHeight,up=r.top-h-18>0;
+  tip.style.left=Math.max(12,Math.min(innerWidth-256,r.left+r.width/2-120))+scrollX+"px";tip.style.top=(up?r.top-h-18:r.bottom+22)+scrollY+"px"},hide=()=>{tip.hidden=true};
 $("rak").addEventListener("pointerover",show);$("rak").addEventListener("focusin",e=>{if(e.target.matches(":focus-visible"))show(e)});$("rak").addEventListener("pointerleave",hide);$("rak").addEventListener("focusout",hide);
-if(!calm&&matchMedia("(hover:hover)").matches){$("kamar").addEventListener("pointermove",e=>{if(kini.v!=="rak"||innerWidth<700)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;$("rak").style.setProperty("--ox",(x*190).toFixed(0)+"px");$("rak").style.setProperty("--oy",(y*70).toFixed(0)+"px")});
+if(!calm&&matchMedia("(hover:hover)").matches){$("kamar").addEventListener("pointermove",e=>{if(kini.v!=="rak"||innerWidth<700)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;cancelAnimationFrame(condong);condong=requestAnimationFrame(()=>{for(const b of document.querySelectorAll(".baris")){b.style.setProperty("--ox",(x*130).toFixed(0)+"px");b.style.setProperty("--oy",(y*45).toFixed(0)+"px")}})});
   $("isi").addEventListener("pointermove",e=>{const b=$("isi").querySelector(".tempat .b3k");if(!b)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;b.style.setProperty("--ty",(27+x*34).toFixed(1)+"deg");b.style.setProperty("--tx",(5-y*12).toFixed(1)+"deg")})}
 new ResizeObserver(()=>{if(kini.v==="rak")shelf()}).observe($("pentas"));
+/* Titles were measured with fallback fonts until these arrive */
+if(document.fonts?.load)Promise.all(['600 14px "STIX Two Text"',"700 14px Gabarito","500 10px Gabarito"].map(f=>document.fonts.load(f))).then(()=>{ingat={};if(kini.v==="rak")shelf(true)}).catch(()=>{});
 
 /* The highlighter that translates: drag it, or let it sweep once */
 const demo=$("demo"),geser=$("geser");let ke=0,jeda;

@@ -4,8 +4,8 @@ from playwright.async_api import async_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLIPPED = """()=>[...document.querySelectorAll('.sp')].filter(a=>{
-  const b=a.querySelector('b'),s=a.querySelector('small');
-  return b.scrollHeight>b.clientHeight+3||b.scrollWidth>a.clientWidth+3||s.offsetTop+s.offsetHeight>a.clientHeight+1
+  const b=a.querySelector('b'),s=a.querySelector('small'),flat=a.closest('.tumpuk');
+  return b.scrollHeight>b.clientHeight+3||b.scrollWidth>b.clientWidth+3||(flat?b.offsetHeight>a.clientHeight+1:s.offsetTop+s.offsetHeight>a.clientHeight+1)
 }).map(a=>a.dataset.b)"""
 
 
@@ -40,7 +40,8 @@ async def main(url):
             await chip.click()
             if not await page.locator(".sp").count():
                 errors.append("a cabinet filter shows no books")
-        await page.locator(".sp").first.click()
+        await page.locator('#saring [data-l=""]').click()
+        await page.locator(".tumpuk .sp").first.click()
         await page.wait_for_timeout(1500)
         if not await page.evaluate("location.hash"):
             errors.append("clicking a spine did not open the book")
