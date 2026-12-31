@@ -4,7 +4,7 @@ const LEMARI=/*LEMARI*/,THEMES=Object.assign({},...LEMARI.map(l=>l.t));
 /*DATA*/
 /*BAHASA*/
 const CONTOH=["influence-17","designing-organizations-15","driven-5","fearless-organization-13","surrounded-by-idiots-15","hrm-bratton-gold-3","competitive-advantage-3","give-and-take-15","leading-change-7","what-you-do-7"];
-const CONTOH_EN=["influence-17","crime-punishment-3","twilight-idols-9","the-plague-9","metamorphosis-20","beyond-good-evil-12","notes-underground-4","anna-karenina-19","no-exit-13","siddhartha-20"];
+const CONTOH_EN=["war-and-peace-2","crime-punishment-2","the-plague-9","metamorphosis-20","notes-underground-4","brothers-karamazov-4","the-trial-6","no-exit-12","siddhartha-20","the-fall-10"];
 const $=i=>document.getElementById(i),plain=s=>{const d=document.createElement("div");d.innerHTML=s;return d.textContent},num=n=>n.toLocaleString(st.lang==="en"?"en-GB":"id-ID"),esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem("makeitez-"+k))??d}catch{return d}},set(k,v){try{localStorage.setItem("makeitez-"+k,JSON.stringify(v))}catch{}}};
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,shuffle=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
