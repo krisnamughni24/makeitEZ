@@ -1,0 +1,22 @@
+=== meditations-descartes
+De omnibus dubitandum | Cartesius semel in vita omnes opiniones suas evertere statuit et a fundamentis rursus incipere, reiectis omnibus de quibus dubitari potest @.
+Sensus fallaces | Quoniam sensus interdum fallunt, prudentis non est iis plane confidere, sicut nec ei qui nos vel semel decepit @.
+Somnia | In somnis credimus nos ad ignem sedere. Nullis igitur certis indiciis vigilia a somno distingui potest @.
+Genius malignus | Fingit deceptorem summe potentem et callidum, qui omnem industriam in eo ponat ut ipsum fallat @.
+Ego sum | Etiamsi fallor, necesse est me esse qui fallor. Haec sententia, ego sum, vera est quoties profertur vel mente concipitur @.
+Res cogitans | Concludit se esse rem cogitantem, quae dubitat, intellegit, affirmat, negat, vult, imaginatur et sentit @.
+Cera | Cera igni admota odorem, figuram et duritiem amittit, eadem tamen manere iudicatur. Sola mente id percipimus @.
+Pilei et vestes | E fenestra homines transire nos videre dicimus, cum nihil videamus praeter pileos et vestes. Cetera iudicio colligimus @.
+Clare et distincte | Pro regula generali statuit illud omne esse verum quod valde clare et distincte percipit @.
+Idea perfecti | Ideam Dei perfecti a natura finita effici non posse contendit, itaque a Deo ipso profectam esse @.
+Deus non est fallax | Quia fallere defectum indicat, Deus perfectus fallax esse non potest. Hinc rationi suae rursus confidit @.
+Unde errores oriantur | Errores inde nascuntur quod voluntas latius patet quam intellectus. Ita fit ut iis assentiamur quae nondum intellegimus @.
+Iudicium cohibendum | Error vitari potest, si iudicium cohibemus quoties rei veritas non liquet @.
+Natura trianguli | Proprietates trianguli constant, etiamsi nullum usquam triangulum exsistat. Sunt ergo verae quaedam naturae quae a mente nostra non pendent @.
+Imaginatio et intellectio | Chiliogonum intellegimus, quamvis mille eius latera distincte imaginari non possimus. Aliud igitur est intellegere, aliud imaginari @.
+Mens et corpus | Mens a corpore distinguitur, quia illa ut res cogitans et non extensa, hoc ut res extensa et non cogitans concipitur @.
+Non ut nauta in navi | Mens non adest corpori ut nauta navigio, sed cum eo arte coniuncta est. Ideo vulnus dolore sentimus, non solo intellectu cognoscimus @.
+Mens indivisibilis | Corpus in partes dividi potest, mens autem una et integra percipitur @.
+Dolor falsus | Quibus crus abscissum est, ii interdum dolorem in eo ipso sentire sibi videntur. Etiam signa corporis igitur fallere possunt @.
+Somnium et memoria | Tandem vigiliam a somno eo discernit, quod ea quae vigilantibus occurrunt cum reliqua vita per memoriam coniunguntur @.
+Infirmitas nostra | Quia rerum agendarum necessitas non semper moram accurati examinis concedit, saepe erramus, et naturae nostrae infirmitas est agnoscenda @.

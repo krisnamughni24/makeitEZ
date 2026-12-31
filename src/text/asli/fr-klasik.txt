@@ -1,0 +1,22 @@
+=== discourse-method
+Quatre règles | Sa méthode tient en quatre points : n'admettre que l'évident, diviser les difficultés, aller du plus simple au plus composé, puis tout revoir pour ne rien omettre @.
+Le bon sens également réparti | Rien n'est mieux partagé que le bon sens, puisque chacun s'en croit assez pourvu, même celui que rien d'autre ne contente @.
+En faire bon usage | Un esprit bien fait ne suffit pas. L'essentiel est de l'appliquer comme il faut @.
+Lentement sur le bon chemin | Celui qui marche très lentement avance davantage, s'il garde la voie droite, que celui qui court et s'en écarte @.
+La déception de l'école | Au sortir d'une des meilleures écoles, il se découvre rempli de doutes et surtout plus conscient de son ignorance @.
+Les livres comme conversation | Lire les bons livres ressemble à un entretien avec les meilleurs esprits des siècles passés, entretien qu'ils auraient préparé @.
+Le grand livre du monde | Il quitte l'étude des lettres et ne veut plus chercher la science qu'en lui-même ou, par les voyages, dans le grand livre du monde @.
+Des coutumes différentes | Les voyages lui montrent que des usages étranges à nos yeux sont reçus par d'autres grands peuples. Il apprend à moins se fier à l'exemple et à la coutume @.
+Un seul architecte | L'ouvrage d'un seul architecte a souvent plus d'ordre que celui que plusieurs mains ont raccommodé. Il veut donc ordonner lui-même ses pensées @.
+N'abattre que sa propre maison | Il ne propose pas de raser une ville entière, seulement de rebâtir ses propres opinions sur un fonds qu'il a choisi @.
+Une morale par provision | Pendant qu'il reconstruit ses convictions, il se donne une morale provisoire afin de pouvoir continuer d'agir @.
+Égaré dans la forêt | Le voyageur perdu en forêt doit marcher droit dans une direction au lieu de tourner en rond, car il finira par arriver quelque part @.
+Changer ses désirs | Il s'efforce de se vaincre avant de vaincre la fortune, et de changer ses désirs avant l'ordre du monde @.
+Je pense, donc je suis | En voulant tenir tout pour faux, il remarque que lui, qui pense, doit bien exister. Il en fait le premier principe de sa philosophie @.
+Quand les savants se contredisent | Voyant les doctes disputer d'une même question, il tient pour presque faux ce qui n'est que vraisemblable @.
+Le corps comme machine | Il décrit le corps des animaux et des hommes comme une machine sortie des mains de Dieu, dont les mouvements s'expliquent, telle la circulation du sang @.
+L'épreuve du langage | Une machine pourrait proférer des mots, pense-t-il, mais non les arranger pour répondre à tout ce qu'on lui dirait @.
+Partager les résultats | Il invite les autres à poursuivre ses expériences, pour que les derniers commencent là où les précédents se sont arrêtés @.
+Un savoir utile | Il espère que la connaissance de la nature donnera une philosophie pratique, utile à la vie et d'abord à la santé @.
+Écrire dans la langue de tous | Il écrit en français et non en latin, pour être jugé par ceux qui ne se servent que de leur raison naturelle @.
+Les objections comme un don | Les objections d'autrui lui semblent utiles : elles révèlent ses fautes ou aident les autres à mieux le comprendre @.
