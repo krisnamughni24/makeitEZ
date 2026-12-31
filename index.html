@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MakeItEZ</title>
+<meta name="claude:search" content="Arsip bacaan pribadi berupa rak buku 3D berisi 133 buku: manusia, kerja, filsafat dan politik. Pilih dari masalah yang sedang dialami atau tarik bukunya dari rak, lalu baca satu gagasan per halaman: parafrase akademis bersitasi APA di kiri, versi bahasa sehari-hari di kanan. Setelah selesai ada uji ingatan lima kartu. Gagasan bisa dicari, disalin, disimpan, atau dibaca semuanya sekaligus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700;900&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* One room: a ballpoint-blue wall with a built-in shelf, lit from the top left. Books are CSS 3D boxes in six highlighter colours. Things you can press stand out from the surface; things you read lie on paper. */
+:root{color-scheme:light dark;
+--paper:light-dark(#fff,#15163a);--ink:light-dark(#1b1c45,#eeeffc);--soft:light-dark(#5a5b7c,#b3b4d4);--line:light-dark(#d9daea,#34365f);
+--wall1:light-dark(#4552ec,#2f3bb8);--wall:light-dark(#2733cf,#1b2388);--wall2:light-dark(#1a239f,#10155c);--deep:light-dark(#121a7c,#0a0e42);--board:light-dark(#5561f3,#3a46c9);--board2:light-dark(#2f3bd8,#222b9c);
+--pen:light-dark(#2733cf,#3643dc);--penb:light-dark(#141c86,#161e7d);--link:light-dark(#2733cf,#b3baff);--on:#1b1c45;
+--hal:light-dark(#fff,#1f2149);--halg:light-dark(#1b1c45,#05061a);--lapis:light-dark(#c9cbe0,#494c80);
+--edge:max(16px,5vw,calc(50vw - 620px));--ak:"STIX Two Text",Georgia,serif;--ui:"Gabarito","Trebuchet MS",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[data-t=tim]{--c:#ffe84d}[data-t=pimpin]{--c:#a6f07c}[data-t=diri]{--c:#ffb3d6}[data-t=motivasi]{--c:#ffbe6b}[data-t=sdm]{--c:#8ee8ee}[data-t=org]{--c:#a9ccff}[data-t=pikir]{--c:#d3c1ff}[data-t=kerja]{--c:#ffbe6b}[data-t=modal]{--c:#e2ee74}[data-t=manajemen]{--c:#ffe84d}[data-t=strategi]{--c:#ffa394}[data-t=bumn]{--c:#86eec0}[data-t=jiwa]{--c:#8ee8ee}[data-t=klasik]{--c:#ffe84d}[data-t=bebas]{--c:#a6f07c}[data-t=eksis]{--c:#ffb3d6}[data-t=nietzsche]{--c:#ffbe6b}[data-t=politik]{--c:#a9ccff}[data-t=rusia]{--c:#ffa394}[data-t=jepang]{--c:#d3c1ff}[data-t=barat]{--c:#86eec0}
+[data-t]{--c1:color-mix(in srgb,var(--c),#fff 38%);--c2:color-mix(in srgb,var(--c),#1b1c45 16%);--c3:color-mix(in srgb,var(--c),#1b1c45 42%);--stage:light-dark(var(--c),color-mix(in srgb,var(--c) 26%,#0c0d28));--stage1:light-dark(var(--c1),color-mix(in srgb,var(--c) 42%,#101130));--stage2:light-dark(var(--c2),color-mix(in srgb,var(--c) 12%,#090a20));--ons:light-dark(#1b1c45,#f3f4ff)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--ui);overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}button,input{font:500 16px/1.2 var(--ui)}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:3px}
+.t{border:0;background:none;color:var(--link);height:44px;padding:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;display:inline-flex;align-items:center}.t:hover{text-decoration-thickness:3px}
+.hl{background:linear-gradient(var(--c),var(--c)) no-repeat 0 0/100% 100%;color:var(--on);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:.02em .22em .08em;border-radius:.28em .08em .34em .12em}
+/* Keys: raised, pressable */
+.key{--k:var(--pen);--kb:var(--penb);display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 20px;border:0;border-radius:7px;background:linear-gradient(color-mix(in srgb,var(--k),#fff 14%),var(--k));color:#fff;font:700 17px/1.15 var(--ui);text-decoration:none;cursor:pointer;box-shadow:inset 0 1px 0 #ffffff59,0 5px 0 var(--kb),0 10px 16px -2px #0a0c2e66;transition:transform .1s,box-shadow .1s;margin-bottom:5px}
+.key:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 #ffffff59,0 6px 0 var(--kb),0 14px 20px -2px #0a0c2e73}.key:active{transform:translateY(4px);box-shadow:inset 0 1px 0 #ffffff40,0 1px 0 var(--kb),0 3px 6px #0a0c2e66}
+.meja .key.g{--k:light-dark(#1b1c45,var(--c));--kb:light-dark(#06071f,var(--c3));color:light-dark(#fff,#1b1c45)}.key.w{--k:#f3f4ff;--kb:#a9b0e8;color:var(--on)}.key.g{--k:#1b1c45;--kb:#06071f}.key[disabled]{opacity:.4;pointer-events:none}
+
+.kamar{position:relative;color:#fff;background:radial-gradient(1100px 620px at 18% -6%,var(--wall1),transparent 70%),linear-gradient(var(--wall),var(--wall2));padding-bottom:clamp(30px,4vw,60px)}.kamar :focus-visible{outline-color:#fff}
+.top{position:relative;z-index:3;display:flex;align-items:center;gap:12px 14px;padding:16px var(--edge) 12px}
+.top h1{font-size:36px;line-height:1;margin-right:auto}.top h1 a{text-decoration:none;font:400 1em/1 var(--ak);letter-spacing:-.03em;white-space:nowrap}.top h1 b{font:900 .96em/1 var(--ui);letter-spacing:0;--c:#ffb3d6}
+.top .key{min-height:42px;font-size:16px;padding:0 16px}
+.top input{flex:0 1 330px;height:47px;border:0;border-radius:7px;padding:0 15px;background:#fff;color:var(--on);color-scheme:light;box-shadow:inset 0 3px 6px #1b1c4547,0 1px 0 #ffffff4d}.top input::placeholder{color:#5a5b7c;opacity:1}
+body:not([data-v=rak]) .kamar{padding-bottom:0;background:linear-gradient(var(--wall1),var(--wall))}body:not([data-v=rak]) .top :focus-visible{outline-color:#fff}
+body:not([data-v=rak]) .top h1{color:#fff}
+
+.atas{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);padding:clamp(8px,1.4vw,18px) var(--edge) clamp(20px,2.6vw,34px);align-items:start}
+.atas h2{font:700 clamp(22px,2vw,27px)/1.2 var(--ui);text-wrap:balance}
+.kertas{position:relative;margin:16px 0 0;background:linear-gradient(115deg,#fff 55%,#eceefb);color:var(--on);border-radius:3px;padding:22px clamp(18px,2.4vw,34px) 14px;box-shadow:0 1px 0 #fff,0 2px 3px #0a0c2e4d,0 22px 34px -10px #070a3a99;transform:rotate(-.5deg)}
+.demo{position:relative;display:grid;align-items:center;margin-right:clamp(24px,4vw,56px);min-height:clamp(136px,11.5vw,158px);--x:0%;color-scheme:light}
+.demo p{grid-area:1/1}.d2 span{display:block;max-width:100%;line-height:1}
+.d1{font:400 clamp(19px,1.95vw,26px)/1.34 var(--ak);max-width:33em}
+.d2{align-self:stretch;display:flex;align-items:center;background:linear-gradient(100deg,var(--c1),var(--c) 45%);color:var(--on);font:900 clamp(34px,4vw,56px)/1 var(--ui);letter-spacing:-.015em;padding:8px clamp(12px,1.6vw,22px);text-wrap:balance;
+clip-path:polygon(0 5%,min(22%,var(--x)) 1%,min(58%,var(--x)) 4%,calc(var(--x)*1.014) 0,calc(var(--x)*.986) 100%,min(64%,var(--x)) 96%,min(30%,var(--x)) 100%,0 97%)}
+.demo svg{position:absolute;left:var(--x);bottom:4%;width:clamp(58px,6.6vw,92px);transform:translateX(calc(-98% + var(--x)*.76));pointer-events:none;z-index:1;filter:drop-shadow(10px 12px 5px #0a0c2e59)}
+.demo input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.demo:focus-within{outline:3px solid #2733cf;outline-offset:6px}
+.demo.go{transition:--x 1.2s cubic-bezier(.45,.05,.3,1)}
+@property --x{syntax:"<percentage>";inherits:true;initial-value:0%}
+.kertas .t{color:#2733cf}
+.slip{display:grid;gap:11px;margin:16px 0 14px}
+.slip a{display:block;background:linear-gradient(100deg,var(--c1),var(--c) 60%);color:var(--on);text-decoration:none;font:700 18.5px/1.2 var(--ui);padding:12px 16px 13px;border-radius:4px;box-shadow:inset 0 1px 0 #ffffffb3,0 3px 0 var(--c3),0 12px 18px -6px #070a3a99;transition:transform .14s ease-out,box-shadow .14s ease-out}
+.slip a:nth-child(odd){transform:rotate(.5deg)}.slip a:nth-child(even){transform:rotate(-.4deg)}.slip a:hover,.slip a:focus-visible{transform:translateY(-3px);box-shadow:inset 0 1px 0 #ffffffb3,0 6px 0 var(--c3),0 18px 24px -6px #070a3aa6}
+.slip small{display:block;font:italic 400 15.5px/1.2 var(--ak);margin-top:3px}.slip .lj{--c:#fff;--c1:#fff;--c3:#a9b0e8}
+
+.saring{padding:4px var(--edge) 14px}.saring div{display:flex;flex-wrap:wrap;gap:2px 18px}.saring div+div{padding-top:2px}
+.saring button{flex:none;height:44px;padding:0;border:0;background:none;color:#fff;cursor:pointer;font-size:17px}.saring span{padding:.18em .4em .22em;border-radius:.28em .08em .34em .12em;box-shadow:inset 0 -3px 0 var(--c,#fff)}
+.saring button:hover span,.saring [aria-pressed=true] span{background:var(--c,#fff);color:var(--on)}
+
+/* Shelf */
+.pentas{padding:0 var(--edge)}
+.rak{--d:168px;--ox:0px;--oy:0px}
+.rak{pointer-events:none}.sp{pointer-events:auto}
+.lemari+.lemari{margin-top:54px}.lemari>h2{font:900 clamp(26px,2.5vw,34px)/1 var(--ui);padding:0 0 30px;color:#fff}.lemari>h2 small{font:500 17px/1 var(--ui);margin-left:10px}
+.baris{position:relative;height:362px;perspective:1500px;perspective-origin:calc(50% + var(--ox)) calc(var(--py) + var(--oy));padding:0 22px 28px}
+.baris:has(.sp:hover),.baris:has(.sp:focus-visible),.baris:has(.tarik){z-index:60!important}
+.baris>i{position:absolute;display:block;backface-visibility:hidden}
+.dinding{inset:0 0 28px;transform:translateZ(calc(var(--d)*-1));backface-visibility:visible!important;background:linear-gradient(#05083a8c,transparent 34%,transparent 60%,#05083a80),linear-gradient(90deg,#05083a80,transparent 12% 84%,#05083a99),linear-gradient(100deg,var(--wall),var(--deep))}
+.lantai{left:0;right:0;bottom:28px;height:var(--d);transform-origin:bottom;transform:rotateX(90deg);background:linear-gradient(#05083ab3,#05083a4d 45%,transparent),var(--board2);backface-visibility:visible!important}
+.langit{left:0;right:0;top:0;height:var(--d);transform-origin:top;transform:rotateX(-90deg);background:linear-gradient(#05083a73,#05083ab3),var(--deep);backface-visibility:visible!important}
+.sisi{top:0;bottom:28px;width:var(--d);backface-visibility:visible!important;background:linear-gradient(90deg,transparent,#05083a99),var(--board2)}.sisi.a{left:0;transform-origin:left;transform:rotateY(90deg)}.sisi.b{right:0;transform-origin:right;transform:rotateY(-90deg);background:linear-gradient(-90deg,#05083a59,#05083ab3),var(--board2)}
+.tepi{position:absolute;left:-12px;right:-12px;bottom:0;height:28px;background:linear-gradient(var(--board),var(--board2) 70%,var(--wall2));box-shadow:inset 0 2px 0 #ffffff59,0 16px 18px -6px #05083a99;border-radius:2px;transform:translateZ(1px)}
+.tiang{position:absolute;top:0;bottom:28px;width:13px;background:linear-gradient(90deg,var(--board),var(--board2));transform:translateZ(.5px)}.tiang.a{left:-12px;box-shadow:inset 1px 0 0 #ffffff4d}.tiang.b{right:-12px}
+.lemari>h2+.baris::before{content:"";position:absolute;left:-12px;right:-12px;top:-16px;height:17px;background:linear-gradient(var(--board),var(--board2));box-shadow:inset 0 2px 0 #ffffff66;border-radius:3px 3px 0 0;transform:translateZ(1px)}
+.baris ul{height:100%;display:flex;align-items:flex-end;transform-style:preserve-3d}
+.baris li{position:relative;flex:1 1 0;max-width:104px;height:var(--h);transform-style:preserve-3d}
+.baris li::before{content:"";position:absolute;inset:-10px -22px 0 26px;transform:translateZ(calc(var(--d)*-1 + 3px));background:linear-gradient(90deg,#05083a00,#05083ab3 30% 70%,#05083a00)}
+.label{position:absolute;left:2px;bottom:-25px;height:22px;padding:0 10px;background:linear-gradient(var(--c1),var(--c));color:var(--on);font:700 15px/22px var(--ui);white-space:nowrap;border-radius:2px;transform:translateZ(3px);box-shadow:0 1px 2px #05083a99}
+.label.kn{left:auto;right:2px}
+.sp{position:relative;display:flex;align-items:center;gap:10px;width:100%;height:100%;writing-mode:vertical-rl;text-decoration:none;color:var(--on);padding:18px 0 14px;border-radius:3px 3px 0 0;transform-style:preserve-3d;transform:translateZ(var(--z));transition:transform .26s cubic-bezier(.2,.8,.3,1);--sb:var(--c);background-color:var(--sb);background-image:var(--bulat)}
+.rak,.b3{--bulat:linear-gradient(90deg,#1b1c4552,#1b1c4514 7%,#ffffff80 20%,#ffffff1f 38%,#1b1c4500 58%,#1b1c4529 86%,#1b1c4566)}
+.sp b{flex:1;font:600 calc(var(--f)*var(--zf,.86))/1.04 var(--ak);text-orientation:sideways}.sp small{flex:none;font:500 14px/1 var(--ui);text-orientation:sideways}
+.s1 b{font:900 calc(var(--f)*var(--zf,.86))/1.02 var(--ui)}.s2 b{font:700 calc(var(--f)*var(--zf,.86))/1.04 var(--ui)}
+.s2{--sb:#1d1f56;color:var(--c)}.s3{--sb:#fff}.sp.s3{background-image:var(--bulat),linear-gradient(var(--c) 0 12px,#1b1c4530 12px 13px,transparent 13px calc(100% - 38px),#1b1c4530 calc(100% - 38px) calc(100% - 37px),var(--c) calc(100% - 37px));padding-top:26px}
+.sp::before{content:"";position:absolute;top:0;bottom:0;width:132px;background:linear-gradient(90deg,#05083aa6,#1b1c4526),color-mix(in srgb,var(--sb),#1b1c45 20%)}
+.ka::before{right:0;transform-origin:right;transform:rotateY(-90deg)}.ki::before{left:0;transform-origin:left;transform:rotateY(90deg);background:linear-gradient(90deg,#1b1c4540,#05083aa6),color-mix(in srgb,var(--sb),#1b1c45 26%)}
+.sp::after{content:"";position:absolute;top:0;left:0;right:0;height:132px;transform-origin:top;transform:rotateX(-90deg);background:linear-gradient(#ffffff00,#05083a8c),linear-gradient(90deg,var(--sb) 0 4px,transparent 4px calc(100% - 4px),var(--sb) calc(100% - 4px)),repeating-linear-gradient(90deg,#fff 0 2px,#d5d7ea 2px 3px)}
+.sp:hover,.sp:focus-visible{transform:translateZ(52px);box-shadow:0 0 34px 6px #05083a8c}.sp.tarik{transform:translateZ(150px) translateY(-6px);box-shadow:0 0 60px 16px #05083a99}
+.sp .pt{position:absolute;top:-12px;left:50%;width:12px;height:50px;margin-left:-6px;background:linear-gradient(90deg,#ff4f8b,#d92e6c);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);transform:translateZ(1px)}
+.sp .ok{position:absolute;bottom:58px;left:50%;width:30px;height:30px;margin-left:-15px;transform:translateZ(1px) rotate(-10deg);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#dfe2ff);box-shadow:0 1px 3px #05083a80;display:grid;place-items:center;writing-mode:horizontal-tb}.ok svg{width:16px;height:16px}
+#tip{position:absolute;z-index:6;width:272px;background:linear-gradient(160deg,#fff 60%,#eceefb);color:var(--on);padding:14px 16px 16px;border-radius:4px;box-shadow:0 2px 3px #0a0c2e59,0 20px 36px -8px #05083acc;pointer-events:none;font-size:15px;line-height:1.35}#tip b{display:block;font:700 21px/1.12 var(--ui);margin:4px 0 10px}#tip i{font:italic 400 16px/1.25 var(--ak);display:block}
+
+/* A book as a box: front, back, spine, page edges */
+.b3{position:relative;width:var(--bw);height:calc(var(--bw)*1.42);--bt:calc(var(--bw)*.15);perspective:1500px}
+.b3k{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--tx,5deg)) rotateY(var(--ty,27deg));transition:transform .3s ease-out}
+.b3k>*{position:absolute;backface-visibility:hidden;--sb:var(--c);background-color:var(--sb);color:var(--on)}.b3 .s2>*{--sb:#1d1f56;color:#fff}.b3 .s3>*{--sb:#fff}
+.b3k .dp{inset:0;transform:translateZ(calc(var(--bt)/2));border-radius:2px 5px 5px 2px;overflow:hidden;padding:9% 8% 8% 13%;display:flex;flex-direction:column;background-image:linear-gradient(90deg,#1b1c4540,#ffffff40 2.5%,#1b1c4500 5%,#1b1c4538 6.5%,#ffffff33 8%,transparent 11%),linear-gradient(125deg,#ffffff66,transparent 42%,#1b1c4526)}
+.dp u{position:absolute;right:-6%;bottom:-19%;font:900 calc(var(--bw)*1.32)/1 var(--ui);text-decoration:none;color:var(--c2)}.s2 .dp u{color:var(--c)}.s3 .dp u{color:var(--c)}
+.dp b{position:relative;font:600 calc(var(--bw)*var(--bf))/1.02 var(--ak);letter-spacing:-.01em;overflow-wrap:break-word}.s1 .dp b,.s2 .dp b{font-family:var(--ui);font-weight:900}.dp small{position:relative;margin-top:.6em;font:500 calc(var(--bw)*.056)/1.25 var(--ui)}
+.b3k .bl{inset:0;transform:rotateY(180deg) translateZ(calc(var(--bt)/2));border-radius:5px 2px 2px 5px}
+.b3k .pg{top:0;bottom:0;left:calc(50% - var(--bt)/2);width:var(--bt);transform:rotateY(-90deg) translateZ(calc(var(--bw)/2));background-image:var(--bulat);writing-mode:vertical-rl;display:flex;align-items:center;padding:16px 0;gap:10px;font:700 calc(var(--bw)*.066)/1 var(--ui)}.s2 .pg{color:var(--c)!important}.pg span{flex:1}
+.b3k .hr{top:1.2%;bottom:1.2%;left:calc(50% - var(--bt)/2 + 3px);width:calc(var(--bt) - 6px);transform:rotateY(90deg) translateZ(calc(var(--bw)/2 - 5px));background:repeating-linear-gradient(90deg,#fff 0 2px,#cfd1e6 2px 3px)}
+.b3k .ht,.b3k .hb{left:1%;right:1.5%;top:calc(50% - var(--bt)/2 + 3px);height:calc(var(--bt) - 6px);background:repeating-linear-gradient(#fff 0 2px,#cfd1e6 2px 3px)}.b3k .ht{transform:rotateX(90deg) translateZ(calc(var(--bw)*.71 - 4px))}.b3k .hb{transform:rotateX(-90deg) translateZ(calc(var(--bw)*.71 - 4px))}
+#terbang{position:fixed;inset:0;z-index:20;pointer-events:none}#terbang .b3{position:absolute;margin:0}#terbang .b3k{transition:none}
+
+/* Bar */
+.bar{position:sticky;top:0;z-index:5;background:linear-gradient(var(--wall),var(--wall2));box-shadow:0 6px 16px -6px #0a0c2e8c;color:#fff;padding:8px var(--edge);display:flex;align-items:center;gap:8px 18px}.bar :focus-visible{outline-color:#fff}
+.bar .t{color:#fff;flex:none;gap:8px;text-decoration:none;font-weight:700}.bar .t:hover{text-decoration:underline}#di{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg{display:flex;flex:none;background:#05083a73;border-radius:8px;padding:3px;box-shadow:inset 0 2px 4px #05083a99}.seg button{height:42px;border:0;border-radius:6px;background:none;color:#fff;padding:0 15px;cursor:pointer;white-space:nowrap}.seg [aria-pressed=true]{background:linear-gradient(#fff,#e6e8fb);color:var(--on);font-weight:700;box-shadow:0 2px 4px #05083a80}
+
+/* Stage: book in hand, open book, recall */
+.meja{position:relative;color:var(--ons);background:radial-gradient(900px 520px at 24% 8%,var(--stage1),transparent 72%),linear-gradient(var(--stage) 55%,var(--stage2))}.meja :focus-visible{outline-color:var(--ons)}
+.tangan{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:clamp(20px,5vw,80px);padding:clamp(26px,4vw,54px) var(--edge) clamp(84px,9vw,120px);align-items:center}
+.tempat{position:relative;z-index:0;display:grid;justify-items:center;--bw:clamp(190px,23vw,300px)}
+.tempat::after{content:"";position:absolute;left:8%;right:4%;bottom:-38px;height:62px;z-index:-1;background:radial-gradient(closest-side,#0a0c2ea6,#0a0c2e40 55%,transparent)}
+.rinci h2{font:600 clamp(34px,4.1vw,58px)/1.02 var(--ak);letter-spacing:-.02em;text-wrap:balance;overflow-wrap:break-word}.rinci h2:focus,.hasil h2:focus,.ujian h2:focus{outline:0}
+.oleh{font:400 20px/1.35 var(--ak);margin-top:10px}.kl{margin-top:24px;font-size:17px}.rinci strong{display:block;font:900 clamp(24px,2.5vw,34px)/1.1 var(--ui);margin-top:4px;text-wrap:balance}
+.aksi{display:flex;flex-wrap:wrap;gap:12px 16px;margin-top:26px;align-items:center}.meja .t{color:inherit}
+.maju{height:12px;max-width:380px;margin-top:22px;border-radius:6px;background:#1b1c4533;box-shadow:inset 0 2px 3px #0a0c2e59;overflow:hidden}.maju i{display:block;height:100%;border-radius:6px;background:linear-gradient(#ff7ba8,#ec3a78)}.maju+p{font-size:16px;margin-top:6px}
+.lembar{position:relative;margin:-64px var(--edge) 0;background:var(--hal);border-radius:4px;padding:clamp(22px,3vw,42px);box-shadow:0 2px 3px #0a0c2e40,0 26px 46px -14px #0a0c2e80}
+.lembar h3{font:900 clamp(24px,2.4vw,32px)/1.1 var(--ui)}.lembar ol{columns:2 320px;column-gap:48px;margin-top:14px}.lembar li{break-inside:avoid;border-bottom:1px solid var(--line)}
+.lembar li a{display:flex;gap:14px;align-items:baseline;padding:11px 4px 12px;text-decoration:none;font:500 18px/1.28 var(--ui)}.lembar li i{flex:none;width:1.5em;font:400 19px/1 var(--ak);color:var(--soft)}.lembar li a:hover span,.lembar li a:focus-visible span{background:var(--c);color:var(--on);box-shadow:0 0 0 4px var(--c)}
+.lembar .sd span{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--c) var(--mix,100%),var(--hal)) 58% 94%,transparent 94%)}
+.lembar .ref{font:400 16px/1.45 var(--ak);color:var(--soft);margin-top:24px;overflow-wrap:anywhere;max-width:46em}
+
+.buka{padding:clamp(18px,2.6vw,36px) var(--edge) clamp(26px,3vw,44px);min-height:calc(100vh - 58px);display:flex;flex-direction:column;justify-content:center}
+.kitab{position:relative;width:100%;max-width:1130px;margin:0 auto;perspective:2600px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);touch-action:pan-y;filter:none}
+.alas{position:absolute;inset:-12px -20px -14px;border-radius:9px;background:linear-gradient(90deg,#1b1c4547,transparent 3% 47%,#1b1c4566 49.5% 50.5%,transparent 53% 97%,#1b1c4552),linear-gradient(var(--c2),var(--c3));box-shadow:0 3px 0 #1b1c4559,0 34px 50px -12px #0a0c2ea6,0 10px 18px #0a0c2e4d}
+.tepian{position:absolute;top:0;bottom:-6px;background:repeating-linear-gradient(90deg,var(--hal) 0 2px,var(--lapis) 2px 3px);box-shadow:0 2px 3px #0a0c2e4d}.tepian.ki{right:50%;left:calc(var(--a)*-1px)}.tepian.ka{left:50%;right:calc(var(--a)*-1px)}
+.hal{position:relative;background-color:var(--hal);color:var(--ink);min-height:clamp(400px,60vh,540px);padding:clamp(24px,2.8vw,42px) clamp(22px,3.4vw,54px) 20px;display:flex;flex-direction:column}
+.hal.ki{border-radius:4px 0 0 4px;background-image:linear-gradient(90deg,transparent 78%,color-mix(in srgb,var(--halg) 5%,transparent) 90%,color-mix(in srgb,var(--halg) 26%,transparent))}
+.hal.ka{border-radius:0 4px 4px 0;background-image:linear-gradient(-90deg,transparent 80%,color-mix(in srgb,var(--halg) 4%,transparent) 91%,color-mix(in srgb,var(--halg) 20%,transparent))}
+.hal .kp{font:italic 400 16px/1.2 var(--ak);color:var(--soft);display:flex;justify-content:space-between;gap:12px;padding-right:0}.hal .bw{margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--soft)}.hal .bw b{font:400 18px/1 var(--ak)}
+.hal h3{margin-top:clamp(18px,3vh,34px)}.hal.ki h3{font:600 clamp(24px,2.3vw,33px)/1.16 var(--ak);text-wrap:balance}.hal.ki p{font:400 clamp(18px,1.62vw,22.5px)/1.56 var(--ak);margin-top:12px}.hal.ki .cat{font-size:16px;line-height:1.5;color:var(--soft)}.hal details p{font-size:16px!important;line-height:1.45!important;margin:0!important;overflow-wrap:anywhere}
+.hal.ka h3{font:900 clamp(27px,3.25vw,46px)/1.24 var(--ui);letter-spacing:-.01em;margin-left:-.2em;padding-right:44px}.hal.ka p{font-size:clamp(19px,1.72vw,24px);line-height:1.46;margin-top:14px}.hal.ka .coba{border-top:3px solid var(--c);padding-top:10px;font-size:18px}
+.ptb{position:absolute;top:-7px;right:clamp(18px,2.6vw,38px);width:44px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink);font:500 14px/1 var(--ui);display:grid;justify-items:center;gap:7px}.ptb i{display:block;width:26px;height:46px;background:linear-gradient(90deg,var(--lapis),color-mix(in srgb,var(--lapis),#1b1c45 14%));clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);transition:height .28s cubic-bezier(.3,1.5,.5,1)}.ptb:hover i{height:54px}.ptb[aria-pressed=true] i{height:84px;background:linear-gradient(90deg,#ff4f8b,#d92e6c)}.ptb span{color:var(--soft)}
+.lipat{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;z-index:3}.lipat.n{left:50%;transform-origin:left}.lipat.p{left:0;transform-origin:right}.lipat>.hal{position:absolute;inset:0;backface-visibility:hidden}.lipat>.hal:last-child{transform:rotateY(180deg)}.lipat>.hal::after{content:"";position:absolute;inset:0;background:var(--halg);opacity:var(--gelap,0)}
+@property --gelap{syntax:"<number>";inherits:true;initial-value:0}
+.kendali{display:flex;align-items:center;gap:16px clamp(16px,3vw,36px);max-width:1130px;width:100%;margin:34px auto 0}.kendali .key{flex:none;min-width:150px}#prev svg{display:none}
+.geser{flex:1;display:grid;gap:4px;text-align:center;font-size:16px}.geser input{width:100%;height:44px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:pointer}
+.geser input::-webkit-slider-runnable-track{height:16px;border-radius:3px;background:repeating-linear-gradient(90deg,#fff 0 3px,#b9bcd8 3px 4px);box-shadow:inset 0 2px 3px #0a0c2e40,0 1px 0 #ffffff66}.geser input::-moz-range-track{height:16px;border-radius:3px;background:repeating-linear-gradient(90deg,#fff 0 3px,#b9bcd8 3px 4px)}
+.geser input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:40px;margin-top:-14px;background:linear-gradient(90deg,#ff4f8b,#d92e6c);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%)}.geser input::-moz-range-thumb{width:20px;height:40px;border:0;border-radius:0;background:#ec3a78;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%)}
+
+/* Recall */
+.ujian{padding:clamp(28px,4.4vw,64px) var(--edge) clamp(44px,6vw,90px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px);align-items:center;min-height:calc(100vh - 220px)}
+.ujian h2,.hasil h2{font:900 clamp(32px,3.9vw,54px)/1.04 var(--ui);letter-spacing:-.01em;text-wrap:balance}.ujian h2+p{margin-top:12px;font-size:19px;max-width:28em}
+.kartu{position:relative;perspective:1600px;height:clamp(300px,42vh,380px);max-width:560px;width:100%;margin-inline:auto}
+.kartu::before,.kartu::after{content:"";position:absolute;inset:0;border-radius:8px;background:var(--hal);box-shadow:0 14px 26px -10px #0a0c2e80}.kartu::before{transform:translate(14px,16px) rotate(2.2deg);filter:brightness(.9)}.kartu::after{transform:translate(6px,8px) rotate(-1.2deg);filter:brightness(.95)}.kartu.k1::before,.kartu.k0::before,.kartu.k0::after{display:none}
+.kin{position:absolute;inset:0;z-index:1;border:0;padding:0;background:none;width:100%;color:inherit;cursor:pointer;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.1,.2,1);text-align:left}.kin.bk{transform:rotateY(180deg)}
+.kin>span{position:absolute;inset:0;border-radius:8px;backface-visibility:hidden;padding:clamp(20px,2.6vw,34px);display:flex;flex-direction:column;box-shadow:0 2px 3px #0a0c2e40,0 26px 40px -14px #0a0c2e8c;background:var(--hal);color:var(--ink)}.kin>span+span{transform:rotateY(180deg)}
+.kin i{font-style:normal}.kin b{font:600 clamp(28px,3vw,42px)/1.1 var(--ak);margin:auto 0}.kin small{font:500 16px/1.4 var(--ui);color:var(--soft)}.kin>span+span b{font:900 clamp(26px,2.7vw,38px)/1.24 var(--ui);margin:0 0 14px -.15em}.kin>span+span small{color:inherit;font-size:19px;line-height:1.48}
+.ulang{margin-top:18px}.ulang li{border-bottom:1px solid #1b1c4533}.ulang a{display:block;padding:12px 2px;font:700 20px/1.2 var(--ui);text-decoration:none}.ulang a:hover{text-decoration:underline}
+
+.ide{display:grid;grid-template-columns:64px calc(50% - 64px) minmax(0,1fr);padding:clamp(28px,3.6vw,48px) var(--edge) clamp(20px,2.4vw,32px);border-bottom:1px solid var(--line)}
+.no{font:400 30px/1 var(--ak);color:var(--soft);display:flex;flex-direction:column;align-items:flex-start;gap:6px}.no span{padding:2px 6px 4px;margin-left:-6px}.hit .no span{background:var(--c);color:var(--on)}
+.pita{width:44px;height:44px;margin-left:-12px;border:0;background:none;cursor:pointer;padding:0;display:grid;place-items:center;color:var(--link)}.pita svg{width:20px;height:28px;fill:none;stroke:currentColor;stroke-width:2}.pita[aria-pressed=true] svg{fill:#ff4f8b;stroke:#ff4f8b}.pita:hover svg{fill:#ff4f8b40}
+.cetak{font-family:var(--ak);padding-right:clamp(20px,3.4vw,52px)}.cetak h3{font:600 23px/1.22 var(--ak);text-wrap:balance}.cetak p{font-size:18px;line-height:1.58;margin-top:10px;max-width:33em}.cetak .cat{font-size:16px;color:var(--soft)}
+.cetak .dari{font:italic 400 17px/1.35 var(--ak);margin:0 0 8px}
+details{margin-top:8px;font-size:16px;line-height:1.45}summary{cursor:pointer;color:var(--link);width:fit-content;padding:9px 0;font-family:var(--ui)}.cetak details p{font-size:16px;line-height:1.45;margin:0;overflow-wrap:anywhere}
+.obrol{padding-left:clamp(20px,3.4vw,52px)}.obrol h3{font:900 clamp(25px,2.6vw,35px)/1.28 var(--ui);letter-spacing:-.005em;margin-left:-.22em}.obrol p{font-size:19px;line-height:1.5;margin-top:12px;max-width:30em}.obrol .coba{border-top:3px solid var(--c);padding-top:10px;margin-top:16px;width:fit-content}
+.hit .hl{animation:sapu .9s .15s cubic-bezier(.4,0,.2,1) backwards}@keyframes sapu{from{background-size:0 100%;color:var(--ink)}}
+[data-mode=ez] .cetak,[data-mode=ak] .obrol{display:none}[data-mode=ez] .ide,[data-mode=ak] .ide{grid-template-columns:64px minmax(0,1fr)}[data-mode=ez] .obrol{padding-left:0}[data-mode=ez] .obrol h3{font-size:clamp(28px,3.4vw,44px)}[data-mode=ez] .obrol p{font-size:20px;max-width:34em}[data-mode=ak] .cetak p{font-size:19px;max-width:36em}
+
+
+.lanjut{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:radial-gradient(900px 300px at 20% 0,var(--wall1),transparent 70%),linear-gradient(var(--wall),var(--wall2));padding:clamp(34px,5vw,64px) var(--edge) 0;gap:clamp(14px,3vw,40px);align-items:end}.lembar+.lanjut{margin-top:clamp(40px,5vw,70px)}
+.lanjut a{display:block;background:linear-gradient(var(--c1),var(--c) 30%,var(--c2));color:var(--on);text-decoration:none;padding:16px 20px 18px;border-radius:3px 3px 0 0;box-shadow:inset 0 2px 0 #ffffffb3,0 0 24px #05083a80;transition:transform .16s ease-out}.lanjut a:hover,.lanjut a:focus-visible{transform:translateY(-8px)}.lanjut a+a{text-align:right}.lanjut span{display:block;font-size:16px}.lanjut b{font:600 clamp(20px,2.3vw,30px)/1.12 var(--ak)}
+.papan{height:26px;background:linear-gradient(var(--board),var(--board2) 70%,var(--wall2));box-shadow:inset 0 2px 0 #ffffff59;position:relative}
+.hasil{padding:clamp(24px,3vw,44px) var(--edge) 22px}.hasil p{margin-top:8px;color:var(--soft);max-width:36em}
+.punggung{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}.punggung a{background:linear-gradient(var(--c1),var(--c) 35%,var(--c2));color:var(--on);text-decoration:none;font:600 18px/1.2 var(--ak);padding:12px 18px 13px;border-radius:3px;box-shadow:0 3px 0 var(--c3),0 10px 14px -6px #0a0c2e80}.punggung a:hover{transform:translateY(-2px)}
+.lagi{padding:28px var(--edge)}
+#laci{width:min(1180px,calc(100vw - 32px));max-height:min(86vh,900px);border:0;border-radius:6px;padding:clamp(20px,3vw,40px);background:var(--hal);color:var(--ink);box-shadow:0 40px 90px #05083acc;overflow:auto}#laci::backdrop{background:#05083ab3}
+#laci header{display:flex;align-items:start;justify-content:space-between;gap:20px}#laci h2{font:900 clamp(28px,3.4vw,44px)/1.05 var(--ui)}#soal{columns:3 290px;column-gap:44px;margin-top:22px}#soal h3{font:700 17px/1.2 var(--ui);width:fit-content;padding:.2em .5em .26em;background:var(--c);color:var(--on);border-radius:.28em .08em .34em .12em;break-after:avoid;margin:0 0 4px -.5em}#soal section{padding-bottom:22px}#laci li{break-inside:avoid;padding:9px 0}
+#laci a{text-decoration:none;display:block}#laci li b{font:500 20px/1.3 var(--ui);background:linear-gradient(transparent 64%,color-mix(in srgb,var(--c) var(--mix,100%),var(--hal)) 64% 94%,transparent 94%)}#laci li a:hover b,#laci li a:focus-visible b{background:var(--c);color:var(--on)}#laci small{display:block;font:italic 400 16px/1.3 var(--ak);color:var(--soft);margin-top:2px}
+footer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:26px clamp(30px,6vw,90px);padding:clamp(34px,4.6vw,60px) var(--edge) 72px}footer h2{font:900 24px/1.15 var(--ui);margin-bottom:10px}footer h2.a{font:600 23px/1.15 var(--ak)}footer p+p{margin-top:10px}footer .a~p{font-family:var(--ak)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--on);color:#fff;padding:12px 20px;border-radius:6px;transition:transform .2s;z-index:30;pointer-events:none;box-shadow:0 0 0 1px #ffffff66,0 14px 26px #05083a99;visibility:hidden}#toast.on{transform:translate(-50%,0);visibility:visible}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--mix:46%}}:root[data-theme=dark]{--mix:46%}
+.masuk .rinci>*,.masuk .lembar,.masuk+.lembar{animation:naik .5s .25s cubic-bezier(.2,.8,.3,1) backwards}@keyframes naik{from{opacity:0;transform:translateY(22px)}}
+
+@media(min-width:1160px){.rak{--zf:1}}
+@media(max-width:959px){.atas{grid-template-columns:minmax(0,1fr);gap:22px}.slip{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+@media(max-width:820px){.top{flex-wrap:wrap}.top input{order:5;flex:1 1 100%}}
+@media(max-width:699px){
+.top h1{font-size:31px}.top{gap:10px;padding-block:10px 14px}.top .key{padding:0 13px;min-height:44px;font-size:15px;order:2}.top input{order:3;flex:1 1 190px;padding:0 12px;height:49px}.top #acak{order:4}
+.kertas{padding:18px 16px 8px}.slip{grid-template-columns:minmax(0,1fr)}.demo{margin-right:26px}
+.saring div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--edge)*-1);padding-inline:var(--edge)}.lemari>h2{padding-bottom:18px}
+.tema{padding-bottom:24px}.tema h3{font:700 22px/1 var(--ui);color:var(--c);padding-bottom:12px}
+.tema ul{position:relative;padding-bottom:15px}.tema ul::after{content:"";position:absolute;left:-16px;right:-16px;bottom:0;height:15px;background:linear-gradient(var(--board),var(--board2));box-shadow:inset 0 2px 0 #ffffff59,0 12px 14px -4px #05083a99}
+.tema .sp{--bulat:linear-gradient(#ffffff8c,#ffffff33 14%,#1b1c4500 45%,#1b1c4529 82%,#1b1c4573);writing-mode:horizontal-tb;height:auto;min-height:54px;width:var(--pw);margin-left:var(--pm);padding:10px 14px 11px 16px;border-radius:3px;transform:none;box-shadow:0 7px 9px -3px #05083a99,inset 5px 0 0 #1b1c4514}
+.tema .sp::before,.tema .sp::after{display:none}.tema .sp b{font-size:18px;line-height:1.15;text-orientation:mixed}.tema .sp.s3{background-image:var(--bulat),linear-gradient(90deg,var(--c) 0 12px,transparent 12px);padding-left:24px}
+.tema .sp .pt{top:50%;left:auto;right:-8px;width:36px;height:12px;margin:-6px 0 0;clip-path:polygon(0 0,100% 0,84% 50%,100% 100%,0 100%)}.tema .sp.ada{padding-right:36px}.tema .sp .ok{position:static;margin:0;flex:none}.tema .sp.tarik{transform:translateX(14px)}
+#tip{display:none}
+.bar{padding-inline:14px;gap:8px 10px}#di{font-size:16px}.bar.ls #di{display:none}.bar.ls .t{margin-right:auto}.seg button{padding:0 11px}
+.tangan{grid-template-columns:minmax(0,1fr);padding:26px 20px 92px}.tempat{--bw:174px}.lembar{margin-inline:12px;padding:22px 18px}.lembar ol{columns:1}
+.buka{padding:18px 22px 26px;justify-content:flex-start}.kitab{grid-template-columns:minmax(0,1fr)}.alas{inset:-8px -12px -12px;background:linear-gradient(90deg,#1b1c4566,transparent 6% 95%,#1b1c4552),linear-gradient(var(--c2),var(--c3))}.tepian.ki{display:none}.tepian.ka{left:0;right:calc(var(--a)*-.6px)}
+.hal{min-height:0;padding:20px 20px 10px}.kitab>.hal{z-index:1}.hal.ka{order:-1;border-radius:0 4px 0 0;background-image:linear-gradient(-90deg,transparent 90%,color-mix(in srgb,var(--halg) 16%,transparent));padding-bottom:0}.hal.ki{border-radius:0 0 4px 0;background-image:linear-gradient(-90deg,transparent 90%,color-mix(in srgb,var(--halg) 16%,transparent));padding-top:0}.hal .kp,.hal.ki .bw b{display:none}.hal.ki h3{font-size:22px;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}.hal.ka h3{margin-top:2px;padding-right:0;font-size:clamp(27px,7.6vw,34px)}.hal.ka p{font-size:19px;margin-top:12px}.hal.ki p{font-size:17px;line-height:1.5;margin-top:8px}.hal .bw{padding-top:4px}
+.ptb{top:auto;bottom:0;right:18px;grid-auto-flow:column;width:auto;align-items:center;height:44px}.ptb i{height:30px;width:20px}.ptb:hover i{height:30px}.ptb[aria-pressed=true] i{height:40px}
+.lipat{width:100%;bottom:auto;left:0!important;transform-origin:left!important}.lipat>.hal:last-child{position:relative;transform:none}.geser input::-webkit-slider-thumb{height:30px;margin-top:-7px}.geser input::-moz-range-thumb{height:30px}
+.buka{padding-bottom:0}.kitab{margin-bottom:34px}.kendali{position:sticky;bottom:0;z-index:4;margin:auto -22px 0;width:auto;padding:8px 16px 9px;gap:14px;background:linear-gradient(var(--stage1),var(--stage));box-shadow:0 -1px 0 #ffffff59,0 -10px 18px -6px #0a0c2e59}.kendali .key{min-width:0}#prev{padding:0 17px}#prev svg{display:block}#prev span{display:none}.geser{font-size:15px;gap:0;line-height:1.2}.geser input{height:34px}.geser span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kartu{margin-inline:0;width:calc(100% - 14px)}.ujian{grid-template-columns:minmax(0,1fr);padding-inline:20px;min-height:0;align-content:start}
+.ide,[data-mode] .ide{grid-template-columns:minmax(0,1fr);padding-inline:20px}.no{flex-direction:row;align-items:center;justify-content:space-between;width:100%;margin-bottom:4px}.pita{margin:0 -12px 0 0}.cetak{padding-right:0}.obrol{padding-left:0;margin-top:16px}.cetak p{font-size:17px}
+.lanjut{gap:10px}.lanjut a{padding:12px 14px 14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-mode="dua" data-v="rak">
+<div class="kamar" id="kamar">
+<header class="top">
+  <h1><a href="#" id="rumah" aria-label="MakeItEZ, kembali ke rak">MakeIt<b class="hl">EZ</b></a></h1>
+  <button class="key w" id="acak" type="button">Ambilkan satu</button>
+  <button class="key" id="simpanan" type="button">Tersimpan</button>
+  <input id="q" type="search" placeholder="Cari: gaji, rapat, Kotter" aria-label="Cari buku, penulis, atau kata kunci" autocomplete="off">
+</header>
+<div id="depan">
+  <div class="atas">
+    <div>
+      <h2>Arsip bacaan saya: 133&nbsp;buku, diceritakan ulang pakai bahasa warung</h2>
+      <div class="kertas">
+        <div class="demo" id="demo" data-t="pimpin">
+          <p class="d1" id="d1">Pembatasan terhadap kebebasan memilih menimbulkan reaktansi psikologis, sehingga hal yang dilarang atau dibatasi makin diinginkan (Cialdini, 2009).</p>
+          <p class="d2" id="d2" aria-hidden="true"><span>Makin dilarang, makin penasaran</span></p>
+          <svg viewBox="0 0 112 200" aria-hidden="true"><g transform="rotate(20 30 190)"><path d="M14 190 18 166H42L40 184Z" fill="var(--c)"/><path d="M34 166h8l-2 18-7 1.5Z" fill="#1b1c4540"/><path d="M12 166 10 140H50L48 166Z" fill="#1b1c45"/><path d="M6 140V34Q6 22 18 22H42Q54 22 54 34V140Z" fill="var(--c)"/><path d="M42 22Q54 22 54 34V140H40V22Z" fill="#1b1c4533"/><path d="M12 34V132" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".75"/><path d="M6 96H54V112H6Z" fill="#1b1c45"/><path d="M6 140V34Q6 22 18 22H42Q54 22 54 34V140Z" fill="none" stroke="#1b1c45" stroke-width="2.5"/></g></svg>
+          <input type="range" id="geser" min="0" max="100" value="0" aria-label="Geser untuk mengubah bahasa buku jadi bahasa warung">
+        </div>
+        <button class="t" id="lagi" type="button">Contoh lain</button>
+      </div>
+    </div>
+    <div>
+      <h2>Minggu ini lagi ngalamin apa?</h2>
+      <div class="slip" id="slip"></div>
+      <button class="key w" id="semuasoal" type="button">Situasi lain</button>
+    </div>
+  </div>
+  <div class="saring" id="saring" role="group" aria-label="Saring rak menurut tema"></div>
+  <div class="pentas" id="pentas"><div class="rak" id="rak"></div></div>
+</div>
+</div>
+<main id="isi" hidden></main>
+<footer>
+  <div><h2 class="a">Catatan sumber</h2><p>Semua kutipan di sini parafrase, jadi kalimatnya berbeda dari kalimat asli penulis. Rangkumannya disusun dengan bantuan AI dari artikel asli, keterangan penerbit, dokumen resmi, bahan bacaan pendukung, dan pengetahuan umum tentang tiap buku. Isinya belum dicocokkan halaman demi halaman.</p><p>Bahan untuk tiga buku terbitan 2026 (<i>Situated</i>, <i>Superteams</i>, <i>What Do You Really Stand For?</i>) berasal dari wawancara penulis, artikelnya, dan ringkasan pihak ketiga. Pada buku kumpulan, sitasi merujuk ke artikel yang dibahas atau ke kumpulannya, yang ditandai dengan kata “dalam”.</p></div>
+  <div><h2>Mau mengutip dari sini?</h2><p>Boleh, asal buka bukunya dulu. Cari halaman yang cocok, cek apakah maksudnya memang begitu, lalu tambahkan nomor halamannya di sitasi.</p><p>Versi EZ sengaja dibuat pendek. Detailnya ada di buku aslinya.</p></div>
+</footer>
+<dialog id="laci" aria-labelledby="lj"><header><h2 id="lj">Lagi ngalamin apa?</h2><button class="key g" type="button" id="tutup">Tutup</button></header><div id="soal"></div></dialog>
+<div id="tip" hidden></div>
+<div id="terbang" aria-hidden="true"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+// Fields: id, b book, a author, t theme, s "read this when", k academic concept, ak academic paraphrase, n caveat, ref APA, h plain headline, ez plain text, c small thing to try
+const LEMARI=[{"id": "manusia", "nama": "Manusia", "t": {"diri": "Mengenal diri", "pikir": "Psikologi", "jiwa": "Jiwa dan makna"}}, {"id": "kerja", "nama": "Kerja", "t": {"kerja": "Motivasi dan kerja", "pimpin": "Kepemimpinan dan tim", "sdm": "Mengelola SDM", "modal": "Modal manusia", "manajemen": "Dasar manajemen", "strategi": "Strategi bisnis", "org": "Organisasi", "bumn": "BUMN"}}, {"id": "filsafat", "nama": "Filsafat dan politik", "t": {"klasik": "Klasik dan pencerahan", "bebas": "Kebebasan dan moral", "eksis": "Eksistensialisme dan sesudahnya", "politik": "Politik dan negara"}}],THEMES=Object.assign({},...LEMARI.map(l=>l.t));
+const DATA=[
+{id:"fearless-organization",s:"Rapat selalu hening, giliran bubar semua mengomel",b:"The Fearless Organization",a:"Amy C. Edmondson",t:"pimpin",k:"Keamanan psikologis",
+ak:"Edmondson (2018) mendefinisikan keamanan psikologis sebagai keyakinan bersama bahwa anggota tim dapat mengambil risiko antarpribadi, seperti bertanya, mengakui kesalahan, atau menyampaikan keberatan, tanpa takut dipermalukan atau dihukum. Kondisi ini mendorong pembelajaran, terutama pada pekerjaan yang tidak pasti dan saling bergantung.",
+ref:"Edmondson, A. C. (2018). <i>The fearless organization: Creating psychological safety in the workplace for learning, innovation, and growth</i>. Wiley.",
+h:"Tim hebat berani bilang “saya salah”",ez:"Tim yang bagus bisa terlihat punya lebih banyak laporan kesalahan. Sebabnya, mereka berani lapor. Di tim yang takut dimarahi, kesalahan tetap terjadi, tapi tidak ada yang bilang sampai semuanya terlambat.",c:"Buka rapat dengan satu kesalahanmu minggu ini dan apa yang kamu pelajari."},
+{id:"scaling-people",s:"Baru jadi atasan dan timnya mendadak banyak",b:"Scaling People",a:"Claire Hughes Johnson",t:"pimpin",k:"Kesadaran diri manajer",
+ak:"Hughes Johnson (2023) menempatkan kesadaran diri sebagai titik awal pengelolaan orang. Manajer yang memahami gaya kerja dan biasnya sendiri lebih mampu membangun saling pengertian dalam tim, lalu menopangnya dengan sistem kerja yang konsisten, mulai dari perekrutan, pengembangan tim, sampai umpan balik dan kinerja.",
+ref:"Hughes Johnson, C. (2023). <i>Scaling people: Tactics for management and company building</i>. Stripe Press.",
+h:"Kenali dirimu dulu, baru atur orang lain",ez:"Sebelum sibuk membenahi tim, cek dulu kebiasaanmu sendiri. Kamu gampang panik? Suka mendadak ubah rencana? Kasih tahu tim sejak awal. Setelah itu bikin aturan main yang jelas supaya orang tidak perlu menebak maumu.",c:"Tulis satu halaman tentang cara kerjamu, lalu bagikan ke tim."},
+{id:"insight",s:"Merasa sering disalahpahami",b:"Insight",a:"Tasha Eurich",t:"diri",k:"Kesadaran diri internal dan eksternal",
+ak:"Eurich (2017) membedakan kesadaran diri internal, yakni pemahaman atas nilai, emosi, dan pola perilaku sendiri, dari kesadaran diri eksternal, yakni pemahaman atas cara orang lain memandang kita. Kedua dimensi itu berdiri sendiri, sehingga orang yang kuat pada satu sisi belum tentu kuat pada sisi lainnya.",
+ref:"Eurich, T. (2017). <i>Insight: Why we’re not as self-aware as we think, and how seeing ourselves clearly helps us succeed at work and in life</i>. Crown Business.",
+h:"Merasa kenal diri sendiri? Cek ke orang lain",ez:"Hampir semua orang yakin dirinya paham diri sendiri. Kenyataannya, yang benar-benar paham cuma sedikit. Kamu mungkin tahu apa yang kamu mau, tapi belum tentu tahu kesan yang kamu tinggalkan waktu rapat.",c:"Tanya satu rekan yang jujur: “Apa kebiasaanku yang bikin kerja bareng jadi susah?”"},
+{id:"surrounded-by-idiots",s:"Semua orang di kantor terasa menyebalkan",b:"Surrounded by Idiots",a:"Thomas Erikson",t:"diri",k:"Gaya perilaku empat warna",
+ak:"Erikson (2019) memakai empat warna (merah, kuning, hijau, biru) untuk menjelaskan perbedaan gaya perilaku dan komunikasi, dengan dasar model DISC. Menurutnya, banyak salah paham muncul karena orang berkomunikasi sesuai gayanya sendiri, padahal penerima pesan bisa punya gaya yang berbeda.",
+n:"Dasar ilmiah pembagian empat warna ini masih dipersoalkan. Pakai sebagai bahan refleksi, jangan sebagai alat ukur.",
+ref:"Erikson, T. (2019). <i>Surrounded by idiots: The four types of human behavior and how to effectively communicate with each in business (and in life)</i>. St. Martin’s Essentials.",
+h:"Dia tidak aneh, gayanya saja beda",ez:"Ada yang maunya langsung ke inti, ada yang perlu ngobrol dulu, ada yang butuh data lengkap. Kalau penjelasanmu tidak nyambung, coba ganti cara bicaranya sebelum menyimpulkan orangnya yang bermasalah.",c:"Sebelum presentasi, tanya: “Mau ringkasannya dulu atau detailnya dulu?”"},
+{id:"emotions-of-normal-people",s:"Ingin tahu dari mana tes DISC berasal",b:"Emotions of Normal People",a:"William Moulton Marston",t:"pikir",k:"Akar model DISC",
+ak:"Marston (1928) menjelaskan respons emosional orang normal melalui dua sumbu: apakah lingkungan dipersepsikan mendukung atau menghambat, dan apakah seseorang merasa lebih kuat atau lebih lemah daripada lingkungannya. Kombinasinya menghasilkan empat respons dasar (<i>dominance, inducement, submission, compliance</i>) yang kemudian menjadi akar model DISC.",
+ref:"Marston, W. M. (1928). <i>Emotions of normal people</i>. Kegan Paul, Trench, Trubner &amp; Co.",
+h:"Reaksi kita ikut keadaan",ez:"Orang yang sama bisa galak di satu rapat dan diam di rapat lain. Bedanya ada di dua hal: suasananya terasa aman atau tidak, dan ia merasa punya kendali atau tidak. Sebelum memberi cap ke seseorang, lihat dulu situasinya.",c:"Ingat satu momen kamu bereaksi berlebihan. Waktu itu kamu merasa terancam atau kehilangan kendali?"},
+{id:"handbook-io-psychology",s:"Penasaran dari mana teori motivasi berasal",b:"Handbook of Industrial and Organizational Psychology",a:"Marvin D. Dunnette (ed.)",t:"kerja",k:"Tiga pilihan dalam motivasi",
+ak:"Campbell dan Pritchard (1976) memandang motivasi sebagai sebutan untuk tiga pilihan: memulai usaha, menentukan besarnya usaha, dan mempertahankannya. Karena itu kinerja perlu dibaca sebagai hasil gabungan kemampuan, keterampilan, pemahaman tugas, dan motivasi, dalam batas kondisi kerja yang ada.",
+ref:"Campbell, J. P., &amp; Pritchard, R. D. (1976). Motivation theory in industrial and organizational psychology. Dalam M. D. Dunnette (Ed.), <i>Handbook of industrial and organizational psychology</i> (hlm. 63-130). Rand McNally.",
+h:"Niat itu ada tiga babak",ez:"Mau mulai, mau serius, dan mau bertahan. Banyak orang lolos babak pertama lalu berhenti di babak ketiga. Kalau hasil kerja seseorang turun, cek dulu: ia belum bisa, belum paham tugasnya, atau memang sudah kehilangan niat?",c:"Pilih satu target yang mandek, lalu tandai macetnya di babak mana."},
+{id:"hbr-leadership",s:"Disuruh memimpin, tapi belum tahu gayamu",b:"HBR’s 10 Must Reads on Leadership",a:"Harvard Business Review",t:"pimpin",k:"Kecerdasan emosional pemimpin",
+ak:"Goleman (2011) berpendapat bahwa kecerdasan emosional membedakan pemimpin yang unggul. Komponennya lima: kesadaran diri, pengendalian diri, motivasi, empati, dan keterampilan sosial. Kecerdasan intelektual dan keahlian teknis tetap perlu, tetapi lebih berperan sebagai syarat masuk.",
+ref:"Goleman, D. (2011). What makes a leader? Dalam Harvard Business Review, <i>HBR’s 10 must reads on leadership</i>. Harvard Business Review Press. (Karya asli terbit 1998)",
+h:"Pintar saja belum cukup buat memimpin",ez:"Nilai bagus dan jago teknis bisa membawamu ke kursi pemimpin. Orang betah dipimpin kamu karena hal lain: kamu tahu emosimu, bisa menahannya, dan paham perasaan orang di depanmu. Semua itu bisa dilatih.",c:"Saat kesal di rapat, tunggu sepuluh detik sebelum menjawab."},
+{id:"ceo-excellence",s:"Penasaran direktur itu seharian mengerjakan apa",b:"CEO Excellence",a:"Carolyn Dewar, Scott Keller, Vikram Malhotra",t:"pimpin",k:"Enam tanggung jawab CEO",
+ak:"Dewar, Keller, dan Malhotra (2022) mewawancarai puluhan CEO berkinerja tinggi dan merumuskan enam tanggung jawab utama: menetapkan arah, menyelaraskan organisasi, menggerakkan pemimpin lain, melibatkan dewan, berhubungan dengan pemangku kepentingan, dan mengelola efektivitas diri.",
+ref:"Dewar, C., Keller, S., &amp; Malhotra, V. (2022). <i>CEO excellence: The six mindsets that distinguish the best leaders from the rest</i>. Scribner.",
+h:"Kerjakan yang cuma bisa kamu kerjakan",ez:"Pemimpin yang baik memilih hal yang memang perlu tangannya sendiri, misalnya menentukan arah dan memilih orang. Sisanya ia serahkan. Berani menetapkan target besar juga termasuk tugasnya.",c:"Lihat kalender minggu ini. Coret satu acara yang bisa diwakilkan."},
+{id:"range",s:"Umur segini masih ganti-ganti bidang",b:"Range",a:"David Epstein",t:"diri",k:"Generalis di lingkungan yang rumit",
+ak:"Epstein (2019) menunjukkan bahwa di lingkungan yang aturannya tidak jelas dan umpan baliknya lambat, pengalaman lintas bidang sering lebih berguna daripada spesialisasi dini. Masa mencoba-coba membantu orang menemukan bidang yang cocok dan memindahkan pengetahuan dari satu bidang ke bidang lain.",
+ref:"Epstein, D. (2019). <i>Range: Why generalists triumph in a specialized world</i>. Riverhead Books.",
+h:"Pernah gonta-ganti bidang? Itu modal",ez:"Belajar banyak hal sering dianggap tidak fokus. Padahal di pekerjaan yang masalahnya selalu berubah, orang yang pernah mencicipi macam-macam bidang punya lebih banyak bahan untuk mencari jalan keluar. Pengalaman lamamu tetap terpakai.",c:"Ambil satu masalah kerja, lalu tanya orang dari bidang lain bagaimana ia menyelesaikannya."},
+{id:"serendipity-mindset",s:"Orang lain kok selalu lebih beruntung",b:"The Serendipity Mindset",a:"Christian Busch",t:"diri",k:"Keberuntungan aktif",
+ak:"Busch (2020) memandang serendipitas sebagai keberuntungan aktif, yaitu hasil dari kemampuan melihat peristiwa tak terduga, menghubungkannya dengan hal lain, dan menindaklanjutinya. Kemampuan itu dapat dilatih pada individu dan difasilitasi oleh organisasi.",
+ref:"Busch, C. (2020). <i>The serendipity mindset: The art and science of creating good luck</i>. Riverhead Books.",
+h:"Hoki bisa dipancing",ez:"Ketemu orang yang tepat di antrean kopi memang kebetulan. Mengajaknya ngobrol dan mengirim pesan besoknya adalah pilihanmu. Makin sering kamu cerita sedang mencari apa, makin banyak orang yang bisa bilang, “Eh, saya kenal seseorang.”",c:"Waktu kenalan, sebutkan dua atau tiga minatmu selain jabatan."},
+{id:"grit",s:"Semangat di awal, hilang di minggu ketiga",b:"Grit",a:"Angela Duckworth",t:"diri",k:"Gairah dan ketekunan jangka panjang",
+ak:"Duckworth (2016) mendefinisikan <i>grit</i> sebagai perpaduan gairah dan ketekunan untuk tujuan jangka panjang. Dalam kerangkanya, usaha dihitung dua kali: bakat dan usaha membentuk keterampilan, lalu keterampilan dan usaha menghasilkan pencapaian.",
+n:"Meta-analisis Credé dkk. (2017) menemukan <i>grit</i> sangat tumpang tindih dengan sifat <i>conscientiousness</i>.",
+ref:"Duckworth, A. (2016). <i>Grit: The power of passion and perseverance</i>. Scribner.",
+h:"Yang betah berlatih biasanya sampai",ez:"Bakat bikin kamu cepat bisa. Latihan yang diulang terus bikin kamu jago, dan latihan itu juga yang membuat kemampuanmu menghasilkan sesuatu. Pilih satu hal yang kamu peduli, lalu bertahan di situ walau sedang bosan.",c:"Pilih satu keterampilan dan latih 15 menit sehari selama dua minggu."},
+{id:"cultures-of-growth",s:"Kantormu cuma memuja satu dua orang jago",b:"Cultures of Growth",a:"Mary C. Murphy",t:"pimpin",k:"Budaya genius dan budaya bertumbuh",
+ak:"Murphy (2024) memperluas konsep pola pikir dari individu ke kelompok. Budaya genius menganggap kemampuan sebagai bakat tetap milik segelintir orang, sedangkan budaya bertumbuh menganggapnya dapat dikembangkan. Budaya kedua dikaitkan dengan kolaborasi, inovasi, dan integritas yang lebih baik.",
+ref:"Murphy, M. C. (2024). <i>Cultures of growth: How the new science of mindset can transform individuals, teams, and organizations</i>. Simon &amp; Schuster.",
+h:"Tim yang memuja si jenius bakal rugi",ez:"Kalau kantor cuma mengagumi orang yang kelihatan paling pintar, yang lain jadi takut bertanya dan mulai menutupi kesalahan. Coba hargai orang yang mau belajar dan membantu rekannya. Kerja sama naik, akal-akalan berkurang.",c:"Di rapat berikutnya, puji satu orang karena prosesnya dan sebutkan apa yang ia pelajari."},
+{id:"magic-words",s:"Omonganmu sering lewat begitu saja",b:"Magic Words",a:"Jonah Berger",t:"pimpin",k:"Dampak pilihan kata",
+ak:"Berger (2023) menunjukkan, lewat analisis bahasa berskala besar, bahwa pilihan kata yang tampak sepele memengaruhi persuasi dan hubungan sosial. Ia mengelompokkan enam jenis kata yang berdampak: identitas dan agensi, kepercayaan diri, pertanyaan, kekonkretan, emosi, serta kemiripan bahasa.",
+ref:"Berger, J. (2023). <i>Magic words: What to say to get your way</i>. Harper Business.",
+h:"Ganti satu kata, hasilnya bisa beda",ez:"“Nanti saya cek” terdengar seperti basa-basi. “Besok jam 10 saya telepon” bikin orang tenang, karena kata yang jelas menunjukkan kamu menyimak. Minta saran juga boleh. Orang sering menilai penanya sebagai orang yang kompeten.",c:"Cari kata “segera” di pesanmu hari ini, lalu ganti dengan hari dan jam."},
+{id:"games-people-play",s:"Ribut soal yang sama, dengan orang yang sama",b:"Games People Play",a:"Eric Berne",t:"pimpin",k:"Keadaan ego dan permainan",
+ak:"Berne (1964) menjelaskan interaksi sosial sebagai transaksi antara tiga keadaan ego: Orang Tua, Dewasa, dan Anak. Ia memakai istilah <i>permainan</i> untuk rangkaian transaksi berulang yang punya motif tersembunyi dan ujung yang bisa ditebak.",
+ref:"Berne, E. (1964). <i>Games people play: The psychology of human relationships</i>. Grove Press.",
+h:"Kenapa obrolan kecil jadi ribut",ez:"Kamu tanya, “Laporannya mana?” Dia menjawab, “Kok nyalahin saya?” Yang satu terdengar seperti orang tua, yang lain membalas seperti anak yang dimarahi. Kembalikan ke nada dewasa: “Butuh bantuan apa supaya selesai jam tiga?”",c:"Kalau obrolan mulai panas, balas dengan satu pertanyaan tentang fakta."},
+{id:"influence",s:"Sering pulang membawa barang yang tidak dibutuhkan",b:"Influence: Science and Practice",a:"Robert Cialdini",t:"pikir",k:"Enam prinsip pengaruh",
+ak:"Cialdini (2009) mengidentifikasi enam prinsip yang mendorong kepatuhan: timbal balik, komitmen dan konsistensi, bukti sosial, rasa suka, otoritas, dan kelangkaan. Prinsip itu bekerja sebagai jalan pintas mental yang umumnya berguna, namun dapat dimanfaatkan pihak lain untuk memengaruhi keputusan.",
+ref:"Cialdini, R. B. (2009). <i>Influence: Science and practice</i> (5th ed.). Pearson Education.",
+h:"Kenapa kita gampang bilang iya",ez:"Dikasih sampel gratis, jadi sungkan kalau tidak beli. Lihat antrean panjang, jadi ikut penasaran. Stok tinggal dua, langsung panik. Otak memang suka jalan pintas. Kalau kamu kenal polanya, kamu bisa berhenti sebentar sebelum memutuskan.",c:"Sebelum beli barang promo, tanya: masih mau kalau stoknya melimpah?"},
+{id:"48-laws-of-power",s:"Politik kantor mulai terasa di meja makan siang",b:"The 48 Laws of Power",a:"Robert Greene",t:"pimpin",k:"Pola perebutan kekuasaan",
+ak:"Greene (1998) merangkum pola perebutan dan pemeliharaan kekuasaan dari tokoh-tokoh sejarah menjadi 48 hukum. Beberapa di antaranya menekankan kehati-hatian agar tidak mengungguli atasan, perlindungan reputasi, dan cara meminta bantuan dengan menunjukkan kepentingan pihak yang dimintai.",
+n:"Buku ini bersandar pada anekdot sejarah, dan sebagian sarannya manipulatif. Jangan dikutip sebagai temuan penelitian.",
+ref:"Greene, R. (1998). <i>The 48 laws of power</i>. Viking.",
+h:"Politik kantor itu ada, pelajari polanya",ez:"Kamu boleh tidak suka politik kantor, tapi tetap perlu mengenalinya. Kalau minta bantuan, jelaskan untungnya buat dia. Jaga nama baikmu, karena sekali rusak susah dibetulkan. Beberapa saran di buku ini licik, jadi ambil seperlunya.",c:"Tulis ulang satu permintaan bantuanmu dari sudut kepentingan penerimanya."},
+{id:"give-and-take",s:"Capek menolong orang yang tidak pernah balas",b:"Give and Take",a:"Adam Grant",t:"pimpin",k:"Pemberi, pengambil, penyeimbang",
+ak:"Grant (2013) membagi gaya timbal balik menjadi pemberi, pengambil, dan penyeimbang. Pemberi ditemukan di dua ujung kinerja, paling bawah dan paling atas. Yang berhasil tetap menolong orang lain sambil menjaga kepentingan dan batas dirinya, sehingga terhindar dari kelelahan dan eksploitasi.",
+ref:"Grant, A. (2013). <i>Give and take: A revolutionary approach to success</i>. Viking.",
+h:"Suka menolong boleh, asal punya batas",ez:"Orang yang paling sering membantu ternyata ada di dua tempat: paling sukses dan paling keteteran. Yang sukses tetap murah hati, tetapi memilih kapan dan kepada siapa. Mereka juga tahu kapan harus bilang tidak.",c:"Sediakan satu jam khusus minggu ini untuk membantu orang, lalu lindungi jam lainnya."},
+{id:"hr-from-the-outside-in",s:"HR sibuk, pelanggan tidak merasakan apa-apa",b:"HR from the Outside In",a:"Dave Ulrich dkk.",t:"sdm",k:"SDM dari luar ke dalam",
+ak:"Ulrich dkk. (2012) berpendapat bahwa pengelolaan SDM seharusnya berangkat dari luar organisasi: harapan pelanggan, investor, dan masyarakat, serta perubahan konteks bisnis. Harapan itu kemudian diterjemahkan menjadi praktik SDM dan enam kompetensi profesionalnya, antara lain sebagai aktivis yang kredibel dan pembangun kapabilitas.",
+ref:"Ulrich, D., Younger, J., Brockbank, W., &amp; Ulrich, M. (2012). <i>HR from the outside in: Six competencies for the future of human resources</i>. McGraw-Hill.",
+h:"HR yang bagus mulai dari pelanggan",ez:"Bikin program pelatihan itu gampang. Pelanggan merasakan bedanya atau tidak? Kalau antrean di loket masih panjang dan keluhannya masih sama, program itu perlu ditata ulang.",c:"Ambil satu program HR, lalu tulis siapa di luar kantor yang merasakan manfaatnya."},
+{id:"war-for-talent",s:"Calon bagus selalu keburu diambil kantor sebelah",b:"The War for Talent",a:"Ed Michaels, Helen Handfield-Jones, Beth Axelrod",t:"sdm",k:"Perebutan talenta",
+ak:"Michaels dkk. (2001) menilai talenta manajerial sebagai sumber keunggulan bersaing yang makin langka. Mereka menganjurkan lima langkah, di antaranya menanamkan pola pikir talenta pada semua pemimpin, menyusun proposisi nilai karyawan yang menarik, dan membedakan perlakuan terhadap karyawan berdasarkan kinerjanya.",
+n:"Gagasan ini dikritik karena terlalu mengandalkan bintang individu. Enron sering disebut sebagai contohnya.",
+ref:"Michaels, E., Handfield-Jones, H., &amp; Axelrod, B. (2001). <i>The war for talent</i>. Harvard Business School Press.",
+h:"Orang bagus punya banyak pilihan",ez:"Karyawan andalanmu mungkin sering ditawari tempat lain. Gaji penting, tapi ia juga menimbang kesempatan belajar, atasannya, dan masa depannya di sini. Siapkan jawaban yang jujur untuk pertanyaan “kenapa saya harus bertahan?”",c:"Tanya satu anggota terbaikmu: “Apa yang bikin kamu masih di sini?”"},
+{id:"delivering-results",s:"Ditanya apa gunanya bagian HR",b:"Delivering Results",a:"Dave Ulrich (ed.)",t:"sdm",k:"Empat peran SDM",
+ak:"Ulrich (1998) menegaskan bahwa fungsi SDM perlu dinilai dari hasil yang diberikannya kepada pelanggan, investor, dan karyawan. Ia merumuskan empat peran: mitra strategis, ahli administrasi, pembela karyawan, dan agen perubahan. Tanggung jawab utama untuk mewujudkannya ada pada CEO dan manajer lini.",
+ref:"Ulrich, D. (1998). A new mandate for human resources. Dalam D. Ulrich (Ed.), <i>Delivering results: A new mandate for human resource professionals</i>. Harvard Business School Press.",
+h:"Sibuk belum tentu ada hasilnya",ez:"Dua puluh pelatihan setahun kedengarannya hebat. Apa yang berubah setelahnya? HR yang baik membantu strategi jalan, administrasi beres, karyawan didengar, dan perusahaan siap berubah. Atasan di lapangan juga harus ikut mengurus orangnya.",c:"Ganti satu kalimat laporanmu dari “sudah mengadakan ...” menjadi “sekarang ... bisa ...”"},
+{id:"competitive-advantage",s:"Jualanmu sama persis dengan jualan tetangga",b:"Competitive Advantage",a:"Michael E. Porter",t:"strategi",k:"Rantai nilai",
+ak:"Porter (1985) memperkenalkan rantai nilai sebagai cara mengurai perusahaan menjadi aktivitas utama dan pendukung. Keunggulan bersaing muncul ketika perusahaan menjalankan aktivitas itu dengan biaya lebih rendah atau dengan cara yang lebih bernilai bagi pembeli dibanding pesaing. Manajemen SDM termasuk aktivitas pendukung.",
+ref:"Porter, M. E. (1985). <i>Competitive advantage: Creating and sustaining superior performance</i>. Free Press.",
+h:"Untung lahir dari langkah-langkah kecil",ez:"Warung bakso bisa menang karena belanjanya murah, kuahnya khas, atau pelayanannya cepat. Urai usahamu jadi langkah-langkah, lalu cari mana yang bisa lebih hemat dan mana yang paling disukai pembeli.",c:"Gambar alur kerjamu sampai ke pelanggan, lalu lingkari satu langkah yang paling sering dipuji."},
+{id:"hrm-dessler",s:"Mau belajar HR dari nol",b:"Human Resource Management",a:"Gary Dessler",t:"sdm",k:"Fungsi manajemen SDM",
+ak:"Dessler (2020) menjelaskan manajemen SDM sebagai proses memperoleh, melatih, menilai, dan memberi kompensasi kepada karyawan, sekaligus mengurus hubungan kerja, kesehatan, keselamatan, dan keadilan. Secara strategis, kebijakan SDM dirancang untuk menghasilkan kompetensi dan perilaku yang dibutuhkan perusahaan.",
+ref:"Dessler, G. (2020). <i>Human resource management</i> (16th ed.). Pearson.",
+h:"Mulai dari dua pertanyaan sederhana",ez:"Perusahaan mau apa? Orangnya harus bisa apa? Setelah dua jawaban itu ada, barulah pilih cara merekrut, melatih, dan menggaji. Kalau urutannya dibalik, HR cuma sibuk menjalankan prosedur.",c:"Tulis satu target kantor, lalu tiga kemampuan yang dibutuhkan untuk mencapainya."},
+{id:"hrm-torrington",s:"Perlu membandingkan beberapa cara mengurus karyawan",b:"Human Resource Management",a:"Derek Torrington dkk.",t:"sdm",k:"Kegiatan SDM yang saling berkait",
+ak:"Torrington dkk. (2020) memaparkan manajemen SDM lewat kegiatan yang saling berkait, antara lain pengadaan tenaga kerja, kinerja, pengembangan, hubungan karyawan, dan imbalan. Tujuannya agar usaha maju dan orang-orang di dalamnya ikut berkembang.",
+ref:"Torrington, D., Hall, L., Taylor, S., &amp; Atkinson, C. (2020). <i>Human resource management</i> (11th ed.). Pearson.",
+h:"Usaha maju, orangnya ikut maju",ez:"Merekrut, menilai, melatih, menjaga hubungan, dan menggaji itu satu rangkaian. Percuma merekrut orang hebat kalau setelah masuk ia dibiarkan tanpa pelatihan. Periksa semuanya sebagai satu paket.",c:"Ingat karyawan terakhir yang keluar. Di bagian mana rangkaian itu putus?"},
+{id:"hrm-bratton-gold",s:"Curiga dengan kalimat “kita ini keluarga”",b:"Human Resource Management: Theory and Practice",a:"John Bratton, Jeffrey Gold",t:"sdm",k:"Pandangan kritis tentang SDM",
+ak:"Bratton dan Gold (2017) memandang manajemen SDM sebagai pendekatan strategis untuk mengelola hubungan kerja, dengan keyakinan bahwa kemampuan orang merupakan kunci keunggulan yang berkelanjutan. Mereka juga mengajak pembaca bersikap kritis terhadap ketegangan antara kepentingan perusahaan dan kepentingan pekerja.",
+ref:"Bratton, J., &amp; Gold, J. (2017). <i>Human resource management: Theory and practice</i> (6th ed.). Palgrave.",
+h:"Kantor dan karyawan kadang beda maunya",ez:"Kantor ingin hemat, karyawan ingin sejahtera. Tarik-menarik itu wajar dan lebih baik dibicarakan terbuka. Buku ini mengajak kita melihat kebijakan HR dari dua kursi sekaligus: kursi perusahaan dan kursi pekerja.",c:"Baca satu aturan kantor dan tulis dampaknya dari dua sisi itu."},
+{id:"competence-at-work",s:"CV-nya hebat, kerjanya biasa saja",b:"Competence at Work",a:"Lyle Spencer, Signe Spencer",t:"sdm",k:"Gunung es kompetensi",
+ak:"Spencer dan Spencer (1993) mendefinisikan kompetensi sebagai karakteristik dasar seseorang yang berhubungan sebab akibat dengan kinerja unggul. Pengetahuan dan keterampilan berada di permukaan dan mudah dikembangkan, sedangkan konsep diri, sifat, dan motif lebih tersembunyi dan lebih sulit diubah.",
+ref:"Spencer, L. M., &amp; Spencer, S. M. (1993). <i>Competence at work: Models for superior performance</i>. Wiley.",
+h:"Yang kelihatan di CV cuma puncaknya",ez:"Bahasa Inggris dan Excel bisa dilatih dalam hitungan bulan. Sikap teliti, kemauan belajar, dan cara seseorang memandang dirinya jauh lebih susah dibentuk. Saat memilih orang, gali bagian yang tidak tertulis.",c:"Saat wawancara, minta cerita nyata: “Kapan terakhir Anda gagal, dan apa yang Anda lakukan?”"},
+{id:"human-side-of-enterprise",s:"Atasanmu baru percaya kalau melihat sendiri",b:"The Human Side of Enterprise",a:"Douglas McGregor",t:"kerja",k:"Teori X dan Teori Y",
+ak:"McGregor (1960) membedakan dua kumpulan asumsi manajerial. Teori X menganggap orang pada dasarnya enggan bekerja dan perlu dikendalikan. Teori Y menganggap orang dapat mengarahkan diri dan mencari tanggung jawab bila kondisinya mendukung. Asumsi tersebut membentuk gaya manajemen, lalu ikut membentuk perilaku karyawan.",
+ref:"McGregor, D. (1960). <i>The human side of enterprise</i>. McGraw-Hill.",
+h:"Orang jadi seperti yang kamu kira",ez:"Kalau kamu yakin timmu malas, kamu akan mengawasi terus. Lama-lama mereka cuma bekerja saat diawasi, dan kamu merasa benar. Coba mulai dari percaya, beri tanggung jawab yang jelas, lalu lihat hasilnya.",c:"Lepaskan satu tugas tanpa minta laporan harian. Sepakati saja hasil dan tenggatnya."},
+{id:"motivation-and-personality",s:"Disuruh mikir visi waktu kontrakan belum dibayar",b:"Motivation and Personality",a:"Abraham Maslow",t:"kerja",k:"Jenjang kebutuhan",
+ak:"Maslow (1954) menyusun kebutuhan manusia secara berjenjang: fisiologis, rasa aman, kasih sayang dan rasa memiliki, penghargaan, serta aktualisasi diri. Kebutuhan yang lebih tinggi umumnya menonjol setelah kebutuhan di bawahnya cukup terpenuhi.",
+n:"Penelitian sesudahnya menemukan bukti yang lemah untuk urutan yang kaku (Wahba &amp; Bridwell, 1976).",
+ref:"Maslow, A. H. (1954). <i>Motivation and personality</i>. Harper &amp; Brothers.",
+h:"Perut lapar susah diajak mikir visi",ez:"Karyawan yang cemas soal kontrak bulan depan sulit tergerak oleh pidato tentang mimpi besar. Bereskan dulu yang dasar: gaji cukup, kerja aman, diterima teman-temannya. Setelah itu baru ajak bicara soal potensi.",c:"Sebelum memotivasi seseorang, tanyakan dulu apa yang sedang ia khawatirkan."},
+{id:"achieving-society",s:"Kenal orang yang tidak bisa diam sebelum menang",b:"The Achieving Society",a:"David McClelland",t:"kerja",k:"Kebutuhan berprestasi",
+ak:"McClelland (1961) mengaitkan kebutuhan berprestasi dengan perilaku kewirausahaan dan pertumbuhan ekonomi suatu masyarakat. Orang dengan kebutuhan berprestasi tinggi cenderung memilih tantangan berisiko sedang, menginginkan umpan balik yang jelas, dan merasa bertanggung jawab atas hasilnya. Teorinya juga mencakup kebutuhan akan afiliasi dan kekuasaan.",
+ref:"McClelland, D. C. (1961). <i>The achieving society</i>. Van Nostrand.",
+h:"Tiap orang punya pemantik sendiri",ez:"Ada yang semangat kalau dikasih tantangan, ada yang semangat kalau kerjanya bareng teman, ada juga yang senang memegang kendali. Kalau semua diberi hadiah yang sama, sebagian akan merasa biasa saja.",c:"Tebak pendorong utama tiap rekanmu, lalu tanyakan apakah tebakanmu benar."},
+{id:"motivation-to-work",s:"Gaji sudah naik, semangat tetap turun",b:"The Motivation to Work",a:"Frederick Herzberg dkk.",t:"kerja",k:"Faktor higiene dan motivator",
+ak:"Herzberg dkk. (1959) membedakan faktor higiene, seperti gaji, kebijakan, dan kondisi kerja, dari faktor motivator, seperti pencapaian, pengakuan, dan tanggung jawab. Faktor higiene yang buruk menimbulkan ketidakpuasan, tetapi perbaikannya tidak otomatis menghasilkan kepuasan kerja.",
+n:"Temuannya berasal dari wawancara dengan akuntan dan insinyur, dan metodenya sering dikritik.",
+ref:"Herzberg, F., Mausner, B., &amp; Snyderman, B. B. (1959). <i>The motivation to work</i>. Wiley.",
+h:"AC dingin tidak bikin orang semangat",ez:"AC rusak bikin kesal. Setelah dibetulkan, kesalnya hilang, tapi tidak ada yang mendadak rajin. Semangat datang dari hal lain, misalnya tugas yang menantang, hasil yang diakui, dan kepercayaan untuk memutuskan sendiri.",c:"Ucapkan satu pengakuan yang spesifik: sebutkan apa yang dikerjakan dan dampaknya."},
+{id:"work-and-motivation",s:"Bonusnya besar, tidak ada yang mengejar",b:"Work and Motivation",a:"Victor Vroom",t:"kerja",k:"Teori harapan",
+ak:"Vroom (1964) menjelaskan motivasi sebagai hasil kali tiga keyakinan: harapan bahwa usaha menghasilkan kinerja, instrumentalitas bahwa kinerja mendatangkan imbalan, dan valensi atau nilai imbalan itu bagi seseorang. Bila salah satunya nol, motivasi ikut hilang.",
+ref:"Vroom, V. H. (1964). <i>Work and motivation</i>. Wiley.",
+h:"Tiga pertanyaan sebelum orang mau berusaha",ez:"“Kalau aku usaha, bisa berhasil?” “Kalau berhasil, dapat apa?” “Memangnya aku mau itu?” Cukup satu jawaban tidak, semangatnya habis. Jadi bonus sebesar apa pun percuma kalau targetnya terasa mustahil.",c:"Tanyakan tiga hal itu ke timmu tentang target bulan ini."},
+{id:"driven",s:"Ingin tahu apa yang sebenarnya dicari orang di kantor",b:"Driven",a:"Paul R. Lawrence, Nitin Nohria",t:"kerja",k:"Empat dorongan bawaan",
+ak:"Lawrence dan Nohria (2002) menjelaskan perilaku manusia melalui empat dorongan bawaan: memperoleh, menjalin ikatan, belajar, dan mempertahankan diri. Keempatnya bekerja bersamaan dan saling mengimbangi, sehingga pekerjaan yang baik perlu memberi ruang bagi semuanya.",
+ref:"Lawrence, P. R., &amp; Nohria, N. (2002). <i>Driven: How human nature shapes our choices</i>. Jossey-Bass.",
+h:"Gaji besar tidak menutup semuanya",ez:"Kita mau punya, mau dekat dengan orang, mau paham, dan mau merasa aman. Kantor yang bayarnya tinggi tapi suasananya dingin gampang ditinggal, karena satu kebutuhan terpenuhi dan yang lain kosong.",c:"Beri nilai 1 sampai 10 untuk empat hal itu di pekerjaanmu. Mana yang paling rendah?"},
+{id:"hbr-employee-engagement",s:"Orang bagus di timmu mulai diam",b:"HBR’s 10 Must Reads on Employee Engagement",a:"Harvard Business Review",t:"kerja",k:"Keterlibatan lahir di tim",
+ak:"Buckingham dan Goodall (2025) melaporkan studi di 19 negara yang menemukan hanya sekitar 16 persen karyawan terlibat penuh dalam pekerjaannya. Faktor yang paling terkait dengan keterlibatan adalah pengalaman menjadi bagian dari tim dan kepercayaan kepada pemimpin tim.",
+ref:"Buckingham, M., &amp; Goodall, A. (2025). The power of hidden teams. Dalam Harvard Business Review, <i>HBR’s 10 must reads on employee engagement</i>. Harvard Business Review Press. (Karya asli terbit 2019)",
+h:"Betah kerja itu urusan tim",ez:"Orang jarang semangat gara-gara slogan perusahaan. Mereka semangat karena punya tim yang saling jaga dan atasan yang bisa dipercaya. Sapaan rutin dari ketua tim lebih terasa daripada acara besar setahun sekali.",c:"Kalau kamu memimpin tim, tanya tiap anggota minggu ini: “Ada yang bisa saya bantu?”"},
+{id:"designing-organizations",s:"Bagan organisasi sudah diganti, masalahnya tetap",b:"Designing Organizations",a:"Jay R. Galbraith",t:"org",k:"Star Model",
+ak:"Galbraith (2002) menggambarkan desain organisasi melalui <i>Star Model</i>, yang terdiri atas strategi, struktur, proses, imbalan, dan orang. Efektivitas bergantung pada keselarasan kelima unsur tersebut, sehingga perubahan struktur saja jarang cukup untuk mengubah perilaku kerja.",
+ref:"Galbraith, J. R. (2002). <i>Designing organizations: An executive guide to strategy, structure, and process</i>. Jossey-Bass.",
+h:"Geser kotak di bagan saja tidak cukup",ez:"Kantor sering ganti struktur, lalu heran karena hasilnya sama. Wajar, sebab cara mengambil keputusan, bonus, dan keterampilan orangnya tidak ikut berubah. Kalau satu bagian diubah, periksa empat bagian lainnya.",c:"Pilih satu perubahan di kantormu, lalu cek apakah bonusnya masih mendukung cara lama."},
+{id:"hbr-strategy",s:"Strateginya bagus di slide, hilang di lapangan",b:"HBR’s 10 Must Reads on Strategy",a:"Harvard Business Review",t:"strategi",k:"Hak keputusan dan arus informasi",
+ak:"Neilson, Martin, dan Powers (2011) menemukan bahwa kejelasan hak keputusan dan kelancaran arus informasi jauh lebih menentukan eksekusi strategi daripada perubahan struktur. Restrukturisasi sebaiknya menyusul setelah dua hal itu dibenahi.",
+ref:"Neilson, G. L., Martin, K. L., &amp; Powers, E. (2011). The secrets to successful strategy execution. Dalam Harvard Business Review, <i>HBR’s 10 must reads on strategy</i>. Harvard Business Review Press. (Karya asli terbit 2008)",
+h:"Siapa yang memutuskan? Harus jelas",ez:"Rencana bagus sering macet karena tidak ada yang tahu siapa yang boleh bilang “jalan”. Semua menunggu dan mengecek ulang. Tetapkan satu pemilik untuk tiap keputusan, lalu pastikan kabar dari lapangan sampai ke orang itu.",c:"Di akhir rapat, tulis nama satu orang di samping setiap keputusan."},
+{id:"how-leaders-build-value",s:"Untungnya mirip, harga perusahaannya jauh beda",b:"How Leaders Build Value",a:"Dave Ulrich, Norm Smallwood",t:"pimpin",k:"Aset tak berwujud",
+ak:"Ulrich dan Smallwood (2006) menunjukkan bahwa nilai perusahaan di mata investor makin ditentukan oleh aset tak berwujud, seperti kepercayaan pada janji pemimpin, kejelasan strategi, dan kapabilitas organisasi. Pemimpin perlu membangunnya secara sengaja karena aset ini tidak tercatat di neraca.",
+ref:"Ulrich, D., &amp; Smallwood, N. (2006). <i>How leaders build value: Using people, organization, and other intangibles to get bottom-line results</i>. Wiley.",
+h:"Yang tidak tercatat pun berharga",ez:"Dua perusahaan bisa punya laba yang sama, tapi orang lebih percaya pada salah satunya. Biasanya karena perusahaan itu menepati janji, arahnya jelas, dan timnya bisa diandalkan. Laporan keuangan tidak mencatatnya, tapi harga perusahaan ikut terpengaruh.",c:"Catat janji yang kamu buat minggu ini, lalu tandai mana yang sudah ditepati."},
+{id:"people-resourcing",s:"Buka lowongan, yang datang tidak ada yang pas",b:"People Resourcing",a:"Stephen Taylor",t:"sdm",k:"Rekrutmen yang sistematis",
+ak:"Taylor (2005, hlm. 145) menguraikan rekrutmen dan seleksi sebagai rangkaian yang sistematis. Prosesnya dimulai dari analisis jabatan, uraian jabatan, dan spesifikasi orang, atau dari kerangka kompetensi, lalu berlanjut ke rekrutmen, seleksi, penunjukan, dan induksi. Dengan urutan itu, kriteria kerja ditetapkan sebelum kandidat dicari.",
+ref:"Taylor, S. (2005). <i>People resourcing</i>. Chartered Institute of Personnel and Development.",
+h:"Tahu dulu butuh siapa, baru buka lowongan",ez:"Banyak lowongan dibuat dengan menyalin yang lama. Pelamar membludak, yang cocok sedikit. Duduk dulu sebentar: pekerjaan ini isinya apa, dan orang seperti apa yang bisa mengerjakannya? Setelah jelas, proses mencarinya lebih ringan.",c:"Sebelum membuka lowongan, tulis tiga tugas yang paling sering dikerjakan posisi itu."},
+{id:"managing-performance-reward",s:"Penilaian akhir tahun selalu berakhir ribut",b:"Managing Employee Performance and Reward",a:"John Shields",t:"sdm",k:"Kinerja dan imbalan yang dirasakan adil",
+ak:"Shields (2007) membahas manajemen kinerja dan imbalan dari dua sisi sekaligus: psikologis, yang menyangkut sikap, motivasi, dan kontrak psikologis karyawan, serta strategis, yang menyangkut kesesuaiannya dengan tujuan organisasi. Sistem yang baik perlu valid, andal, hemat biaya, dan dirasakan adil.",
+ref:"Shields, J. (2007). <i>Managing employee performance and reward: Concepts, practices, strategies</i>. Cambridge University Press.",
+h:"Penilaian kerja harus terasa adil",ez:"Angka di rapor kerja bisa saja benar, tapi kalau karyawan merasa caranya tidak adil, semangatnya tetap turun. Jelaskan apa yang dinilai, siapa yang menilai, dan kenapa hasilnya begitu. Bicarakan sepanjang tahun, supaya tidak ada kejutan di bulan Desember.",c:"Kasih satu umpan balik kecil minggu ini, tanpa menunggu penilaian tahunan."},
+{id:"measure-what-matters",s:"Targetnya banyak, tidak ada yang selesai",b:"Measure What Matters",a:"John Doerr",t:"manajemen",k:"Objectives and key results",
+ak:"Doerr (2018) menjelaskan <i>objectives and key results</i> (OKR) sebagai sistem penetapan tujuan yang memisahkan apa yang ingin dicapai dari cara mengukur pencapaiannya. Manfaat utamanya adalah fokus, keselarasan, pemantauan, dan target yang menantang.",
+ref:"Doerr, J. (2018). <i>Measure what matters: How Google, Bono, and the Gates Foundation rock the world with OKRs</i>. Portfolio.",
+h:"Target perlu arah dan angka",ez:"“Mau lebih sehat” itu arah. “Jalan kaki 30 menit, empat kali seminggu” itu bukti kamu bergerak. Kerja juga begitu. Tulis satu tujuan yang bikin semangat, tambahkan beberapa angka yang bisa dicek, lalu tengok rutin.",c:"Lengkapi kalimat ini: “Saya akan ..., diukur dari ...”"},
+{id:"what-you-do",s:"Nilai perusahaan cuma jadi poster",b:"What You Do Is Who You Are",a:"Ben Horowitz",t:"org",k:"Budaya sebagai tindakan",
+ak:"Horowitz (2019) memandang budaya organisasi sebagai kumpulan tindakan dan keputusan yang diambil anggota ketika tidak diawasi. Ia membedakan nilai, yang berupa keyakinan, dari kebajikan (<i>virtues</i>), yang berupa perilaku nyata, dan menganjurkan pemimpin merancang budaya lewat teladan serta aturan yang mengejutkan dan mudah diingat.",
+ref:"Horowitz, B. (2019). <i>What you do is who you are: How to create your business culture</i>. Harper Business.",
+h:"Budaya kelihatan saat bos tidak ada",ez:"Poster bertuliskan “Integritas” tidak banyak gunanya kalau atasan sendiri suka mengakali laporan. Orang meniru apa yang dibiarkan dan apa yang dihargai. Kalau rapat selalu telat dan tidak ada yang menegur, ya itu budayanya.",c:"Sebutkan satu kebiasaan buruk yang selama ini dibiarkan di timmu."},
+{id:"leading-change",s:"Mau mengubah sesuatu, semua bilang “nanti dulu”",b:"Leading Change",a:"John P. Kotter",t:"org",k:"Delapan tahap perubahan",
+ak:"Kotter (1996) menguraikan delapan tahap perubahan: membangun rasa mendesak, membentuk koalisi pemandu, menyusun visi dan strategi, mengomunikasikannya, memberdayakan tindakan, menciptakan kemenangan jangka pendek, mengonsolidasikan hasil, dan menanamkan cara baru dalam budaya.",
+ref:"Kotter, J. P. (1996). <i>Leading change</i>. Harvard Business School Press.",
+h:"Kasih orang kemenangan kecil dulu",ez:"Perubahan besar gampang bikin lelah kalau hasilnya tidak kelihatan. Jelaskan kenapa harus sekarang, ajak orang yang didengar, lalu kejar satu hasil yang bisa dirasakan dalam beberapa minggu. Jangan bilang selesai sebelum cara barunya jadi kebiasaan.",c:"Tentukan satu hasil yang bisa dilihat tim dalam 30 hari."},
+{id:"hbr-change-management",s:"Ini sudah program perubahan ketiga tahun ini",b:"HBR’s 10 Must Reads on Change Management",a:"Harvard Business Review",t:"org",k:"Penyelarasan tugas",
+ak:"Beer, Eisenstat, dan Spector (2011) menilai keliru anggapan bahwa program perubahan yang seragam dari pusat akan mengubah perilaku. Perubahan yang bertahan umumnya berawal dari unit di pinggiran yang menata ulang peran dan tanggung jawab untuk menyelesaikan masalah bisnis yang nyata.",
+ref:"Beer, M., Eisenstat, R. A., &amp; Spector, B. (2011). Why change programs don’t produce change. Dalam Harvard Business Review, <i>HBR’s 10 must reads on change management</i>. Harvard Business Review Press. (Karya asli terbit 1990)",
+h:"Mulai dari masalah yang nyata",ez:"Spanduk dan seminar motivasi jarang mengubah cara orang bekerja. Kumpulkan orang yang kena masalahnya, cari sebabnya bareng-bareng, lalu ubah pembagian tugasnya. Setelah satu unit berhasil, unit lain punya contoh yang bisa ditiru.",c:"Pilih satu masalah kecil dan bereskan bareng orang yang paling sering mengalaminya."},
+{id:"situated",s:"Niatmu kuat, HP-mu lebih kuat",b:"Situated",a:"Angela Duckworth",t:"diri",k:"Membentuk situasi",
+ak:"Duckworth (2026) berpendapat bahwa pencapaian banyak dipengaruhi oleh situasi, sehingga seseorang perlu aktif membentuk lingkungannya. Ia menyebut empat unsur yang dapat diatur: ruang fisik, teman sebaya, mentor, dan budaya.",
+ref:"Duckworth, A. (2026). <i>Situated: Find the people and places that bring out your best</i>. Scribner.",
+h:"Susah fokus? Ubah tempatnya dulu",ez:"Mengandalkan niat terus-menerus itu capek. Pindahkan HP ke ruangan lain, duduk dekat orang yang rajin, cari senior yang mau membimbing. Kalau lingkungannya mendukung, kamu tidak perlu memaksa diri sekeras itu.",c:"Pindahkan satu benda yang paling sering mengganggumu ke luar jangkauan tangan."},
+{id:"man-who-broke-capitalism",s:"Heran perusahaan untung malah memecat orang",b:"The Man Who Broke Capitalism",a:"David Gelles",t:"org",k:"Kritik atas nilai pemegang saham",
+ak:"Gelles (2022) menilai kepemimpinan Jack Welch di General Electric ikut menormalkan praktik yang mengutamakan pemegang saham, seperti pemutusan hubungan kerja massal, alih daya, dan pembelian kembali saham. Menurutnya, praktik itu memperlebar ketimpangan dan merapuhkan perusahaan dalam jangka panjang.",
+ref:"Gelles, D. (2022). <i>The man who broke capitalism: How Jack Welch gutted the heartland and crushed the soul of corporate America, and how to undo his legacy</i>. Simon &amp; Schuster.",
+h:"Untung cepat bisa mahal ongkosnya",ez:"Memecat ribuan orang bisa bikin harga saham naik bulan ini. Masalahnya muncul belakangan, waktu keahlian hilang dan orang yang tersisa cuma memikirkan angka. Buku ini mengajak kita bertanya siapa yang menanggung biaya dari laba sebesar itu.",c:"Saat membaca berita laba naik, cari tahu juga berapa pegawai yang dikurangi."},
+{id:"humanocracy",s:"Beli pulpen saja butuh empat tanda tangan",b:"Humanocracy",a:"Gary Hamel, Michele Zanini",t:"org",k:"Organisasi yang berpusat pada manusia",
+ak:"Hamel dan Zanini (2025) mengkritik birokrasi karena menjadikan manusia sebagai alat bagi organisasi. Sebagai gantinya, mereka mengusulkan organisasi yang dirancang untuk memaksimalkan kontribusi orang, dengan prinsip seperti kepemilikan, meritokrasi, komunitas, keterbukaan, dan eksperimentasi.",
+ref:"Hamel, G., &amp; Zanini, M. (2025). <i>Humanocracy: Creating organizations as amazing as the people inside them</i> (Updated and expanded ed.). Harvard Business Review Press.",
+h:"Kurangi izin, tambah kepercayaan",ez:"Kalau beli spidol saja perlu tiga tanda tangan, ide bagus keburu basi. Orang yang tiap hari menghadapi masalahnya biasanya paling tahu solusinya. Beri mereka wewenang dan informasi, mulai dari satu tim kecil.",c:"Hapus satu persetujuan yang cuma formalitas, lalu lihat apa yang terjadi selama sebulan."},
+{id:"happiness",s:"Gaji aman, tapi Minggu malam tetap murung",b:"Happiness (HBR Emotional Intelligence Series)",a:"Harvard Business Review",t:"diri",k:"Kebahagiaan di tempat kerja",
+ak:"McKee (2017) mengaitkan kebahagiaan di tempat kerja dengan keterlibatan dan kinerja. Ada tiga hal yang dicari orang dalam pekerjaannya: visi masa depan yang bermakna, rasa tujuan, dan hubungan yang baik.",
+ref:"McKee, A. (2017). Being happy at work matters. Dalam Harvard Business Review, <i>Happiness</i> (HBR Emotional Intelligence Series). Harvard Business Review Press. (Karya asli terbit 2014)",
+h:"Bahagia di kantor itu ada gunanya",ez:"Orang yang senang dengan kerjanya biasanya bekerja lebih baik. Ia perlu tahu arahnya ke mana, merasa kerjanya berguna, dan punya teman yang bisa diandalkan. Makan siang bareng ternyata termasuk urusan kerja.",c:"Ajak ngobrol satu rekan hari ini, tanpa membahas kerjaan."},
+{id:"hbr-leading-with-purpose",s:"Kerjaan jalan terus, lupa dulu buat apa",b:"HBR’s 10 Must Reads on Leading with Purpose",a:"Harvard Business Review",t:"diri",k:"Tujuan kepemimpinan pribadi",
+ak:"Craig dan Snook (2025) menemukan bahwa kurang dari 20 persen pemimpin punya pemahaman kuat tentang tujuan pribadinya. Tujuan itu digali dari cerita hidup, dirumuskan dalam kalimat yang khas, lalu diterjemahkan menjadi rencana dari jangka panjang ke jangka pendek.",
+ref:"Craig, N., &amp; Snook, S. (2025). From purpose to impact. Dalam Harvard Business Review, <i>HBR’s 10 must reads on leading with purpose</i>. Harvard Business Review Press. (Karya asli terbit 2014)",
+h:"Tujuan hidupmu jangan pakai kalimat pasaran",ez:"“Ingin bermanfaat bagi sesama” bisa dipakai siapa saja. Coba ingat apa yang kamu suka waktu kecil dan masa sulit yang membentukmu, lalu cari benang merahnya. Minta teman membantu, karena orang lain sering melihatnya lebih jelas.",c:"Tulis tiga momen saat kamu merasa paling jadi diri sendiri, lalu cari kesamaannya."},
+{id:"what-do-you-really-stand-for",s:"Bingung memilih di antara dua tawaran kerja",b:"What Do You Really Stand For?",a:"Paul Ingram",t:"diri",k:"Menemukan nilai pribadi",
+ak:"Ingram (2026) berpendapat bahwa kejelasan tentang nilai pribadi membantu pengambilan keputusan, kepemimpinan, dan kesejahteraan. Nilai dapat digali lewat refleksi atas pengalaman yang sangat positif atau negatif, serta lewat teknik <i>laddering</i>, yaitu menelusuri hal-hal yang bermakna dalam hidup untuk menemukan nilai di baliknya.",
+ref:"Ingram, P. (2026). <i>What do you really stand for? The one question that will transform your work and life</i>. Harvard Business Review Press.",
+h:"Tanya “kenapa penting?” beberapa kali",ez:"Kamu bilang ingin gaji besar. Kenapa penting? Supaya keluarga tenang. Kenapa itu penting? Di ujungnya mungkin ketemu kata “aman” atau “tanggung jawab”. Kalau sudah tahu kata itu, memilih pekerjaan atau menolak tawaran jadi lebih mudah.",c:"Ambil satu keinginanmu dan tanya “kenapa penting?” sampai jawabannya tidak berubah lagi."},
+{id:"flourish",s:"Hidup baik-baik saja, cuma datar",b:"Flourish",a:"Martin Seligman",t:"diri",k:"Kesejahteraan PERMA",
+ak:"Seligman (2011) merumuskan kesejahteraan melalui lima unsur yang disingkat PERMA: emosi positif, keterlibatan, hubungan, makna, dan pencapaian. Setiap unsur dikejar demi dirinya sendiri dan dapat diukur secara terpisah.",
+ref:"Seligman, M. E. P. (2011). <i>Flourish: A visionary new understanding of happiness and well-being</i>. Free Press.",
+h:"Hidup enak itu ada lima bahannya",ez:"Senang saja tidak cukup buat merasa hidupmu baik. Kamu juga butuh kegiatan yang bikin lupa waktu, orang dekat, alasan untuk bangun pagi, dan sesuatu yang berhasil kamu selesaikan. Kalau terasa hampa, cek bahan mana yang kurang.",c:"Sebelum tidur, tulis tiga hal baik hari ini dan kenapa itu terjadi."},
+{id:"personality-brokers",s:"Temanmu terlalu percaya empat huruf MBTI",b:"The Personality Brokers",a:"Merve Emre",t:"pikir",k:"Sejarah tes kepribadian",
+ak:"Emre (2018) menelusuri sejarah <i>Myers-Briggs Type Indicator</i>, yang dikembangkan Katharine Briggs dan putrinya, Isabel Briggs Myers, keduanya tanpa pendidikan formal di bidang psikologi, dengan ilham dari tipologi Jung. Alat itu menyebar luas ke dunia kerja meski kesahihan ilmiahnya dipersoalkan.",
+ref:"Emre, M. (2018). <i>The personality brokers: The strange history of Myers-Briggs and the birth of personality testing</i>. Doubleday.",
+h:"Jangan serahkan nasib ke empat huruf",ez:"INTJ, ENFP, dan kawan-kawannya seru buat bahan ngobrol. Tes itu dibuat ibu dan anak yang tertarik pada kepribadian, dan ilmuwan masih memperdebatkan hasilnya. Pakai untuk mengenal diri, jangan buat menolak pelamar atau membatasi orang.",c:"Kalau kantormu memakai tes kepribadian, tanyakan hasilnya dipakai untuk apa."},
+{id:"hbr-collaborative-teams",s:"Kerja lintas bagian selalu macet di tengah",b:"HBR Guide to Collaborative Teams",a:"Harvard Business Review",t:"pimpin",k:"Peran fungsional dan psikologis",
+ak:"Winsborough dan Chamorro-Premuzic (2021) menyatakan bahwa setiap anggota tim memegang dua peran: peran fungsional sesuai keahlian dan peran psikologis sesuai kepribadian. Kinerja tim bergantung pada keseimbangan keduanya, sehingga seleksi berdasarkan keterampilan saja tidak memadai.",
+ref:"Winsborough, D., &amp; Chamorro-Premuzic, T. (2021). Great teams are about personalities, not just skills. Dalam Harvard Business Review, <i>HBR guide to collaborative teams</i>. Harvard Business Review Press. (Karya asli terbit 2017)",
+h:"Tim jago semua belum tentu kompak",ez:"Sebelas penyerang hebat tanpa penjaga gawang tetap kebobolan. Tim butuh orang yang mendorong hasil, yang merawat hubungan, yang teliti, dan yang berani mencoba hal baru. Saat memilih anggota, perhatikan juga sifatnya.",c:"Petakan timmu: siapa yang mendorong hasil, siapa yang menjaga hubungan, dan peran apa yang belum ada?"},
+{id:"superteams",s:"Seharian rapat, malamnya baru kerja",b:"Superteams",a:"Ron Friedman",t:"pimpin",k:"Kebiasaan tim berkinerja tinggi",
+ak:"Friedman (2026) menyurvei ribuan tim dan menemukan bahwa tim berkinerja tinggi melindungi waktu fokus, menekan rapat yang tidak perlu, saling mendorong antaranggota, serta rutin bereksperimen dan belajar dari kegagalan.",
+ref:"Friedman, R. (2026). <i>Superteams: The science and secrets of high-performing teams</i>. Simon &amp; Schuster.",
+h:"Rapat lebih sedikit, kerja lebih beres",ez:"Tim yang bagus pelit waktu rapat. Kalau tidak ada yang perlu diputuskan, rapatnya batal. Waktunya dipakai untuk kerja tanpa gangguan. Mereka juga lebih takut mengecewakan teman setim daripada dimarahi bos.",c:"Batalkan satu rapat rutin minggu ini dan ganti dengan pesan singkat."},
+{id:"management-robbins",s:"Ingin paham kerja manajer dari awal sampai akhir",b:"Management",a:"Stephen P. Robbins, Mary Coulter",t:"manajemen",k:"Efisiensi dan efektivitas",
+ak:"Efisiensi berarti memperoleh hasil sebanyak mungkin dari masukan yang sedikit, sedangkan efektivitas berarti mengerjakan hal yang membawa organisasi ke tujuannya. Manajer bertanggung jawab atas keduanya (Robbins & Coulter, 2021).",
+ref:"Robbins, S. P., & Coulter, M. (2021). <i>Management</i> (15th ed.). Pearson.",
+h:"Cepat sampai, tapi salah alamat",ez:"Ojek yang ngebut lewat jalan pintas tetap percuma kalau mengantar ke rumah yang keliru. Cek dulu alamatnya, baru pikirkan jalan tercepat.",c:"Pilih satu pekerjaan minggu ini, lalu tanya: kalau tidak dikerjakan, siapa yang rugi?"},
+{id:"management-daft",s:"Naik jabatan karena jago teknis, lalu bingung",b:"Management",a:"Richard L. Daft",t:"manajemen",k:"Peralihan menjadi manajer",
+ak:"Menjadi manajer menuntut perubahan identitas: dari spesialis yang mengerjakan sendiri menjadi orang yang mencapai hasil melalui orang lain dan membangun jejaring (Daft, 2022).",
+ref:"Daft, R. L. (2022). <i>Management</i> (14th ed.). Cengage Learning.",
+h:"Kemarin jagoan, hari ini harus menahan tangan",ez:"Kamu bisa menyelesaikannya sepuluh menit. Anak buahmu butuh satu jam. Kalau kamu rebut terus, minggu depan ia masih butuh satu jam dan kamu masih lembur.",c:"Pilih satu tugas yang biasa kamu ambil alih, lalu biarkan orang lain menyelesaikannya sampai akhir."},
+{id:"practice-of-management",s:"Usahanya jalan, tapi lupa sebenarnya menjual apa",b:"The Practice of Management",a:"Peter F. Drucker",t:"manajemen",k:"Tujuan bisnis",
+ak:"Satu-satunya definisi yang sah tentang tujuan bisnis adalah menciptakan pelanggan. Pelanggan yang menentukan apakah barang dan jasa berubah menjadi kekayaan (Drucker, 1954).",
+ref:"Drucker, P. F. (1954). <i>The practice of management</i>. Harper & Brothers.",
+h:"Usaha hidup dari orang yang mau kembali",ez:"Tokomu boleh rapi dan mereknya keren. Selama tidak ada yang mau membayar, itu masih hobi. Mulailah dari orang yang butuh, baru ke barangnya.",c:"Tanya tiga pembeli: kalau toko ini tutup besok, mereka akan pergi ke mana?"},
+{id:"essentials-koontz",s:"Rencana sudah rapi, yang mengecek tidak ada",b:"Essentials of Management",a:"Harold Koontz, Heinz Weihrich",t:"manajemen",k:"Perencanaan sebagai jembatan",
+ak:"Perencanaan menjembatani jarak antara posisi sekarang dan posisi yang diinginkan, sehingga hal yang tidak akan terjadi dengan sendirinya menjadi mungkin (Koontz & Weihrich, 2015).",
+ref:"Koontz, H., & Weihrich, H. (2015). <i>Essentials of management: An international, innovation, and leadership perspective</i> (10th ed.). McGraw-Hill Education.",
+h:"Tentukan dulu mau turun di halte mana",ez:"Naik bus tanpa tahu tujuan juga jalan, cuma nanti turunnya di tempat asing. Sebut haltenya, lalu cari bus yang lewat sana.",c:"Tulis satu kalimat: “tiga bulan lagi, yang berubah adalah …”"},
+{id:"fayol",s:"Satu tugas, dua atasan, perintahnya beda",b:"General and Industrial Management",a:"Henri Fayol",t:"manajemen",k:"Kesatuan perintah",
+ak:"Untuk suatu tindakan, seorang karyawan sebaiknya menerima perintah dari satu atasan saja. Perintah ganda mengancam wewenang, disiplin, dan ketertiban (Fayol, 1916/1949).",
+ref:"Fayol, H. (1949). <i>General and industrial management</i> (C. Storrs, Trans.). Pitman. (Karya asli terbit 1916)",
+h:"Dua bos, satu pusing",ez:"Yang satu bilang hari ini, yang satu bilang jangan dulu. Kamu mengerjakan yang mana pun tetap salah. Minta mereka berdua bicara dulu.",c:"Kalau dapat dua perintah yang bertabrakan, kirim satu pesan ke dua orang itu sekaligus dan minta satu jawaban."},
+{id:"competitive-strategy",s:"Sudah banting harga, untungnya malah hilang",b:"Competitive Strategy",a:"Michael E. Porter",t:"strategi",k:"Lima kekuatan persaingan",
+ak:"Daya untung sebuah industri dibentuk oleh lima kekuatan: pendatang baru, produk pengganti, daya tawar pembeli, daya tawar pemasok, dan persaingan antarpemain lama (Porter, 1980).",
+ref:"Porter, M. E. (1980). <i>Competitive strategy: Techniques for analyzing industries and competitors</i>. Free Press.",
+h:"Yang memakan untungmu ada lima pihak",ez:"Kamu sibuk melirik warung sebelah. Sementara itu pemasok menaikkan harga, pembeli menawar, minimarket mau buka, dan orang mulai masak sendiri di rumah.",c:"Gambar lima panah menuju usahamu, lalu tebalkan panah yang paling menyakitkan tahun ini."},
+{id:"strategic-management-hitt",s:"Pesaing baru muncul tiap bulan",b:"Strategic Management: Competitiveness and Globalization",a:"Michael A. Hitt, R. Duane Ireland, Robert E. Hoskisson",t:"strategi",k:"Daya saing strategis",
+ak:"Daya saing strategis tercapai ketika perusahaan berhasil merumuskan dan menjalankan strategi yang menciptakan nilai. Hasil di atas rata-rata diperoleh bila pengembaliannya melebihi harapan investor untuk risiko yang serupa (Hitt dkk., 2020).",
+ref:"Hitt, M. A., Ireland, R. D., & Hoskisson, R. E. (2020). <i>Strategic management: Competitiveness and globalization</i> (13th ed.). Cengage Learning.",
+h:"Untung sedikit bisa berarti kalah",ez:"Tokomu untung tiga persen setahun. Uang yang sama di deposito lebih besar hasilnya, tanpa perlu buka jam enam pagi. Untung harus ada pembandingnya.",c:"Bandingkan hasil usahamu setahun dengan hasil kalau uang dan waktumu ditaruh di tempat lain."},
+{id:"contemporary-strategy",s:"Heran kenapa sebagian usaha awet untung",b:"Contemporary Strategy Analysis",a:"Robert M. Grant",t:"strategi",k:"Empat unsur strategi yang berhasil",
+ak:"Strategi yang berhasil umumnya memiliki tujuan yang jelas dan konsisten, pemahaman mendalam tentang lingkungan persaingan, penilaian jujur atas sumber daya, dan pelaksanaan yang efektif (Grant, 2019).",
+ref:"Grant, R. M. (2019). <i>Contemporary strategy analysis</i> (10th ed.). Wiley.",
+h:"Orang sukses jarang yang paling hebat segalanya",ez:"Mereka tahu maunya apa, paham lapangannya, sadar modalnya, lalu mengerjakannya. Biasanya kita gagal di salah satu dari empat itu, dan tahu yang mana.",c:"Beri nilai 1 sampai 5 untuk tujuan, lapangan, modal, dan pelaksanaan. Benahi yang paling kecil."},
+{id:"strategy-safari",s:"Rapat strategi berputar di istilah yang sama",b:"Strategy Safari",a:"Henry Mintzberg, Bruce Ahlstrand, Joseph Lampel",t:"strategi",k:"Orang buta dan gajah",
+ak:"Sepuluh aliran pemikiran strategi diibaratkan orang buta yang meraba gajah: masing-masing memegang satu bagian dan mengabaikan bagian lainnya (Mintzberg dkk., 1998).",
+ref:"Mintzberg, H., Ahlstrand, B., & Lampel, J. (1998). <i>Strategy safari: A guided tour through the wilds of strategic management</i>. Free Press.",
+h:"Semua orang di rapat memegang bagian gajah yang beda",ez:"Bagian keuangan memegang belalai, pemasaran memegang kuping. Sebelum berdebat, tanya masing-masing sedang memegang apa.",c:"Di rapat berikutnya, minta tiap orang menyebut satu hal yang ia lihat dan orang lain mungkin tidak."},
+{id:"good-strategy",s:"Strateginya cuma daftar cita-cita",b:"Good Strategy Bad Strategy",a:"Richard P. Rumelt",t:"strategi",k:"Inti strategi",
+ak:"Strategi yang baik memiliki inti yang terdiri atas diagnosis, kebijakan penuntun, dan tindakan yang koheren (Rumelt, 2011).",
+ref:"Rumelt, R. P. (2011). <i>Good strategy bad strategy: The difference and why it matters</i>. Crown Business.",
+h:"Sakitnya apa, obatnya apa, minumnya kapan",ez:"Dokter tidak menulis “jadilah sehat” di resep. Ia bilang kamu tifus, harus istirahat, dan obatnya tiga kali sehari. Strategi juga begitu.",c:"Tulis tiga baris: masalahnya, pendekatannya, tiga langkah pertamanya."},
+{id:"human-capital",s:"Ragu ambil kursus karena mahal",b:"Human Capital",a:"Gary S. Becker",t:"modal",k:"Modal manusia",
+ak:"Pengeluaran untuk pendidikan, pelatihan, dan kesehatan disebut investasi pada modal manusia, karena orang tidak dapat dipisahkan dari pengetahuan, keterampilan, dan kesehatannya (Becker, 1993).",
+ref:"Becker, G. S. (1993). <i>Human capital: A theoretical and empirical analysis, with special reference to education</i> (3rd ed.). University of Chicago Press.",
+h:"Ilmu tidak bisa disita",ez:"Motor bisa ditarik leasing. Kemampuan memperbaiki motor ikut kamu ke mana pun, sampai ke kota yang belum pernah kamu datangi.",c:"Tulis satu keterampilan yang tahun depan ingin kamu punya, lalu hitung ongkos dan waktunya."},
+{id:"investment-human-capital",s:"Keluar uang buat belajar terasa boros",b:"Investment in Human Capital",a:"Theodore W. Schultz",t:"modal",k:"Konsumsi yang sebenarnya investasi",
+ak:"Banyak pengeluaran yang disebut konsumsi, seperti sekolah, kesehatan, dan pindah tempat untuk pekerjaan lebih baik, sebenarnya merupakan investasi pada manusia (Schultz, 1971).",
+ref:"Schultz, T. W. (1971). <i>Investment in human capital: The role of education and of research</i>. Free Press.",
+h:"Uang les anak salah masuk kolom",ez:"Di catatan belanja ia berdampingan dengan jajan dan pulsa. Padahal yang satu habis minggu ini, yang satu kembali sepuluh tahun lagi.",c:"Pisahkan catatan belanja bulan ini jadi dua: yang habis dan yang tumbuh."},
+{id:"knowledge-capital",s:"Sekolah makin lama, kok ekonominya begitu saja",b:"The Knowledge Capital of Nations",a:"Eric A. Hanushek, Ludger Woessmann",t:"modal",k:"Modal pengetahuan",
+ak:"Pertumbuhan ekonomi jangka panjang terutama ditentukan oleh keterampilan kognitif penduduk, yang disebut modal pengetahuan suatu bangsa (Hanushek & Woessmann, 2015).",
+ref:"Hanushek, E. A., & Woessmann, L. (2015). <i>The knowledge capital of nations: Education and the economics of growth</i>. MIT Press.",
+h:"Yang dihitung bisanya, lama duduknya belakangan",ez:"Dua negara sama-sama mewajibkan sembilan tahun. Di satu negara anaknya bisa menghitung bunga pinjaman, di negara lain belum. Dua puluh tahun lagi bedanya kelihatan.",c:"Tanya anak atau adikmu satu soal hitungan sehari-hari, lalu lihat di mana ia berhenti."},
+{id:"handbook-education",s:"Penasaran gaji naik karena ijazah atau karena bisa",b:"Handbook of the Economics of Education",a:"Eric A. Hanushek, Finis Welch (ed.)",t:"modal",k:"Persamaan Mincer",
+ak:"Persamaan Mincer menjelaskan pendapatan dari lama sekolah dan pengalaman kerja. Heckman, Lochner, dan Todd meninjau kapan angkanya layak dibaca sebagai tingkat pengembalian (dalam Hanushek & Welch, 2006).",
+ref:"Hanushek, E. A., & Welch, F. (Eds.). (2006). <i>Handbook of the economics of education</i> (Vols. 1 & 2). Elsevier.",
+h:"Rumus gaji: sekolah ditambah jam terbang",ez:"Tiap tahun sekolah menambah sekian persen, tiap tahun kerja menambah juga, lalu melandai. Kira-kira begitu bentuknya, asal jangan dipakai menebak gaji satu orang.",c:"Catat gajimu di tiap pekerjaan dan lihat lompatan terbesarnya datang dari sekolah, pengalaman, atau pindah tempat."},
+{id:"oxford-hrm",s:"Bagian HR dianggap cuma urusan surat",b:"The Oxford Handbook of Human Resource Management",a:"Peter Boxall, John Purcell, Patrick M. Wright (ed.)",t:"sdm",k:"Pengelolaan kerja dan manusia",
+ak:"Para penyunting memandang MSDM sebagai pengelolaan kerja dan manusia menuju tujuan yang diinginkan, sehingga terjadi di semua organisasi yang mempekerjakan orang (dalam Boxall dkk., 2007).",
+ref:"Boxall, P., Purcell, J., & Wright, P. M. (Eds.). (2007). <i>The Oxford handbook of human resource management</i>. Oxford University Press.",
+h:"Punya satu pegawai saja sudah mengurus SDM",ez:"Begitu ada orang yang kamu bayar, kamu sudah merekrut, melatih, menggaji, dan menegur. Yang belum ada cuma nama bagiannya.",c:"Tulis siapa yang mengurus perekrutan, gaji, dan pelatihan di tempatmu, walaupun tidak ada bagian HR."},
+{id:"armstrong",s:"Semua urusan orang jatuh ke mejamu",b:"Armstrong’s Handbook of Human Resource Management Practice",a:"Michael Armstrong, Stephen Taylor",t:"sdm",k:"Pengelolaan kinerja sebagai siklus",
+ak:"Pengelolaan kinerja merupakan siklus berkelanjutan yang berisi kesepakatan rencana, tindakan, pemantauan, dan peninjauan, dengan percakapan yang teratur di dalamnya (Armstrong & Taylor, 2023).",
+ref:"Armstrong, M., & Taylor, S. (2023). <i>Armstrong’s handbook of human resource management practice: A guide to the theory and practice of people management</i> (16th ed.). Kogan Page.",
+h:"Ngobrol soal kerja jangan menunggu Desember",ez:"Sepakat di awal, tengok di tengah, bahas di akhir. Kalau penilaian tahunan bikin orang kaget, berarti sebelas bulan sebelumnya sepi.",c:"Pekan ini, tanya satu orang: apa yang menghambatmu, dan apa yang bisa saya singkirkan?"},
+{id:"strategy-hrm",s:"Meniru cara HR perusahaan besar, malah gagal",b:"Strategy and Human Resource Management",a:"Peter Boxall, John Purcell",t:"sdm",k:"Praktik terbaik dan kecocokan terbaik",
+ak:"Prinsip umum pengelolaan orang berlaku luas, tetapi bentuk praktiknya perlu disesuaikan dengan konteks. Kedua pandangan itu dapat berdampingan (Boxall & Purcell, 2016).",
+ref:"Boxall, P., & Purcell, J. (2016). <i>Strategy and human resource management</i> (4th ed.). Palgrave Macmillan.",
+h:"Prinsipnya sama, sepatunya beda ukuran",ez:"Semua orang ingin diperlakukan adil. Bentuknya di pabrik lewat jadwal shift yang jelas, di studio lewat jam kerja yang longgar.",c:"Ambil satu kebijakan yang kamu tiru dari tempat lain dan tanya: masalah apa yang mereka selesaikan dengan ini?"},
+{id:"compensation",s:"Gaji teman semeja ternyata lebih besar",b:"Compensation",a:"George T. Milkovich, Jerry M. Newman, Barry Gerhart",t:"sdm",k:"Model pengupahan",
+ak:"Sistem upah dibangun di atas empat kebijakan: keselarasan dari dalam, daya saing ke luar, kontribusi karyawan, dan pengelolaannya (Milkovich dkk., 2014).",
+ref:"Milkovich, G. T., Newman, J. M., & Gerhart, B. (2014). <i>Compensation</i> (11th ed.). McGraw-Hill.",
+h:"Gaji harus lolos empat pertanyaan",ez:"Adil dibanding teman sekantor? Wajar dibanding kantor lain? Yang bagus dapat lebih? Orang paham cara hitungnya? Biasanya kita cuma mengurus yang kedua.",c:"Coba jelaskan cara menghitung gajimu ke seorang teman dalam tiga kalimat. Kalau tidak bisa, sistemnya memang belum jelas."},
+{id:"psychology-myers",s:"Belajar semalaman, paginya lupa",b:"Psychology",a:"David G. Myers, C. Nathan DeWall",t:"pikir",k:"Efek pengujian",
+ak:"Mengingat kembali informasi secara aktif menguatkan ingatan lebih baik daripada membacanya berulang-ulang. Gejala ini disebut efek pengujian (Myers & DeWall, 2021).",
+ref:"Myers, D. G., & DeWall, C. N. (2021). <i>Psychology</i> (13th ed.). Worth Publishers.",
+h:"Tutup bukunya, lalu ceritakan ulang",ez:"Membaca ulang terasa lancar, jadi kita merasa sudah paham. Coba jelaskan ke adikmu tanpa melihat catatan. Bagian yang bikin kamu gagap itulah yang harus dipelajari.",c:"Setelah membaca satu halaman ini, tutup layar dan sebutkan tiga hal yang kamu ingat."},
+{id:"social-psychology",s:"Ikut diam waktu semua orang diam",b:"Social Psychology",a:"Elliot Aronson, Timothy D. Wilson, Robin M. Akert",t:"pikir",k:"Kesalahan atribusi mendasar",
+ak:"Orang cenderung menjelaskan perilaku orang lain dari kepribadiannya dan meremehkan pengaruh situasi (Aronson dkk., 2013).",
+ref:"Aronson, E., Wilson, T. D., & Akert, R. M. (2013). <i>Social psychology</i> (8th ed.). Pearson.",
+h:"Yang ngebut itu mungkin sedang ke rumah sakit",ez:"Orang lain memotong jalan, kita bilang ia kurang ajar. Kita sendiri memotong jalan karena terburu-buru. Pinjamkan alasanmu ke orang lain.",c:"Lain kali kesal pada seseorang, sebutkan dua keadaan yang bisa membuatmu melakukan hal yang sama."},
+{id:"thinking-fast-and-slow",s:"Yakin sekali, ternyata keliru",b:"Thinking, Fast and Slow",a:"Daniel Kahneman",t:"pikir",k:"Dua sistem berpikir",
+ak:"Sistem 1 bekerja cepat, otomatis, dan tanpa usaha, sedangkan Sistem 2 lambat, disengaja, dan membutuhkan perhatian (Kahneman, 2011).",
+ref:"Kahneman, D. (2011). <i>Thinking, fast and slow</i>. Farrar, Straus and Giroux.",
+h:"Dua sopir di satu kepala",ez:"Yang satu langsung tahu 2 + 2. Yang satu harus berhenti jalan untuk menghitung 17 x 24. Masalahnya, yang pertama suka menjawab soal milik yang kedua.",c:"Waktu jawabanmu datang dalam sedetik untuk soal penting, tunggu semenit lagi."},
+{id:"nudge",s:"Langganan lupa dibatalkan, tagihan jalan terus",b:"Nudge",a:"Richard H. Thaler, Cass R. Sunstein",t:"pikir",k:"Arsitektur pilihan",
+ak:"Orang yang menyusun cara pilihan ditampilkan disebut arsitek pilihan. Letak makanan di kantin saja sudah memengaruhi apa yang diambil orang (Thaler & Sunstein, 2008).",
+ref:"Thaler, R. H., & Sunstein, C. R. (2008). <i>Nudge: Improving decisions about health, wealth, and happiness</i>. Yale University Press.",
+h:"Buah di depan mata lebih sering diambil",ez:"Tidak ada yang dilarang makan gorengan. Gorengannya cuma pindah ke rak bawah. Tidak ada tata letak yang netral, jadi tata saja sekalian yang menolong.",c:"Taruh satu hal yang ingin kamu lakukan di tempat yang pasti kamu lewati besok pagi."},
+{id:"social-foundations",s:"Nasihatmu lewat, kelakuanmu yang ditiru",b:"Social Foundations of Thought and Action",a:"Albert Bandura",t:"pikir",k:"Belajar dengan mengamati",
+ak:"Sebagian besar perilaku manusia dipelajari dengan mengamati orang lain, sehingga orang tidak perlu mengalami sendiri setiap akibat dari kesalahan (Bandura, 1986).",
+ref:"Bandura, A. (1986). <i>Social foundations of thought and action: A social cognitive theory</i>. Prentice-Hall.",
+h:"Anak merekam lebih banyak dari matanya",ez:"Kamu menyuruhnya sabar sambil membunyikan klakson. Ia belajar klaksonnya.",c:"Pilih satu kebiasaan yang ingin ditiru anak atau timmu, lalu lakukan di depan mereka selama seminggu tanpa komentar."},
+{id:"spector-io",s:"Stres kerja sudah terbawa sampai rumah",b:"Industrial and Organizational Psychology",a:"Paul E. Spector",t:"kerja",k:"Stres kerja dan kendali",
+ak:"Stresor kerja menimbulkan ketegangan psikologis, fisik, dan perilaku. Kendali atas pekerjaan berkaitan dengan ketegangan yang lebih rendah (Spector, 2021).",
+ref:"Spector, P. E. (2021). <i>Industrial and organizational psychology: Research and practice</i> (8th ed.). Wiley.",
+h:"Sibuk masih tahan, diatur-atur yang bikin sakit",ez:"Dua orang sama-sama lembur. Yang satu memilih jamnya sendiri, yang satu ditelepon mendadak. Yang kedua yang akhirnya ke dokter.",c:"Cari satu hal di pekerjaanmu yang boleh kamu atur sendiri minggu ini, lalu atur."},
+{id:"jex-britt",s:"Semangat tim turun, sebabnya tidak jelas",b:"Organizational Psychology",a:"Steve M. Jex, Thomas W. Britt",t:"kerja",k:"Ilmuwan sekaligus praktisi",
+ak:"Pendekatan ilmuwan-praktisi memakai hasil penelitian untuk memecahkan masalah organisasi, dan memakai masalah nyata untuk memicu penelitian baru (Jex & Britt, 2014).",
+ref:"Jex, S. M., & Britt, T. W. (2014). <i>Organizational psychology: A scientist-practitioner approach</i> (3rd ed.). Wiley.",
+h:"Dokter yang membaca, pembaca yang memeriksa pasien",ez:"Teori tanpa kantor jadi melayang. Kantor tanpa teori mengulang kesalahan yang sudah dibukukan tahun 1970.",c:"Pilih satu keluhan di timmu dan cari satu penelitian tentangnya sebelum mengusulkan obat."},
+{id:"muchinsky",s:"Salah pilih orang, repotnya setahun",b:"Psychology Applied to Work",a:"Paul M. Muchinsky, Satoris S. Howes",t:"kerja",k:"Dua jenis salah pilih",
+ak:"Keputusan seleksi dapat keliru dengan menerima orang yang ternyata gagal atau menolak orang yang sebenarnya akan berhasil (Howes & Muchinsky, 2022).",
+ref:"Howes, S. S., & Muchinsky, P. M. (2022). <i>Psychology applied to work: An introduction to industrial and organizational psychology</i> (13th ed.). Hypergraphic Press.",
+h:"Yang salah kamu tolak tidak pernah menelepon",ez:"Salah menerima orang terasa tiap hari. Salah menolak orang tidak pernah ketahuan, kecuali ia muncul di majalah sebagai bintang perusahaan sebelah.",c:"Catat satu orang yang nyaris kamu tolak dan ternyata bagus. Apa yang hampir membuatmu salah?"},
+{id:"landy-conte",s:"Kantor penuh tes, tidak ada yang tahu gunanya",b:"Work in the 21st Century",a:"Frank J. Landy, Jeffrey M. Conte",t:"kerja",k:"Arti pekerjaan",
+ak:"Pekerjaan memberi penghasilan, jati diri, struktur, dan hubungan sosial. Banyak orang menyatakan akan tetap bekerja walaupun tidak membutuhkan uangnya (Landy & Conte, 2016).",
+ref:"Landy, F. J., & Conte, J. M. (2016). <i>Work in the 21st century: An introduction to industrial and organizational psychology</i> (5th ed.). Wiley.",
+h:"Menang lotre pun banyak yang tetap masuk kerja",ez:"Mungkin mereka pindah ke kerjaan yang lebih enak. Tapi seminggu tanpa tujuan ternyata lebih capek daripada rapat.",c:"Kalau uangmu cukup selamanya, bagian mana dari pekerjaanmu yang tetap ingin kamu kerjakan?"},
+{id:"northouse",s:"Dibilang tidak punya bakat memimpin",b:"Leadership: Theory and Practice",a:"Peter G. Northouse",t:"pimpin",k:"Kepemimpinan sebagai proses",
+ak:"Kepemimpinan adalah proses ketika seseorang memengaruhi sekelompok orang untuk mencapai tujuan bersama, sehingga dapat dilakukan siapa saja dan tidak melekat pada jabatan (Northouse, 2022).",
+ref:"Northouse, P. G. (2022). <i>Leadership: Theory and practice</i> (9th ed.). Sage.",
+h:"Memimpin itu kejadian, bukan gelar",ez:"Lampu mati di konser, seorang penonton menyalakan senter dan menunjuk pintu keluar. Lima menit itu ia pemimpinnya.",c:"Hari ini, ambil satu hal kecil yang semua orang keluhkan dan ajak dua orang membereskannya."},
+{id:"org-theory-daft",s:"Rapat koordinasi makin banyak, kerja makin lambat",b:"Organization Theory and Design",a:"Richard L. Daft",t:"org",k:"Efisiensi atau pembelajaran",
+ak:"Struktur tegak lurus dengan hierarki dan aturan cocok untuk efisiensi, sedangkan struktur mendatar dengan komunikasi langsung cocok untuk pembelajaran dan penyesuaian (Daft, 2021).",
+ref:"Daft, R. L. (2021). <i>Organization theory and design</i> (13th ed.). Cengage Learning.",
+h:"Mau cepat berulang atau cepat berubah?",ez:"Pabrik mi instan butuh urutan yang sama sejuta kali. Tim aplikasi butuh ngobrol lima menit sekali. Kalau kamu ingin dua-duanya, pisahkan ruangannya.",c:"Hitung berapa rapat minggu ini yang isinya cuma menyampaikan kabar, lalu ganti satu dengan pesan tertulis."},
+{id:"org-theory-jones",s:"Usaha tumbuh, aturannya tambal sulam",b:"Organizational Theory, Design, and Change",a:"Gareth R. Jones",t:"org",k:"Struktur, budaya, dan rancangan",
+ak:"Struktur adalah sistem tugas dan wewenang resmi, budaya adalah nilai dan norma bersama, sedangkan rancangan adalah cara mengelola keduanya (Jones, 2013).",
+ref:"Jones, G. R. (2013). <i>Organizational theory, design, and change</i> (7th ed.). Pearson.",
+h:"Bagan menggambar tulangnya, budaya urusan dagingnya",ez:"Bagannya bisa diganti Senin pagi. Kebiasaan orang baru ikut berubah bulan November. Rencanakan untuk November.",c:"Tulis satu aturan resmi dan satu aturan tak tertulis di tempatmu. Mana yang lebih ditaati?"},
+{id:"scott-organizations",s:"Perusahaan terasa seperti mesin, kadang seperti keluarga",b:"Organizations: Rational, Natural, and Open Systems",a:"W. Richard Scott",t:"org",k:"Tiga sudut pandang",
+ak:"Organisasi dapat dilihat sebagai sistem rasional yang mengejar tujuan, sistem alami yang berusaha bertahan hidup, dan sistem terbuka yang bergantung pada lingkungannya (Scott, 2003).",
+ref:"Scott, W. R. (2003). <i>Organizations: Rational, natural, and open systems</i> (5th ed.). Prentice Hall.",
+h:"Mesin, keluarga, atau warung di pinggir jalan",ez:"Tiga-tiganya kantormu. Waktu menyusun jadwal kamu melihat mesin. Waktu ada yang menikah kamu melihat keluarga. Waktu jalan ditutup kamu sadar kamu warung.",c:"Ambil satu masalah kantor dan jelaskan tiga kali, sekali dengan tiap sudut pandang."},
+{id:"reframing",s:"Semua masalah dijawab dengan ganti struktur",b:"Reframing Organizations",a:"Lee G. Bolman, Terrence E. Deal",t:"org",k:"Empat bingkai",
+ak:"Organisasi dapat dibaca melalui empat bingkai: struktural, sumber daya manusia, politik, dan simbolik. Setiap bingkai menampakkan hal yang tidak terlihat dari bingkai lain (Bolman & Deal, 2021).",
+ref:"Bolman, L. G., & Deal, T. E. (2021). <i>Reframing organizations: Artistry, choice, and leadership</i> (7th ed.). Jossey-Bass.",
+h:"Pabrik, keluarga, hutan, dan panggung",ez:"Rapatnya macet. Mungkin agendanya kacau, mungkin orangnya sakit hati, mungkin ada yang berebut kuasa, mungkin rapat itu memang cuma upacara.",c:"Lihat konflik terakhir di kantormu lewat empat bingkai, dan tulis satu tindakan untuk masing-masing."},
+{id:"images-organization",s:"Kantor terasa seperti penjara",b:"Images of Organization",a:"Gareth Morgan",t:"org",k:"Metafora sebagai cara melihat",
+ak:"Semua teori organisasi bertumpu pada metafora yang membantu kita melihat dengan cara khas sekaligus membutakan kita pada sisi lain (Morgan, 2006).",
+ref:"Morgan, G. (2006). <i>Images of organization</i> (Updated ed.). Sage.",
+h:"Tiap julukan menyembunyikan sesuatu",ez:"Sebut tim “keluarga”, dan kamu lupa keluarga tidak memecat anggotanya. Sebut “mesin”, dan kamu lupa mesin tidak bisa sakit hati.",c:"Kantormu seperti apa? Tulis satu kata, lalu tulis apa yang tidak dijelaskan kata itu."},
+{id:"oecd-soe",s:"Heran kenapa BUMN untung tetap dikritik",b:"OECD Guidelines on Corporate Governance of State-Owned Enterprises",a:"OECD",t:"bumn",k:"Alasan kepemilikan negara",
+ak:"Negara menjalankan kepemilikan atas nama masyarakat, sehingga tujuannya adalah nilai jangka panjang yang efisien dan berkelanjutan bagi masyarakat (OECD, 2024).",
+ref:"OECD. (2024). <i>OECD guidelines on corporate governance of state-owned enterprises 2024</i>. OECD Publishing. https://doi.org/10.1787/18a24f43-en",
+h:"Pemilik sebenarnya kamu juga",ez:"Pejabatnya cuma memegang kunci. Karena itu pertanyaan “perusahaan ini masih perlu dimiliki negara tidak?” boleh ditanyakan siapa saja.",c:"Pilih satu BUMN yang kamu pakai minggu ini dan cari satu halaman laporan tahunannya."},
+{id:"soe-toolkit",s:"Perusahaan negara punya empat bos sekaligus",b:"Corporate Governance of State-Owned Enterprises: A Toolkit",a:"World Bank",t:"bumn",k:"Terlalu banyak yang merasa pemilik",
+ak:"Dalam model terdesentralisasi, kementerian teknis memegang kepemilikan sekaligus kebijakan. Campur tangan politik mudah masuk dan tanggung jawab menjadi kabur (World Bank, 2014).",
+ref:"World Bank. (2014). <i>Corporate governance of state-owned enterprises: A toolkit</i>. https://doi.org/10.1596/978-1-4648-0222-5",
+h:"Semua orang bosnya, tidak ada yang bertanggung jawab",ez:"Waktu untung, tiga instansi hadir di foto. Waktu rugi, semuanya menunjuk instansi keempat.",c:"Coba sebut siapa yang bisa memecat direktur utama sebuah BUMN. Kalau jawabanmu ragu, itulah masalahnya."},
+{id:"florio",s:"Tagihan listrik naik, layanannya begitu saja",b:"Network Industries and Social Welfare",a:"Massimo Florio",t:"bumn",k:"Pertanyaan konsumen",
+ak:"Florio menilai pembaruan listrik, gas, dan telepon di lima belas negara Eropa dari satu sudut: apakah rumah tangga menjadi lebih baik. Kesimpulannya, manfaat bagi konsumen sering terbatas (Florio, 2013).",
+ref:"Florio, M. (2013). <i>Network industries and social welfare: The experiment that reshuffled European utilities</i>. Oxford University Press.",
+h:"Setelah semua perubahan itu, tagihanmu turun tidak?",ez:"Logonya baru, pilihannya banyak, brosurnya bagus. Florio membuka tagihan rumah tangga dan bertanya apa yang berubah di sana.",c:"Cari tagihan listrik atau internetmu dua tahun lalu dan bandingkan dengan bulan ini."},
+{id:"apology",s:"Dimusuhi karena terlalu banyak bertanya",b:"Apology",a:"Plato (tokoh: Socrates)",t:"klasik",k:"Hidup yang diperiksa",
+ak:"Socrates menyatakan bahwa hidup yang tidak diperiksa tidak layak dijalani manusia. Karena itu ia menolak berhenti berfilsafat walaupun itu syarat untuk bebas (Plato, ca. 399 SM/1997).",
+ref:"Plato. (1997). Apology (G. M. A. Grube, Trans.). In J. M. Cooper (Ed.), <i>Plato: Complete works</i>. Hackett.",
+h:"Sesekali tanya diri sendiri: ini maunya siapa?",ez:"Bangun, kerja, pulang, ulang. Socrates minta kamu berhenti sebentar di tengahnya dan bertanya kenapa. Itu saja sudah bikin satu kota marah.",c:"Malam ini, tulis satu kebiasaanmu dan alasan kamu melakukannya. Kalau alasannya “dari dulu begitu”, tandai."},
+{id:"phaedo",s:"Kehilangan seseorang dan bertanya ke mana ia pergi",b:"Phaedo",a:"Plato (tokoh: Socrates)",t:"klasik",k:"Filsafat sebagai latihan melepas",
+ak:"Socrates menyebut filsafat sebagai latihan menghadapi kematian, karena filsuf belajar melepaskan jiwa dari tuntutan tubuh sepanjang hidupnya (Plato, ca. 380 SM/1997).",
+ref:"Plato. (1997). Phaedo (G. M. A. Grube, Trans.). In J. M. Cooper (Ed.), <i>Plato: Complete works</i>. Hackett.",
+h:"Latihan melepas dimulai dari hal kecil",ez:"Orang yang tidak pernah belajar kehilangan apa pun akan kaget di hari terakhir. Yang terbiasa melepas, tenang.",c:"Pilih satu barang yang kamu sayangi tapi tidak kamu pakai, lalu berikan ke orang."},
+{id:"alcibiades",s:"Ingin memimpin orang, belum bisa mengurus diri",b:"Alcibiades I",a:"Plato (tokoh: Socrates)",t:"klasik",k:"Kenali dirimu sebelum memimpin",
+ak:"Socrates menunjukkan kepada Alcibiades yang muda dan ambisius bahwa ia belum layak menasihati kota sebelum mengenal dan merawat dirinya sendiri (Plato, ca. 350 SM/1997).",
+ref:"Plato. (1997). Alcibiades (D. S. Hutchinson, Trans.). In J. M. Cooper (Ed.), <i>Plato: Complete works</i>. Hackett. (Kepengarangan Plato diperdebatkan)",
+h:"Mau mengatur kota, kamarnya masih berantakan",ez:"Alcibiades kaya, tampan, dan yakin siap jadi pemimpin. Beberapa pertanyaan kemudian ia mengaku tidak tahu apa yang ia omongkan.",c:"Sebutkan satu hal yang kamu minta dari orang lain tapi belum kamu lakukan sendiri."},
+{id:"menoeceus",s:"Sudah punya banyak, rasanya masih kurang",b:"Letter to Menoeceus",a:"Epicurus",t:"klasik",k:"Kesenangan yang tenang",
+ak:"Kesenangan yang dimaksud Epicurus adalah bebas dari sakit di tubuh dan dari kegelisahan di jiwa. Pesta dan kemewahan tidak termasuk di dalamnya (Epicurus, ca. 300 SM/1994).",
+ref:"Epicurus. (1994). Letter to Menoeceus. In B. Inwood & L. P. Gerson (Trans.), <i>The Epicurus reader</i>. Hackett.",
+h:"Senang itu perut kenyang dan kepala tidak ribut",ez:"Orang mengira Epicurus tukang pesta. Menu favoritnya roti dan air, dimakan bareng teman tanpa ada yang mengejar utang.",c:"Tulis tiga hal yang membuat kepalamu tidak tenang hari ini, lalu coret satu yang bisa diselesaikan sebelum tidur."},
+{id:"principal-doctrines",s:"Cemas terus walau tidak ada yang salah",b:"Principal Doctrines",a:"Epicurus",t:"klasik",k:"Empat penawar",
+ak:"Empat ajaran pertamanya sering diringkas para pengikutnya: dewa tidak perlu ditakuti, kematian tidak perlu dicemaskan, yang baik mudah diperoleh, yang berat dapat ditanggung (Epicurus, ca. 300 SM/1994).",
+ref:"Epicurus. (1994). Principal doctrines. In B. Inwood & L. P. Gerson (Trans.), <i>The Epicurus reader</i>. Hackett.",
+h:"Obat empat butir untuk kepala yang ribut",ez:"Tidak ada yang mengintaimu, yang kamu takuti belum datang, kebutuhanmu murah, dan sakitnya akan lewat. Telan sesuai kebutuhan.",c:"Pilih satu dari empat kalimat itu dan tempel di tempat kamu biasanya cemas."},
+{id:"meditations-descartes",s:"Tidak yakin apa yang masih bisa dipercaya",b:"Meditations on First Philosophy",a:"René Descartes",t:"klasik",k:"Meragukan segalanya",
+ak:"Descartes memutuskan sekali seumur hidup merobohkan semua keyakinannya dan mulai lagi dari dasar, dengan menolak apa pun yang masih bisa diragukan (Descartes, 1641/1996).",
+ref:"Descartes, R. (1996). <i>Meditations on first philosophy</i> (J. Cottingham, Trans.). Cambridge University Press. (Karya asli terbit 1641)",
+h:"Kosongkan keranjang apelnya, periksa satu-satu",ez:"Beberapa busuk dan menulari yang lain. Daripada menebak, tumpahkan semuanya, lalu masukkan lagi yang bagus.",c:"Pilih satu keyakinan yang kamu pegang sejak kecil, lalu cari tahu dari mana asalnya."},
+{id:"discourse-method",s:"Masalahnya terlalu besar, bingung mulai dari mana",b:"Discourse on the Method",a:"René Descartes",t:"klasik",k:"Empat aturan",
+ak:"Metodenya terdiri atas menerima hanya yang jelas, membagi masalah menjadi bagian kecil, mengurutkan dari yang termudah, dan memeriksa supaya tidak ada yang terlewat (Descartes, 1637/1998).",
+ref:"Descartes, R. (1998). <i>Discourse on method</i> (D. A. Cress, Trans., 3rd ed.). Hackett. (Karya asli terbit 1637)",
+h:"Potong, urutkan, kerjakan, periksa",ez:"Masalah sebesar rumah tidak bisa ditelan. Potong jadi sepuluh, mulai dari yang paling gampang, lalu hitung lagi apakah semuanya sudah dikerjakan.",c:"Ambil tugas yang paling kamu hindari dan pecah jadi lima langkah yang masing-masing muat dalam lima belas menit."},
+{id:"essay-locke",s:"Yakin pendapatmu bawaan lahir",b:"An Essay Concerning Human Understanding",a:"John Locke",t:"klasik",k:"Kertas kosong",
+ak:"Locke mengibaratkan pikiran sebagai kertas putih tanpa tulisan. Semua bahan pengetahuan datang dari pengalaman (Locke, 1689/1975).",
+ref:"Locke, J. (1975). <i>An essay concerning human understanding</i> (P. H. Nidditch, Ed.). Oxford University Press. (Karya asli terbit 1689)",
+h:"Kamu lahir tanpa pendapat soal durian",ez:"Lalu ada yang menyuapimu, ada baunya, ada muka ibumu waktu itu. Sekarang kamu yakin selera itu bawaan lahir.",c:"Pilih satu hal yang kamu benci dan coba ingat pertemuan pertamamu dengannya."},
+{id:"leviathan",s:"Bertanya kenapa kita mau diatur negara",b:"Leviathan",a:"Thomas Hobbes",t:"politik",k:"Keadaan alamiah",
+ak:"Tanpa kekuasaan bersama yang menakutkan semua orang, manusia berada dalam keadaan perang, dan hidup menjadi sunyi, miskin, kasar, serta pendek (Hobbes, 1651/1996).",
+ref:"Hobbes, T. (1996). <i>Leviathan</i> (R. Tuck, Ed.). Cambridge University Press. (Karya asli terbit 1651)",
+h:"Bayangkan seminggu tanpa polisi, pengadilan, dan gembok",ez:"Hari pertama biasa. Hari ketiga orang mulai tidur bergantian menjaga pintu. Hobbes hidup di masa perang saudara dan pernah melihat hari ketujuh.",c:"Hitung berapa orang asing yang kamu percayai hari ini tanpa sadar, dari sopir sampai penjual nasi."},
+{id:"de-cive",s:"Curiga orang berkumpul cuma kalau ada maunya",b:"De Cive",a:"Thomas Hobbes",t:"politik",k:"Manusia menjadi warga lewat didikan",
+ak:"Hobbes menolak anggapan bahwa manusia lahir sebagai makhluk politik. Manusia menjadi cocok untuk bermasyarakat lewat didikan, dan tidak lewat kodrat (Hobbes, 1642/1998).",
+ref:"Hobbes, T. (1998). <i>On the citizen</i> (R. Tuck & M. Silverthorne, Eds. & Trans.). Cambridge University Press. (Karya asli terbit 1642)",
+h:"Tidak ada bayi yang lahir bisa antre",ez:"Antre, berbagi, dan bergantian bicara harus diajarkan bertahun-tahun. Kalau ada yang menyerobot, mungkin sekolahnya memang belum selesai.",c:"Perhatikan satu aturan sopan santun yang kamu patuhi hari ini, lalu ingat siapa yang mengajarkannya."},
+{id:"bentham",s:"Harus memutuskan hal yang kena ke banyak orang",b:"An Introduction to the Principles of Morals and Legislation",a:"Jeremy Bentham",t:"bebas",k:"Dua tuan",
+ak:"Alam menempatkan manusia di bawah dua tuan yang berkuasa, yaitu rasa sakit dan rasa senang. Keduanya menunjukkan apa yang harus dan akan kita lakukan (Bentham, 1789/1996).",
+ref:"Bentham, J. (1996). <i>An introduction to the principles of morals and legislation</i> (J. H. Burns & H. L. A. Hart, Eds.). Oxford University Press. (Karya asli terbit 1789)",
+h:"Semua orang punya dua bos yang sama",ez:"Yang satu menarik, yang satu menyengat. Pilih keputusan apa saja, lalu telusuri: ujungnya selalu salah satu dari dua itu.",c:"Untuk satu keputusan minggu ini, tulis siapa yang akan senang, siapa yang akan sakit, dan berapa lama."},
+{id:"on-liberty",s:"Pendapatmu beda sendiri dan semua orang risih",b:"On Liberty",a:"John Stuart Mill",t:"bebas",k:"Asas kerugian",
+ak:"Satu-satunya alasan yang sah untuk memaksa seseorang melawan kehendaknya adalah mencegah kerugian pada orang lain. Kebaikan dirinya sendiri tidak cukup sebagai alasan (Mill, 1859).",
+ref:"Mill, J. S. (1859). <i>On liberty</i>. John W. Parker and Son.",
+h:"Boleh merusak dirimu, jangan kena ke orang",ez:"Kamu boleh menasihati teman yang makan mi instan tiap malam. Kamu tidak boleh menyita dapurnya. Mill menarik garisnya di situ.",c:"Pikirkan satu hal yang ingin kamu larang dari orang lain. Siapa yang dirugikan selain orang itu?"},
+{id:"utilitarianism",s:"Bingung mana yang benar, bukan mana yang enak",b:"Utilitarianism",a:"John Stuart Mill",t:"bebas",k:"Kebahagiaan sebagai ukuran",
+ak:"Tindakan dinilai benar sejauh cenderung menghasilkan kebahagiaan, dan salah sejauh menghasilkan kebalikannya. Kebahagiaan berarti kesenangan dan tidak adanya rasa sakit (Mill, 1863).",
+ref:"Mill, J. S. (1863). <i>Utilitarianism</i>. Parker, Son, and Bourn.",
+h:"Benar itu yang bikin hidup orang lebih enak",ez:"Kedengarannya gampang sampai kamu harus menghitung semua orang yang kena, termasuk yang tidak kamu suka.",c:"Sebelum memutuskan, tulis tiga orang yang kena akibatnya dan tidak ada di ruangan itu."},
+{id:"subjection-women",s:"Dibilang “memang kodratnya begitu”",b:"The Subjection of Women",a:"John Stuart Mill",t:"bebas",k:"Kesetaraan sempurna",
+ak:"Mill menyatakan bahwa ketundukan hukum satu jenis kelamin kepada yang lain itu salah pada dirinya dan menghalangi kemajuan manusia, sehingga perlu diganti kesetaraan penuh (Mill, 1869).",
+ref:"Mill, J. S. (1869). <i>The subjection of women</i>. Longmans, Green, Reader, and Dyer.",
+h:"Ditulis tahun 1869, masih dibahas di grup keluarga",ez:"Ia seorang laki-laki, anggota parlemen, dan menulis ini waktu istri belum boleh memiliki harta sendiri.",c:"Lihat pembagian kerja di rumahmu minggu ini dan hitung jamnya, bukan perasaannya."},
+{id:"ego-and-its-own",s:"Capek hidup demi nama besar yang tidak kamu pilih",b:"The Ego and Its Own",a:"Max Stirner",t:"bebas",k:"Hantu di kepala",
+ak:"Stirner menyebut gagasan seperti Tuhan, Negara, Kemanusiaan, dan Moral sebagai hantu, yaitu ide tetap yang menguasai orang yang menciptakannya (Stirner, 1844/1995).",
+ref:"Stirner, M. (1995). <i>The ego and its own</i> (D. Leopold, Ed.; S. Byington, Trans.). Cambridge University Press. (Karya asli terbit 1844)",
+h:"Ide yang tadinya alat, sekarang jadi bos",ez:"Manusia membuat patung, lalu berlutut di depannya, lalu lupa siapa yang membuatnya. Stirner menepuk bahumu dan menunjuk pahatmu sendiri.",c:"Tulis satu kalimat “seharusnya aku…” yang sering muncul, lalu tanya: seharusnya menurut siapa?"},
+{id:"nature-emerson",s:"Sudah lama tidak keluar rumah tanpa tujuan",b:"Nature",a:"Ralph Waldo Emerson",t:"bebas",k:"Hubungan yang asli",
+ak:"Emerson bertanya mengapa generasinya melihat alam lewat mata orang terdahulu, dan mengapa mereka tidak menikmati hubungan yang asli dengan semesta (Emerson, 1836).",
+ref:"Emerson, R. W. (1836). <i>Nature</i>. James Munroe and Company.",
+h:"Kenapa melihat gunung lewat ulasan orang?",ez:"Bintangnya 4,7, fotonya bagus. Sampai di sana kamu sibuk mencocokkan. Coba sekali saja datang tanpa membaca apa-apa.",c:"Jalan kaki dua puluh menit sore ini tanpa HP dan ceritakan satu hal yang kamu lihat."},
+{id:"american-scholar",s:"Banyak membaca, jarang berpikir sendiri",b:"The American Scholar",a:"Ralph Waldo Emerson",t:"bebas",k:"Orang yang berpikir",
+ak:"Dalam keadaan yang benar, seorang terpelajar adalah manusia yang berpikir. Dalam keadaan merosot, ia menjadi pemikir belaka atau burung beo dari pikiran orang lain (Emerson, 1837).",
+ref:"Emerson, R. W. (1837). <i>An oration, delivered before the Phi Beta Kappa Society, at Cambridge, August 31, 1837</i>. James Munroe and Company.",
+h:"Burung beo juga bisa mengutip",ez:"Ia hafal banyak kalimat bagus. Tanyakan satu pertanyaan yang tidak ada di bukunya, lalu perhatikan paruhnya.",c:"Setelah membaca sesuatu hari ini, tulis satu kalimat pendapatmu sebelum mengutip."},
+{id:"self-reliance",s:"Selalu menunggu persetujuan orang dulu",b:"Self-Reliance",a:"Ralph Waldo Emerson",t:"bebas",k:"Percaya pada pikiranmu",
+ak:"Percaya pada pikiran sendiri, dan percaya bahwa yang benar bagimu di hati yang terdalam juga benar bagi semua orang, itulah kejeniusan menurut Emerson (Emerson, 1841).",
+ref:"Emerson, R. W. (1841). Self-reliance. In <i>Essays</i>. James Munroe and Company.",
+h:"Ide yang kamu buang kemarin, hari ini dipakai orang",ez:"Kamu menganggapnya remeh karena datangnya dari kepalamu. Besok orang asing mengucapkannya dengan yakin, dan kamu bertepuk tangan.",c:"Hari ini, ucapkan satu pendapat sebelum mendengar pendapat orang lain."},
+{id:"walden",s:"Ingin berhenti sebentar dari semuanya",b:"Walden",a:"Henry David Thoreau",t:"bebas",k:"Hidup dengan sengaja",
+ak:"Thoreau pergi ke hutan karena ingin hidup dengan sengaja, menghadapi hanya hal hakiki dalam hidup, supaya tidak mendapati saat mati bahwa ia belum pernah hidup (Thoreau, 1854).",
+ref:"Thoreau, H. D. (1854). <i>Walden; or, Life in the woods</i>. Ticknor and Fields.",
+h:"Jalani, jangan cuma lewat",ez:"Setahun terakhir, berapa hari yang kamu ingat? Thoreau takut pada jawaban pertanyaan itu, jadi ia membangun pondok di tepi danau.",c:"Pilih satu jam besok yang benar-benar kamu rencanakan sendiri, dan jaga seperti janji dokter."},
+{id:"civil-disobedience",s:"Disuruh ikut aturan yang menurutmu salah",b:"Civil Disobedience",a:"Henry David Thoreau",t:"bebas",k:"Hati nurani di atas hukum",
+ak:"Thoreau berpendapat orang seharusnya menjadi manusia dulu dan warga kemudian. Tidak patut menumbuhkan rasa hormat pada hukum melebihi rasa hormat pada yang benar (Thoreau, 1849).",
+ref:"Thoreau, H. D. (1849). Resistance to civil government. In E. P. Peabody (Ed.), <i>Aesthetic papers</i>. The Editor.",
+h:"Manusia dulu, KTP belakangan",ez:"Aturan bisa salah, dan pernah banyak yang salah. Kepalamu tidak diserahkan di loket waktu kamu jadi warga.",c:"Ingat satu aturan yang dulu dianggap wajar dan sekarang memalukan. Siapa yang pertama kali menolaknya?"},
+{id:"four-essays-liberty",s:"Dipaksa “demi kebaikanmu sendiri”",b:"Four Essays on Liberty",a:"Isaiah Berlin",t:"bebas",k:"Dua pengertian kebebasan",
+ak:"Kebebasan negatif menyangkut wilayah tempat orang tidak diganggu, sedangkan kebebasan positif menyangkut siapa yang mengendalikan hidup seseorang (Berlin, 1969).",
+ref:"Berlin, I. (1969). <i>Four essays on liberty</i>. Oxford University Press.",
+h:"“Jangan ganggu aku” dan “aku yang pegang setir”",ez:"Dua kalimat itu sama-sama disebut bebas. Banyak pertengkaran politik terjadi karena satu orang memakai arti pertama dan lawannya arti kedua.",c:"Waktu mendengar kata “bebas” hari ini, tanya: bebas dari apa, atau bebas untuk apa?"},
+{id:"crooked-timber",s:"Capek dengan orang yang yakin punya jawaban sempurna",b:"The Crooked Timber of Humanity",a:"Isaiah Berlin",t:"bebas",k:"Kayu yang bengkok",
+ak:"Judulnya berasal dari ucapan Kant bahwa dari kayu sebengkok manusia tidak dapat dibuat sesuatu yang benar-benar lurus (Berlin, 1990).",
+ref:"Berlin, I. (1990). <i>The crooked timber of humanity: Chapters in the history of ideas</i> (H. Hardy, Ed.). John Murray.",
+h:"Tukang yang baik mengikuti lengkung kayunya",ez:"Kalau dipaksa lurus, ia patah. Rumah yang sedikit miring dan dihuni lebih baik daripada denah sempurna yang membuat orang kedinginan.",c:"Pikirkan satu orang yang ingin kamu “luruskan”. Bagian mana yang sebenarnya bisa dibiarkan?"},
+{id:"virtue-selfishness",s:"Merasa bersalah tiap mendahulukan diri sendiri",b:"The Virtue of Selfishness",a:"Ayn Rand",t:"bebas",k:"Mementingkan diri secara rasional",
+ak:"Rand mengartikan mementingkan diri sebagai peduli pada kepentingan sendiri, dan berpendapat manusia berhak menjadi penerima manfaat dari tindakan moralnya (Rand, 1964).",
+ref:"Rand, A. (1964). <i>The virtue of selfishness: A new concept of egoism</i>. New American Library.",
+h:"Pasang masker oksigenmu dulu",ez:"Rand memakainya sebagai dasar seluruh etika. Banyak yang tidak setuju sejauh itu, tapi pertanyaannya sah: kenapa mengurus diri selalu dianggap dosa?",c:"Tulis satu hal yang kamu setujui minggu ini cuma karena tidak enak menolak."},
+{id:"fear-and-trembling",s:"Memegang keyakinan yang tidak bisa dijelaskan",b:"Fear and Trembling",a:"Søren Kierkegaard",t:"eksis",k:"Kisah yang tidak bisa dipahami",
+ak:"Penulis samaran Johannes de Silentio mengaku dapat memahami banyak hal, tetapi lumpuh setiap kali memikirkan Abraham yang diminta mengurbankan Ishak (Kierkegaard, 1843/1983).",
+ref:"Kierkegaard, S. (1983). <i>Fear and trembling</i> (H. V. Hong & E. H. Hong, Trans.). Princeton University Press. (Karya asli terbit 1843)",
+h:"Cerita yang sering dikhotbahkan, jarang dipikirkan",ez:"Orang mengangguk di bangku belakang lalu pulang makan siang. Kierkegaard duduk sendirian dan bertanya: kalau itu tetanggamu, kamu telepon polisi atau tidak?",c:"Baca ulang satu cerita yang kamu dengar sejak kecil, pelan-pelan, seolah baru pertama kali."},
+{id:"either-or",s:"Semua pilihan terasa sama-sama akan disesali",b:"Either/Or",a:"Søren Kierkegaard",t:"eksis",k:"Menikah atau tidak",
+ak:"Tokoh estetis berkata: menikahlah, kamu akan menyesal; jangan menikah, kamu juga akan menyesal. Baginya apa pun yang dipilih berakhir pada penyesalan (Kierkegaard, 1843/1987).",
+ref:"Kierkegaard, S. (1987). <i>Either/or</i> (Vols. 1 & 2; H. V. Hong & E. H. Hong, Trans.). Princeton University Press. (Karya asli terbit 1843)",
+h:"Ambil yang mana pun, nanti kepikiran yang satunya",ez:"Terdengar lucu dan bijak. Bagian kedua bukunya datang untuk bilang: itu yang terjadi kalau kamu tidak pernah benar-benar memilih.",c:"Ambil satu keputusan kecil yang tertunda dan putuskan hari ini tanpa membuka lagi pilihan lainnya."},
+{id:"sickness-unto-death",s:"Merasa hidup orang lain sedang dijalani olehmu",b:"The Sickness Unto Death",a:"Søren Kierkegaard",t:"eksis",k:"Diri sebagai hubungan",
+ak:"Diri adalah hubungan yang menghubungkan dirinya dengan dirinya sendiri. Manusia adalah perpaduan antara yang terbatas dan yang tak terbatas (Kierkegaard, 1849/1980).",
+ref:"Kierkegaard, S. (1980). <i>The sickness unto death</i> (H. V. Hong & E. H. Hong, Trans.). Princeton University Press. (Karya asli terbit 1849)",
+h:"Kamu itu obrolan antara kamu dan kamu",ez:"Satu bagian ingin terbang, satu bagian harus bayar listrik. Jadi diri sendiri artinya membuat keduanya mau duduk semeja.",c:"Tulis satu keinginan besarmu dan satu kewajiban kecilmu hari ini, lalu cari satu tindakan yang menyentuh dua-duanya."},
+{id:"being-nothingness",s:"Sering bilang “saya memang orangnya begini”",b:"Being and Nothingness",a:"Jean-Paul Sartre",t:"eksis",k:"Terhukum untuk bebas",
+ak:"Manusia terhukum untuk bebas. Ia tidak memilih untuk ada, tetapi sejak terlempar ke dunia ia bertanggung jawab atas semua yang dilakukannya (Sartre, 1943/1956).",
+ref:"Sartre, J.-P. (1956). <i>Being and nothingness</i> (H. E. Barnes, Trans.). Philosophical Library. (Karya asli terbit 1943)",
+h:"Tidak ada jalan keluar dari memilih",ez:"Diam memilih, ikut-ikutan memilih, bilang “terserah” juga memilih. Kebebasan ini tidak bisa dikembalikan ke toko.",c:"Ganti satu kalimat “aku harus” hari ini dengan “aku memilih”, dan rasakan bedanya."},
+{id:"existentialism-humanism",s:"Mencari tujuan hidup di buku petunjuk",b:"Existentialism Is a Humanism",a:"Jean-Paul Sartre",t:"eksis",k:"Ada dulu, jadi apa belakangan",
+ak:"Bagi manusia, keberadaan mendahului hakikat. Ia ada dulu, menemukan dirinya, lalu menentukan dirinya lewat apa yang ia perbuat (Sartre, 1946/2007).",
+ref:"Sartre, J.-P. (2007). <i>Existentialism is a humanism</i> (C. Macomber, Trans.). Yale University Press. (Karya asli terbit 1946)",
+h:"Kamu lahir tanpa kartu garansi",ez:"Pisau kertas dibuat dengan tujuan. Kamu datang duluan, tujuannya menyusul, dan yang menulisnya kamu.",c:"Tulis satu kalimat “aku orang yang…” berdasarkan apa yang kamu lakukan minggu ini, bukan niatmu."},
+{id:"myth-of-sisyphus",s:"Bertanya semua rutinitas ini buat apa",b:"The Myth of Sisyphus",a:"Albert Camus",t:"eksis",k:"Apakah hidup layak dijalani",
+ak:"Camus membuka bukunya dengan menyebut pertanyaan apakah hidup layak dijalani sebagai pertanyaan filsafat yang paling mendasar, dan seluruh bukunya menjadi alasan untuk tetap hidup (Camus, 1942/1955).",
+ref:"Camus, A. (1955). <i>The myth of Sisyphus and other essays</i> (J. O’Brien, Trans.). Knopf. (Karya asli terbit 1942)",
+h:"Jawabannya: ya, justru dengan mata terbuka",ez:"Ia tidak menghibur dengan janji. Ia bilang hidup tidak perlu punya arti besar untuk layak dijalani. Kalau pertanyaan ini terasa dekat denganmu sekarang, tolong bicarakan dengan seseorang hari ini.",c:"Sebutkan satu hal kecil besok pagi yang ingin kamu rasakan, sekecil kopi."},
+{id:"the-rebel",s:"Marah pada ketidakadilan dan takut ikut jadi kejam",b:"The Rebel",a:"Albert Camus",t:"eksis",k:"Orang yang berkata tidak",
+ak:"Pemberontak adalah orang yang berkata tidak. Tetapi dengan menolak ia juga berkata ya pada sesuatu di dalam dirinya yang layak dijaga (Camus, 1951/1956).",
+ref:"Camus, A. (1956). <i>The rebel: An essay on man in revolt</i> (A. Bower, Trans.). Knopf. (Karya asli terbit 1951)",
+h:"“Cukup, jangan lewat garis ini”",ez:"Budak yang seumur hidup menurut suatu hari berhenti. Ia baru tahu ada garis waktu garis itu dilewati.",c:"Ingat terakhir kali kamu berkata “cukup”. Apa yang sedang kamu lindungi?"},
+{id:"being-and-time",s:"Hidup terasa jalan otomatis",b:"Being and Time",a:"Martin Heidegger",t:"eksis",k:"Pertanyaan yang terlupakan",
+ak:"Heidegger ingin membangkitkan kembali pertanyaan tentang makna “ada”, yang dianggap begitu jelas sehingga tidak lagi ditanyakan (Heidegger, 1927/1962).",
+ref:"Heidegger, M. (1962). <i>Being and time</i> (J. Macquarrie & E. Robinson, Trans.). Harper & Row. (Karya asli terbit 1927)",
+h:"“Ada” itu artinya apa?",ez:"Kamu memakainya empat puluh kali sehari. Coba jelaskan tanpa memakai kata itu. Nah, buku setebal ini dimulai dari situ.",c:"Pilih satu benda di mejamu dan perhatikan semenit bahwa ia ada, sebelum memikirkan gunanya."},
+{id:"question-technology",s:"Merasa dipakai oleh HP-mu sendiri",b:"The Question Concerning Technology",a:"Martin Heidegger",t:"eksis",k:"Hakikat teknologi",
+ak:"Hakikat teknologi sama sekali bukan sesuatu yang teknologis. Selama hanya memandang alatnya, orang tidak akan memahami hubungannya dengan teknologi (Heidegger, 1954/1977).",
+ref:"Heidegger, M. (1977). <i>The question concerning technology, and other essays</i> (W. Lovitt, Trans.). Harper & Row. (Karya asli terbit 1954)",
+h:"Masalahnya bukan di HP-nya",ez:"Ganti HP jadul pun kamu tetap melihat hari sebagai hal yang harus dioptimalkan. Heidegger tertarik pada cara melihat itu.",c:"Lihat satu hal di sekitarmu, pohon atau orang, lalu perhatikan apakah kamu langsung memikirkan gunanya."},
+{id:"ethics-ambiguity",s:"Tidak ada pilihan yang bersih seluruhnya",b:"The Ethics of Ambiguity",a:"Simone de Beauvoir",t:"eksis",k:"Keadaan yang mendua",
+ak:"Manusia bebas sekaligus benda di dunia, tunggal sekaligus bergantung pada orang lain, hidup sekaligus menuju mati. Etika harus mulai dari keadaan mendua ini (Beauvoir, 1947/1948).",
+ref:"Beauvoir, S. de. (1948). <i>The ethics of ambiguity</i> (B. Frechtman, Trans.). Philosophical Library. (Karya asli terbit 1947)",
+h:"Kamu sutradara dan properti sekaligus",ez:"Bisa memilih, bisa juga ketabrak. Kebanyakan ajaran memilih salah satu supaya rapi. Beauvoir menolak merapikannya.",c:"Tulis satu keputusan yang membuatmu tidak nyaman di dua sisi, dan jangan buru-buru memenangkan salah satunya."},
+{id:"second-sex",s:"Diajari jadi “perempuan yang baik” sejak kecil",b:"The Second Sex",a:"Simone de Beauvoir",t:"eksis",k:"Tidak lahir sebagai perempuan",
+ak:"Orang tidak dilahirkan sebagai perempuan, melainkan menjadi perempuan. Peran itu dibentuk oleh peradaban secara keseluruhan (Beauvoir, 1949/2010).",
+ref:"Beauvoir, S. de. (2010). <i>The second sex</i> (C. Borde & S. Malovany-Chevallier, Trans.). Knopf. (Karya asli terbit 1949)",
+h:"Bayinya cuma bayi, sisanya diajarkan",ez:"Boneka untuk yang ini, bola untuk yang itu. Dua puluh tahun kemudian kita heran kenapa mereka berbeda.",c:"Ingat satu kalimat yang dimulai dengan “anak perempuan tidak boleh…” atau “laki-laki harus…” dari masa kecilmu. Siapa yang mengucapkannya?"},
+{id:"discipline-punish",s:"Merasa selalu diawasi walau tidak ada orang",b:"Discipline and Punish",a:"Michel Foucault",t:"eksis",k:"Panoptikon",
+ak:"Dalam penjara rancangan Bentham, tahanan tidak pernah tahu kapan ia diawasi, sehingga ia mengawasi dirinya sendiri. Kekuasaan bekerja otomatis (Foucault, 1975/1977).",
+ref:"Foucault, M. (1977). <i>Discipline and punish: The birth of the prison</i> (A. Sheridan, Trans.). Pantheon Books. (Karya asli terbit 1975)",
+h:"Kameranya mungkin mati, kamu tetap duduk tegak",ez:"Tidak perlu penjaga yang galak. Cukup kemungkinan dilihat. Ingat centang biru dan “terakhir dilihat”.",c:"Hitung berapa kali hari ini kamu mengubah tingkah karena membayangkan ada yang melihat."},
+{id:"history-sexuality",s:"Heran kenapa hal tabu dibicarakan terus",b:"The History of Sexuality",a:"Michel Foucault",t:"eksis",k:"Meragukan kisah penindasan",
+ak:"Orang biasa mengira masyarakat modern menindas pembicaraan tentang seks. Foucault menunjukkan bahwa sejak abad ketujuh belas pembicaraan itu justru berlipat ganda (Foucault, 1976/1978).",
+ref:"Foucault, M. (1978). <i>The history of sexuality: Vol. 1. An introduction</i> (R. Hurley, Trans.). Pantheon Books. (Karya asli terbit 1976)",
+h:"Katanya tabu, tapi ada di setiap formulir",ez:"Dokter bertanya, guru mencatat, negara menghitung. Untuk sesuatu yang didiamkan, arsipnya tebal sekali.",c:"Hari ini perhatikan satu hal yang “tidak boleh dibahas” dan hitung berapa kali dibahas."},
+{id:"order-of-things",s:"Mengira cara kita menggolongkan sudah pasti benar",b:"The Order of Things",a:"Michel Foucault",t:"eksis",k:"Ensiklopedia Borges",
+ak:"Buku ini lahir dari tawa Foucault ketika membaca penggolongan hewan karangan Borges: milik kaisar, dibalsem, babi susu, yang dari jauh mirip lalat (Foucault, 1966/1970).",
+ref:"Foucault, M. (1970). <i>The order of things: An archaeology of the human sciences</i>. Pantheon Books. (Karya asli terbit 1966)",
+h:"Daftar yang bikin tertawa, lalu bikin gelisah",ez:"Lucu karena tidak masuk akal. Lalu kamu bertanya: penggolongan kita sendiri, siapa bilang masuk akal?",c:"Lihat rak di minimarket dan coba pikirkan satu cara lain untuk mengelompokkannya."},
+{id:"technologies-self",s:"Ingin merawat diri tanpa jadi egois",b:"Technologies of the Self",a:"Michel Foucault",t:"eksis",k:"Empat macam teknologi",
+ak:"Foucault membedakan teknologi produksi, tanda, kekuasaan, dan diri. Teknologi diri memungkinkan orang mengolah tubuh, jiwa, dan tingkah lakunya untuk mencapai keadaan tertentu (Foucault, 1988).",
+ref:"Foucault, M. (1988). Technologies of the self. In L. H. Martin, H. Gutman, & P. H. Hutton (Eds.), <i>Technologies of the self: A seminar with Michel Foucault</i>. University of Massachusetts Press.",
+h:"Alat untuk membuat kursi, dan alat untuk membuat dirimu",ez:"Jurnal, puasa, olahraga pagi, curhat. Semuanya perkakas. Foucault membuka kotaknya dan bertanya dari mana asal tiap alat.",c:"Pilih satu kebiasaan merawat diri yang kamu punya dan cari tahu siapa yang mengajarkannya."},
+{id:"aion",s:"Selalu kesal pada tipe orang yang sama",b:"Aion",a:"Carl Gustav Jung",t:"jiwa",k:"Bayangan",
+ak:"Bayangan adalah sisi diri yang tidak diakui. Mengenalinya merupakan ujian moral bagi seluruh kepribadian dan syarat pertama mengenal diri (Jung, 1951/1959).",
+ref:"Jung, C. G. (1959). <i>Aion: Researches into the phenomenology of the self</i> (R. F. C. Hull, Trans.). Pantheon Books. (Karya asli terbit 1951)",
+h:"Yang paling kamu benci di orang mungkin nomor sepatumu",ez:"Ada satu tipe yang selalu bikin kamu kesal. Pelan-pelan tanya: bagian mana dari dia yang aku simpan di lemari?",c:"Tulis tiga sifat orang yang paling menyebalkan bagimu, lalu cari satu contoh kecil kamu pernah begitu."},
+{id:"archetypes",s:"Heran cerita dari seluruh dunia mirip-mirip",b:"The Archetypes and the Collective Unconscious",a:"Carl Gustav Jung",t:"jiwa",k:"Ketidaksadaran kolektif",
+ak:"Di bawah ketidaksadaran pribadi terdapat lapisan yang tidak berasal dari pengalaman sendiri, tetapi sama pada semua orang (Jung, 1959/1969).",
+ref:"Jung, C. G. (1969). <i>The archetypes and the collective unconscious</i> (2nd ed.; R. F. C. Hull, Trans.). Princeton University Press.",
+h:"Ada ruang bawah tanah yang dipakai bersama",ez:"Lantai atasnya beda-beda. Turun cukup dalam, dan kamu mendengar tetangga dari benua lain.",c:"Ingat satu mimpi yang masih menempel dan tuliskan tokohnya, bukan artinya."},
+{id:"modern-man",s:"Umur bertambah, semangat lama tidak mempan lagi",b:"Modern Man in Search of a Soul",a:"Carl Gustav Jung",t:"jiwa",k:"Pagi dan sore kehidupan",
+ak:"Orang tidak dapat menjalani sore kehidupan menurut acara paginya. Yang besar di pagi hari menjadi kecil di sore hari (Jung, 1933).",
+ref:"Jung, C. G. (1933). <i>Modern man in search of a soul</i> (W. S. Dell & C. F. Baynes, Trans.). Harcourt, Brace.",
+h:"Aturan umur dua puluh lima kedaluwarsa di umur lima puluh",ez:"Dulu mengejar, membangun, membuktikan. Lalu suatu hari mainannya masih banyak dan tidak ada yang bikin senang. Bukan rusak, cuma sudah sore.",c:"Tulis satu hal yang dulu penting sekali bagimu dan sekarang tidak lagi. Apa yang datang menggantikannya?"},
+{id:"undiscovered-self",s:"Merasa cuma jadi angka di tengah keramaian",b:"The Undiscovered Self",a:"Carl Gustav Jung",t:"jiwa",k:"Orang di tengah massa",
+ak:"Jung memperingatkan bahwa negara dan massa mengubah orang menjadi angka, sehingga ia kehilangan rasa bahwa hidupnya penting (Jung, 1957/1958).",
+ref:"Jung, C. G. (1958). <i>The undiscovered self</i> (R. F. C. Hull, Trans.). Little, Brown. (Karya asli terbit 1957)",
+h:"Satu dari delapan miliar, tetap satu-satunya kamu",ez:"Makin besar angkanya, makin gampang merasa tidak ada gunanya. Negara, pasar, dan algoritma senang kalau kamu merasa begitu.",c:"Lakukan satu kebaikan kecil hari ini yang tidak akan tercatat di mana pun."},
+{id:"two-essays",s:"Capek memakai topeng yang sama tiap hari",b:"Two Essays on Analytical Psychology",a:"Carl Gustav Jung",t:"jiwa",k:"Persona",
+ak:"Persona adalah topeng untuk memberi kesan tertentu pada orang lain sekaligus menyembunyikan sifat asli. Ia merupakan kompromi antara orang dan masyarakat (Jung, 1953/1966).",
+ref:"Jung, C. G. (1966). <i>Two essays on analytical psychology</i> (2nd ed.; R. F. C. Hull, Trans.). Princeton University Press.",
+h:"Topeng itu perlu, asal tahu cara membukanya",ez:"Dokter memakai jas putih supaya pasien tenang. Masalahnya muncul kalau ia makan malam pun masih memakai jasnya.",c:"Malam ini, perhatikan jam berapa dan di mana kamu “melepas” wajah kerjamu."},
+{id:"mans-search",s:"Sedang di masa sulit dan mencari alasan bertahan",b:"Man’s Search for Meaning",a:"Viktor E. Frankl",t:"jiwa",k:"Kebebasan terakhir",
+ak:"Segalanya dapat dirampas dari manusia kecuali satu, yaitu kebebasan memilih sikapnya dalam keadaan apa pun (Frankl, 1946/2006).",
+ref:"Frankl, V. E. (2006). <i>Man’s search for meaning</i> (I. Lasch, Trans.). Beacon Press. (Karya asli terbit 1946)",
+h:"Yang satu itu tidak bisa disita",ez:"Frankl menulisnya setelah selamat dari kamp konsentrasi. Ia melihat orang yang berjalan menghibur yang lain dan memberikan potongan roti terakhirnya.",c:"Pilih satu hal yang tidak bisa kamu ubah hari ini, dan putuskan mau menghadapinya dengan cara apa."},
+{id:"will-to-meaning",s:"Punya cara hidup, belum punya alasannya",b:"The Will to Meaning",a:"Viktor E. Frankl",t:"jiwa",k:"Tiga dasar logoterapi",
+ak:"Logoterapi bertumpu pada kebebasan berkehendak, kehendak akan makna, dan makna hidup (Frankl, 1969).",
+ref:"Frankl, V. E. (1969). <i>The will to meaning: Foundations and applications of logotherapy</i>. World Publishing.",
+h:"Kamu bisa memilih, kamu mencari arti, dan artinya memang ada",ez:"Tiga kaki untuk satu bangku. Frankl menjelaskan panjang, tapi duduknya di situ.",c:"Lengkapi kalimat ini tanpa berpikir lama: “Kalau aku tidak datang besok, yang kesulitan adalah …”"},
+{id:"toward-psychology-being",s:"Tidak sakit, tapi juga tidak benar-benar hidup",b:"Toward a Psychology of Being",a:"Abraham H. Maslow",t:"jiwa",k:"Psikologi tentang yang sehat",
+ak:"Maslow menilai psikologi lama terlalu banyak mempelajari orang sakit. Ia ingin mempelajari orang yang sehat dan bertumbuh sepenuhnya (Maslow, 1962).",
+ref:"Maslow, A. H. (1962). <i>Toward a psychology of being</i>. Van Nostrand.",
+h:"Tidak sakit itu baru nol, belum plus",ez:"Dokter gigi yang cuma melihat gigi busuk akan lupa bentuk senyum. Maslow mencari senyumnya.",c:"Ingat hari terbaikmu tahun ini. Apa yang sedang kamu lakukan, dan kapan terakhir kamu mengulangnya?"}
+];
+const CONTOH=["influence-17","designing-organizations-15","driven-5","fearless-organization-13","surrounded-by-idiots-15","hrm-bratton-gold-3","competitive-advantage-3","give-and-take-15","leading-change-7","what-you-do-7"];
+const $=i=>document.getElementById(i),plain=s=>{const d=document.createElement("div");d.innerHTML=s;return d.textContent},num=n=>n.toLocaleString("id-ID"),esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem("makeitez-"+k))??d}catch{return d}},set(k,v){try{localStorage.setItem("makeitez-"+k,JSON.stringify(v))}catch{}}};
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,shuffle=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+let saved=new Set(store.get("saved",[])),baca=store.get("baca",{}),st={mode:store.get("mode","dua"),lem:"",theme:"",q:""},cap=60,ALL=[],BY={},here="",homeY=0,sibuk=false;
+const URUT=Object.keys(THEMES).flatMap(t=>DATA.filter(d=>d.t===t)),BUKU=Object.fromEntries(DATA.map(d=>[d.id,d]));
+const item=(d,x,i)=>({id:i>1?d.id+"-"+i:d.id,i,bk:d,k:x.k,ak:x.ak,n:x.n,h:x.h,ez:x.ez,c:x.c,ref:x.ref||d.ref,hay:plain([d.b,d.a,x.ref||"",x.k,x.ak,x.h,x.ez,x.c||"",THEMES[d.t]].join(" ")).toLowerCase()});
+function index(more){ALL=[];BY={};for(const d of DATA){BY[d.id]=[item(d,d,1),...more.filter(m=>m.b===d.id).map((m,i)=>item(d,m,i+2))];ALL.push(...BY[d.id])}}
+const prog=id=>baca[id]||{i:0,s:[]};
+const CEK='<svg viewBox="0 0 16 16" fill="none" stroke="#1b1c45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.3 3.3L13 4.5"/></svg>';
+
+/* ---- Shelf ---- */
+const surname=a=>/^Harvard/.test(a)?"HBR":a==="World Bank"?a:a.split(/,| dkk/)[0].replace(/ \(.*/,"").trim().split(" ").pop(),gaya=d=>[0,1,3,2,0,3,1][URUT.indexOf(d)%7];
+const LEBAR=104,pendek=d=>d.id==="armstrong"?"Handbook of HRM Practice":d.b.length>48?d.b.split(":")[0]:d.b;
+function spine(d,side,label,kn){const i=URUT.indexOf(d),n=pendek(d).length,w=Math.max(...pendek(d).split(" ").map(x=>x.length)),f=Math.min(w>11?23:w>8?27:34,n<10?34:n<13?28:n<19?27:n<27?22:n<36?19:n<45?17:16),h=314-[0,26,10,44,18,34][i%6],p=prog(d.id),ada=BY[d.id].some(x=>saved.has(x.id));
+  return`<li style="--h:${h}px;--f:${f}px;--z:${-[4,16,9,22,6,13,18][i%7]}px" data-t="${d.t}">${label?`<span class="label${kn?" kn":""}" aria-hidden="true">${THEMES[d.t]}</span>`:""}<a class="sp s${gaya(d)} ${side}${ada?" ada":""}" style="--pw:${[96,90,100,93,87][i%5]}%;--pm:${[0,5,0,2,8][i%5]}%" href="#${d.id}" data-b="${d.id}" aria-label="${d.b}, ${plain(d.a)}. Tema ${THEMES[d.t]}${p.done?". Sudah selesai":p.i?`. Sampai gagasan ${p.i}`:""}"><b>${pendek(d)}</b><small>${surname(d.a)}</small>${p.done?`<span class="ok">${CEK}</span>`:""}${ada||p.i&&!p.done?'<i class="pt"></i>':""}</a></li>`}
+let tata="";
+const lolos=(l,k)=>(!st.lem||st.lem===l.id)&&(!st.theme||st.theme===k);
+/* Fill rows with whole categories where they fit; a category longer than a row is split evenly */
+function susun(groups,cap){const g=groups.flatMap(b=>{const n=Math.ceil(b.length/cap),o=[];for(let i=0;i<n;i++)o.push(b.slice(Math.round(i*b.length/n),Math.round((i+1)*b.length/n)));return o}),N=g.length,best=Array(N+1).fill(null);best[N]={c:0};
+  for(let i=N-1;i>=0;i--)for(let j=i,n=0;j<N&&(n+=g[j].length)<=cap;j++){const c=(cap-n)**2+best[j+1].c;if(!best[i]||c<best[i].c)best[i]={c,j:j+1}}
+  const rows=[];for(let i=0;i<N;i=best[i].j)rows.push(g.slice(i,best[i].j).flat());return rows}
+function shelf(force){const w=$("pentas").clientWidth-parseFloat(getComputedStyle($("pentas")).paddingLeft)*2,phone=innerWidth<700,
+  L=LEMARI.map(l=>({l,g:Object.keys(l.t).filter(k=>lolos(l,k)).map(k=>DATA.filter(d=>d.t===k)).filter(b=>b.length)})).filter(x=>x.g.length),cap=phone?0:Math.max(8,Math.min(18,Math.floor((w-44)/56)));
+  const key=[phone,cap,st.lem,st.theme].join();if(!force&&key===tata)return;tata=key;
+  const kepala=x=>L.length>1||st.lem?`<h2>${x.l.nama} <small>${x.g.flat().length} buku</small></h2>`:"<h2 hidden></h2>";
+  const baris=(r,n)=>{const bw=Math.min(LEBAR,(w-44)/r.length);return`<div class="baris" style="--py:${Math.max(-92,108-100*n)}%;z-index:${40-n}"><i class="dinding"></i><i class="langit"></i><i class="lantai"></i><i class="sisi a"></i><i class="sisi b"></i><div class="tepi"></div><ul${bw>84?' style="--zf:1.08"':""}>${r.map((d,i)=>spine(d,(i+.5)*bw+22<w/2?"ka":"ki",!i||r[i-1].t!==d.t,(r.length-i)*bw<230)).join("")}</ul><i class="tiang a"></i><i class="tiang b"></i></div>`};
+  $("rak").innerHTML=L.map(x=>`<section class="lemari">${kepala(x)}${phone?x.g.map(r=>`<div class="tema" data-t="${r[0].t}"><h3>${THEMES[r[0].t]}</h3><ul>${r.map(d=>spine(d,"")).join("")}</ul></div>`).join(""):susun(x.g,cap).map(baris).join("")}</section>`).join("")}
+let undian=shuffle(DATA).slice(0,3);
+function home(){
+  const chip=(a,on,v)=>`<button type="button" ${a} aria-pressed="${on}"><span>${v}</span></button>`,l0=LEMARI.find(l=>l.id===st.lem);
+  $("saring").innerHTML=`<div>${chip('data-l=""',!st.lem,"Semua rak")}${LEMARI.map(l=>chip(`data-l="${l.id}"`,st.lem===l.id,l.nama)).join("")}</div>`+(l0&&Object.keys(l0.t).length>1?`<div>${Object.entries(l0.t).map(([k,v])=>chip(`data-t="${k}"`,st.theme===k,v)).join("")}</div>`:"");
+  shelf(true);
+  const l=Object.entries(baca).filter(([id,p])=>BUKU[id]&&p.i&&!p.done).sort((a,b)=>b[1].at-a[1].at)[0];
+  $("slip").innerHTML=(l?`<a class="lj" href="#${l[0]}-${l[1].i}">Lanjut dari gagasan ${l[1].i}<small>${BUKU[l[0]].b}</small></a>`:"")+undian.slice(0,l?2:3).map(d=>`<a href="#${d.id}" data-tarik="${d.id}" data-t="${d.t}">${d.s}<small>${d.b}</small></a>`).join("");
+  if(!$("soal").firstChild)$("soal").innerHTML=Object.entries(THEMES).map(([k,v])=>`<section data-t="${k}"><h3>${v}</h3><ul>${DATA.filter(d=>d.t===k).map(d=>`<li><a href="#${d.id}" data-tarik="${d.id}"><b>${d.s}</b><small>${d.b}</small></a></li>`).join("")}</ul></section>`).join("");hitung()}
+const hitung=()=>{$("simpanan").textContent=saved.size?`Tersimpan (${saved.size})`:"Tersimpan"};
+
+/* ---- Pieces ---- */
+const own=x=>x.ref!==x.bk.ref,num20=d=>BY[d.id].length;
+const box=d=>{const n=d.b.length,f=n<9?.21:n<14?.17:n<20?.142:n<34?.118:n<52?.098:.082,w=Math.max(...d.b.split(/[ -]/).map(s=>s.length));return`<div class="b3" data-t="${d.t}" style="--bf:${Math.min(f,1.32/w).toFixed(3)}"><div class="b3k s${gaya(d)}"><div class="bl"></div><div class="hr"></div><div class="ht"></div><div class="hb"></div><div class="pg"><span>${d.b}</span>${surname(d.a)}</div><div class="dp"><u>${d.b.replace(/^(The|What|HBR.s 10 Must Reads on|HBR Guide to) /,"")[0]}</u><b>${d.b}</b><small>${d.a}</small></div></div></div>`};
+const back='<svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M8 2 2 8l6 6"/></svg>';
+const seg=()=>`<div class="seg" role="group" aria-label="Versi yang tampil">${[["dua","Dua versi"],["ak","Akademis"],["ez","EZ"]].map(([k,v])=>`<button type="button" data-m="${k}" aria-pressed="${st.mode===k}">${v}</button>`).join("")}</div>`;
+const bar=(to,name,label,right="",cls="")=>`<div class="bar ${cls}"><a class="t" href="#${to}" ${to?"":"data-rak"}>${back}${name}</a><span id="di">${label}</span>${right}</div>`;
+const tetangga=d=>{const i=URUT.indexOf(d),p=URUT.at(i-1),n=URUT[(i+1)%URUT.length];return`<nav class="lanjut" aria-label="Buku lain"><a href="#${p.id}" data-t="${p.t}"><span>Di sebelah kiri</span><b>${p.b}</b></a><a href="#${n.id}" data-t="${n.t}"><span>Di sebelah kanan</span><b>${n.b}</b></a></nav><div class="papan"></div>`};
+const ref=x=>`<details><summary>Daftar pustaka</summary><p>${x.ref}</p></details>`;
+
+/* Book in hand */
+function tangan(d){const p=prog(d.id),n=num20(d),mulai=p.done?"Baca lagi dari awal":p.i?`Lanjut dari gagasan ${p.i}`:"Mulai baca";
+  return bar("","Rak",d.b)+`<div class="meja masuk" data-t="${d.t}"><div class="tangan"><div class="tempat" id="tempat">${box(d)}</div><div class="rinci"><h2 tabindex="-1">${d.b}</h2><p class="oleh">${d.a}</p><p class="kl">Cocok dibaca kalau</p><strong>${d.s}</strong>
+  ${p.i?`<div class="maju" role="img" aria-label="${p.s.length} dari ${n} gagasan sudah dibaca"><i style="width:${p.s.length/n*100}%"></i></div><p>${p.done?"Sudah selesai dibaca":`${p.s.length} dari ${n} gagasan sudah dibaca`}</p>`:""}
+  <div class="aksi"><a class="key g" href="#${d.id}-${p.done||!p.i?1:p.i}">${mulai}</a><a class="t" href="#${d.id}-semua">Lihat ${n} gagasan sekaligus</a></div></div></div></div>
+  <section class="lembar" data-t="${d.t}"><h3>Isi bukunya</h3><ol>${BY[d.id].map(x=>`<li${p.s.includes(x.i)?' class="sd"':""}><a href="#${d.id}-${x.i}"><i>${x.i}</i><span>${x.h}</span></a></li>`).join("")}</ol><p class="ref">${d.ref}</p><button class="t" type="button" data-copy="ref">Salin daftar pustaka</button></section>`+tetangga(d)}
+
+/* Open book, one idea per spread */
+const kiri=x=>`<div class="kp"><span>${x.bk.b}</span></div><h3>${x.k}</h3><p>${x.ak}</p>${x.n?`<p class="cat"><b>Perlu diingat.</b> ${x.n}</p>`:""}${own(x)?ref(x):""}<div class="bw"><b>${x.i}</b><button class="t" type="button" data-copy="ak">Salin kutipan</button></div>`;
+const kanan=x=>`<button class="ptb" type="button" data-save aria-pressed="${saved.has(x.id)}" aria-label="Simpan gagasan ini"><i></i><span>${saved.has(x.id)?"Disimpan":"Simpan"}</span></button><div class="kp"><span>Versi EZ</span></div><h3><span class="hl">${x.h}</span></h3><p>${x.ez}</p>${x.c?`<p class="coba"><b>Coba.</b> ${x.c}</p>`:""}<div class="bw"><button class="t" type="button" data-copy="ez">Salin versi EZ</button><b></b></div>`;
+function buka(d,i){const n=num20(d),x=BY[d.id][i-1];
+  return bar(d.id,"Tutup buku",d.b,`<a class="t" href="#${d.id}-semua">Lihat semua</a>`)+`<div class="meja" data-t="${d.t}"><div class="buka"><div class="kitab" id="kitab" style="--i:${i}"><div class="alas"></div><div class="tepian ki"></div><div class="tepian ka"></div><article class="hal ki" aria-live="polite">${kiri(x)}</article><article class="hal ka" aria-live="polite">${kanan(x)}</article></div>
+  <div class="kendali"><button class="key w" type="button" id="prev" aria-label="Sebelumnya">${back}<span>Sebelumnya</span></button><label class="geser"><span id="ke"></span><input type="range" id="loncat" min="1" max="${n}" value="${i}" aria-label="Loncat ke gagasan"></label><button class="key g" type="button" id="next"></button></div></div></div>`}
+function tepian(d,i){const n=num20(d),k=$("kitab");k.querySelector(".tepian.ki").style.setProperty("--a",3+i/n*13);k.querySelector(".tepian.ka").style.setProperty("--a",3+(n-i)/n*13);
+  $("ke").textContent=`Gagasan ${i} dari ${n}`;$("loncat").value=i;$("loncat").setAttribute("aria-valuetext",`Gagasan ${i} dari ${n}`);$("prev").disabled=i<2;$("next").textContent=i<n?"Berikutnya":innerWidth<700?"Uji ingatan":"Selesai, uji ingatan";
+  const p=prog(d.id);if(!p.s.includes(i))p.s=[...p.s,i];p.i=i;p.at=Date.now();if(p.done&&i<n)p.done=false;baca[d.id]=p;store.set("baca",baca)}
+/* Turn one leaf. Going forward the leaf carries the old right page and the new left page. */
+function balik(d,to){const from=buka.i,n=num20(d);if(sibuk||to<1||to>n||to===from)return;const k=$("kitab"),L=k.querySelector(":scope>.hal.ki"),R=k.querySelector(":scope>.hal.ka"),x=BY[d.id][to-1],fwd=to>from,one=innerWidth<700;
+  buka.i=to;here=d.id+"-"+to;try{history.replaceState(null,"","#"+here)}catch{}
+  const beres=()=>{L.innerHTML=kiri(x);R.innerHTML=kanan(x);sibuk=false};tepian(d,to);if(calm){beres();if(one)scrollTo(0,$("isi").offsetTop);return}sibuk=true;if(one)scrollTo(0,$("isi").offsetTop);
+  const leaf=document.createElement("div");leaf.className="lipat "+(fwd?"n":"p");leaf.setAttribute("aria-hidden","true");leaf.inert=true;const t={duration:one?420:620,easing:"cubic-bezier(.45,.05,.25,1)",fill:"forwards"};
+  if(one){const h=k.offsetHeight;leaf.innerHTML=`<div class="hal" style="padding:0;display:grid;align-content:start"></div>`;const f=leaf.firstChild,old=[L.cloneNode(true),R.cloneNode(true)];
+    if(fwd){f.append(...old);L.innerHTML=kiri(x);R.innerHTML=kanan(x);k.append(leaf)}else{const a=L.cloneNode(),b=R.cloneNode();a.innerHTML=kiri(x);b.innerHTML=kanan(x);f.append(a,b);k.append(leaf)}
+    f.style.minHeight=h+"px";const q=[{transform:"rotateY(0deg)","--gelap":0},{transform:"rotateY(-92deg)","--gelap":.3}];leaf.animate(fwd?q:q.reverse(),t).finished.then(()=>{leaf.remove();beres()});return}
+  leaf.innerHTML=fwd?`<div class="hal ka">${R.innerHTML}</div><div class="hal ki">${kiri(x)}</div>`:`<div class="hal ki">${L.innerHTML}</div><div class="hal ka">${kanan(x)}</div>`;
+  k.append(leaf);(fwd?R:L).innerHTML=(fwd?kanan:kiri)(x);
+  leaf.animate([{transform:"rotateY(0deg)","--gelap":0},{"--gelap":.22,offset:.5},{transform:`rotateY(${fwd?-180:180}deg)`,"--gelap":0}],t).finished.then(()=>{leaf.remove();beres()})}
+
+/* Recall: five cards, answer in your head first */
+let uji;
+function ujian(d){const p=prog(d.id);p.done=true;p.i=num20(d);baca[d.id]=p;store.set("baca",baca);uji={d,q:shuffle(BY[d.id]).slice(0,5),n:0,ya:0,lupa:[]};return bar(d.id,"Tutup buku","Uji ingatan")+`<div class="meja" data-t="${d.t}"><div class="ujian" id="ujian"></div></div>`+tetangga(d)}
+function kartu(){const {d,q,n}=uji,x=q[n],u=$("ujian");
+  if(!x){const l=uji.lupa;u.innerHTML=`<div><h2 tabindex="-1">${l.length?`Ingat ${uji.ya} dari ${q.length}`:"Semuanya masih nempel"}</h2><p>${l.length?"Yang belum nempel bisa dibuka lagi sekarang, selagi masih hangat.":"Coba ulangi minggu depan. Kalau masih ingat, berarti sudah jadi milikmu."}</p>${l.length?`<ul class="ulang">${l.map(y=>`<li><a href="#${d.id}-${y.i}">${y.h}</a></li>`).join("")}</ul>`:""}<div class="aksi"><button class="key g" type="button" data-ulang>Uji lagi</button><a class="t" href="#" data-rak>Kembali ke rak</a></div></div><div class="tempat">${box(d)}</div>`;u.querySelector("h2").focus({preventScroll:true});return}
+  u.innerHTML=`<div><h2 tabindex="-1">${n?`Kartu ${n+1} dari ${q.length}`:"Bukunya ditutup dulu. Masih ingat?"}</h2><p>Lihat istilahnya, jawab dalam hati pakai bahasamu sendiri, baru balik kartunya.</p><div class="aksi" id="nilai"><button class="key g" type="button" data-balik>Balik kartunya</button><a class="t" href="#${d.id}">Lewati</a></div></div><div class="kartu k${Math.min(2,q.length-1-n)}"><button class="kin" type="button" data-balik aria-label="Istilah: ${plain(x.k)}. Balik kartu"><span><small>${d.b}</small><b>${x.k}</b><small>Artinya apa, ya?</small></span><span aria-hidden="true"><b><i class="hl">${x.h}</i></b><small>${x.ez}</small></span></button></div>`}
+function jawab(ok){const {q,n}=uji;ok?uji.ya++:uji.lupa.push(q[n]);uji.n++;kartu()}
+
+/* Everything at once, search results, saved ideas */
+const idea=(x,src)=>{const on=saved.has(x.id);return`<article class="ide" data-id="${x.id}" data-t="${x.bk.t}"><div class="no"><span>${x.i}</span><button class="pita" type="button" data-save aria-pressed="${on}" aria-label="Simpan gagasan ${x.i}: ${plain(x.h)}" title="Simpan"><svg viewBox="0 0 20 28" aria-hidden="true"><path d="M2 2h16v24l-8-6-8 6z"/></svg></button></div>
+<div class="cetak">${src?`<p class="dari"><a href="#${x.bk.id}-${x.i}">${x.bk.b}</a>, ${x.bk.a}</p>`:""}<h3>${x.k}</h3><p>${x.ak}</p>${x.n?`<p class="cat"><b>Perlu diingat.</b> ${x.n}</p>`:""}${src||own(x)?ref(x):""}<button class="t" type="button" data-copy="ak">Salin kutipan</button></div>
+<div class="obrol"><h3><span class="hl">${x.h}</span></h3><p>${x.ez}</p>${x.c?`<p class="coba"><b>Coba.</b> ${x.c}</p>`:""}<button class="t" type="button" data-copy="ez">Salin versi EZ</button></div></article>`};
+const semua=d=>bar(d.id,"Kembali",d.b,seg(),"ls")+`<div class="hasil"><h2 tabindex="-1">${d.b}</h2><p>${d.a}</p></div>`+BY[d.id].map(x=>idea(x)).join("")+tetangga(d);
+function list(title,note,r,books=[]){
+  return bar("","Rak",title,seg(),"ls")+`<div class="hasil"><h2 tabindex="-1">${title}</h2>${note?`<p>${note}</p>`:""}${books.length?`<div class="punggung">${books.map(d=>`<a href="#${d.id}" data-t="${d.t}">${d.b}</a>`).join("")}</div>`:""}</div>`+r.slice(0,cap).map(x=>idea(x,true)).join("")+(r.length>cap?`<div class="lagi"><button class="key" type="button" data-more>Tampilkan ${num(Math.min(60,r.length-cap))} lagi</button></div>`:"")}
+function hits(){const w=st.q.toLowerCase().split(/\s+/),r=ALL.filter(x=>w.every(y=>x.hay.includes(y))),b=DATA.filter(d=>w.every(y=>(d.b+" "+d.a).toLowerCase().includes(y)));
+  return r.length?list(`${num(r.length)} gagasan soal “${esc(st.q)}”`,"",r,b):list(`Belum ada soal “${esc(st.q)}”`,"Coba kata yang lebih umum, misalnya gaji, rapat, atau bos. Nama penulis juga bisa.",[])}
+
+/* ---- Routing: "" shelf, id book in hand, id-7 open at idea 7, id-semua all, id-selesai recall, tersimpan ---- */
+function baca_alamat(h){if(!h)return{v:"rak"};if(h==="tersimpan")return{v:"simpan"};if(BUKU[h])return{v:"tangan",d:BUKU[h]};const m=h.match(/^(.+)-(\d+|semua|selesai)$/),d=m&&BUKU[m[1]];if(!d)return{v:"rak"};
+  return /\d/.test(m[2])?{v:"buka",d,i:Math.max(1,Math.min(num20(d),+m[2]))}:{v:m[2],d}}
+let kini={v:"rak"};
+function draw(){const r=st.q?{v:"cari"}:baca_alamat(here);kini=r;document.body.dataset.mode=st.mode;document.body.dataset.v=r.v;$("tip").hidden=true;$("terbang").innerHTML="";sibuk=false;
+  let html="";if(r.v==="cari")html=hits();else if(r.v==="simpan"){const a=ALL.filter(x=>saved.has(x.id));html=list(a.length?`${num(a.length)} gagasan kamu simpan`:"Belum ada yang disimpan",a.length?"":"Buka satu buku, lalu tarik pita di pojok halaman. Yang disimpan muncul di sini, di peramban ini saja.",a)}
+  else if(r.v==="tangan")html=tangan(r.d);else if(r.v==="buka"){buka.i=r.i;html=buka(r.d,r.i)}else if(r.v==="semua")html=semua(r.d);else if(r.v==="selesai")html=ujian(r.d);
+  const rak=r.v==="rak";$("isi").hidden=rak;$("depan").hidden=!rak;$("isi").innerHTML=html;hitung();if(rak)home();if(r.v==="buka")tepian(r.d,r.i);if(r.v==="selesai")kartu()}
+const tengah=r=>[r.left+r.width/2,r.top+r.height/2];
+/* The book travels between its slot on the shelf and your hand */
+function terbang(d,slot,rest,pulang){const w=rest.width,h=rest.height,o=$("terbang");o.innerHTML=box(d);const b=o.firstChild,k=b.firstChild,[ax,ay]=tengah(slot),[bx,by]=tengah(rest),s=slot.height/h;b.style.cssText+=`;--bw:${w}px;left:${rest.left}px;top:${rest.top}px`;
+  const far={transform:`translate(${ax-bx}px,${ay-by}px) scale(${s})`},near={transform:"none"},mid={transform:`translate(${(ax-bx)*.32}px,${(ay-by)*.32-34}px) scale(${Math.max(1.06,s)})`,offset:.55},pg={transform:"rotateX(0deg) rotateY(90deg)"},dp={transform:"rotateX(5deg) rotateY(27deg)"};
+  const t={duration:pulang?560:860,easing:"cubic-bezier(.35,.02,.2,1)",fill:"both"},q=[far,mid,near];b.animate(pulang?[near,{...mid,offset:.45},far]:q,t);return k.animate(pulang?[dp,pg]:[pg,{...pg,offset:.18},dp],t).finished}
+async function route(first){const to=decodeURIComponent(location.hash.slice(1)),was=here,lama=kini,next=baca_alamat(to);if(lama.v==="rak"&&!$("depan").hidden)homeY=scrollY;
+  if($("laci").open)$("laci").close();$("q").value=st.q="";cap=60;
+  const fokus=()=>{if(first)return;const e=$("isi").hidden?document.querySelector(`.sp[data-b="${was}"]`):$("isi").querySelector("h2,h3");if(e){if(!e.matches("a,button"))e.tabIndex=-1;e.style.outline="none";e.focus({preventScroll:true});if(e.matches("a"))e.style.outline=""}};
+  const sp=next.v==="tangan"&&lama.v==="rak"&&!first?document.querySelector(`.sp[data-b="${next.d.id}"]`):null;
+  if(sp&&!calm&&innerWidth>=700){sp.classList.add("tarik");await new Promise(r=>setTimeout(r,260));const slot=sp.getBoundingClientRect();here=to;draw();scrollTo(0,0);const b=document.querySelector("#tempat .b3"),rest=b.getBoundingClientRect();b.style.visibility="hidden";fokus();await terbang(next.d,slot,rest);b.style.visibility="";if(here===to)$("terbang").innerHTML="";return}
+  const b0=lama.v==="tangan"&&next.v==="rak"&&!first&&!calm&&innerWidth>=700?document.querySelector("#tempat .b3"):null,rest=b0&&b0.getBoundingClientRect();
+  here=to;draw();scrollTo(0,next.v==="rak"?(first?scrollY:homeY):next.v==="buka"||next.v==="tangan"||next.v==="selesai"?$("isi").offsetTop:0);fokus();
+  if(next.v==="buka"&&!first&&!calm)$("kitab").animate([{transform:"scale(.9) rotateX(16deg)",opacity:.2},{transform:"none",opacity:1}],{duration:420,easing:"cubic-bezier(.2,.8,.3,1)"});
+  if(rest&&rest.bottom>0){const s=document.querySelector(`.sp[data-b="${lama.d.id}"]`);if(s){const slot=s.getBoundingClientRect();if(slot.bottom>0&&slot.top<innerHeight){s.style.opacity=0;await terbang(lama.d,slot,rest,true);s.style.opacity="";$("terbang").innerHTML=""}}}}
+const go=h=>{if(location.hash.slice(1)===h)route();else location.hash=h};
+let tt;const toast=s=>{$("toast").textContent=s;$("toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),1800)};
+async function copy(s){try{await navigator.clipboard.writeText(s)}catch{const a=document.createElement("textarea");a.value=s;document.body.append(a);a.select();const ok=document.execCommand("copy");a.remove();if(!ok)return toast("Gagal menyalin. Pilih teksnya lalu salin manual.")}toast("Tersalin")}
+
+$("isi").addEventListener("click",e=>{const b=e.target.closest("button,a");if(!b||b.closest(".lipat"))return;const D=b.dataset;
+  if(D.rak!==undefined){e.preventDefault();if(st.q&&!here){$("q").value=st.q="";draw();scrollTo(0,homeY)}else go("");return}
+  if(D.m){const e0=[...$("isi").querySelectorAll(".ide")].find(a=>a.getBoundingClientRect().bottom>140),keep=e0&&e0.getBoundingClientRect().top<90;st.mode=D.m;store.set("mode",st.mode);document.body.dataset.mode=st.mode;for(const s of b.parentNode.children)s.setAttribute("aria-pressed",s===b);if(keep)e0.scrollIntoView();return}
+  if(D.more!==undefined){cap+=60;const y=scrollY;draw();scrollTo(0,y);return}
+  if(b.id==="next"){if(buka.i<num20(kini.d))balik(kini.d,buka.i+1);else go(kini.d.id+"-selesai");return}if(b.id==="prev")return balik(kini.d,buka.i-1);
+  if(D.ulang!==undefined){uji={d:uji.d,q:shuffle(uji.q),n:0,ya:0,lupa:[]};return kartu()}
+  if(D.balik!==undefined){const k=$("ujian").querySelector(".kin");if(k.classList.toggle("bk")&&!$("nilai").dataset.ok){$("nilai").dataset.ok=1;$("nilai").innerHTML='<button class="key g" type="button" data-j="1">Masih ingat</button><button class="key w" type="button" data-j="0">Belum</button>';$("nilai").firstChild.focus({preventScroll:true});k.children[1].removeAttribute("aria-hidden")}return}
+  if(D.j)return jawab(D.j==="1");
+  if(D.copy==="ref")return copy(plain(kini.d.ref));if(b.tagName==="A")return;
+  const x=kini.v==="buka"?BY[kini.d.id][buka.i-1]:ALL.find(a=>a.id===b.closest(".ide")?.dataset.id);if(!x)return;
+  if(D.copy==="ak")copy(plain(x.ak)+"\n\n"+plain(x.ref));
+  else if(D.copy==="ez")copy(`${x.h}\n${plain(x.ez)}\n\n(Disederhanakan dari ${x.bk.b}, ${x.bk.a})`);
+  else if(D.save!==undefined){const on=!saved.has(x.id);on?saved.add(x.id):saved.delete(x.id);store.set("saved",[...saved]);b.setAttribute("aria-pressed",on);const s=b.querySelector("span");if(s)s.textContent=on?"Disimpan":"Simpan";hitung();toast(on?"Disimpan":"Dihapus dari simpanan")}});
+$("isi").addEventListener("change",e=>{if(e.target.id==="loncat")balik(kini.d,+e.target.value)});
+$("isi").addEventListener("input",e=>{if(e.target.id==="loncat")$("ke").textContent=`${e.target.value}. ${plain(BY[kini.d.id][e.target.value-1].h)}`});
+addEventListener("keydown",e=>{if(kini.v!=="buka"||e.target.matches("input,summary")||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")balik(kini.d,buka.i-1)});
+let sx=null,sy;$("isi").addEventListener("touchstart",e=>{const k=e.target.closest(".kitab");sx=k?e.touches[0].clientX:null;sy=e.touches[0].clientY},{passive:true});
+$("isi").addEventListener("touchend",e=>{if(sx===null)return;const t=e.changedTouches[0],x=t.clientX-sx,y=t.clientY-sy;if(Math.abs(x)>56&&Math.abs(x)>Math.abs(y)*1.6)x<0?$("next").click():balik(kini.d,buka.i-1);sx=null});
+$("rumah").addEventListener("click",e=>{e.preventDefault();st.q&&!here?(($("q").value=st.q=""),draw()):go("")});
+$("simpanan").addEventListener("click",()=>go("tersimpan"));
+/* Picking a situation first shows where the book stands, then takes it out */
+const tarik=id=>{const s=document.querySelector(`.sp[data-b="${id}"]`);if(!s||calm)return go(id);const r=s.getBoundingClientRect(),dekat=r.top>60&&r.bottom<innerHeight;if(!dekat)s.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>{s.classList.add("tarik");setTimeout(()=>go(id),innerWidth<700?380:240)},dekat?0:520)};
+const dariSoal=e=>{const a=e.target.closest("[data-tarik]");if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();if($("laci").open)$("laci").close();if(st.lem){st.lem=st.theme="";home()}tarik(a.dataset.tarik)};
+$("slip").addEventListener("click",dariSoal);$("soal").addEventListener("click",dariSoal);
+$("semuasoal").addEventListener("click",()=>$("laci").showModal());$("tutup").addEventListener("click",()=>$("laci").close());$("laci").addEventListener("click",e=>{if(e.target===$("laci"))$("laci").close()});
+$("acak").addEventListener("click",()=>{const p=URUT.filter(d=>LEMARI.some(l=>l.t[d.t]&&lolos(l,d.t))),d=p[Math.floor(Math.random()*p.length)];kini.v==="rak"?tarik(d.id):go(d.id)});
+$("saring").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const {l,t}=b.dataset,x=b.parentNode.scrollLeft;if(l!==undefined){st.lem=l;st.theme=""}else st.theme=st.theme===t?"":t;home();const f=$("saring").querySelector(l!==undefined?`[data-l="${l}"]`:`[data-t="${t}"]`);f.parentNode.scrollLeft=x;f.focus({preventScroll:true})});
+$("q").addEventListener("input",e=>{if(kini.v==="rak")homeY=scrollY;st.q=e.target.value.trim();cap=60;draw();scrollTo(0,0)});
+addEventListener("hashchange",()=>route());
+
+/* Shelf: hover card and a slight lean toward the pointer */
+const tip=$("tip"),show=e=>{const a=e.target.closest(".sp");if(!a||innerWidth<700||(e.type==="pointerover"&&e.pointerType==="touch"))return;const d=BUKU[a.dataset.b],r=a.closest("li").getBoundingClientRect();
+  tip.innerHTML=`Buka kalau<b>${d.s}</b><i>${d.b}</i>${d.a}`;tip.hidden=false;const h=tip.offsetHeight,up=r.top-h-26>0;
+  tip.style.left=Math.max(12,Math.min(innerWidth-288,r.left+r.width/2-136))+scrollX+"px";tip.style.top=(up?r.top-h-26:r.bottom+36)+scrollY+"px"},hide=()=>{tip.hidden=true};
+$("rak").addEventListener("pointerover",show);$("rak").addEventListener("focusin",e=>{if(e.target.matches(":focus-visible"))show(e)});$("rak").addEventListener("pointerleave",hide);$("rak").addEventListener("focusout",hide);
+if(!calm&&matchMedia("(hover:hover)").matches){$("kamar").addEventListener("pointermove",e=>{if(kini.v!=="rak"||innerWidth<700)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;$("rak").style.setProperty("--ox",(x*190).toFixed(0)+"px");$("rak").style.setProperty("--oy",(y*70).toFixed(0)+"px")});
+  $("isi").addEventListener("pointermove",e=>{const b=$("isi").querySelector(".tempat .b3k");if(!b)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;b.style.setProperty("--ty",(27+x*34).toFixed(1)+"deg");b.style.setProperty("--tx",(5-y*12).toFixed(1)+"deg")})}
+new ResizeObserver(()=>{if(kini.v==="rak")shelf()}).observe($("pentas"));
+
+/* The highlighter that translates: drag it, or let it sweep once */
+const demo=$("demo"),geser=$("geser");let ke=0,jeda;
+const sapu=v=>{demo.style.setProperty("--x",v+"%");geser.value=v;geser.setAttribute("aria-valuetext",v>50?$("d2").textContent:$("d1").textContent)};
+geser.addEventListener("input",()=>{clearTimeout(jeda);demo.classList.remove("go");sapu(geser.value)});
+const pas=()=>{const e=$("d2"),t=e.firstElementChild,w=e.clientWidth-parseFloat(getComputedStyle(e).paddingLeft)*2,h=Math.max($("d1").offsetHeight,parseFloat(getComputedStyle(demo).minHeight))-22;if(w<=0)return;
+  for(let f=110;f>=24;f-=2){t.style.fontSize=f+"px";if(t.scrollWidth<=w&&t.offsetHeight<=h)break}};
+new ResizeObserver(pas).observe(demo);document.fonts?.ready.then(pas);
+const auto=ms=>{clearTimeout(jeda);jeda=setTimeout(()=>{demo.classList.add("go");sapu(100)},ms)};
+$("lagi").addEventListener("click",()=>{const id=CONTOH[++ke%CONTOH.length],x=ALL.find(a=>a.id===id);if(!x)return;demo.classList.remove("go");sapu(0);demo.dataset.t=x.bk.t;$("d1").textContent=plain(x.ak);$("d2").firstElementChild.textContent=plain(x.h);pas();void demo.offsetWidth;auto(1100)});
+
+const start=d=>{Object.assign(st,d||{});index([]);const q=st.q;route(true);if(q){$("q").value=st.q=q;draw()}auto(1500);
+  fetch("ideas.json").then(r=>r.ok?r.json():[]).catch(()=>[]).then(m=>{if(!m.length)return;const s=st.q,y=scrollY;index(m);if(s)draw();else if(here||location.hash.length>1)route(true);else{home();scrollTo(0,y)}})};
+window.claude?.hot?.snapshot?.(()=>({mode:st.mode,lem:st.lem,theme:st.theme,q:st.q}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start();
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+h fearless-organization-10 Sopan di rapat, mengomel di grup sebelah
+h insight-5 Tiga malam merenung, hasilnya cuma kantung mata
+h surrounded-by-idiots-8 Pendiam di kantor, paling ramai di grup keluarga
+h grit-14 Yang jago ada yang pulang duluan
+h work-and-motivation-5 Promosi ke luar kota bisa terasa seperti hukuman
+h work-and-motivation-10 Ada yang betah karena kerjanya santai
+h achieving-society-20 Penjual terbaik jadi bos, lalu mengerjakan semuanya sendiri
+h hbr-strategy-3 Kalau cuma lebih cepat, besok disusul
+h hbr-strategy-7 Semua buka es kopi, semua perang harga
+h hbr-change-management-13 Mereka marah ke jabatanmu
+h hrm-torrington-2 Ukur badan dulu sebelum meniru baju tetangga
+h hrm-torrington-12 Dengarkan serikat sebelum jadi mogok
+h people-resourcing-9 Asyik diajak ngobrol, kerjanya bagaimana?
+h flourish-17 Gulmanya hilang, mawarnya tetap harus ditanam
+h superteams-3 Grup chat ramai, kerjaannya tidak maju
+h scaling-people-3 Ada yang bikin jadwal, ada yang bikin orang mau jalan
+h fearless-organization-4 Diam sekarang, repot belakangan
+h fearless-organization-5 Semua pura-pura paham, lalu salah bareng
+h fearless-organization-9 Gagal karena ceroboh atau gagal karena mencoba?
+h fearless-organization-11 Percaya sama Budi, tetap takut mengkritik Budi
+h fearless-organization-16 Tim yang banyak tanya lebih cepat pintar
+h leading-change-16 Kabar baik perlu dijadwalkan
+h surrounded-by-idiots-9 Orang tenang yang dipaksa heboh
+h emotions-of-normal-people-3 Kalau kamu meledak, ada yang sedang bertabrakan
+h emotions-of-normal-people-11 Kadang kamu mengajak, kadang kamu yang ikut
+h emotions-of-normal-people-14 Kesal bikin tangan ingin membanting laptop
+h range-4 Telat setahun lebih murah daripada salah jurusan
+h serendipity-mindset-5 Kejadian terbaikmu banyak yang di luar rencana
+h grit-5 Tidak ada yang bangun pagi langsung tahu panggilan hidupnya
+h grit-11 Menang kecil dulu, baru naikkan
+h cultures-of-growth-5 Yang dicoret kalimatnya
+h games-people-play-8 Lima menit basa-basi, lalu tahu cocok atau tidak
+h games-people-play-19 Diam berhari-hari kalau marah, belajar dari siapa?
+h driven-6 Orang lapar jawaban seperti lapar makanan
+h motivation-and-personality-5 Susah fokus kalau kontraknya per bulan
+h motivation-to-work-7 “Kamu yang pegang, saya percaya”
+h motivation-to-work-11 Gaji sedang masih bisa diterima, pilih kasih tidak
+h motivation-to-work-19 Berhenti sakit, lalu mulai tumbuh
+h work-and-motivation-12 Milih kerja pakai tebakan
+h work-and-motivation-14 “Anakmu sudah sembuh?”
+h work-and-motivation-17 “Pantas tidak dibanding usaha saya?”
+h achieving-society-6 Pengusaha yang bertahan jarang nekat
+h achieving-society-14 Senang menggerakkan orang banyak? Urus kampung
+h human-side-of-enterprise-7 Taruh namanya di hasil karyanya
+h human-side-of-enterprise-17 Kalau orang takut waktu HR datang, ada yang salah
+h human-side-of-enterprise-19 Padi tidak bisa ditarik supaya cepat tinggi
+h human-side-of-enterprise-20 Rapat yang isinya setoran laporan
+h hbr-strategy-5 Satu trik gampang dicontek, satu cara hidup susah
+h happiness-3 Teman tertawa di jam tiga sore
+h happiness-18 Sekali dibentak, berjam-jam hilang fokus
+h hbr-employee-engagement-16 “Aduh lagi padat banget” terdengar keren
+h hbr-employee-engagement-19 Tanya timmu apa yang buang waktu
+h hbr-leading-with-purpose-19 Tidak ada yang hidup demi cek tekanan darah
+h handbook-io-psychology-3 Meja sebelahan, puasnya beda
+h handbook-io-psychology-16 Tugas yang sama, stresnya beda
+h competence-at-work-8 Salah pilih programmer lebih mahal daripada salah pilih kursi
+h competitive-advantage-16 Yang pertama membayar ongkos nyasar
+h delivering-results-7 Dulu berubah lalu tenang, sekarang tidak pernah tenang
+h delivering-results-18 “Itu urusan HR” sering jadi alasan
+h designing-organizations-14 Punya dua bos yang tidak saling bicara
+h how-leaders-build-value-6 Bintangnya bisa dibajak, kekompakannya susah
+h how-leaders-build-value-7 Pintar tapi ogah-ogahan
+h how-leaders-build-value-17 Tidak ada pelanggan datang karena lampumu mati
+h hrm-bratton-gold-5 Karyawan mau naik gaji, pemilik mau irit
+h hrm-bratton-gold-14 Dibayar untuk tersenyum delapan jam
+h people-resourcing-15 Hitung ongkosnya kalau satu orang pamit
+h people-resourcing-19 Sebelum memecat, coba tiga hal lain
+h war-for-talent-2 Bos ikut mencari orang
+h war-for-talent-4 “Bagus” menurut siapa?
+h war-for-talent-10 Calon terbaik sedang mewawancarai kamu
+h flourish-8 Mulai jam dua, tahu-tahu magrib
+h flourish-9 Waktu terpuruk, yang dicari orang
+h flourish-11 Menamatkan teka-teki silang tanpa hadiah
+h man-who-broke-capitalism-20 Tanda tangan dulu, gajinya nanti
+h what-you-do-20 Ditinggal sebulan, rumputnya tinggi
+h superteams-9 Satu ruangan sepi mengalahkan meja pingpong
+h what-do-you-really-stand-for-9 Kamu cari tenang atau cari gembira?
+h what-do-you-really-stand-for-2 Ada penggaris di kepalamu
+cut scaling-people-20
+cut insight-10
+cut insight-12
+cut surrounded-by-idiots-19
+cut emotions-of-normal-people-5
+cut range-6
+cut grit-9
+cut grit-16
+cut cultures-of-growth-6
+cut magic-words-6
+cut magic-words-11
+cut games-people-play-7
+cut games-people-play-18
+cut 48-laws-of-power-10
+cut 48-laws-of-power-19
+cut ceo-excellence-17
+cut driven-11
+cut motivation-to-work-5
+cut motivation-to-work-13
+cut achieving-society-9
+cut achieving-society-17
+cut human-side-of-enterprise-9
+cut hbr-strategy-13
+cut hbr-strategy-17
+cut hbr-change-management-9
+cut happiness-7
+cut hbr-collaborative-teams-6
+cut hbr-collaborative-teams-18
+cut handbook-io-psychology-17
+cut handbook-io-psychology-19
+cut competence-at-work-10
+cut competence-at-work-13
+cut competitive-advantage-15
+cut hrm-dessler-3
+cut hrm-dessler-19
+cut hrm-bratton-gold-10
+cut hrm-bratton-gold-16
+cut managing-performance-reward-7
+cut managing-performance-reward-14
+cut managing-performance-reward-17
+cut humanocracy-9
+cut humanocracy-12
+cut man-who-broke-capitalism-15
+cut man-who-broke-capitalism-18
+cut personality-brokers-10
+cut personality-brokers-18
+cut situated-10
+cut what-do-you-really-stand-for-6
+last scaling-people-2 Biasanya langsung ada dua tiga orang yang mengangguk.
+last insight-9 Datangi satu orang minggu ini dan minta satu kritik saja.
+last emotions-of-normal-people-6 Kalau tugas yang sama datang dari orang yang tidak kamu percaya, rasanya lain sekali.
+last range-14 Coba kerjakan satu laporan tanpa template itu.
+last magic-words-4 Seminggu kemudian, orang yang memakai kalimat kedua lebih banyak yang masih bertahan.
+last magic-words-5 Waktu tim buntu, tulis dulu sepuluh jawaban ngawur di papan.
+last magic-words-16 Kalau ia menjawab pendek, tahan dulu di pertanyaan yang ringan.
+last games-people-play-19 Malam ini, bilang saja “aku masih kesal, besok kita bahas”.
+last driven-18 Cara termudah: tanya “kamu lebih suka disebut di depan tim atau lewat pesan?”
+last motivation-and-personality-7 Yang kedua datang dari mengerjakan hal yang tadinya susah.
+last motivation-to-work-3 Sekali dengar cerita begitu, kamu tahu harus menambah apa.
+last motivation-to-work-15 Kalau yang biasanya cerewet mendadak diam, ajak makan siang.
+last work-and-motivation-11 Merekrut satu pengganti saja sudah makan waktu berminggu-minggu.
+last human-side-of-enterprise-8 Mereka jarang ditanya, jadi siapkan waktu mendengarnya.
+last human-side-of-enterprise-10 Yang membuatnya ringan, ia memilih sendiri tanaman dan jamnya.
+last human-side-of-enterprise-13 Di kampus yang baik, jalan setapaknya dibuat belakangan, mengikuti bekas kaki.
+last hbr-strategy-20 Coba telusuri satu keputusan yang telat, catat berhenti di meja siapa.
+last happiness-6 Kalau lagi panik, tanya: tahun lalu saya panik soal apa?
+last happiness-11 Coba rasakan airnya, hangat atau dingin, sampai piring terakhir.
+last hbr-leading-with-purpose-15 Rapat anggaran butuh dua-duanya di satu meja.
+last handbook-io-psychology-2 Mulai dari yang pertama kalau kamu belum kenal orangnya.
+last handbook-io-psychology-14 Bicara dengan atasannya sebelum memesan pelatih.
+last competence-at-work-7 Dua halaman catatan itu lebih berguna daripada modul pelatihan yang dibeli.
+last competence-at-work-17 Waktu wawancara, ceritakan bagian paling membosankan dari kerjanya dan lihat wajahnya.
+last competitive-advantage-3 Banyak kafe di ruko berakhir di situ.
+last competitive-advantage-10 Telepon pemasokmu dan tanya apa yang bikin mereka repot.
+last competitive-advantage-13 Cuci etalasemu sebelum memikirkan iklan.
+last delivering-results-5 Bakar formulirnya di minggu yang sama, supaya tidak ada jalan pulang.
+last delivering-results-18 HR paling-paling bertemu mereka sebulan sekali.
+last how-leaders-build-value-3 Kurangi janjinya kalau kamu tidak yakin bisa menepati.
+last how-leaders-build-value-7 Yang pertama butuh alasan untuk peduli, yang kedua butuh latihan.
+last how-leaders-build-value-17 Sisihkan sebagian hasil hematnya untuk mencoba produk baru.
+last hr-from-the-outside-in-11 Rapikan alur dan pembagian tugasnya sebelum merekrut bintang berikutnya.
+last hrm-bratton-gold-2 Di kebanyakan kantor, dua kalimat itu muncul di rapat yang sama.
+last hrm-bratton-gold-5 Yang bikin runyam biasanya pura-pura tidak ada perbedaan.
+last hrm-bratton-gold-20 Coba jalankan sendiri satu malam sebelum surat edarannya keluar.
+last hrm-torrington-15 Pelatih bisa dibayar, mentor biasanya harus didekati pelan-pelan.
+last people-resourcing-14 Waktu itu baru muncul cerita soal atasan yang suka membentak.
+last managing-performance-reward-3 Kerjakan satu contoh hitungan di depan mereka, pakai angka sungguhan.
+last managing-performance-reward-8 Simpan hasilnya untuk obrolan pengembangan.
+last managing-performance-reward-13 Kalau anggarannya cuma cukup untuk setengah persen, lebih jujur menyamakan semuanya.
+last war-for-talent-15 Delapan orang itu juga punya karier.
+last war-for-talent-17 Mulai dengan sepuluh nama, masing-masing sepuluh menit.
+last humanocracy-2 Kirim angkanya ke satu orang yang bisa menghapus salah satu laporan itu.
+last man-who-broke-capitalism-8 Pemegang saham terbesar, sering kali termasuk direksinya.
+last what-you-do-14 Ajak satu pewawancara yang pernah mengerjakan pekerjaan itu.
+last what-do-you-really-stand-for-7 Gambar di kertas bekas pun jadi, pakai panah.
+last what-do-you-really-stand-for-8 Bagian mengurutkannya yang bikin orang terdiam lama.
+last what-do-you-really-stand-for-10 Besok kamu bisa mencoba lagi, dengan arah yang sama.
+ez work-and-motivation-17 Itu pertanyaan yang diam-diam dihitung orang waktu melihat slip gajinya. Cukup atau tidak urusan belakangan. Jelaskan dasar hitungannya sebelum ditebak-tebak.
+ez what-you-do-20 Kebun yang tidak ditengok akan ditumbuhi apa saja, termasuk yang tidak kamu tanam. Kelakuan buruk yang kamu biarkan bulan ini akan jadi kebiasaan bulan depan.
+ez motivation-to-work-7 Satu kalimat itu bisa lebih berarti daripada bonus kecil, asalkan kamu sungguh melepasnya. Serahkan juga hak memutuskan, jangan cuma pekerjaannya.
+ez human-side-of-enterprise-17 Seharusnya mereka lega, seperti waktu tukang servis akhirnya tiba. Tanya cabang apa yang mereka butuhkan, lalu bawa itu di kunjungan berikutnya.
+ez hbr-employee-engagement-16 Padahal kalender penuh cuma membuktikan bahwa kalendernya penuh. Buka jadwal minggu ini dan hapus satu acara yang tidak akan dicari siapa pun.
+ez delivering-results-18 Karyawan bertemu atasannya tiap hari, dan bertemu HR paling sebulan sekali. Jadi yang paling menentukan suasana kerja mereka itu kamu.
+ez achieving-society-6 Sebelum maju, ia menghitung dulu: kalau gagal, ruginya berapa dan masih sanggup ditanggung tidak? Kalau sanggup, baru jalan.
+ez hbr-strategy-7 Antreannya panjang di mana-mana, tapi coba tanya pemiliknya berapa yang tersisa di akhir bulan. Pasar yang ramai pembeli sering juga ramai pesaing.
+ez work-and-motivation-10 Orang bisa senang sekali di kantor tanpa menghasilkan banyak. Urus dua hal itu terpisah: bikin nyaman, dan bikin jelas hasil apa yang ditunggu.
+ez happiness-3 Hari yang berat jadi lumayan kalau ada satu orang yang bisa diajak bercanda. Kalau belum punya, mulai dengan menawari teman sebelah kopi.
+ez fearless-organization-5 Pertanyaan bagus sering batal diucapkan karena takut dikira tidak tahu. Akibatnya baru kelihatan waktu semua orang mengerjakan hal yang keliru.
+ez flourish-8 Merakit rak, memasak, main catur: tiap orang punya kegiatan yang membuat jam tidak terasa. Ingat punyamu yang mana, lalu jadwalkan lagi minggu ini.
+ez emotions-of-normal-people-11 Hari ini kamu yang pilih film, besok ia yang pilih tempat makan. Kalau selalu orang yang sama yang mengalah, lama-lama hubungannya timpang.
+ez surrounded-by-idiots-8 Kita semua menyesuaikan diri dengan tempat. Jangan buru-buru menyimpulkan sifat orang dari satu ruangan saja.

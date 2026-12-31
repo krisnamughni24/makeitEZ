@@ -1,0 +1,15 @@
+# Archive categories. OLD moves the first 51 books into them.
+TEMA=dict(diri="Mengenal diri",pikir="Psikologi",kerja="Motivasi dan kerja",pimpin="Kepemimpinan dan tim",sdm="Mengelola SDM",modal="Modal manusia",manajemen="Dasar manajemen",strategi="Strategi bisnis",org="Organisasi",bumn="BUMN")
+OLD={}
+for t,ids in dict(
+ diri="insight surrounded-by-idiots range serendipity-mindset grit situated happiness hbr-leading-with-purpose what-do-you-really-stand-for flourish",
+ pikir="emotions-of-normal-people personality-brokers influence",
+ kerja="handbook-io-psychology human-side-of-enterprise motivation-and-personality achieving-society motivation-to-work work-and-motivation driven hbr-employee-engagement",
+ pimpin="fearless-organization cultures-of-growth magic-words games-people-play hbr-collaborative-teams superteams scaling-people hbr-leadership ceo-excellence 48-laws-of-power give-and-take how-leaders-build-value",
+ sdm="hr-from-the-outside-in war-for-talent delivering-results hrm-dessler hrm-torrington hrm-bratton-gold competence-at-work people-resourcing managing-performance-reward",
+ manajemen="measure-what-matters", strategi="competitive-advantage hbr-strategy",
+ org="designing-organizations what-you-do leading-change hbr-change-management man-who-broke-capitalism humanocracy").items():
+    for i in ids.split(): OLD[i]=t
+# Cabinets shown on the page: id, name, categories in shelf order
+LEMARI=[("manusia","Manusia","diri pikir jiwa"),("kerja","Kerja","kerja pimpin sdm modal manajemen strategi org bumn"),("filsafat","Filsafat dan politik","klasik bebas eksis nietzsche politik"),("sastra","Sastra","rusia jepang barat")]
+TEMA.update(jiwa="Jiwa dan makna",klasik="Klasik dan pencerahan",bebas="Kebebasan dan moral",eksis="Eksistensialisme dan sesudahnya",nietzsche="Nietzsche",politik="Politik dan negara",rusia="Sastra Rusia",jepang="Sastra Jepang",barat="Sastra Eropa dan Amerika")
