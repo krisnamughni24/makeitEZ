@@ -1,6 +1,6 @@
-"""Browser check for the study room.
+"""Browser check for the two rooms: the study (non-fiction) and the music room (fiction).
 
-Fails if the page throws, a spine is clipped, two shelf labels overlap, the room, the overview
+Fails if the page throws, a book is missing, a spine is clipped, two shelf labels overlap, the room, the overview
 or the workbench does not fit one screen, a page of the open book overflows, or one of the
 main paths stops working.
 """
@@ -44,14 +44,18 @@ async def main(url):
                 if language == "id":
                     await page.click("#bhs button:nth-child(2)")
                     await page.wait_for_timeout(400)
-                room = await page.evaluate(ROOM)
-                where = f"{width} {language}"
-                expect(room["books"] == 195, f"{where}: {room['books']} books on the shelves")
-                expect(not room["clipped"], f"{where}: clipped {room['clipped']}")
-                expect(not room["overlap"], f"{where}: labels overlap {room['overlap']}")
-                expect(room["wide"] <= width, f"{where}: page is {room['wide']}px wide")
+                for name, books in (("fiksi", 31), ("non", 164)):
+                    await page.click(f"#kamar [data-ruang={name}]")
+                    await page.wait_for_timeout(1000)
+                    room = await page.evaluate(ROOM)
+                    where = f"{width} {language} {name}"
+                    expect(room["books"] == books, f"{where}: {room['books']} books on the shelves")
+                    expect(not room["clipped"], f"{where}: clipped {room['clipped']}")
+                    expect(not room["overlap"], f"{where}: labels overlap {room['overlap']}")
+                    expect(room["wide"] <= width, f"{where}: page is {room['wide']}px wide")
+                    expect(await page.evaluate(SCREEN), f"{where}: the room does not fit one screen")
                 longest = await page.evaluate("[...document.querySelectorAll('.sp')].map(e=>[e.getAttribute('aria-label').length,e.dataset.b]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(e=>e[1])")
-                for address in ["", *longest, longest[0] + "-1"]:
+                for address in [*longest, longest[0] + "-1", "the-setting-sun", "the-setting-sun-5"]:
                     await page.evaluate("h=>{location.hash=h}", address)
                     await page.wait_for_timeout(700)
                     expect(await page.evaluate(SCREEN), f"{where}: #{address} does not fit one screen")
@@ -76,6 +80,9 @@ async def main(url):
         await page.wait_for_timeout(600)
         expect(not await page.evaluate("!!document.fullscreenElement"), "full screen does not close")
 
+        await page.click("#kamar [data-ruang=fiksi]")
+        await page.wait_for_timeout(1000)
+        expect(await page.locator("#skala").count() == 1, "the old room is still there after the walk")
         await page.click('.sp[data-b="the-setting-sun"]')
         await page.wait_for_timeout(1800)
         expect(await page.locator(".ov .key").count() == 1, "clicking a spine did not open the overview")
@@ -107,6 +114,9 @@ async def main(url):
         await page.click("#oyenbtn")
         await page.wait_for_timeout(6500)
         expect(await page.locator(".ov").count() == 1, "Oyen did not bring a book")
+        await page.goto(url + "#grit")
+        await page.wait_for_timeout(900)
+        expect(await page.get_attribute("#ruang", "data-ruang") == "non", "a non-fiction book opened in the music room")
         await browser.close()
     print("OK" if not errors else "\n".join(errors))
     return bool(errors)

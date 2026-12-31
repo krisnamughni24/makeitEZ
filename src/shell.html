@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MakeItEZ</title>
-<meta name="claude:search" content="A personal reading archive of JUMLAH books, shown as teak shelves in 3D around an engineer’s desk: ISIRAK. Pick a book and it floats out for an overview; open it and read one idea per spread, an academic paraphrase with an APA citation on the left and the same idea in everyday words on the right. English and Indonesian, with original-language text for some books. Ideas can be searched, copied, saved and annotated, and Oyen the cat picks a random book. For computers and landscape tablets.">
+<meta name="claude:search" content="A personal reading archive of JUMLAH books in two rooms with teak shelves in 3D: a study with an engineer’s desk for non-fiction, a music room for fiction. Topics: ISIRAK. Pick a book and it floats out for an overview, then read one idea per spread: an academic paraphrase with an APA citation beside the same idea in everyday words. English and Indonesian, some books in their original language. Search, copy, save and annotate ideas, or let Oyen the cat pick a book. For computers and landscape tablets.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700;900&family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Extra+Condensed:wght@600;800&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
 <style>
@@ -14,6 +14,7 @@ CSSCODE
 <body data-mode="dua" data-v="rak">
 <header class="top">
   <h1><a href="#" id="rumah" aria-label="MakeItEZ, kembali ke rak" data-en-aria="MakeItEZ, back to the shelf">MakeIt<b>EZ</b></a></h1>
+  <div class="bhs kamar" id="kamar" role="group" aria-label="Ruangan" data-en-aria="Room"><button type="button" data-ruang="non" data-en="Non-fiction">Nonfiksi</button><button type="button" data-ruang="fiksi" data-en="Fiction">Fiksi</button></div>
   <input id="q" type="search" placeholder="Cari buku, penulis, atau keadaan" data-en-ph="Search a book, author or situation" aria-label="Cari buku, penulis, keadaan, atau kata kunci" data-en-aria="Search books, authors, situations or keywords" autocomplete="off">
   <div class="bhs" id="bhs" role="group" aria-label="Language, bahasa"><button type="button" data-lang="en" aria-pressed="true" title="English">EN</button><button type="button" data-lang="id" aria-pressed="false" title="Bahasa Indonesia">ID</button></div>
   <button type="button" id="penuh"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="buka" d="M3 8V3h5M14 3h5v5M19 14v5h-5M8 19H3v-5"/><path class="tutup2" d="M8 3v5H3M19 8h-5V3M14 19v-5h5M3 14h5v5"/></svg></button>

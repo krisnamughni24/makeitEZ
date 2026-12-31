@@ -1,16 +1,17 @@
 # MakeItEZ
 
-A personal reading archive, shown as a study room: teak shelves around the desk of a hardware, robotics and IoT engineer. Every idea appears twice on the same spread: an academic paraphrase with an APA citation on the left, and the same idea in plain words on the right.
+A personal reading archive, shown as two rooms with teak shelves: a study around the desk of a hardware, robotics and IoT engineer for non-fiction, and a music room next door for fiction. Every idea appears twice on the same spread: an academic paraphrase with an APA citation on the left, and the same idea in plain words on the right.
 
 Right now it holds 195 books and 4,000 ideas, at least 20 per book. English is the default language and Indonesian is one click away.
 
 The room is made for computers and for tablets held sideways, and it always fits one screen without scrolling. Smaller windows get a short message instead.
 
-## Around the room
+## Around the rooms
 
+- The buttons beside the logo take you from one room to the other. A book always opens in the room it belongs to.
 - Pick a book and it floats out for an overview in front of the blurred room. From there you start reading, or see all its ideas at once.
-- The open book lies on a workbench. The breadboard has one LED per idea, and the arrow keys turn the pages.
-- The multimeter shows the book side, the EZ side, or both.
+- The open book lies on a workbench. The breadboard has one LED per idea, and in the music room it is a piano with one key per idea. The arrow keys turn the pages.
+- The multimeter, or the audio knob in the music room, shows the book side, the EZ side, or both.
 - The espresso cup opens a note on the current idea. Notes and saved ideas are kept in the red Saved drawer, in the browser's own storage.
 - The button beside the language choice opens the room in full screen.
 - The switch turns the lamp on for day and off for night.
@@ -40,7 +41,8 @@ Then visit http://localhost:8000. Vercel, Netlify and GitHub Pages can serve the
 | `src/shell.html`, `src/style.css` | Markup and styles. |
 | `src/core.js` | Data, languages, saved state and small helpers. |
 | `src/art.js` | Drawings: Oyen, the robot arm, the tools and the lamp. |
-| `src/room.js` | The study room: how the books are placed, and the desk. |
+| `src/musik.js` | Drawings for the music room: instruments, records and the desk devices. |
+| `src/room.js` | Both rooms: how the books are placed, and the desks. |
 | `src/oyen.js` | Oyen's ride to a random book. |
 | `src/bench.js` | The open book, its controls and the notes. |
 | `src/app.js` | Overview, lists, search, addresses and events. |
@@ -74,7 +76,7 @@ python3 src/page.py
 
 ## How the shelf fills itself
 
-`susun()` in `src/room.js` measures every title, gives each book the thickness its title needs, and fills the bays in category order. A category starts where the last one stopped, marked by a small label on the board. Nothing has to be placed by hand when a book is added. `ukur()` sets the scale from the height of the window and widens the side shelves until they reach its edges. Narrow windows get one or two extra rows, so the spines stay readable.
+`susun()` in `src/room.js` measures every title, gives each book the thickness its title needs, and fills the bays in category order. A category starts where the last one stopped, marked by a small label on the board. Nothing has to be placed by hand when a book is added. In the music room the novels take as few shelves as they need, and records and instruments fill the rest. The categories of the `sastra` cabinet in `src/tema.py` go to the music room, all others to the study. `ukur()` sets the scale from the height of the window and widens the side shelves until they reach its edges. Narrow windows get one or two extra rows, so the spines stay readable.
 
 ## Test
 

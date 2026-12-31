@@ -19,6 +19,8 @@ const isi=x=>{const [l]=ASLI[x.bk.id]||[],t=st.asli&&ADA.has(x.bk.id)&&TEKS[l]?.
 const siapkan=async d=>{const [l]=ASLI[d.id]||[];if(!st.asli||!ADA.has(d.id)||TEKS[l])return false;const m=await ambilBerkas(`asli-${l}.json`);if(!m)return false;TEKS[l]=m;if(l==="ja"&&!$("fj")){const e=document.createElement("link");e.id="fj";e.rel="stylesheet";e.href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&display=swap";document.head.append(e)}return true};
 const tab=d=>ADA.has(d.id)?`<div class="tb" role="group" aria-label="${L("Bahasa halaman ini","Language of this page")}"><button type="button" data-asli="" aria-pressed="${!st.asli}">${BY[d.id][0].l==="en"?"English":"Indonesia"}</button><button type="button" data-asli="1" aria-pressed="${st.asli}" lang="${ASLI[d.id][0]}">${BHS[ASLI[d.id][0]][0]}</button></div>`:"";
 const URUT=Object.keys(THEMES).flatMap(t=>DATA.filter(d=>d.t===t)),BUKU=Object.fromEntries(DATA.map(d=>[d.id,d]));
+/* Two rooms side by side: the study holds non-fiction, the music room holds the literature cabinet */
+const FIKSI=new Set(Object.keys(LEMARI.find(l=>l.id==="sastra").t)),fiksi=d=>FIKSI.has(d.t);let RUANG=store.get("ruang","non");const diRak=()=>URUT.filter(d=>fiksi(d)===(RUANG==="fiksi"));
 const item=(d,x,i)=>{const e=st.lang==="en"&&EN[d.id]?.[i-1],y=e?{k:e[0],ak:e[1],h:e[2],ez:e[3],c:e[4],l:"en"}:{k:x.k,ak:x.ak,n:x.n,h:x.h,ez:x.ez,c:x.c,l:"id"};return{...y,id:i>1?d.id+"-"+i:d.id,i,bk:d,ref:x.ref||d.ref,hay:plain([d.b,d.a,...(i===1?[d.s,SIT[d.id]]:[]),ASLI[d.id]?.[1]||"",x.ref||"",y.k,y.ak,y.h,y.ez,y.c||"",tema(d.t)].join(" ")).toLowerCase()}};
 let IDE=[];
 function index(more){IDE=more;ALL=[];BY={};for(const d of DATA){BY[d.id]=[item(d,d,1),...more.filter(m=>m.b===d.id).map((m,i)=>item(d,m,i+2))];ALL.push(...BY[d.id])}}
@@ -34,4 +36,4 @@ const akar=document.documentElement;let TT=false;
 const lampuKe=(gelap,ingat)=>{TT=gelap;akar.dataset.lampu=gelap?"off":"on";if(ingat)store.set("lampu",akar.dataset.lampu)};
 lampuKe((store.get("lampu",null)??(akar.dataset.theme?akar.dataset.theme==="dark"?"off":"on":matchMedia("(prefers-color-scheme:dark)").matches?"off":"on"))==="off");
 /* The idea on the desk: where you stopped, or one of a few good openers */
-const lanjutan=()=>Object.entries(baca).filter(([id,p])=>BUKU[id]&&p.i&&!p.done).sort((a,b)=>b[1].at-a[1].at)[0];
+const lanjutan=()=>Object.entries(baca).filter(([id,p])=>BUKU[id]&&p.i&&!p.done).filter(([id])=>fiksi(BUKU[id])===(RUANG==="fiksi")).sort((a,b)=>b[1].at-a[1].at)[0];

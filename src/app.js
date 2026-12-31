@@ -4,7 +4,7 @@ const box=d=>{const n=d.b.length,f=n<9?.21:n<14?.17:n<20?.142:n<34?.118:n<52?.09
 const back='<svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.500" aria-hidden="true"><path d="M8 2 2 8l6 6"/></svg>';
 const seg=()=>`<div class="seg" role="group" aria-label="${L("Versi yang tampil","Version shown")}">${[["ak",L("Buku","Book")],["dua",L("Dua","Both")],["ez","EZ"]].map(([k,v])=>`<button type="button" data-m="${k}" aria-pressed="${st.mode===k}">${v}</button>`).join("")}</div>`;
 const bar=(to,name,label,right="",cls="")=>`<div class="bar ${cls}"><a class="t" href="#${to}" ${to?"":"data-rak"}>${back}${name}</a><span id="di">${label}</span>${right}</div>`;
-const tetangga=d=>{const i=URUT.indexOf(d),p=URUT.at(i-1),n=URUT[(i+1)%URUT.length];return`<nav class="lanjut" aria-label="${L("Buku lain","Other books")}"><a href="#${p.id}" data-t="${p.t}"><span>${L("Di sebelah kiri","To the left")}</span><b>${p.b}</b></a><a href="#${n.id}" data-t="${n.t}"><span>${L("Di sebelah kanan","To the right")}</span><b>${n.b}</b></a></nav><div class="papan"></div>`};
+const tetangga=d=>{const U=URUT.filter(x=>fiksi(x)===fiksi(d)),i=U.indexOf(d),p=U.at(i-1),n=U[(i+1)%U.length];return`<nav class="lanjut" aria-label="${L("Buku lain","Other books")}"><a href="#${p.id}" data-t="${p.t}"><span>${L("Di sebelah kiri","To the left")}</span><b>${p.b}</b></a><a href="#${n.id}" data-t="${n.t}"><span>${L("Di sebelah kanan","To the right")}</span><b>${n.b}</b></a></nav><div class="papan"></div>`};
 const ref=x=>`<details><summary>${L("Daftar pustaka","Reference")}</summary><p>${pustaka(x.ref)}</p></details>`;
 const catatanku=x=>catatan[x.id]?`<p class="nt"><b>${L("Catatanmu","Your note")}</b>${esc(catatan[x.id].t)}</p>`:"";
 
@@ -12,7 +12,6 @@ const catatanku=x=>catatan[x.id]?`<p class="nt"><b>${L("Catatanmu","Your note")}
 function muat(){const o=$("isi").querySelector(".ov"),r=o?.querySelector(".rinci");if(!r)return;const g=getComputedStyle(o),H=o.clientHeight-parseFloat(g.paddingTop)-parseFloat(g.paddingBottom);r.style.zoom=1;for(let z=1;z>.45&&r.getBoundingClientRect().height>H;z-=.04)r.style.zoom=z}
 function tangan(d){const p=prog(d.id),n=num20(d),mulai=p.done?L("Baca lagi dari awal","Read it again"):p.i?L(`Lanjut dari gagasan ${p.i}`,`Pick up at idea ${p.i}`):L("Mulai baca","Start reading"),[ol,ob]=ASLI[d.id]||[],on=ol&&L(BHS[ol][1],BHS[ol][2]);
   return`<section class="ov masuk" data-t="${d.t}"><a class="kembali" href="#" data-rak>${back}${L("Rak","Shelf")}</a><div class="tempat" id="tempat">${box(d)}</div><div class="rinci"><h2 tabindex="-1">${d.b}</h2><p class="oleh">${d.a}</p>${ol?`<p class="asl">${ob.toLowerCase()===d.b.toLowerCase()?L(`Ditulis dalam bahasa ${on}`,`Written in ${on}`):L(`Judul asli dalam bahasa ${on}: `,`Original title in ${on}: `)+`<span lang="${ol}">${ob}</span>`}</p>`:""}<p class="kl">${L("Cocok dibaca kalau","Read this when")}</p><strong>${kalau(d)}</strong>${st.lang==="en"&&siapIsi&&BY[d.id][0].l!=="en"?`<p class="blm">This book isn’t in English yet. Its ideas are shown in Indonesian.</p>`:""}
-  ${p.i?`<div class="maju" role="img" aria-label="${L(`${p.s.length} dari ${n} gagasan sudah dibaca`,`${p.s.length} of ${n} ideas read`)}"><i style="width:${p.s.length/n*100}%"></i></div><p>${p.done?L("Sudah selesai dibaca","Finished"):L(`${p.s.length} dari ${n} gagasan sudah dibaca`,`${p.s.length} of ${n} ideas read`)}</p>`:""}
   <div class="aksi"><a class="key" href="#${d.id}-${p.done||!p.i?1:p.i}">${mulai}</a><a class="t" href="#${d.id}-semua">${L(`Lihat ${n} gagasan sekaligus`,`See all ${n} ideas at once`)}</a></div></div></section>`}
 
 /* Everything at once, search results, saved ideas, sources */
@@ -32,7 +31,15 @@ function sumber(){return bar("",L("Rak","Shelf"),L("Sumber","Sources"))+`<div cl
 function baca_alamat(h){if(!h)return{v:"rak"};if(h==="tersimpan")return{v:"simpan"};if(h==="sumber")return{v:"sumber"};if(BUKU[h])return{v:"tangan",d:BUKU[h]};const m=h.match(/^(.+)-(\d+|semua)$/),d=m&&BUKU[m[1]];if(!d)return{v:"rak"};
   return /\d/.test(m[2])?{v:"buka",d,i:Math.max(1,Math.min(num20(d),+m[2]))}:{v:m[2],d}}
 let kini={v:"rak"};
-function draw(){const r=st.q?{v:"cari"}:baca_alamat(here);kini=r;document.body.dataset.mode=st.mode;document.body.dataset.v=r.v;$("tip").hidden=true;$("terbang").innerHTML="";sibuk=false;lenganA=[];
+/* Every book lives in one room, so opening it takes you there */
+function masuk(k){if(k===RUANG)return;RUANG=k;store.set("ruang",k);contohMeja=undefined;st.theme="";tandaKamar()}
+const tandaKamar=()=>{for(const b of $("kamar").children)b.setAttribute("aria-pressed",b.dataset.ruang===RUANG)};
+/* Walk to the room next door: the old room slides out while the new one slides in, wall to wall */
+function pindah(k){if(k===RUANG||kini.v!=="rak"||calm){masuk(k);return here||st.q?go(""):draw()}
+  const lama=$("skala").cloneNode(true),arah=k==="fiksi"?1:-1,cara={duration:760,easing:"cubic-bezier(.6,.02,.2,1)"};masuk(k);draw();
+  lama.classList.add("lama");lama.inert=true;lama.setAttribute("aria-hidden","true");$("depan").append(lama);$("skala").animate([{transform:`translateX(${arah*100}%)`},{transform:"none"}],cara);
+  lama.animate([{transform:"none"},{transform:`translateX(${-arah*100}%)`}],{...cara,fill:"forwards"}).finished.then(()=>lama.remove(),()=>{})}
+function draw(){const r=st.q?{v:"cari"}:baca_alamat(here);kini=r;if(r.d)masuk(fiksi(r.d)?"fiksi":"non");for(const e of $("depan").querySelectorAll(":scope>.lama"))e.remove();document.body.dataset.mode=st.mode;document.body.dataset.v=r.v;$("tip").hidden=true;$("terbang").innerHTML="";sibuk=false;lenganA=[];
   $("isi").innerHTML=r.v==="cari"?hits():r.v==="simpan"?simpanan():r.v==="sumber"?sumber():r.v==="tangan"?tangan(r.d):r.v==="buka"?(buka.i=r.i,buka(r.d,r.i)):r.v==="semua"?semua(r.d):"";
   $("isi").hidden=r.v==="rak";$("depan").hidden=!["rak","tangan"].includes(r.v);$("depan").inert=r.v!=="rak";akar.style.setProperty("--gulir",homeY);
   if(!$("depan").hidden)ruangan();if(r.v==="tangan")muat();if(r.v==="rak"){for(const e of $("buku").querySelectorAll(".sp.tarik"))e.classList.remove("tarik");if(basi){basi=false;segarRak()}else if(RUTE)oyenDiam()}
@@ -104,13 +111,14 @@ if(document.fonts?.load)Promise.all(['800 14px "Sofia Sans Extra Condensed"','60
 /* Full screen. Some frames refuse it, so a refusal points to the F11 key. */
 const layar=()=>document.fullscreenElement||document.webkitFullscreenElement;
 const labelPenuh=()=>{const on=!!layar(),t=on?L("Keluar dari layar penuh","Exit full screen"):L("Layar penuh","Full screen");$("penuh").classList.toggle("on",on);$("penuh").title=t;$("penuh").setAttribute("aria-label",t)};
+$("kamar").addEventListener("click",e=>{const b=e.target.closest("[data-ruang]");if(b&&(b.dataset.ruang!==RUANG||kini.v!=="rak"))pindah(b.dataset.ruang)});
 $("penuh").addEventListener("click",async()=>{try{if(layar())await(document.exitFullscreen||document.webkitExitFullscreen).call(document);else await(akar.requestFullscreen||akar.webkitRequestFullscreen).call(akar)}catch{toast(L("Layar penuh ditolak di sini. Coba tekan F11.","Full screen is blocked here. Try pressing F11."))}});
 for(const n of ["fullscreenchange","webkitfullscreenchange"])document.addEventListener(n,labelPenuh);
 
 /* EN / ID */
 const terap=()=>{akar.lang=st.lang;for(const e of document.querySelectorAll("[data-en]")){e.dataset.id??=e.innerHTML;e.innerHTML=st.lang==="en"?e.dataset.en:e.dataset.id}
   for(const [a,k] of [["placeholder","enPh"],["aria-label","enAria"]])for(const e of document.querySelectorAll(`[data-${k==="enPh"?"en-ph":"en-aria"}]`)){e.dataset[k+"0"]??=e.getAttribute(a);e.setAttribute(a,st.lang==="en"?e.dataset[k]:e.dataset[k+"0"])}
-  for(const b of $("bhs").children)b.setAttribute("aria-pressed",b.dataset.lang===st.lang);labelPenuh()};
+  for(const b of $("bhs").children)b.setAttribute("aria-pressed",b.dataset.lang===st.lang);tandaKamar();labelPenuh()};
 const muatEn=async()=>{if(st.lang!=="en"||EN.siap)return;const m=await ambilBerkas("en.json");if(m){Object.assign(EN,m);Object.defineProperty(EN,"siap",{value:1})}};
 $("bhs").addEventListener("click",async e=>{const b=e.target.closest("[data-lang]");if(!b||b.dataset.lang===st.lang)return;st.lang=b.dataset.lang;store.set("lang",st.lang);await muatEn();const y=scrollY;contohMeja=undefined;index(IDE);terap();draw();scrollTo(0,y)});
 const start=async d=>{Object.assign(st,d||{});terap();index([]);const q=st.q,dalam=location.hash.length>1||q;if(!dalam)route(true);
