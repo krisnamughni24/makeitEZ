@@ -101,10 +101,16 @@ let ubah=0;addEventListener("resize",()=>{cancelAnimationFrame(ubah);ubah=reques
 /* Titles were measured with fallback fonts until these arrive */
 if(document.fonts?.load)Promise.all(['800 14px "Sofia Sans Extra Condensed"','600 14px "Sofia Sans Extra Condensed"','700 14px "Sofia Sans"','600 14px "STIX Two Text"',"900 14px Gabarito","700 14px Gabarito"].map(f=>document.fonts.load(f))).then(()=>{hurufSiap=1;if(!$("depan").hidden)ruangan();if(kini.v==="buka"){pasDua();sorot(false)}}).catch(()=>{});
 
+/* Full screen. Some frames refuse it, so a refusal points to the F11 key. */
+const layar=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const labelPenuh=()=>{const on=!!layar(),t=on?L("Keluar dari layar penuh","Exit full screen"):L("Layar penuh","Full screen");$("penuh").classList.toggle("on",on);$("penuh").title=t;$("penuh").setAttribute("aria-label",t)};
+$("penuh").addEventListener("click",async()=>{try{if(layar())await(document.exitFullscreen||document.webkitExitFullscreen).call(document);else await(akar.requestFullscreen||akar.webkitRequestFullscreen).call(akar)}catch{toast(L("Layar penuh ditolak di sini. Coba tekan F11.","Full screen is blocked here. Try pressing F11."))}});
+for(const n of ["fullscreenchange","webkitfullscreenchange"])document.addEventListener(n,labelPenuh);
+
 /* EN / ID */
 const terap=()=>{akar.lang=st.lang;for(const e of document.querySelectorAll("[data-en]")){e.dataset.id??=e.innerHTML;e.innerHTML=st.lang==="en"?e.dataset.en:e.dataset.id}
   for(const [a,k] of [["placeholder","enPh"],["aria-label","enAria"]])for(const e of document.querySelectorAll(`[data-${k==="enPh"?"en-ph":"en-aria"}]`)){e.dataset[k+"0"]??=e.getAttribute(a);e.setAttribute(a,st.lang==="en"?e.dataset[k]:e.dataset[k+"0"])}
-  for(const b of $("bhs").children)b.setAttribute("aria-pressed",b.dataset.lang===st.lang)};
+  for(const b of $("bhs").children)b.setAttribute("aria-pressed",b.dataset.lang===st.lang);labelPenuh()};
 const muatEn=async()=>{if(st.lang!=="en"||EN.siap)return;const m=await ambilBerkas("en.json");if(m){Object.assign(EN,m);Object.defineProperty(EN,"siap",{value:1})}};
 $("bhs").addEventListener("click",async e=>{const b=e.target.closest("[data-lang]");if(!b||b.dataset.lang===st.lang)return;st.lang=b.dataset.lang;store.set("lang",st.lang);await muatEn();const y=scrollY;contohMeja=undefined;index(IDE);terap();draw();scrollTo(0,y)});
 const start=async d=>{Object.assign(st,d||{});terap();index([]);const q=st.q,dalam=location.hash.length>1||q;if(!dalam)route(true);

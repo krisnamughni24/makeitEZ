@@ -58,6 +58,13 @@ async def main(url):
         expect(await page.evaluate("document.documentElement.dataset.lampu") == "off", "the lamp does not switch off")
         await page.click("[data-saklar]")
 
+        await page.click("#penuh")
+        await page.wait_for_timeout(600)
+        expect(await page.evaluate("!!document.fullscreenElement"), "full screen does not open")
+        await page.click("#penuh")
+        await page.wait_for_timeout(600)
+        expect(not await page.evaluate("!!document.fullscreenElement"), "full screen does not close")
+
         await page.click('.sp[data-b="the-setting-sun"]')
         await page.wait_for_timeout(1800)
         expect(await page.locator(".ov .key").count() == 1, "clicking a spine did not open the overview")

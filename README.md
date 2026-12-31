@@ -12,6 +12,7 @@ The room is made for computers and for tablets held sideways. Narrower windows g
 - The open book lies on a workbench. The breadboard has one LED per idea, and the arrow keys turn the pages.
 - The multimeter shows the book side, the EZ side, or both.
 - The espresso cup opens a note on the current idea. Notes and saved ideas are kept in the red Saved drawer, in the browser's own storage.
+- The button beside the language choice opens the room in full screen.
 - The switch turns the lamp on for day and off for night.
 - Press Oyen the cat and he drives his rover to the shelf, rides the scissor lift up and taps a random book. Press again to skip the ride.
 - A category label on the shelf highlights the books of that category.
