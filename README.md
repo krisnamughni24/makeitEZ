@@ -2,7 +2,7 @@
 
 A personal reading archive, shown as a 3D bookshelf. Every idea appears twice on the same spread: an academic paraphrase with an APA citation on the left, and the same idea in everyday Indonesian on the right. The site is in Indonesian.
 
-Right now it holds 133 books and 2,747 ideas, at least 20 per book, in three cabinets: people, work, and philosophy and politics.
+Right now it holds 195 books and 4,000 ideas, at least 20 per book, in four cabinets: people, work, philosophy and politics, and literature.
 
 ## Run it
 
