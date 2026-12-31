@@ -5,10 +5,12 @@ from buku import T
 petik=lambda x:re.sub(r'(^|[\s(])"',r'\1“',x).replace('"','”').replace("'",'’')
 def dua(f): return [[y.strip() for y in x.split('|')] for x in open(T+f,encoding='utf8') if x.strip()]
 SITUASI={i:petik(s) for i,s in dua('en/situations.txt')}; JUDUL={i:[l,t] for i,l,t in dua('asli/titles.txt')}
+KOMISI='Komisi Komite Sentral PKUS(B)'
 def cite(ak,nama):
+    if KOMISI in ak: return 'Commission of the Central Committee of the CPSU(B), 1938/1939'
     m=re.findall(r'\(([^()]*\b(?:1[5-9]|20)\d\d[^()]*)\)',ak); c=m[-1] if m else ''
     if not re.search('[A-Za-z]{3}',c): c=f'{nama}, {c}'
-    return re.sub(r'^dalam ','in ',c.replace('; dalam ','; in ').replace(', dalam ',', in ').replace(' dkk.',' et al.')).replace(' dan ',' & ')
+    return re.sub(r'^dalam ','in ',c.replace('; dalam ','; in ').replace(', dalam ',', in ').replace(' dkk.',' et al.').replace('hlm. ','p. ').replace(' SM/',' BCE/')).replace(' dan ',' & ')
 def blok(pola,lewat,isian):
     B={};bad=[]
     for f in sorted(glob.glob(T+pola)):

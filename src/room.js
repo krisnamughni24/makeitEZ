@@ -17,7 +17,7 @@ function susun(rak,URUT=diRak(),FMAX=RUANG==="fiksi"?21:17){
   const f=cari(8,FMAX,v=>isi(v,0)),tebal=cari(0,40,v=>isi(f,v)),hasil=isi(f,tebal)||isi(f,0,true);
   return{f,bay:hasil.map(([b,x],k)=>{const e=tebal+cl((rak[k]-x)/Math.max(1,b.length),0,9);return b.map(([d,u])=>({d,u,w:u.w+e,h:tinggi(d)}))})}}
 const tandai=d=>prog(d.id).done?`<span class="ok">${CEK}</span>`:"";
-const sebut=d=>{const p=prog(d.id);return`${d.b}, ${plain(d.a)}. ${L("Tema","Theme:")} ${tema(d.t)}${p.done?L(". Sudah selesai",". Finished"):p.i?L(`. Sampai gagasan ${p.i}`,`. Read up to idea ${p.i}`):""}`};
+const sebut=d=>{const p=prog(d.id);return`${d.b}, ${plain(oleh(d))}. ${L("Tema","Theme:")} ${tema(d.t)}${p.done?L(". Sudah selesai",". Finished"):p.i?L(`. Sampai gagasan ${p.i}`,`. Read up to idea ${p.i}`):""}`};
 /* The shelves are 3D boxes seen by one eye per bay. The projection is worked out here and drawn flat, so the whole room is a few layers
    for the browser and not a thousand. sudut() places the walls of a bay, muka() the sides and paper tops of its books. */
 const JAUH=820,DLM=62,TEBAL=48,proy=(e,v,z)=>e+(v-e)*JAUH/(JAUH-z),px1=v=>v.toFixed(1);let RUAS=[],aktif="";

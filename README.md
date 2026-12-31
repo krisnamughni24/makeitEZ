@@ -97,6 +97,6 @@ The academic versions are paraphrases, not quotations. They were written with AI
 
 ## Languages
 
-The interface is complete in English and Indonesian. Book text is translated in stages: 31 of the 195 books have English so far. A book without it shows its ideas in Indonesian and says so in its overview.
+The interface is complete in English and Indonesian. All 195 books have English and Indonesian text.
 
-Some books first written in Japanese, Russian, German or French can also show the academic side in that language. That text is a paraphrase too, not a quotation from the original.
+The 91 books first written in another language can also show the academic side in it: German (37), Russian (20), French (17), Japanese (6), Ancient Greek (5), Danish (3), Latin (2) and Swedish (1). Those texts are paraphrases written with AI help too, not quotations from the original, and no native reader has checked them.

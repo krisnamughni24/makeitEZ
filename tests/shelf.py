@@ -46,7 +46,9 @@ async def main(url):
                     await page.wait_for_timeout(400)
                 for name, books in (("fiksi", 31), ("non", 164)):
                     await page.click(f"#kamar [data-ruang={name}]")
-                    await page.wait_for_timeout(1000)
+                    await page.wait_for_timeout(300)
+                    await page.wait_for_function("!document.querySelector('.lama')")
+                    await page.wait_for_timeout(300)
                     room = await page.evaluate(ROOM)
                     where = f"{width} {language} {name}"
                     expect(room["books"] == books, f"{where}: {room['books']} books on the shelves")
