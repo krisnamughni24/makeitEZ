@@ -2,7 +2,7 @@
 
 A personal reading archive, shown as two rooms with teak shelves: a study around the desk of a hardware, robotics and IoT engineer for non-fiction, and a music room next door for fiction. Every idea appears twice on the same spread: an academic paraphrase with an APA citation on the left, and the same idea in plain words on the right.
 
-Right now it holds 263 books and 5,360 ideas, at least 20 per book. English is the default language and Indonesian is one click away.
+Right now it holds 264 books and 5,380 ideas, at least 20 per book. English is the default language and Indonesian is one click away.
 
 The room is made for computers and for tablets held sideways, and it always fits one screen without scrolling. Smaller windows get a short message instead.
 
@@ -97,6 +97,6 @@ The academic versions are paraphrases, not quotations. They were written with AI
 
 ## Languages
 
-The interface is complete in English and Indonesian. All 263 books have English and Indonesian text. For the 68 books by Pramoedya, Ahmad Tohari, Hamka, Marah Rusli, Abdul Muis, Armijn Pane, Mochtar Lubis and Mangunwijaya, Indonesian is the original language. Their ideas are paraphrased from general knowledge, synopses and reviews, without the full text at hand, so check the book before quoting.
+The interface is complete in English and Indonesian. All 264 books have English and Indonesian text. For the 69 books by Pramoedya, Ahmad Tohari, Hamka, Marah Rusli, Abdul Muis, Armijn Pane, Mochtar Lubis and Mangunwijaya, Indonesian is the original language. Their ideas are paraphrased from general knowledge, synopses and reviews, without the full text at hand, so check the book before quoting.
 
 The 91 books first written in another language can also show the academic side in it: German (37), Russian (20), French (17), Japanese (6), Ancient Greek (5), Danish (3), Latin (2) and Swedish (1). Those texts are paraphrases written with AI help too, not quotations from the original, and no native reader has checked them.
