@@ -1,0 +1,24 @@
+=== fayol
+Unité de commandement | Pour une action donnée, un agent ne devrait recevoir d'ordres que d'un seul chef. Deux commandements parallèles menacent l'autorité, la discipline et l'ordre @.
+Six groupes d'opérations | Fayol répartit l'activité de l'entreprise en opérations techniques, commerciales, financières, de sécurité, de comptabilité et administratives @.
+Cinq éléments de l'administration | Administrer consiste à prévoir, à organiser, à commander, à coordonner et à contrôler @.
+Les capacités selon le rang | Plus on s'élève dans la hiérarchie, plus la part des capacités administratives grandit et plus celle des capacités techniques diminue @.
+Division du travail | La division du travail vise à obtenir davantage et mieux pour un même effort, mais elle connaît des limites qu'il ne faut pas franchir @.
+Autorité et responsabilité | La responsabilité accompagne toujours l'autorité. L'autorité de la fonction doit être complétée par celle de la personne, faite d'intelligence, d'expérience et de valeur morale @.
+Discipline | La discipline dépend de bons chefs à tous les niveaux, de conventions claires et équitables, et de sanctions appliquées avec discernement @.
+Unité de direction | Des activités qui poursuivent un même but demandent un seul chef et un seul programme @.
+L'intérêt commun d'abord | L'intérêt d'un agent ou d'un groupe ne doit pas l'emporter sur celui de l'entreprise. L'exemple des chefs et la surveillance y contribuent @.
+Rémunération | La rémunération doit être juste et contenter autant que possible le personnel et l'entreprise. Aucun mode de paiement ne convient partout @.
+Centralisation | La centralisation est une affaire de dosage. Le bon degré dépend du caractère du chef, de la valeur de ses subordonnés et de l'état de l'entreprise @.
+La voie hiérarchique | La voie hiérarchique est la suite des chefs, du sommet à la base, par laquelle passent les communications officielles @.
+La passerelle entre services | En cas d'urgence, deux agents de services différents peuvent traiter directement ensemble, si leurs chefs le savent et l'approuvent @.
+Ordre | L'ordre matériel et social suppose une place pour chaque chose et pour chaque personne, et que chacune s'y trouve @.
+Une équité bienveillante | L'équité naît de l'alliance de la bienveillance et de la justice. Le personnel ainsi traité répond volontiers par le dévouement @.
+Stabilité du personnel | Il faut du temps pour maîtriser une fonction nouvelle. Des changements trop fréquents sont à la fois cause et effet d'une mauvaise gestion @.
+Initiative | Concevoir un plan et en assurer la réussite procure une vive satisfaction. Le chef doit savoir taire son amour-propre pour laisser ses subordonnés entreprendre @.
+Union du personnel | L'harmonie du personnel fait une grande force. Fayol met en garde contre la division de ses propres équipes et l'abus des communications écrites @.
+Des principes souples | Rien n'est rigide en matière administrative. Les principes doivent s'adapter aux hommes et aux circonstances, et tout y est question de mesure @.
+Une science à enseigner | Fayol défend l'enseignement de l'administration dans les écoles, empêché selon lui par l'absence d'une doctrine établie @.
+Prévisions décennales | Un bon programme d'action est un, continu, souple et aussi précis que possible. La société minière de Fayol joignait aux prévisions annuelles des prévisions sur dix ans @.
+Conférence des chefs de service | Fayol recommande une réunion hebdomadaire des chefs de service pour entretenir la coordination et régler ensemble les difficultés @.
+Contrôle | Contrôler revient à vérifier que tout se passe selon le programme, les ordres et les principes, afin de corriger les fautes et d'en éviter le retour @.
