@@ -60,23 +60,6 @@ foundations-leninism | ru | Об основах ленинизма
 problems-leninism | ru | Вопросы ленинизма
 dialectical-historical | ru | О диалектическом и историческом материализме
 history-cpsu | ru | История ВКП(б). Краткий курс
-golden-pavilion | ja | 金閣寺
-confessions-mask | ja | 仮面の告白
-sailor-fell | ja | 午後の曳航
-demian | de | Demian
-siddhartha | de | Siddhartha
-steppenwolf | de | Der Steppenwolf
-glass-bead-game | de | Das Glasperlenspiel
-the-judgment | de | Das Urteil
-metamorphosis | de | Die Verwandlung
-the-trial | de | Der Process
-the-castle | de | Das Schloss
-the-stranger | fr | L’Étranger
-the-plague | fr | La Peste
-the-fall | fr | La Chute
-nausea | fr | La Nausée
-no-exit | fr | Huis clos
-all-men-mortal | fr | Tous les hommes sont mortels
 kokoro | ja | こころ
 i-am-a-cat | ja | 吾輩は猫である
 botchan | ja | 坊っちゃん
@@ -114,3 +97,20 @@ war-and-peace | ru | Война и мир
 anna-karenina | ru | Анна Каренина
 resurrection | ru | Воскресение
 childhood-boyhood-youth | ru | Детство. Отрочество. Юность
+metamorphosis | de | Die Verwandlung
+the-judgment | de | Das Urteil
+the-trial | de | Der Process
+siddhartha | de | Siddhartha
+demian | de | Demian
+steppenwolf | de | Der Steppenwolf
+the-castle | de | Das Schloss
+glass-bead-game | de | Das Glasperlenspiel
+the-stranger | fr | L’Étranger
+the-plague | fr | La Peste
+the-fall | fr | La Chute
+nausea | fr | La Nausée
+no-exit | fr | Huis clos
+all-men-mortal | fr | Tous les hommes sont mortels
+golden-pavilion | ja | 金閣寺
+confessions-mask | ja | 仮面の告白
+sailor-fell | ja | 午後の曳航

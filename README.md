@@ -2,7 +2,7 @@
 
 A personal reading archive, shown as two rooms with teak shelves: a study around the desk of a hardware, robotics and IoT engineer for non-fiction, and a music room next door for fiction. Every idea appears twice on the same spread: an academic paraphrase with an APA citation on the left, and the same idea in plain words on the right.
 
-Right now it holds 289 books and 5,879 ideas, at least 20 per book. English is the default language and Indonesian is one click away.
+Right now it holds 289 books and 5,900 ideas, at least 20 per book. English is the default language and Indonesian is one click away.
 
 The room is made for computers and for tablets held sideways, and it always fits one screen without scrolling. Smaller windows get a short message instead.
 
@@ -93,7 +93,7 @@ python3 tests/shelf.py
 
 ## About the text
 
-Every idea should carry something the book itself says: a claim, a line of dialogue or a remark by the narrator. Plot summary does not belong here. For the 25 Meiji and Taishō works the lines were taken from the full text at Aozora Bunko, and the Japanese page shows the original sentence between 「 」 (*Before the Dawn* is paraphrased, since it is newer). The five Dostoevsky and four Tolstoy books were done the same way from the Russian texts at lib.ru, with the original between « ». The three Dazai books follow the Aozora text too, but are paraphrased because they are newer.
+Every idea should carry something the book itself says: a claim, a line of dialogue or a remark by the narrator. Plot summary does not belong here. For the 25 Meiji and Taishō works the lines were taken from the full text at Aozora Bunko, and the Japanese page shows the original sentence between 「 」 (*Before the Dawn* is paraphrased, since it is newer). The five Dostoevsky and four Tolstoy books were done the same way from the Russian texts at lib.ru, with the original between « ». The four Kafka novels and stories and three of the Hesse novels quote the German texts at Project Gutenberg and Projekt Gutenberg-DE between „ “. The three Dazai books follow the Aozora text too, but are paraphrased because they are newer. Mishima, Camus, Sartre, Beauvoir, Rand and *The Glass Bead Game* are still in copyright: each idea paraphrases a known line, without the full text at hand, so check those before citing.
 
 The other academic versions are paraphrases, not quotations. They were written with AI help from articles, publisher pages, official documents and general knowledge of each book, and have not been checked against the books page by page. In the older fiction many ideas still retell the plot and are being replaced. Check the original before citing.
 
@@ -101,4 +101,4 @@ The other academic versions are paraphrases, not quotations. They were written w
 
 The interface is complete in English and Indonesian. All 289 books have English and Indonesian text. For the 69 books by Pramoedya, Ahmad Tohari, Hamka, Marah Rusli, Abdul Muis, Armijn Pane, Mochtar Lubis and Mangunwijaya, Indonesian is the original language. Their ideas are paraphrased from general knowledge, synopses and reviews, without the full text at hand, so check the book before quoting.
 
-The 116 books first written in another language can also show the academic side in it: German (37), Japanese (31), Russian (20), French (17), Ancient Greek (5), Danish (3), Latin (2) and Swedish (1). Apart from the Japanese and Russian works mentioned above, those texts are paraphrases written with AI help too, not quotations from the original, and no native reader has checked them.
+The 116 books first written in another language can also show the academic side in it: German (37), Japanese (31), Russian (20), French (17), Ancient Greek (5), Danish (3), Latin (2) and Swedish (1). Apart from the Japanese, Russian and German works mentioned above, those texts are paraphrases written with AI help too, not quotations from the original, and no native reader has checked them.

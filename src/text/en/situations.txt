@@ -162,25 +162,6 @@ foundations-leninism | Curious how heirs summarise the man they inherit
 problems-leninism | Reading a ruler's speeches with history as footnotes
 dialectical-historical | Looking for the shortest version of a theory that ran half the world
 history-cpsu | Learning to spot history edited by the winner
-golden-pavilion | You worship something so much you can't live
-confessions-mask | You feel you're playing the person others expect
-sailor-fell | Your childhood hero turns out to be ordinary
-demian | You've started to outgrow the house that raised you
-siddhartha | You've read all the advice and you're still restless
-steppenwolf | You don't fit in anywhere
-glass-bead-game | At home among ideas, suspecting something was left outside
-the-judgment | You still feel small in front of your parents
-metamorphosis | You feel valued only while you're useful
-the-trial | Sent from counter to counter without knowing your offence
-the-castle | Never quite accepted in the new place
-the-stranger | Called cold because you don't pretend
-the-plague | The emergency has become everyday life
-the-fall | You like looking good and have begun to suspect yourself
-nausea | Ordinary things suddenly feel strange
-no-exit | You live off other people's opinion of you
-all-men-mortal | You want to be remembered forever
-the-fountainhead | Asked to change your work until everyone likes it
-atlas-shrugged | You feel you're carrying everything alone
 bumi-manusia | You have been looked down on for where you come from
 anak-semua-bangsa | You feel clever but do not know the people around you
 jejak-langkah | You have an idea and no clue how to bring people along
@@ -287,3 +268,22 @@ war-and-peace | Life feels bigger than your plans
 anna-karenina | Caught between what you feel and what people say
 resurrection | You want to repair an old wrong and don't know how
 childhood-boyhood-youth | Remembering childhood and blushing at who you were
+metamorphosis | You feel valued only while you're useful
+the-judgment | You still feel small in front of your parents
+the-trial | Sent from counter to counter without knowing your offence
+siddhartha | You've read all the advice and you're still restless
+demian | You've started to outgrow the house that raised you
+steppenwolf | You don't fit in anywhere
+the-castle | Never quite accepted in the new place
+glass-bead-game | At home among ideas, suspecting something was left outside
+the-stranger | Called cold because you don't pretend
+the-plague | The emergency has become everyday life
+the-fall | You like looking good and have begun to suspect yourself
+nausea | Ordinary things suddenly feel strange
+no-exit | You live off other people's opinion of you
+all-men-mortal | You want to be remembered forever
+the-fountainhead | Asked to change your work until everyone likes it
+atlas-shrugged | You feel you're carrying everything alone
+golden-pavilion | You worship something so much you can't live
+confessions-mask | You feel you're playing the person others expect
+sailor-fell | Your childhood hero turns out to be ordinary
