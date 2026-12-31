@@ -89,3 +89,28 @@ the-fall | fr | La Chute
 nausea | fr | La Nausée
 no-exit | fr | Huis clos
 all-men-mortal | fr | Tous les hommes sont mortels
+kokoro | ja | こころ
+i-am-a-cat | ja | 吾輩は猫である
+botchan | ja | 坊っちゃん
+sanshiro | ja | 三四郎
+and-then | ja | それから
+the-gate | ja | 門
+three-cornered-world | ja | 草枕
+wild-geese | ja | 雁
+dancing-girl | ja | 舞姫
+sansho | ja | 山椒大夫
+abe-family | ja | 阿部一族
+takekurabe | ja | たけくらべ
+nigorie | ja | にごりえ
+jusanya | ja | 十三夜
+otsugomori | ja | 大つごもり
+musashino | ja | 武蔵野
+broken-commandment | ja | 破戒
+before-the-dawn | ja | 夜明け前
+rashomon | ja | 羅生門
+in-a-grove | ja | 藪の中
+the-nose | ja | 鼻
+hell-screen | ja | 地獄変
+kappa | ja | 河童
+spiders-thread | ja | 蜘蛛の糸
+koya-holy-man | ja | 高野聖
