@@ -162,21 +162,6 @@ foundations-leninism | Curious how heirs summarise the man they inherit
 problems-leninism | Reading a ruler's speeches with history as footnotes
 dialectical-historical | Looking for the shortest version of a theory that ran half the world
 history-cpsu | Learning to spot history edited by the winner
-bumi-manusia | You have been looked down on for where you come from
-anak-semua-bangsa | You feel clever but do not know the people around you
-jejak-langkah | You have an idea and no clue how to bring people along
-rumah-kaca | Your job has started to clash with your conscience
-arus-balik | You wonder why a sea nation forgot its sea
-arok-dedes | You want to know how power changes hands
-gadis-pantai | You feel like a guest in your own home
-perburuan | Something is after you and you want to go home
-keluarga-gerilya | You want to know what a family pays for a cause
-bukan-pasar-malam | A parent is ill and you are far away
-korupsi | You are tempted to do it just once, just a little
-midah | You were told not to chase what you love
-larasati | You feel your work is too small to matter
-mangir | You distrust kindness that comes at the perfect time
-cerita-dari-blora | You want to remember childhood honestly
 cerita-dari-jakarta | You have just moved to a big city
 panggil-aku-kartini | You only know a hero from the celebrations
 sang-pemula | You want to start something with no model to follow
@@ -184,44 +169,24 @@ nyanyi-sunyi-1 | You feel you have no control over your life
 nyanyi-sunyi-2 | You want to write down your own life
 hoakiau | You hear one group being made the scapegoat
 realisme-sosialis | You wonder whether art has to take a side
-kubah | You took a wrong turn and are ashamed to go back
-ronggeng-dukuh-paruk | Everyone loves you and nobody asks what you want
-lintang-kemukus | You are pulled into something big you do not understand
-jantera-bianglala | You keep putting off talking to someone you love
-kaki-bukit-cibalak | You work honestly where honest people are unwelcome
-bekisar-merah | People want you so they can show you off
-lingkar-tanah | You think you defend what is right and start to doubt
-belantik | Other people decide your life in a meeting room
-orang-orang-proyek | You are asked to lower quality to meet a deadline
-senyum-karyamin | You assume a person who smiles must be fine
 nyanyian-malam | You judge neighbors quickly from what people say
-mata-enak-dipandang | You have stopped noticing people you see every day
-lindungan-kabah | You carry a feeling you have never spoken
-van-der-wijck | You were rejected for your origins and want to get even
-merantau-ke-deli | You forgot who stood by you in hard times
-terusir | Someone is punished before they can explain
 laila-majnun | You love someone so much you lose yourself
-tuan-direktur | You are starting to enjoy being called boss
 kenang-kenangan-hidup | Your education is a mess and you fear it is too late
 ayahku | You have a difficult parent and want to understand them
 tasawuf-modern | You have everything and still no peace
 falsafah-hidup | You ask what all this is for
 lembaga-budi | You hold a post and fear it will change you
 tafsir-al-azhar | You want to read scripture as an ordinary person
-siti-nurbaya | You are forced to choose between family and the one you love
 la-hami | You do not know where you come from and want to prove yourself
 anak-dan-kemenakan | You are judged by descent and not by yourself
 memang-jodoh | Your choice is taken as an insult to the family
-salah-asuhan | You are ashamed of your origins and want to be accepted elsewhere
 surapati | You are belittled because of your position
 pertemuan-jodoh | You have fallen and do not want pity
-belenggu | You share a house and feel alone
 cut-nyak-din | You have to go on leading after a loss
 jalan-tak-ada-ujung | You are always afraid and ashamed to admit it
 senja-di-jakarta | You see the party upstairs and the queue below
 harimau-harimau | You follow a leader you have begun to doubt
 maut-dan-cinta | You fight for something large and small things tempt you
-judar-bersaudara | You keep forgiving a sibling who keeps doing it again
 manusia-indonesia | You are ready to hear criticism of yourself
 burung-burung-manyar | You once chose the wrong side
 ikan-ikan-hiu | You feel small amid the fights of the powerful
@@ -230,7 +195,6 @@ genduk-duku | You have to go on living after losing a friend
 lusi-lindri | You work inside a system that is growing cruel
 sastra-religiositas | You feel religious but are bad at religion, or the reverse
 fisika-bangunan | Your house is hot and you want to know why
-di-tepi-kali-bekasi | You leave without your parents' blessing
 kokoro | You are lonely and find it hard to trust people
 i-am-a-cat | You want to laugh at humans, yourself included
 botchan | You are too honest for an office full of manners
@@ -287,3 +251,39 @@ atlas-shrugged | You feel you're carrying everything alone
 golden-pavilion | You worship something so much you can't live
 confessions-mask | You feel you're playing the person others expect
 sailor-fell | Your childhood hero turns out to be ordinary
+siti-nurbaya | You are forced to choose between family and the one you love
+salah-asuhan | You are ashamed of your origins and want to be accepted elsewhere
+bumi-manusia | You have been looked down on for where you come from
+anak-semua-bangsa | You feel clever but do not know the people around you
+jejak-langkah | You have an idea and no clue how to bring people along
+rumah-kaca | Your job has started to clash with your conscience
+bukan-pasar-malam | A parent is ill and you are far away
+gadis-pantai | You feel like a guest in your own home
+arus-balik | You wonder why a sea nation forgot its sea
+kubah | You took a wrong turn and are ashamed to go back
+kaki-bukit-cibalak | You work honestly where honest people are unwelcome
+orang-orang-proyek | You are asked to lower quality to meet a deadline
+lingkar-tanah | You think you defend what is right and start to doubt
+ronggeng-dukuh-paruk | Everyone loves you and nobody asks what you want
+lintang-kemukus | You are pulled into something big you do not understand
+bekisar-merah | People want you so they can show you off
+senyum-karyamin | You assume a person who smiles must be fine
+perburuan | Something is after you and you want to go home
+arok-dedes | You want to know how power changes hands
+midah | You were told not to chase what you love
+larasati | You feel your work is too small to matter
+korupsi | You are tempted to do it just once, just a little
+judar-bersaudara | You keep forgiving a sibling who keeps doing it again
+jantera-bianglala | You keep putting off talking to someone you love
+mangir | You distrust kindness that comes at the perfect time
+cerita-dari-blora | You want to remember childhood honestly
+mata-enak-dipandang | You have stopped noticing people you see every day
+belantik | Other people decide your life in a meeting room
+keluarga-gerilya | You want to know what a family pays for a cause
+di-tepi-kali-bekasi | You leave without your parents' blessing
+lindungan-kabah | You carry a feeling you have never spoken
+van-der-wijck | You were rejected for your origins and want to get even
+merantau-ke-deli | You forgot who stood by you in hard times
+tuan-direktur | You are starting to enjoy being called boss
+terusir | Someone is punished before they can explain
+belenggu | You share a house and feel alone
