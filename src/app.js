@@ -50,7 +50,7 @@ function draw(){let r=st.q?{v:"cari"}:baca_alamat(here);if(r.v==="buka"&&!BY[r.d
   if(r.v==="buka"){mj();kenop();tepian(r.d,r.i);pasDua();sorot(false);siapkan(r.d).then(y=>{if(y&&kini.d===r.d)segarkan()})}}
 /* Reading progress, notes and saves change marks on the shelf; they are redrawn on the way back */
 let basi=false;
-function segarRak(){for(const e of $("buku").querySelectorAll(".sp")){const d=BUKU[e.dataset.b];for(const m of e.querySelectorAll(".ok,.pt"))m.remove();e.insertAdjacentHTML("beforeend",tandai(d));e.setAttribute("aria-label",sebut(d))}meja();oyenDiam()}
+function segarRak(){for(const e of $("buku").querySelectorAll(".sp")){const d=BUKU[e.dataset.b];e.querySelector(".ok")?.remove();e.insertAdjacentHTML("beforeend",tandai(d));e.setAttribute("aria-label",sebut(d))}meja();oyenDiam()}
 /* Redraw the academic side in place, without turning a page */
 function segarkan(){if(kini.v==="buka"){const p=$("kitab").querySelector(":scope>.hal.ki"),q=$("kitab").querySelector(":scope>.hal.ka"),x=BY[kini.d.id][buka.i-1];p.innerHTML=kiri(x);q.innerHTML=kanan(x);pasDua();sorot(false)}}
 const tengah=r=>[r.left+r.width/2,r.top+r.height/2];

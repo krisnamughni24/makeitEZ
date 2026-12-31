@@ -67,7 +67,6 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}button
 .sp.s2{--sb:#1d1f56;color:var(--c1)}.sp.s2 small{opacity:1}.sp.s3{--sb:#fff;padding:13px 0 8px;background-image:var(--bulat),linear-gradient(var(--c) 0 7px,#1b1c4530 7px 8px,transparent 8px calc(100% - 4px),var(--c) calc(100% - 4px))}
 .sp:hover,.sp:focus-visible{transform:var(--g) translateY(-5px) scale(1.012)}.sp:focus-visible{outline-offset:-2px}.sp.tarik{transform:var(--g) translate(-1px,-8px) scale(1.055)}.sp.pergi{visibility:hidden}
 .sp.redup{--sb:color-mix(in srgb,var(--c) 16%,#3a2614);color:#c9ad8b;background-image:var(--bulat)}
-.sp .pt{position:absolute;top:-4px;right:3px;width:6px;height:24px;background:linear-gradient(90deg,#ff4f8b,#d92e6c);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%)}
 .sp .ok{position:absolute;top:-7px;left:50%;width:16px;height:16px;margin-left:-8px;transform:rotate(-10deg);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#dfe2ff);box-shadow:0 1px 3px #05083a80;display:grid;place-items:center;writing-mode:horizontal-tb}.ok svg{width:10px;height:10px}
 .papan{position:absolute;height:16px;z-index:2;background:var(--serat),linear-gradient(var(--j3),var(--j1) 45%,var(--j2));box-shadow:inset 0 1.5px 0 #ffffff4d,0 8px 9px -3px #000a}
 .tg{position:absolute;top:66px;width:20px;z-index:3;background:var(--serat2),linear-gradient(90deg,var(--j2),var(--j3) 40%,var(--j1) 60%,var(--j2));box-shadow:inset 1px 0 0 #ffffff33,3px 0 6px -2px #0008,-3px 0 6px -2px #0008}
