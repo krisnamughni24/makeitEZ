@@ -93,10 +93,12 @@ python3 tests/shelf.py
 
 ## About the text
 
-The academic versions are paraphrases, not quotations. They were written with AI help from articles, publisher pages, official documents and general knowledge of each book, and have not been checked against the books page by page. Check the original before citing.
+Every idea should carry something the book itself says: a claim, a line of dialogue or a remark by the narrator. Plot summary does not belong here. For the 25 Meiji and Taishō works the lines were taken from the full text at Aozora Bunko, and the Japanese page shows the original sentence between 「 」 (*Before the Dawn* is paraphrased, since it is newer).
+
+The other academic versions are paraphrases, not quotations. They were written with AI help from articles, publisher pages, official documents and general knowledge of each book, and have not been checked against the books page by page. In the older fiction many ideas still retell the plot and are being replaced. Check the original before citing.
 
 ## Languages
 
 The interface is complete in English and Indonesian. All 289 books have English and Indonesian text. For the 69 books by Pramoedya, Ahmad Tohari, Hamka, Marah Rusli, Abdul Muis, Armijn Pane, Mochtar Lubis and Mangunwijaya, Indonesian is the original language. Their ideas are paraphrased from general knowledge, synopses and reviews, without the full text at hand, so check the book before quoting.
 
-The 116 books first written in another language can also show the academic side in it: German (37), Japanese (31), Russian (20), French (17), Ancient Greek (5), Danish (3), Latin (2) and Swedish (1). Those texts are paraphrases written with AI help too, not quotations from the original, and no native reader has checked them.
+The 116 books first written in another language can also show the academic side in it: German (37), Japanese (31), Russian (20), French (17), Ancient Greek (5), Danish (3), Latin (2) and Swedish (1). Apart from the Japanese works mentioned above, those texts are paraphrases written with AI help too, not quotations from the original, and no native reader has checked them.
