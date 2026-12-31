@@ -1,12 +1,20 @@
-"""Browser check for the shelf. Fails if the page throws, a spine is clipped, or a width scrolls sideways."""
+"""Browser check for the study room.
+
+Fails if the page throws, a spine is clipped, two shelf labels overlap, a width scrolls
+sideways, a page of the open book overflows, or one of the main paths stops working.
+"""
 import asyncio, functools, http.server, os, threading
 from playwright.async_api import async_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CLIPPED = """()=>[...document.querySelectorAll('.sp')].filter(a=>{
-  const b=a.querySelector('b'),s=a.querySelector('small'),flat=a.closest('.tumpuk');
-  return b.scrollHeight>b.clientHeight+3||b.scrollWidth>b.clientWidth+3||(flat?b.offsetHeight>a.clientHeight+1:s.offsetTop+s.offsetHeight>a.clientHeight+1)
-}).map(a=>a.dataset.b)"""
+ROOM = """()=>{
+  const clipped=[...document.querySelectorAll('.sp')].filter(a=>[...a.querySelectorAll('*')]
+    .some(x=>x.scrollWidth>x.clientWidth+2&&getComputedStyle(x).overflow!=='visible')).map(a=>a.dataset.b);
+  const labels=[...document.querySelectorAll('[data-kat]')].map(e=>[e.textContent,e.getBoundingClientRect()]),overlap=[];
+  labels.forEach(([a,r],i)=>labels.slice(i+1).forEach(([b,s])=>{
+    if(r.left<s.right&&s.left<r.right&&r.top<s.bottom&&s.top<r.bottom)overlap.push(a+' / '+b)}));
+  return {clipped,overlap,books:document.querySelectorAll('.sp').length,wide:document.documentElement.scrollWidth}}"""
+PAGES = """()=>[...document.querySelectorAll('#kitab>.hal .isi')].filter(b=>b.scrollHeight>b.clientHeight+1).length"""
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -16,37 +24,73 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 
 async def main(url):
     errors = []
+
+    def expect(ok, message):
+        if not ok:
+            errors.append(message)
+
     async with async_playwright() as p:
         browser = await p.chromium.launch()
-        for width in (360, 390, 700, 820, 960, 1160, 1440, 1920):
-            for scheme in ("light", "dark"):
-                context = await browser.new_context(viewport={"width": width, "height": 820}, color_scheme=scheme)
-                page = await context.new_page()
-                page.on("pageerror", lambda e: errors.append(str(e)))
-                await page.goto(url)
-                await page.wait_for_timeout(500)
-                clipped = await page.evaluate(CLIPPED)
-                wide = await page.evaluate("document.documentElement.scrollWidth")
-                if clipped:
-                    errors.append(f"{width} {scheme}: clipped {clipped}")
-                if wide > width:
-                    errors.append(f"{width} {scheme}: page is {wide}px wide")
-                await context.close()
-        page = await browser.new_page(viewport={"width": 1280, "height": 860})
+        for width, height in ((1024, 768), (1180, 820), (1366, 768), (1440, 900), (1920, 1080)):
+            page = await browser.new_page(viewport={"width": width, "height": height})
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            await page.goto(url)
+            await page.wait_for_timeout(1500)
+            for language in ("en", "id"):
+                if language == "id":
+                    await page.click("#bhs button:nth-child(2)")
+                    await page.wait_for_timeout(400)
+                room = await page.evaluate(ROOM)
+                where = f"{width} {language}"
+                expect(room["books"] == 195, f"{where}: {room['books']} books on the shelves")
+                expect(not room["clipped"], f"{where}: clipped {room['clipped']}")
+                expect(not room["overlap"], f"{where}: labels overlap {room['overlap']}")
+                expect(room["wide"] <= width, f"{where}: page is {room['wide']}px wide")
+            await page.close()
+
+        page = await browser.new_page(viewport={"width": 1440, "height": 900})
         page.on("pageerror", lambda e: errors.append(str(e)))
+        address = lambda: page.evaluate("location.hash")
         await page.goto(url)
-        total = await page.locator(".sp").count()
-        for chip in await page.locator("#saring [data-l]").all():
-            await chip.click()
-            if not await page.locator(".sp").count():
-                errors.append("a cabinet filter shows no books")
-        await page.locator('#saring [data-l=""]').click()
-        await page.locator(".tumpuk .sp").first.click()
         await page.wait_for_timeout(1500)
-        if not await page.evaluate("location.hash"):
-            errors.append("clicking a spine did not open the book")
+        expect(await page.evaluate("document.documentElement.lang") == "en", "English is not the default")
+        await page.click("[data-saklar]")
+        expect(await page.evaluate("document.documentElement.dataset.lampu") == "off", "the lamp does not switch off")
+        await page.click("[data-saklar]")
+
+        await page.click('.sp[data-b="the-setting-sun"]')
+        await page.wait_for_timeout(1800)
+        expect(await page.locator(".ov .key").count() == 1, "clicking a spine did not open the overview")
+        await page.click(".ov .key")
+        await page.wait_for_timeout(1800)
+        for _ in range(3):
+            await page.click("#next")
+            await page.wait_for_timeout(1000)
+            expect(not await page.evaluate(PAGES), f"text overflows at {await address()}")
+        expect(await address() == "#the-setting-sun-4", f"three pages on is {await address()}")
+        await page.click("[data-asli]")
+        await page.wait_for_timeout(900)
+        expect(await page.locator('#kitab .ak[lang="ja"]').count() == 1, "the Japanese text did not open")
+        await page.click("#catbtn")
+        await page.fill("#notaisi", "A test note")
+        await page.click("#notatutup")
+        await page.click("#simpanbtn")
+        await page.goto(url + "#tersimpan")
+        await page.wait_for_timeout(1200)
+        expect("A test note" in await page.inner_text("#isi"), "the note is missing from the Saved drawer")
+
+        for words in ("Dazai", "斜陽", "Prince"):
+            await page.fill("#q", words)
+            await page.wait_for_timeout(500)
+            expect(await page.locator("#isi a").count() > 1, f"nothing found for {words}")
+        await page.fill("#q", "")
+        await page.goto(url + "#")
+        await page.wait_for_timeout(900)
+        await page.click("#oyenbtn")
+        await page.wait_for_timeout(6500)
+        expect(await page.locator(".ov").count() == 1, "Oyen did not bring a book")
         await browser.close()
-    print(f"{total} books,", "OK" if not errors else "\n".join(errors))
+    print("OK" if not errors else "\n".join(errors))
     return bool(errors)
 
 

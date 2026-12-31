@@ -18,8 +18,9 @@ for x in new:
 data+='\n];'; ids=re.findall(r'\{id:"([^"]+)",s:',data); used=set(re.findall(r',t:"(\w+)"',data)); n=len(ids); assert n==len(set(ids))==51+len(new)
 lem=[dict(id=i,nama=m,en=EN_LEMARI[i],t={t:TEMA[t] for t in ts.split() if t in used}) for i,m,ts in LEMARI]; lem=[l for l in lem if l['t']]; assert used==set(t for l in lem for t in l['t']),used
 R=lambda f:open(P+f,encoding='utf8').read()
-isi=', '.join(l['nama'].lower() for l in lem)
-s=R('shell.html').replace('ISIRAK',isi).replace('JUMLAH',str(n)).replace('JSCODE',R('app.js')).replace('/*LEMARI*/',J(lem)).replace('/*DATA*/',data)
+isi=', '.join(l['en'].lower() for l in lem)
+js='{\n'+'\n'.join(R(f+'.js').strip() for f in 'core art room oyen bench app'.split())+'\n}'
+s=R('shell.html').replace('ISIRAK',isi).replace('JUMLAH',str(n)).replace('CSSCODE',R('style.css').strip()).replace('JSCODE',js).replace('/*LEMARI*/',J(lem)).replace('/*DATA*/',data)
 import build,terjemah
 out=build.lama()+rec
 lead=re.findall(r'\bh:"((?:[^"\\]|\\.)*)"',data); awal=dict(zip(ids,re.findall(r'\bak:"((?:[^"\\]|\\.)*)"',data))); ideas={i:[awal[i]] for i in ids}

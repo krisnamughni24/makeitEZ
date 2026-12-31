@@ -1,8 +1,21 @@
 # MakeItEZ
 
-A personal reading archive, shown as a 3D bookshelf. Every idea appears twice on the same spread: an academic paraphrase with an APA citation on the left, and the same idea in everyday Indonesian on the right. The site is in Indonesian.
+A personal reading archive, shown as a study room: teak shelves around the desk of a hardware, robotics and IoT engineer. Every idea appears twice on the same spread: an academic paraphrase with an APA citation on the left, and the same idea in plain words on the right.
 
-Right now it holds 195 books and 4,000 ideas, at least 20 per book, in four cabinets: people, work, philosophy and politics, and literature.
+Right now it holds 195 books and 4,000 ideas, at least 20 per book. English is the default language and Indonesian is one click away.
+
+The room is made for computers and for tablets held sideways. Narrower windows get a short message instead.
+
+## Around the room
+
+- Pick a book and it floats out for an overview in front of the blurred room. From there you start reading, or see all its ideas at once.
+- The open book lies on a workbench. The breadboard has one LED per idea, and the arrow keys turn the pages.
+- The multimeter shows the book side, the EZ side, or both.
+- The espresso cup opens a note on the current idea. Notes and saved ideas are kept in the red Saved drawer, in the browser's own storage.
+- The switch turns the lamp on for day and off for night.
+- Press Oyen the cat and he drives his rover to the shelf, rides the scissor lift up and taps a random book. Press again to skip the ride.
+- A category label on the shelf highlights the books of that category.
+- The search box takes a title, an author, a situation or any words from an idea.
 
 ## Run it
 
@@ -23,11 +36,17 @@ Then visit http://localhost:8000. Vercel, Netlify and GitHub Pages can serve the
 | `src/terjemah.py` | Loads the translations and reports books whose idea count does not match. |
 | `src/text/en/*.txt` | English. `situations.txt` holds the situation line of every book; the other files hold ideas as `concept \| academic with @ \| headline \| plain`, in the same order as the Indonesian. |
 | `src/text/asli/*.txt` | The academic side in the language each book was written in. `titles.txt` lists the original titles. |
-| `src/shell.html`, `src/app.js` | Markup, styles and behaviour. |
+| `src/shell.html`, `src/style.css` | Markup and styles. |
+| `src/core.js` | Data, languages, saved state and small helpers. |
+| `src/art.js` | Drawings: Oyen, the robot arm, the tools and the lamp. |
+| `src/room.js` | The study room: how the books are placed, and the desk. |
+| `src/oyen.js` | Oyen's ride to a random book. |
+| `src/bench.js` | The open book, its controls and the notes. |
+| `src/app.js` | Overview, lists, search, addresses and events. |
 | `src/tema.py` | Categories and cabinets. |
 | `src/text/buku*.txt` | Books and their ideas, one idea per line. |
 | `src/text/first51.js`, `src/text/batch*.txt`, `src/text/patch.txt`, `src/kalau.py` | The first 51 books, in an older format. |
-| `tests/shelf.py` | Browser check: page errors, clipped spines, sideways scrolling, filters. |
+| `tests/shelf.py` | Browser check: page errors, clipped spines, overlapping labels, sideways scrolling, text that overflows a page, and the main paths. |
 
 ## Add a book
 
@@ -54,7 +73,7 @@ python3 src/page.py
 
 ## How the shelf fills itself
 
-`shelf()` in `src/app.js` measures every title, gives each book the thickness its title needs, and fills the case from left to right in category order. A category starts where the last one stopped, marked by a small label on the board. The packing is loosened slightly, with up to two extra objects, until the last row is full. Nothing has to be placed by hand when a book is added.
+`susun()` in `src/room.js` measures every title, gives each book the thickness its title needs, and fills the bays in category order. A category starts where the last one stopped, marked by a small label on the board. Nothing has to be placed by hand when a book is added. Windows narrower than 1200 px get two extra rows, so the spines stay readable.
 
 ## Test
 
@@ -69,6 +88,6 @@ The academic versions are paraphrases, not quotations. They were written with AI
 
 ## Languages
 
-The whole interface switches between Indonesian and English. Book text is translated in stages. A book without an English version falls back to Indonesian and says so on its page.
+The interface is complete in English and Indonesian. Book text is translated in stages: 31 of the 195 books have English so far. A book without it shows its ideas in Indonesian and says so in its overview.
 
-A book first written in another language also gets a tab with the academic side in that language. That text is a paraphrase too, not a quotation from the original.
+Some books first written in Japanese, Russian, German or French can also show the academic side in that language. That text is a paraphrase too, not a quotation from the original.
