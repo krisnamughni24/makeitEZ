@@ -1,6 +1,6 @@
 /* Oyen: press him and the rover drives under a random book, a hydraulic scissor lift goes up, he taps the book, and it floats out.
    pose(t) draws any moment of the ride, so the same code serves the still cat, the animation and the tests. Coordinates are those of the 1440 px board. */
-const OK=.87,GX0=128,LANGKAH=["bangun","jalan","kaki","naik","raih","tekan","puas"];let RUTE=null,jalan=0;
+const OK=.87,GX0=()=>128-GESER,LANGKAH=["bangun","jalan","kaki","naik","raih","tekan","puas"];let RUTE=null,jalan=0;
 const GY=()=>785+TURUN;
 const roda=x=>`<g transform="translate(${x} 106)"><circle r="19" fill="#1c2036"/><g class="rd">${Array.from({length:10},(_,i)=>`<rect x="-2.5" y="-19" width="5" height="5" rx="1" fill="#39405c" transform="rotate(${i*36})"/>`).join("")}<circle r="9" fill="#8b949b"/><path d="M0-9V9M-9 0H9" stroke="#59636b" stroke-width="3"/><circle r="3" fill="#1c2036"/></g></g>`;
 const loaf=()=>`<g id="loaf" transform="translate(-46 -58) scale(.94)">${kucing(104).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g>`;
@@ -9,8 +9,8 @@ const duduk=()=>`<g id="duduk"><path id="ekor0" stroke="#9c4a0c" stroke-width="1
 <path id="tgn0" stroke="#9c4a0c" stroke-width="16" fill="none" stroke-linecap="round"/><path id="tgn2" stroke="#f49a3c" stroke-width="11.5" fill="none" stroke-linecap="round"/><path id="tgn3" stroke="#c96a16" stroke-width="3" fill="none" stroke-linecap="round"/><g id="cakar"><circle r="8.5" fill="#ffcf94" stroke="#9c4a0c" stroke-width="2.4"/><path d="M-3-6v5M3-6v5" stroke="#c96a16" stroke-width="1.8" stroke-linecap="round"/></g></g>`;
 const oyen=()=>`<svg id="oy" class="obj" width="1440" height="900" aria-hidden="true"><defs><radialGradient id="byo"><stop stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><g id="oyg" style="filter:drop-shadow(0 9px 6px #0007)"><ellipse cx="84" cy="124" rx="98" ry="11" fill="url(#byo)"/><g id="lift"></g><g><path d="M144 66V22" stroke="#2b3442" stroke-width="4"/><circle cx="144" cy="18" r="6" fill="#e4482f"/><path id="sinyal" d="M130 10q14-14 28 0" stroke="#e4482f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M20 54H146L158 70H8Z" fill="#ffd860"/><rect x="8" y="66" width="150" height="34" rx="9" fill="#ffc328"/><rect x="8" y="66" width="150" height="4" rx="2" fill="#fff" opacity=".35"/><rect x="8" y="86" width="150" height="14" rx="7" fill="#c98a0a"/><rect x="18" y="74" width="46" height="14" rx="4" fill="#151c26"/><circle class="lm" cx="31" cy="81" r="4" fill="#a5ff3d"/><circle class="lm" cx="50" cy="81" r="4" fill="#a5ff3d"/><g id="kaki" fill="#59636b"><rect x="2" y="92" width="10" height="33" rx="2"/><rect x="154" y="92" width="10" height="33" rx="2"/><rect x="-5" y="120" width="24" height="6" rx="2"/><rect x="147" y="120" width="24" height="6" rx="2"/></g>${roda(34)}${roda(83)}${roda(132)}</g><g id="plat"><rect id="alasnya" x="-52" y="0" width="104" height="8" rx="2" fill="#2b3442"/><g id="belang">${Array.from({length:7},(_,i)=>`<path d="M${-48+i*15} 6.5h7l3-5h-7Z" fill="#ffc328"/>`).join("")}</g><rect x="-48" y="-11" width="96" height="11" rx="2" fill="#ffa394"/><rect x="-48" y="-11" width="96" height="3" fill="#fff" opacity=".5"/><g id="kcg" transform="translate(0 -11)">${loaf()}${duduk()}</g></g></g></svg>`;
 /* Plan every beat for one book */
-function rencana(el){const o=$("dalam").getBoundingClientRect(),b=el.getBoundingClientRect(),P={x:(b.left+b.width/2-o.left)/SK,y:(b.top+b.height*.6-o.top)/SK};let f=1,cx=P.x-59;if(cx<68){f=-1;cx=P.x+59}
-  const x1=cx-72*OK,h1=Math.max(0,(GY()-(P.y+40))/OK+66),t={bangun:.5,jalan:.5+Math.abs(x1-GX0)/900,kaki:.2,naik:.45+h1/900,raih:.3,tekan:.2,puas:.12},s={};let a=0;for(const k of LANGKAH){s[k]=a;a+=t[k]}
+function rencana(el){const o=$("dalam").getBoundingClientRect(),b=el.getBoundingClientRect(),P={x:(b.left+b.width/2-o.left)/SK,y:(b.top+b.height*.6-o.top)/SK};let f=1,cx=P.x-59;if(cx<68-GESER){f=-1;cx=P.x+59}
+  const x1=cx-72*OK,h1=Math.max(0,(GY()-(P.y+40))/OK+66),t={bangun:.5,jalan:.5+Math.abs(x1-GX0())/900,kaki:.2,naik:.45+h1/900,raih:.3,tekan:.2,puas:.12},s={};let a=0;for(const k of LANGKAH){s[k]=a;a+=t[k]}
   return{el,P,f,x1,h1,s,t,akhir:a}}
 function gambar(L,n,h,goyang){// scissor links + two hydraulic rams
  const W=92,hs=h/n,w=Math.sqrt(Math.max(400,W*W-hs*hs)),X=y=>72+goyang*Math.pow(y/Math.max(1,h),1.4);let b="",d="",p="";
@@ -18,9 +18,9 @@ function gambar(L,n,h,goyang){// scissor links + two hydraulic rams
  const ram=(x,s)=>{const yt=66-hs*1.35,xt=72+s*w*.18;return`<path d="M${x} 72L${lerp(x,xt,.62)} ${lerp(72,yt,.62)}" stroke="#a82a16" stroke-width="15" stroke-linecap="round"/><path d="M${x} 72L${lerp(x,xt,.6)} ${lerp(72,yt,.6)}" stroke="#e4482f" stroke-width="10" stroke-linecap="round"/><path d="M${lerp(x,xt,.62)} ${lerp(72,yt,.62)}L${xt} ${yt}" stroke="#eef1f3" stroke-width="6" stroke-linecap="round"/>`};
  L.innerHTML=h<3?"":`<path d="${b}" stroke="#8a5f06" stroke-width="8" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#ffc328" stroke-width="8" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#fff3c4" stroke-width="1.6" fill="none"/>${ram(34,-1)}${ram(110,1)}<g fill="#2b3442">${p}</g>`}
 function pose(t){const R=RUTE,S=R?.s,T=R?.t,q=i=>$(i),at=(k,e=halus)=>R?e(cl((t-S[k])/T[k])):0,bg=at("bangun",x=>x),kk=at("kaki",lepas),nk=at("naik"),ra=at("raih"),tk=R?cl((t-S.tekan)/T.tekan):0,kl=at("puas",lepas);
-  const x=R?lerp(GX0,R.x1,at("jalan")):GX0,v=R?cl((t-S.jalan)/T.jalan):0,gerak=v>0&&v<1,h=R?R.h1*nk:0,nv=R?cl((t-S.naik)/T.naik):0,goyang=nv>0?Math.sin(t*7)*h*.016*(nv<1?1:Math.exp(-(t-S.naik-T.naik)*5)):0;
+  const x=R?lerp(GX0(),R.x1,at("jalan")):GX0(),v=R?cl((t-S.jalan)/T.jalan):0,gerak=v>0&&v<1,h=R?R.h1*nk:0,nv=R?cl((t-S.naik)/T.naik):0,goyang=nv>0?Math.sin(t*7)*h*.016*(nv<1?1:Math.exp(-(t-S.naik-T.naik)*5)):0;
   q("oyg").setAttribute("transform",`translate(${x} ${GY()+(gerak?Math.sin(t*34)*.9:0)}) scale(${OK})`);
-  const rot=(x-GX0)/OK/19*57.3;for(const e of $("oyg").querySelectorAll(".rd"))e.setAttribute("transform",`rotate(${rot})`);
+  const rot=(x-GX0())/OK/19*57.3;for(const e of $("oyg").querySelectorAll(".rd"))e.setAttribute("transform",`rotate(${rot})`);
   q("kaki").setAttribute("transform",`translate(0 ${-26*(1-kk)})`);q("kaki").style.opacity=kk>0?1:0;q("sinyal").style.opacity=R?.35+.65*Math.abs(Math.sin(t*5)):.6;
   gambar(q("lift"),Math.max(2,Math.ceil((R?R.h1:0)/74)),h,goyang);
   q("plat").setAttribute("transform",`translate(${72+goyang} ${66-h})`);q("alasnya").style.opacity=q("belang").style.opacity=h>3?1:0;
@@ -38,10 +38,10 @@ function pose(t){const R=RUTE,S=R?.s,T=R?.t,q=i=>$(i),at=(k,e=halus)=>R?e(cl((t-
   $("ajak").style.opacity=R?1-cl(t/.2):1}
 /* Back to sleep in his corner */
 function oyenDiam(){cancelAnimationFrame(jalan);jalan=0;if(RUTE){RUTE.el.style.transform="";RUTE=null}
-  $("oyen").innerHTML=oyen()+`<button class="tkn" type="button" id="oyenbtn" style="left:130px;top:${776+TURUN}px;width:160px;height:122px" aria-label="${L("Oyen si kucing: ambilkan buku acak","Oyen the cat: pick a random book")}"></button><span class="cap" id="ajak" style="left:296px;top:${832+TURUN}px" aria-hidden="true">${L("Tekan Oyen,<br>dapat buku acak","Press Oyen for<br>a random book")}</span>`;pose(0)}
+  $("oyen").innerHTML=oyen()+`<button class="tkn" type="button" id="oyenbtn" style="left:${130-GESER}px;top:${776+TURUN}px;width:160px;height:122px" aria-label="${L("Oyen si kucing: ambilkan buku acak","Oyen the cat: pick a random book")}"></button><span class="cap" id="ajak" style="left:${296-GESER}px;top:${832+TURUN}px" aria-hidden="true">${L("Tekan Oyen,<br>dapat buku acak","Press Oyen for<br>a random book")}</span>`;pose(0)}
 let terakhir="";
 function oyenJalan(){if(jalan)return oyenSelesai();const P=URUT.filter(d=>d.id!==terakhir&&(!st.theme||d.t===st.theme)),d=P[Math.floor(Math.random()*P.length)]||URUT[0];terakhir=d.id;const el=$("buku").querySelector(`[data-b="${d.id}"]`);if(calm||!el)return go(d.id);
-  hide();RUTE=rencana(el);const t0=performance.now(),y0=scrollY,atas=$("skala").getBoundingClientRect().top+scrollY-66+(RUTE.P.y-66)*SK,y1=atas-y0<120?Math.max(0,atas-150):y0;
-  const maju=n=>{const t=(n-t0)/1000;if(!RUTE)return;pose(Math.min(t,RUTE.akhir));if(y1!==y0)scrollTo(0,lerp(y0,y1,halus(cl((t-RUTE.s.naik)/RUTE.t.naik))));if(t>=RUTE.akhir)return oyenSelesai();jalan=requestAnimationFrame(maju)};jalan=requestAnimationFrame(maju)}
+  hide();RUTE=rencana(el);const t0=performance.now();
+  const maju=n=>{const t=(n-t0)/1000;if(!RUTE)return;pose(Math.min(t,RUTE.akhir));if(t>=RUTE.akhir)return oyenSelesai();jalan=requestAnimationFrame(maju)};jalan=requestAnimationFrame(maju)}
 /* The end of the ride, or a second press to skip it */
 function oyenSelesai(){cancelAnimationFrame(jalan);jalan=0;const el=RUTE.el;el.style.transform="";go(el.dataset.b)}

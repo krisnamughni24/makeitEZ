@@ -1,6 +1,7 @@
 /* The study: teak shelves in CSS 3D around an engineer's desk.
-   The scene is drawn on a 1440 px wide board and scaled to the window. Narrow screens get more shelves, so the lettering can be larger. */
-const BB=124,JARAK=142;let RAKATAS=2,TURUN=0,SK=1,tata="",kunciBuku="";
+   The desk is drawn on a 1440 px wide board. The room always fits one screen: its height sets the scale, and the side shelves
+   grow by GESER px each to reach the edges of the window. Narrow windows get more shelves, so the lettering can be larger. */
+const BB=124,JARAK=142,FMAX=17;let RAKATAS=2,TURUN=0,SK=1,GESER=0,LEGA=0,tata="",kunciBuku="";
 const HURUF='"Sofia Sans Extra Condensed","Arial Narrow",sans-serif',mm=(t,f,w)=>lebar(t,`${w} ${f}px ${HURUF}`);
 /* Break a title into lines that fit the spine; the author shares the last line when there is room */
 function potong(d,len,f){const fa=f*.9,a=mm(surname(d.a),fa,600),ws=pendek(d).split(" "),B=[];let s="";for(const w of ws){const n=s?s+" "+w:w;if(s&&mm(n,f,800)>len){B.push(s);s=w}else s=n}B.push(s);
@@ -8,18 +9,21 @@ function potong(d,len,f){const fa=f*.9,a=mm(surname(d.a),fa,600),ws=pendek(d).sp
   if(!satu&&B.length===2){let best=null;for(let i=1;i<ws.length;i++){const p=ws.slice(0,i).join(" "),q=ws.slice(i).join(" "),m=Math.max(mm(p,f,800),mm(q,f,800));if(m<=len&&(!best||m<best.m))best={m,B:[p,q]}}if(best)B.splice(0,2,...best.B)}
   return{B,satu,w:4+B.length*f*.98+(satu?0:fa*.98)}}
 const tinggi=d=>BB-8-(d.b.length*11+d.id.length*5)%17;
-/* Largest lettering at which every book still fits, in category order, shelf after shelf */
-function susun(rak){let f=17,hasil;for(;;f-=.05){const r=[];let i=0;for(const w of rak){const b=[];let x=0;while(i<URUT.length){const d=URUT[i],u=potong(d,tinggi(d)-12-(gaya(d)===3?9:0),f);if(x+u.w+1>w)break;x+=u.w+1;b.push([d,u]);i++}r.push([b,x])}
-    if(i>=URUT.length||f<8){while(i<URUT.length)r.at(-1)[0].push([URUT[i],potong(URUT[i++],100,f)]);hasil=r;break}}
-  return{f,bay:hasil.map(([b,x],k)=>{const e=cl((rak[k]-x)/Math.max(1,b.length),0,9);return b.map(([d,u])=>({d,u,w:u.w+e,h:tinggi(d)}))})}}
+/* Largest lettering at which every book still fits, in category order, shelf after shelf. On very long shelves the books get thicker too. */
+function susun(rak){
+  const isi=(f,tebal,paksa)=>{const r=[];let i=0;for(const w of rak){const b=[];let x=0;while(i<URUT.length){const d=URUT[i],u=potong(d,tinggi(d)-12-(gaya(d)===3?9:0),f);if(x+u.w+tebal+1>w)break;x+=u.w+tebal+1;b.push([d,u]);i++}r.push([b,x])}
+    if(i<URUT.length&&!paksa)return null;while(i<URUT.length)r.at(-1)[0].push([URUT[i],potong(URUT[i++],100,f)]);return r};
+  const cari=(a,b,g)=>{if(g(b))return b;for(let i=0;i<8;i++){const m=(a+b)/2;g(m)?a=m:b=m}return a};
+  const f=cari(8,FMAX,v=>isi(v,0)),tebal=f===FMAX?cari(0,40,v=>isi(f,v)):0,hasil=isi(f,tebal)||isi(f,0,true);
+  return{f,bay:hasil.map(([b,x],k)=>{const e=tebal+cl((rak[k]-x)/Math.max(1,b.length),0,9);return b.map(([d,u])=>({d,u,w:u.w+e,h:tinggi(d)}))})}}
 const tandai=d=>{const p=prog(d.id),ada=BY[d.id].some(x=>saved.has(x.id)||catatan[x.id]);return(p.done?`<span class="ok">${CEK}</span>`:"")+(ada||p.i&&!p.done?'<i class="pt"></i>':"")};
 const sebut=d=>{const p=prog(d.id);return`${d.b}, ${plain(d.a)}. ${L("Tema","Theme:")} ${tema(d.t)}${p.done?L(". Sudah selesai",". Finished"):p.i?L(`. Sampai gagasan ${p.i}`,`. Read up to idea ${p.i}`):""}`};
 const DALAM=[4,7,5,9,4,6,8];
-function rakBuku(){const R=[];for(let i=0;i<RAKATAS;i++)for(const [x,w] of [[20,322],[362,716],[1098,322]])R.push([x,78+i*JARAK,w,-30-i*30]);for(let i=0;i<3;i++)for(const x of [20,1098])R.push([x,362+TURUN+i*JARAK,322,-115]);
+function rakBuku(){const R=[];for(let i=0;i<RAKATAS;i++)for(const [x,w] of [[20-GESER,322+GESER],[362,716],[1098,322+GESER]])R.push([x,78+i*JARAK,w,-30-i*30]);for(let i=0;i<3;i++)for(const x of [20-GESER,1098])R.push([x,362+TURUN+i*JARAK,322+GESER,-115]);
   const {f,bay}=susun(R.map(r=>r[2]-10)),H=732+TURUN;
   $("buku").innerHTML=R.map(([x,y,w,eye],k)=>{let p=x+5;return`<div class="by" data-ex="${(w/2+(720-x-w/2)*.42).toFixed(0)}" data-ey="${eye}" style="left:${x}px;top:${y}px;width:${w}px;height:${BB}px;perspective-origin:${(w/2+(720-x-w/2)*.42).toFixed(0)}px ${eye}%"><i class="dd"></i><i class="ln"></i><i class="sd a"></i><i class="sd b"></i><div class="rk">${bay[k].map(({d,u,w:bw,h})=>{const c=p+bw/2;p+=bw+1;
       return`<a class="sp s${gaya(d)} ${c<720?"ka":"ki"}" href="#${d.id}" data-t="${d.t}" data-b="${d.id}" aria-label="${esc(sebut(d))}" style="width:${bw.toFixed(2)}px;height:${h}px;font-size:${f.toFixed(2)}px;--z:${-DALAM[URUT.indexOf(d)%7]}px">${u.B.map((t,j)=>`<b>${t}${u.satu&&j===u.B.length-1?`<small>${surname(d.a)}</small>`:""}</b>`).join("")}${u.satu?"":`<small class="s">${surname(d.a)}</small>`}${tandai(d)}</a>`}).join("")}</div></div><div class="papan p3" style="left:${x-2}px;width:${w+4}px;top:${y+BB}px"></div>`}).join("")
-  +[0,1420,342,1078].map(x=>`<div class="tg" style="left:${x}px;height:${H}px"></div>`).join("");
+  +[-GESER,1420+GESER,342,1078].map(x=>`<div class="tg" style="left:${x}px;height:${H}px"></div>`).join("");
   labeli()}
 /* Category labels hang under their own books, wherever the category has room for its name */
 function labeli(){const o=$("dalam").getBoundingClientRect(),G={};for(const z of $("buku").querySelectorAll(".by"))for(const i of z.querySelectorAll(".sp")){const b=i.getBoundingClientRect(),g=G[i.dataset.t]??=[],l=g.at(-1),x0=(b.left-o.left)/SK,x1=(b.right-o.left)/SK;if(l&&l.z===z)l.r=x1;else g.push({z,l:x0,r:x1})}
@@ -53,13 +57,16 @@ ${osilo(14,182,.95,p.s.length?Math.max(1,Math.round(p.s.length/n*7)):0,L(`${p.s.
 <g><rect x="528" y="338" width="160" height="22" rx="5" fill="#e9ecee"/><rect x="528" y="355" width="160" height="5" rx="2" fill="#0003"/>${[0,1,2,3].map(i=>`<circle cx="${548+i*30}" cy="348" r="7.5" fill="#c5ccd1"/><path d="M${545+i*30} 348h1M${551+i*30} 348h1" stroke="#1c2730" stroke-width="3" stroke-linecap="round"/>`).join("")}<circle cx="674" cy="348" r="5" fill="#ff5a3c"/>${garis("M548 349q-6 50 40 62t108 8",5,"#1c2730")}${garis("M578 349q4 36 50 42t68-8",5,"#3f7fb0")}</g>
 ${TT?'<defs><linearGradient id="sr" x1="1" x2="0" y1="0" y2=".5"><stop stop-color="#fff3c4" stop-opacity=".75"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></linearGradient></defs><path d="M560 118 262 158V290H520Z" fill="url(#sr)"/>':""}</svg>
 ${terbuka(x)}
-${TT?`<svg class="obj gelap" style="left:0;top:0" width="1440" height="920"><defs><filter id="bl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="26"/></filter><mask id="mk"><rect width="1440" height="920" fill="#fff"/><g filter="url(#bl)"><ellipse cx="756" cy="596" rx="190" ry="100" fill="#000"/><rect x="380" y="556" width="118" height="88" fill="#000"/><rect x="1016" y="390" width="36" height="48" fill="#000"/></g></mask></defs><path d="M362 360H1078V798H362Z" fill="#081016" opacity=".52" mask="url(#mk)"/><path d="M0 798H1440V920H0Z" fill="#081016" opacity=".5"/></svg>`:""}
+${TT?`<svg class="obj gelap" style="left:0;top:0" width="1440" height="920"><defs><filter id="bl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="26"/></filter><mask id="mk"><rect width="1440" height="920" fill="#fff"/><g filter="url(#bl)"><ellipse cx="756" cy="596" rx="190" ry="100" fill="#000"/><rect x="380" y="556" width="118" height="88" fill="#000"/><rect x="1016" y="390" width="36" height="48" fill="#000"/></g></mask></defs><path d="M362 360H1078V798H362Z" fill="#081016" opacity=".52" mask="url(#mk)"/><path d="M${-GESER} 798H${1440+GESER}V${920+LEGA}H${-GESER}Z" fill="#081016" opacity=".5"/></svg>`:""}
 <svg class="obj" style="left:360px;top:364px;z-index:6;filter:drop-shadow(0 7px 5px #0006)" width="720" height="421" viewBox="0 0 720 421">${lengan(582,290,[640,170],[574,112],[566,146],[525,229],.86)}<g transform="translate(566 116) rotate(24)"><rect x="-13" y="-9" width="20" height="18" rx="4" fill="#1c2730"/><path d="M-13-9v18l-7 3V-12Z" fill="${TT?"#fff6cf":"#c5ccd1"}"/></g></svg>
 <div class="byg" style="left:640px;top:868px;width:210px;height:30px"></div>${kursi3(176,"left:652px;top:670px")}
 <button class="tkn" type="button" data-saklar style="left:1010px;top:386px;width:48px;height:58px" aria-label="${L("Lampu","Lamp")}" aria-pressed="${!TT}" title="${TT?L("Nyalakan lampu","Turn the lamp on"):L("Matikan lampu","Turn the lamp off")}"><svg width="36" height="50" style="position:absolute;left:6px;top:4px">${lampu(0,0)}</svg></button>
 <a class="tkn" href="#tersimpan" style="left:393px;top:694px;width:190px;height:44px" aria-label="${L("Tersimpan: gagasan dan catatan","Saved ideas and notes")}"></a><a class="tkn" href="#sumber" style="left:393px;top:740px;width:190px;height:44px" aria-label="${L("Sumber","Sources")}"></a>`}
-function ukur(){const w=akar.clientWidth,h=innerHeight-66;RAKATAS=w<1200?4:2;TURUN=(RAKATAS-2)*JARAK;SK=Math.min(w/1440,Math.max(1,h/854*1.3))}
+/* Two shelves above the desk by default, one on a very wide and low window, more on a narrow one until the lettering is readable */
+function ukur(){const w=akar.clientWidth,h=innerHeight-66,coba=r=>{const H=854+(r-2)*JARAK,sk=Math.min(w/1440,h/H),g=(w/sk-1440)/2,P=r*706+(r+3)*2*(312+g);return{r,sk,g,P,lega:h/sk-H,huruf:sk*Math.min(FMAX,P*.0024)}};
+  let c=coba(2);if(c.P>9500)c=coba(1);else for(let r=3;r<6&&c.huruf<10;r++){const n=coba(r);if(n.huruf>c.huruf)c=n}
+  RAKATAS=c.r;TURUN=(c.r-2)*JARAK;SK=c.sk;GESER=Math.max(0,c.g);LEGA=Math.max(0,c.lega)}
 /* paksa: "buku" when marks or language changed, "" when only the window did */
-function ruangan(paksa){ukur();const k=[RAKATAS,st.lang,hurufSiap].join();$("skala").style.cssText=`width:${1440*SK}px;height:${(854+TURUN)*SK}px`;$("ruang").style.cssText=`height:${854+TURUN}px;transform:scale(${SK})`;$("lantai").style.top=796+TURUN+"px";$("plint").style.top=786+TURUN+"px";
+function ruangan(paksa){ukur();const W=1440+2*GESER,H=854+TURUN+LEGA,k=[RAKATAS,GESER.toFixed(1),LEGA.toFixed(),st.lang,hurufSiap].join();$("skala").style.cssText=`width:${W*SK}px;height:${H*SK}px`;$("ruang").style.cssText=`width:${W}px;height:${H}px;transform:scale(${SK});--g:${GESER}px;--l:${LEGA}px`;$("lantai").style.top=796+TURUN+"px";$("plint").style.top=786+TURUN+"px";
   if(paksa||k!==kunciBuku){kunciBuku=k;rakBuku();meja();oyenDiam()}}
 let hurufSiap=0;

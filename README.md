@@ -4,7 +4,7 @@ A personal reading archive, shown as a study room: teak shelves around the desk 
 
 Right now it holds 195 books and 4,000 ideas, at least 20 per book. English is the default language and Indonesian is one click away.
 
-The room is made for computers and for tablets held sideways. Narrower windows get a short message instead.
+The room is made for computers and for tablets held sideways, and it always fits one screen without scrolling. Smaller windows get a short message instead.
 
 ## Around the room
 
@@ -47,7 +47,7 @@ Then visit http://localhost:8000. Vercel, Netlify and GitHub Pages can serve the
 | `src/tema.py` | Categories and cabinets. |
 | `src/text/buku*.txt` | Books and their ideas, one idea per line. |
 | `src/text/first51.js`, `src/text/batch*.txt`, `src/text/patch.txt`, `src/kalau.py` | The first 51 books, in an older format. |
-| `tests/shelf.py` | Browser check: page errors, clipped spines, overlapping labels, sideways scrolling, text that overflows a page, and the main paths. |
+| `tests/shelf.py` | Browser check: page errors, clipped spines, overlapping labels, views that do not fit one screen, text that overflows a page, and the main paths. |
 
 ## Add a book
 
@@ -74,7 +74,7 @@ python3 src/page.py
 
 ## How the shelf fills itself
 
-`susun()` in `src/room.js` measures every title, gives each book the thickness its title needs, and fills the bays in category order. A category starts where the last one stopped, marked by a small label on the board. Nothing has to be placed by hand when a book is added. Windows narrower than 1200 px get two extra rows, so the spines stay readable.
+`susun()` in `src/room.js` measures every title, gives each book the thickness its title needs, and fills the bays in category order. A category starts where the last one stopped, marked by a small label on the board. Nothing has to be placed by hand when a book is added. `ukur()` sets the scale from the height of the window and widens the side shelves until they reach its edges. Narrow windows get one or two extra rows, so the spines stay readable.
 
 ## Test
 

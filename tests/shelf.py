@@ -1,7 +1,8 @@
 """Browser check for the study room.
 
-Fails if the page throws, a spine is clipped, two shelf labels overlap, a width scrolls
-sideways, a page of the open book overflows, or one of the main paths stops working.
+Fails if the page throws, a spine is clipped, two shelf labels overlap, the room, the overview
+or the workbench does not fit one screen, a page of the open book overflows, or one of the
+main paths stops working.
 """
 import asyncio, functools, http.server, os, threading
 from playwright.async_api import async_playwright
@@ -14,6 +15,9 @@ ROOM = """()=>{
   labels.forEach(([a,r],i)=>labels.slice(i+1).forEach(([b,s])=>{
     if(r.left<s.right&&s.left<r.right&&r.top<s.bottom&&s.top<r.bottom)overlap.push(a+' / '+b)}));
   return {clipped,overlap,books:document.querySelectorAll('.sp').length,wide:document.documentElement.scrollWidth}}"""
+SCREEN = """()=>{const e=document.documentElement,o=document.querySelector('.ov'),r=o&&o.querySelector('.rinci').getBoundingClientRect(),
+  s=document.querySelector('#skala').getBoundingClientRect(),v=document.body.dataset.v;
+  return e.scrollHeight<=innerHeight&&(!r||(r.top>=66&&r.bottom<=innerHeight))&&(v!=='rak'||(Math.abs(s.bottom-innerHeight)<2&&Math.abs(s.width-innerWidth)<2))}"""
 PAGES = """()=>[...document.querySelectorAll('#kitab>.hal .isi')].filter(b=>b.scrollHeight>b.clientHeight+1).length"""
 
 
@@ -31,7 +35,7 @@ async def main(url):
 
     async with async_playwright() as p:
         browser = await p.chromium.launch()
-        for width, height in ((1024, 768), (1180, 820), (1366, 768), (1440, 900), (1920, 1080)):
+        for width, height in ((800, 900), (1024, 768), (1180, 820), (1366, 641), (1440, 900), (1920, 600), (1920, 1080)):
             page = await browser.new_page(viewport={"width": width, "height": height})
             page.on("pageerror", lambda e: errors.append(str(e)))
             await page.goto(url)
@@ -46,6 +50,13 @@ async def main(url):
                 expect(not room["clipped"], f"{where}: clipped {room['clipped']}")
                 expect(not room["overlap"], f"{where}: labels overlap {room['overlap']}")
                 expect(room["wide"] <= width, f"{where}: page is {room['wide']}px wide")
+                longest = await page.evaluate("[...document.querySelectorAll('.sp')].map(e=>[e.getAttribute('aria-label').length,e.dataset.b]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(e=>e[1])")
+                for address in ["", *longest, longest[0] + "-1"]:
+                    await page.evaluate("h=>{location.hash=h}", address)
+                    await page.wait_for_timeout(700)
+                    expect(await page.evaluate(SCREEN), f"{where}: #{address} does not fit one screen")
+                await page.evaluate("()=>{location.hash=''}")
+                await page.wait_for_timeout(900)
             await page.close()
 
         page = await browser.new_page(viewport={"width": 1440, "height": 900})

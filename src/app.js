@@ -8,12 +8,12 @@ const tetangga=d=>{const i=URUT.indexOf(d),p=URUT.at(i-1),n=URUT[(i+1)%URUT.leng
 const ref=x=>`<details><summary>${L("Daftar pustaka","Reference")}</summary><p>${pustaka(x.ref)}</p></details>`;
 const catatanku=x=>catatan[x.id]?`<p class="nt"><b>${L("Catatanmu","Your note")}</b>${esc(catatan[x.id].t)}</p>`:"";
 
-/* Overview: the book floats in front of the room */
+/* Overview: the book floats in front of the room, on one screen */
+function muat(){const o=$("isi").querySelector(".ov"),r=o?.querySelector(".rinci");if(!r)return;const g=getComputedStyle(o),H=o.clientHeight-parseFloat(g.paddingTop)-parseFloat(g.paddingBottom);r.style.zoom=1;for(let z=1;z>.45&&r.getBoundingClientRect().height>H;z-=.04)r.style.zoom=z}
 function tangan(d){const p=prog(d.id),n=num20(d),mulai=p.done?L("Baca lagi dari awal","Read it again"):p.i?L(`Lanjut dari gagasan ${p.i}`,`Pick up at idea ${p.i}`):L("Mulai baca","Start reading"),[ol,ob]=ASLI[d.id]||[],on=ol&&L(BHS[ol][1],BHS[ol][2]);
   return`<section class="ov masuk" data-t="${d.t}"><a class="kembali" href="#" data-rak>${back}${L("Rak","Shelf")}</a><div class="tempat" id="tempat">${box(d)}</div><div class="rinci"><h2 tabindex="-1">${d.b}</h2><p class="oleh">${d.a}</p>${ol?`<p class="asl">${ob.toLowerCase()===d.b.toLowerCase()?L(`Ditulis dalam bahasa ${on}`,`Written in ${on}`):L(`Judul asli dalam bahasa ${on}: `,`Original title in ${on}: `)+`<span lang="${ol}">${ob}</span>`}</p>`:""}<p class="kl">${L("Cocok dibaca kalau","Read this when")}</p><strong>${kalau(d)}</strong>${st.lang==="en"&&siapIsi&&BY[d.id][0].l!=="en"?`<p class="blm">This book isn’t in English yet. Its ideas are shown in Indonesian.</p>`:""}
   ${p.i?`<div class="maju" role="img" aria-label="${L(`${p.s.length} dari ${n} gagasan sudah dibaca`,`${p.s.length} of ${n} ideas read`)}"><i style="width:${p.s.length/n*100}%"></i></div><p>${p.done?L("Sudah selesai dibaca","Finished"):L(`${p.s.length} dari ${n} gagasan sudah dibaca`,`${p.s.length} of ${n} ideas read`)}</p>`:""}
-  <div class="aksi"><a class="key" href="#${d.id}-${p.done||!p.i?1:p.i}">${mulai}</a><a class="t" href="#${d.id}-semua">${L(`Lihat ${n} gagasan sekaligus`,`See all ${n} ideas at once`)}</a></div></div></section>
-  <section class="lembar" data-t="${d.t}"><h3>${L("Isi bukunya","What’s inside")}</h3><ol>${BY[d.id].map(x=>`<li${p.s.includes(x.i)?' class="sd"':""}><a href="#${d.id}-${x.i}"><i>${x.i}</i><span lang="${x.l}">${x.h}</span></a></li>`).join("")}</ol><p class="ref">${pustaka(d.ref)}</p><button class="t" type="button" data-copy="ref">${L("Salin daftar pustaka","Copy the reference")}</button></section>`+tetangga(d)}
+  <div class="aksi"><a class="key" href="#${d.id}-${p.done||!p.i?1:p.i}">${mulai}</a><a class="t" href="#${d.id}-semua">${L(`Lihat ${n} gagasan sekaligus`,`See all ${n} ideas at once`)}</a></div></div></section>`}
 
 /* Everything at once, search results, saved ideas, sources */
 const idea=(x,src)=>{const on=saved.has(x.id),y=src?x:isi(x);return`<article class="ide" data-id="${x.id}" data-t="${x.bk.t}"><div class="no"><span>${x.i}</span><button class="pita" type="button" data-save aria-pressed="${on}" aria-label="${L("Simpan gagasan","Save idea")} ${x.i}: ${plain(x.h)}" title="${L("Simpan","Save")}"><svg viewBox="0 0 20 28" aria-hidden="true"><path d="M2 2h16v24l-8-6-8 6z"/></svg></button></div>
@@ -35,7 +35,7 @@ let kini={v:"rak"};
 function draw(){const r=st.q?{v:"cari"}:baca_alamat(here);kini=r;document.body.dataset.mode=st.mode;document.body.dataset.v=r.v;$("tip").hidden=true;$("terbang").innerHTML="";sibuk=false;lenganA=[];
   $("isi").innerHTML=r.v==="cari"?hits():r.v==="simpan"?simpanan():r.v==="sumber"?sumber():r.v==="tangan"?tangan(r.d):r.v==="buka"?(buka.i=r.i,buka(r.d,r.i)):r.v==="semua"?semua(r.d):"";
   $("isi").hidden=r.v==="rak";$("depan").hidden=!["rak","tangan"].includes(r.v);$("depan").inert=r.v!=="rak";akar.style.setProperty("--gulir",homeY);
-  if(!$("depan").hidden)ruangan();if(r.v==="rak"){for(const e of $("buku").querySelectorAll(".sp.tarik"))e.classList.remove("tarik");if(basi){basi=false;segarRak()}else if(RUTE)oyenDiam()}
+  if(!$("depan").hidden)ruangan();if(r.v==="tangan")muat();if(r.v==="rak"){for(const e of $("buku").querySelectorAll(".sp.tarik"))e.classList.remove("tarik");if(basi){basi=false;segarRak()}else if(RUTE)oyenDiam()}
   if(r.v==="buka"){mj();kenop();tepian(r.d,r.i);pasDua();sorot(false)}if(r.v==="buka"||r.v==="semua")siapkan(r.d).then(y=>{if(y&&kini.d===r.d)segarkan()})}
 /* Reading progress, notes and saves change marks on the shelf; they are redrawn on the way back */
 let basi=false;
@@ -97,9 +97,9 @@ let condong=0;const tip=$("tip"),hide=()=>{tip.hidden=true},show=e=>{const a=e.t
 $("buku").addEventListener("pointerover",show);$("buku").addEventListener("focusin",e=>{if(e.target.matches(":focus-visible"))show(e)});$("buku").addEventListener("pointerleave",hide);$("buku").addEventListener("pointerout",e=>{if(!e.relatedTarget?.closest?.(".sp"))hide()});$("buku").addEventListener("focusout",hide);
 if(!calm&&matchMedia("(hover:hover)").matches){$("depan").addEventListener("pointermove",e=>{if(kini.v!=="rak"||jalan)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;cancelAnimationFrame(condong);condong=requestAnimationFrame(()=>{for(const b of $("buku").querySelectorAll(".by"))b.style.perspectiveOrigin=`${+b.dataset.ex+x*90}px ${+b.dataset.ey+y*26}%`})});
   $("isi").addEventListener("pointermove",e=>{const b=$("isi").querySelector(".tempat .b3k");if(!b)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;b.style.setProperty("--ty",(27+x*34).toFixed(1)+"deg");b.style.setProperty("--tx",(5-y*12).toFixed(1)+"deg")})}
-let ubah=0;addEventListener("resize",()=>{cancelAnimationFrame(ubah);ubah=requestAnimationFrame(()=>{hide();if(!$("depan").hidden)ruangan();if(kini.v==="buka"){mj();sorot(false)}})});
+let ubah=0;addEventListener("resize",()=>{cancelAnimationFrame(ubah);ubah=requestAnimationFrame(()=>{hide();if(!$("depan").hidden)ruangan();if(kini.v==="tangan")muat();if(kini.v==="buka"){mj();sorot(false)}})});
 /* Titles were measured with fallback fonts until these arrive */
-if(document.fonts?.load)Promise.all(['800 14px "Sofia Sans Extra Condensed"','600 14px "Sofia Sans Extra Condensed"','700 14px "Sofia Sans"','600 14px "STIX Two Text"',"900 14px Gabarito","700 14px Gabarito"].map(f=>document.fonts.load(f))).then(()=>{hurufSiap=1;if(!$("depan").hidden)ruangan();if(kini.v==="buka"){pasDua();sorot(false)}}).catch(()=>{});
+if(document.fonts?.load)Promise.all(['800 14px "Sofia Sans Extra Condensed"','600 14px "Sofia Sans Extra Condensed"','700 14px "Sofia Sans"','600 14px "STIX Two Text"',"900 14px Gabarito","700 14px Gabarito"].map(f=>document.fonts.load(f))).then(()=>{hurufSiap=1;if(!$("depan").hidden)ruangan();if(kini.v==="tangan")muat();if(kini.v==="buka"){pasDua();sorot(false)}}).catch(()=>{});
 
 /* Full screen. Some frames refuse it, so a refusal points to the F11 key. */
 const layar=()=>document.fullscreenElement||document.webkitFullscreenElement;
