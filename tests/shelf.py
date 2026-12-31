@@ -1,8 +1,8 @@
 """Browser check for the two rooms: the study (non-fiction) and the music room (fiction).
 
 Fails if the page throws, a book is missing, a spine is clipped, two shelf labels overlap, the room, the overview
-or the workbench does not fit one screen, a page of the open book overflows, or one of the
-main paths stops working.
+or the workbench does not fit one screen, a page of the open book overflows, the first visit
+downloads too much, or one of the main paths stops working.
 """
 import asyncio, functools, http.server, os, threading
 from playwright.async_api import async_playwright
@@ -69,6 +69,8 @@ async def main(url):
         await page.goto(url)
         await page.wait_for_timeout(1500)
         expect(await page.evaluate("document.documentElement.lang") == "en", "English is not the default")
+        texts = await page.evaluate("performance.getEntriesByType('resource').filter(r=>r.name.includes('/data/')).map(r=>r.name)")
+        expect(len(texts) <= 2, f"the first visit fetched {len(texts)} text files")
         await page.click("[data-saklar]")
         expect(await page.evaluate("document.documentElement.dataset.lampu") == "off", "the lamp does not switch off")
         await page.click("[data-saklar]")
@@ -106,7 +108,8 @@ async def main(url):
 
         for words in ("Dazai", "斜陽", "Prince"):
             await page.fill("#q", words)
-            await page.wait_for_timeout(500)
+            await page.wait_for_timeout(1200)
+            expect("Looking for" not in await page.inner_text("#isi"), f"the search for {words} never finished")
             expect(await page.locator("#isi a").count() > 1, f"nothing found for {words}")
         await page.fill("#q", "")
         await page.goto(url + "#")

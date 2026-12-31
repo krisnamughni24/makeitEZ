@@ -21,7 +21,7 @@ The room is made for computers and for tablets held sideways, and it always fits
 
 ## Run it
 
-It is a static site with no dependencies and no build step on the host. `index.html` loads `ideas.json` with `fetch`, so open it through a server:
+It is a static site with no dependencies and no build step on the host. `index.html` loads the texts in `data/` with `fetch`, so open it through a server:
 
 ```bash
 python3 -m http.server 8000
@@ -33,7 +33,7 @@ Then visit http://localhost:8000. Vercel, Netlify and GitHub Pages can serve the
 
 | Path | What it is |
 |---|---|
-| `index.html`, `ideas.json`, `en.json`, `asli-*.json` | The built site. Do not edit these by hand. |
+| `index.html`, `data/*.json` | The built site. Do not edit these by hand. |
 | `src/page.py` | Builds all of those files from everything below. |
 | `src/terjemah.py` | Loads the translations and reports books whose idea count does not match. |
 | `src/text/en/*.txt` | English. `situations.txt` holds the situation line of every book; the other files hold ideas as `concept \| academic with @ \| headline \| plain`, in the same order as the Indonesian. |
@@ -77,6 +77,12 @@ python3 src/page.py
 ## How the shelf fills itself
 
 `susun()` in `src/room.js` measures every title, gives each book the thickness its title needs, and fills the bays in category order. A category starts where the last one stopped, marked by a small label on the board. Nothing has to be placed by hand when a book is added. In the music room the novels take as few shelves as they need, and records and instruments fill the rest. The categories of the `sastra` cabinet in `src/tema.py` go to the music room, all others to the study. `ukur()` sets the scale from the height of the window and widens the side shelves until they reach its edges. Narrow windows get one or two extra rows, so the spines stay readable.
+
+## How it stays light
+
+- `index.html` holds the rooms and a short record per book. The ideas are in `data/`, one file per category and language (`en-`, `id-`, and `asli-` for the original language). A file is fetched the first time one of its books is opened, hovered or shown on the desk. The search box fetches the rest when you click into it.
+- The shelves look 3D but are drawn flat. `room.js` works out the perspective of every bay and book and draws the sides and paper tops as plain shapes, so the browser handles about twenty layers. Real CSS 3D needed about a thousand.
+- Only the floating book in the overview is real CSS 3D.
 
 ## Test
 

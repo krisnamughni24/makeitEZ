@@ -34,7 +34,7 @@ function pose(t){const R=RUTE,S=R?.s,T=R?.t,q=i=>$(i),at=(k,e=halus)=>R?e(cl((t-
   const D=`M11-31Q${lerp(22,(11+px)/2+3,ra)} ${lerp(-16,(-31+py)/2+7,ra)} ${px} ${py}`;for(const e of["tgn0","tgn2"])q(e).setAttribute("d",D);q("tgn3").setAttribute("d",`M${lerp(17,(11+px)/2-3,ra)} ${lerp(-22,(-31+py)/2-1,ra)}l5 5`);q("cakar").setAttribute("transform",`translate(${px} ${py}) rotate(${lerp(180,80,ra)})`);
   const lh=ra>0?1:nv>0?.8:gerak?.6:0,ly=nv>0&&ra<=0?-1:0;q("p1").setAttribute("cx",-8.5+lh*1.7);q("p2").setAttribute("cx",8.5+lh*1.7);for(const e of["p1","p2"])q(e).setAttribute("cy",-52+ly*1.6);
   const senang=tk>=.5;q("mata").style.display=senang?"none":"";q("senyum").style.display=senang?"":"none";
-  if(R)R.el.style.transform=tk>0?`translateZ(calc(var(--z) - ${22*Math.sin(tk*Math.PI)}px))`:"";
+  if(R)R.el.style.transform=tk>0?`var(--g) scale(${(1-.035*Math.sin(tk*Math.PI)).toFixed(4)})`:"";
   $("ajak").style.opacity=R?1-cl(t/.2):1}
 /* Back to sleep in his corner */
 function oyenDiam(){cancelAnimationFrame(jalan);jalan=0;if(RUTE){RUTE.el.style.transform="";RUTE=null}
