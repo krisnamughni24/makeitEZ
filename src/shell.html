@@ -35,6 +35,11 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}button
 .top h1{font-size:30px;line-height:1;margin-right:auto}.top h1 a{text-decoration:none;font:400 1em/1 var(--ak);letter-spacing:-.03em;white-space:nowrap}.top h1 b{font:900 .96em/1 var(--ui);letter-spacing:0;--c:#ffb3d6}
 .top .key{min-height:38px;font-size:16px;padding:0 16px}
 .top input{flex:0 1 330px;height:47px;border:0;border-radius:7px;padding:0 15px;background:#fff;color:var(--on);color-scheme:light;box-shadow:inset 0 3px 6px #1b1c4547,0 1px 0 #ffffff4d}.top input::placeholder{color:#5a5b7c;opacity:1}
+/* Language: the site switch in the header, and the tabs above the academic text */
+.bhs{display:flex;flex:none;background:#05083a73;border-radius:8px;padding:3px;box-shadow:inset 0 2px 4px #05083a99}.bhs button{min-width:38px;height:32px;padding:0 9px;border:0;border-radius:6px;background:none;color:#fff;font:600 15px/1 var(--ui);cursor:pointer}.bhs [aria-pressed=true]{background:linear-gradient(#fff,#e6e8fb);color:#1b1c45;font-weight:700;box-shadow:0 2px 4px #05083a80}
+.tb{display:flex;flex-wrap:wrap;gap:0 20px;margin:0 0 10px}.tb button{height:36px;padding:0;border:0;background:none;color:var(--soft);font:400 17px/1 var(--ak);cursor:pointer;box-shadow:inset 0 -1px 0 var(--line)}.tb button:hover{color:inherit}.tb [aria-pressed=true]{color:inherit;font-weight:600;box-shadow:inset 0 -3px 0 currentColor}
+.asl{font:400 17px/1.4 var(--ak);margin-top:6px}.asl span{font-style:italic}.asl :lang(ja){font-style:normal}.blm{margin-top:14px;font-size:16px}
+:lang(ja){font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",var(--ak)!important;line-break:strict;letter-spacing:0!important}.hal.ki p:lang(ja),.cetak p:lang(ja){line-height:1.85}
 body:not([data-v=rak]) .kamar{padding-bottom:0;background:linear-gradient(var(--wall1),var(--wall))}body:not([data-v=rak]) .top :focus-visible{outline-color:#fff}
 body:not([data-v=rak]) .top h1{color:#fff}
 
@@ -80,8 +85,8 @@ clip-path:polygon(0 5%,min(22%,var(--x)) 1%,min(58%,var(--x)) 4%,calc(var(--x)*1
 .sekat{position:relative;flex:none;width:13px;height:100%;background:linear-gradient(90deg,var(--board),var(--board2));box-shadow:inset 1px 0 0 #ffffff40;transform-style:preserve-3d}
 .sekat::before{content:"";position:absolute;top:0;bottom:0;width:var(--d);background:linear-gradient(90deg,#05083a40,#05083aa6),var(--board2)}.sekat.ka::before{background:linear-gradient(-90deg,#05083a40,#05083aa6),var(--board2)}
 .isi>ul{flex:none;height:100%;display:flex;align-items:flex-end;transform-style:preserve-3d}
-.bk{position:relative;flex:none;width:var(--w);height:var(--h);transform-style:preserve-3d}
-.bk::before{content:"";position:absolute;inset:-6px -10px 0 12px;transform:translateZ(calc(var(--d)*-1 + 3px));background:linear-gradient(90deg,#05083a00,#05083ab3 30% 70%,#05083a00)}
+.buk{position:relative;flex:none;width:var(--w);height:var(--h);transform-style:preserve-3d}
+.buk::before{content:"";position:absolute;inset:-6px -10px 0 12px;transform:translateZ(calc(var(--d)*-1 + 3px));background:linear-gradient(90deg,#05083a00,#05083ab3 30% 70%,#05083a00)}
 .label{position:absolute;left:1px;bottom:-12.5px;height:12px;padding:0 6px;background:linear-gradient(var(--c1),var(--c));color:var(--on);font:700 10.5px/12px var(--ui);white-space:nowrap;border-radius:1px;transform:translateZ(3px);box-shadow:0 1px 2px #05083a99}
 .label.kn{left:auto;right:1px}
 .sp{position:relative;display:flex;align-items:center;gap:6px;width:100%;height:100%;writing-mode:vertical-rl;text-decoration:none;color:var(--on);padding:9px 0 8px;border-radius:2px 2px 0 0;transform-style:preserve-3d;transform:translateZ(var(--z));transition:transform .2s cubic-bezier(.2,.8,.3,1);--sb:var(--c);background-color:var(--sb);background-image:var(--bulat)}
@@ -95,10 +100,10 @@ clip-path:polygon(0 5%,min(22%,var(--x)) 1%,min(58%,var(--x)) 4%,calc(var(--x)*1
 .sp:hover,.sp:focus-visible{transform:translateZ(36px) translateY(-3px);box-shadow:0 0 24px 5px #05083a8c}.sp.tarik{transform:translateZ(110px) translateY(-6px);box-shadow:0 0 44px 12px #05083a99}
 /* Books lying flat */
 .tumpuk{flex:none;width:168px;margin-left:4px;position:relative;transform-style:preserve-3d}.tumpuk>ul{transform-style:preserve-3d}
-.tumpuk .bk{width:100%}.tumpuk .bk::before,.tumpuk .sp::before{display:none}
+.tumpuk .buk{width:100%}.tumpuk .buk::before,.tumpuk .sp::before{display:none}
 .tumpuk .sp{--bulat:linear-gradient(#ffffff80,#ffffff24 22%,#1b1c4500 50%,#1b1c4529 82%,#1b1c4573);writing-mode:horizontal-tb;padding:0 9px 0 10px;border-radius:2px}.tumpuk .sp b{text-orientation:mixed;line-height:1}
 .tumpuk .sp.s3{padding:0 9px 0 15px;background-image:var(--bulat),linear-gradient(90deg,var(--c) 0 8px,#1b1c4530 8px 9px,transparent 9px)}
-.tumpuk .bk:nth-child(2n) .sp{width:93%}.tumpuk .bk:nth-child(3n) .sp{width:96%;margin-left:3%}.tumpuk .bk:nth-child(5n+1) .sp{width:90%;margin-left:4%}
+.tumpuk .buk:nth-child(2n) .sp{width:93%}.tumpuk .buk:nth-child(3n) .sp{width:96%;margin-left:3%}.tumpuk .buk:nth-child(5n+1) .sp{width:90%;margin-left:4%}
 .benda{flex:none;padding:0 4px;filter:drop-shadow(5px 2px 4px #05083a99)}.benda svg{display:block}
 /* Marks on a spine: a ribbon for saved or half-read, a tick for finished */
 .sp .pt{position:absolute;top:-6px;right:3px;width:8px;height:27px;background:linear-gradient(90deg,#ff4f8b,#d92e6c);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);transform:translateZ(1px)}
@@ -195,12 +200,13 @@ footer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px)
 @media(max-width:959px){.atas{grid-template-columns:minmax(0,1fr);gap:14px}}
 @media(max-width:820px){.top{flex-wrap:wrap}.top input{order:5;flex:1 1 100%}}
 @media(max-width:699px){
-.top h1{font-size:28px}.top{gap:10px;padding-block:10px 14px}.top .key{padding:0 13px;min-height:44px;font-size:15px;order:2}.top input{order:3;flex:1 1 190px;padding:0 12px;height:49px}.top #acak{order:4}
+.top h1{font-size:28px}.top{gap:10px;padding-block:10px 14px}.top .key{padding:0 13px;min-height:44px;font-size:15px;order:2}.bhs{order:2}.bhs button{height:38px;min-width:42px}.tb button{height:44px}.top input{order:3;flex:1 1 190px;padding:0 12px;height:49px}.top #acak{order:4}
 .kertas{display:block;padding:10px 14px 4px}.demo{margin-right:26px}.d2{font-size:27px}
 .slip{grid-template-columns:repeat(3,70%);overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--edge)*-1);padding:2px var(--edge) 12px}.slip a{min-height:0}.pentas{padding-inline:8px}
 .saring div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--edge)*-1);padding-inline:var(--edge);gap:0 14px}.saring button{height:44px}
 #tip{display:none}
 .bar{padding-inline:14px;gap:8px 10px}#di{font-size:16px}.bar.ls #di{display:none}.bar.ls .t{margin-right:auto}.seg button{padding:0 11px}
+.hal .tb{border-top:1px solid var(--line);margin:8px 0 6px;padding-top:6px}.hal.ki .tb+h3{border-top:0!important;padding-top:4px!important;margin-top:0!important}
 .tangan{grid-template-columns:minmax(0,1fr);padding:26px 20px 92px}.tempat{--bw:174px}.lembar{margin-inline:12px;padding:22px 18px}.lembar ol{columns:1}
 .buka{padding:18px 22px 26px;justify-content:flex-start}.kitab{grid-template-columns:minmax(0,1fr)}.alas{inset:-8px -12px -12px;background:linear-gradient(90deg,#1b1c4566,transparent 6% 95%,#1b1c4552),linear-gradient(var(--c2),var(--c3))}.tepian.ki{display:none}.tepian.ka{left:0;right:calc(var(--a)*-.6px)}
 .hal{min-height:0;padding:20px 20px 10px}.kitab>.hal{z-index:1}.hal.ka{order:-1;border-radius:0 4px 0 0;background-image:linear-gradient(-90deg,transparent 90%,color-mix(in srgb,var(--halg) 16%,transparent));padding-bottom:0}.hal.ki{border-radius:0 0 4px 0;background-image:linear-gradient(-90deg,transparent 90%,color-mix(in srgb,var(--halg) 16%,transparent));padding-top:0}.hal .kp,.hal.ki .bw b{display:none}.hal.ki h3{font-size:22px;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}.hal.ka h3{margin-top:2px;padding-right:0;font-size:clamp(27px,7.6vw,34px)}.hal.ka p{font-size:19px;margin-top:12px}.hal.ki p{font-size:17px;line-height:1.5;margin-top:8px}.hal .bw{padding-top:4px}
@@ -216,40 +222,41 @@ footer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px)
 <body data-mode="dua" data-v="rak">
 <div class="kamar" id="kamar">
 <header class="top">
-  <h1><a href="#" id="rumah" aria-label="MakeItEZ, kembali ke rak">MakeIt<b class="hl">EZ</b></a></h1>
-  <button class="key w" id="acak" type="button">Ambilkan satu</button>
+  <h1><a href="#" id="rumah" aria-label="MakeItEZ, kembali ke rak" data-en-aria="MakeItEZ, back to the shelf">MakeIt<b class="hl">EZ</b></a></h1>
+  <button class="key w" id="acak" type="button" data-en="Pick one for me">Ambilkan satu</button>
   <button class="key" id="simpanan" type="button">Tersimpan</button>
-  <input id="q" type="search" placeholder="Cari: gaji, rapat, Kotter" aria-label="Cari buku, penulis, atau kata kunci" autocomplete="off">
+  <div class="bhs" id="bhs" role="group" aria-label="Bahasa, language"><button type="button" data-lang="id" aria-pressed="true" title="Bahasa Indonesia">ID</button><button type="button" data-lang="en" aria-pressed="false" title="English">EN</button></div>
+  <input id="q" type="search" placeholder="Cari: gaji, rapat, Kotter" data-en-ph="Search: salary, meetings, Kafka" aria-label="Cari buku, penulis, atau kata kunci" data-en-aria="Search books, authors or keywords" autocomplete="off">
 </header>
 <div id="depan">
   <div class="atas">
     <div>
-      <h2>Arsip bacaan saya, diceritakan ulang pakai bahasa warung</h2>
+      <h2 data-en="My reading archive, retold in everyday words">Arsip bacaan saya, diceritakan ulang pakai bahasa warung</h2>
       <div class="kertas">
         <div class="demo" id="demo" data-t="pimpin">
-          <p class="d1" id="d1">Pembatasan terhadap kebebasan memilih menimbulkan reaktansi psikologis, sehingga hal yang dilarang atau dibatasi makin diinginkan (Cialdini, 2009).</p>
-          <p class="d2" id="d2" aria-hidden="true"><span>Makin dilarang, makin penasaran</span></p>
+          <p class="d1" id="d1" data-en="Restricting freedom of choice produces psychological reactance, so whatever is banned or limited becomes more desirable (Cialdini, 2009).">Pembatasan terhadap kebebasan memilih menimbulkan reaktansi psikologis, sehingga hal yang dilarang atau dibatasi makin diinginkan (Cialdini, 2009).</p>
+          <p class="d2" id="d2" aria-hidden="true"><span data-en="Ban it, and everyone wants it">Makin dilarang, makin penasaran</span></p>
           <svg viewBox="0 0 112 200" aria-hidden="true"><g transform="rotate(20 30 190)"><path d="M14 190 18 166H42L40 184Z" fill="var(--c)"/><path d="M34 166h8l-2 18-7 1.500Z" fill="#1b1c4540"/><path d="M12 166 10 140H50L48 166Z" fill="#1b1c45"/><path d="M6 140V34Q6 22 18 22H42Q54 22 54 34V140Z" fill="var(--c)"/><path d="M42 22Q54 22 54 34V140H40V22Z" fill="#1b1c4533"/><path d="M12 34V132" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".75"/><path d="M6 96H54V112H6Z" fill="#1b1c45"/><path d="M6 140V34Q6 22 18 22H42Q54 22 54 34V140Z" fill="none" stroke="#1b1c45" stroke-width="2.500"/></g></svg>
-          <input type="range" id="geser" min="0" max="100" value="0" aria-label="Geser untuk mengubah bahasa buku jadi bahasa warung">
+          <input type="range" id="geser" min="0" max="100" value="0" aria-label="Geser untuk mengubah bahasa buku jadi bahasa warung" data-en-aria="Slide to turn book language into everyday words">
         </div>
-        <button class="t" id="lagi" type="button">Contoh lain</button>
+        <button class="t" id="lagi" type="button" data-en="Another one">Contoh lain</button>
       </div>
     </div>
     <div>
-      <div class="hs"><h2>Minggu ini lagi ngalamin apa?</h2><button class="t" id="semuasoal" type="button">Situasi lain</button></div>
+      <div class="hs"><h2 data-en="What’s going on with you this week?">Minggu ini lagi ngalamin apa?</h2><button class="t" id="semuasoal" type="button" data-en="More situations">Situasi lain</button></div>
       <div class="slip" id="slip"></div>
     </div>
   </div>
-  <div class="saring" id="saring" role="group" aria-label="Saring rak menurut tema"></div>
-  <div class="pentas" id="pentas" role="region" aria-label="Rak buku"><div class="rak" id="rak"></div></div>
+  <div class="saring" id="saring" role="group" aria-label="Saring rak menurut tema" data-en-aria="Filter the shelf by theme"></div>
+  <div class="pentas" id="pentas" role="region" aria-label="Rak buku" data-en-aria="Bookshelf"><div class="rak" id="rak"></div></div>
 </div>
 </div>
 <main id="isi" hidden></main>
 <footer>
-  <div><h2 class="a">Catatan sumber</h2><p>Semua kutipan di sini parafrase, jadi kalimatnya berbeda dari kalimat asli penulis. Rangkumannya disusun dengan bantuan AI dari artikel asli, keterangan penerbit, dokumen resmi, bahan bacaan pendukung, dan pengetahuan umum tentang tiap buku. Isinya belum dicocokkan halaman demi halaman.</p><p>Bahan untuk tiga buku terbitan 2026 (<i>Situated</i>, <i>Superteams</i>, <i>What Do You Really Stand For?</i>) berasal dari wawancara penulis, artikelnya, dan ringkasan pihak ketiga. Pada buku kumpulan, sitasi merujuk ke artikel yang dibahas atau ke kumpulannya, yang ditandai dengan kata “dalam”.</p></div>
-  <div><h2>Mau mengutip dari sini?</h2><p>Boleh, asal buka bukunya dulu. Cari halaman yang cocok, cek apakah maksudnya memang begitu, lalu tambahkan nomor halamannya di sitasi.</p><p>Versi EZ sengaja dibuat pendek. Detailnya ada di buku aslinya.</p></div>
+  <div><h2 class="a" data-en="About the sources">Catatan sumber</h2><p data-en="Every academic text here is a paraphrase, so the wording differs from the author’s. The summaries were written with AI help from articles, publisher pages, official documents, supporting reading and general knowledge of each book. They have not been checked page by page. Texts in the original language are paraphrases too, not quotations.">Semua kutipan di sini parafrase, jadi kalimatnya berbeda dari kalimat asli penulis. Rangkumannya disusun dengan bantuan AI dari artikel asli, keterangan penerbit, dokumen resmi, bahan bacaan pendukung, dan pengetahuan umum tentang tiap buku. Isinya belum dicocokkan halaman demi halaman. Teks dalam bahasa asli juga parafrase, bukan kutipan.</p><p data-en="The material for three books published in 2026 (&lt;i&gt;Situated&lt;/i&gt;, &lt;i&gt;Superteams&lt;/i&gt;, &lt;i&gt;What Do You Really Stand For?&lt;/i&gt;) comes from author interviews, their articles and third-party summaries. In collected volumes the citation points to the article discussed or to the collection, marked with the word “in”.">Bahan untuk tiga buku terbitan 2026 (<i>Situated</i>, <i>Superteams</i>, <i>What Do You Really Stand For?</i>) berasal dari wawancara penulis, artikelnya, dan ringkasan pihak ketiga. Pada buku kumpulan, sitasi merujuk ke artikel yang dibahas atau ke kumpulannya, yang ditandai dengan kata “dalam”.</p></div>
+  <div><h2 data-en="Want to quote from here?">Mau mengutip dari sini?</h2><p data-en="Go ahead, but open the book first. Find the page, check that it really says so, then add the page number to the citation.">Boleh, asal buka bukunya dulu. Cari halaman yang cocok, cek apakah maksudnya memang begitu, lalu tambahkan nomor halamannya di sitasi.</p><p data-en="The EZ versions are short on purpose. The detail is in the book itself.">Versi EZ sengaja dibuat pendek. Detailnya ada di buku aslinya.</p></div>
 </footer>
-<dialog id="laci" aria-labelledby="lj"><header><h2 id="lj">Lagi ngalamin apa?</h2><button class="key g" type="button" id="tutup">Tutup</button></header><div id="soal"></div></dialog>
+<dialog id="laci" aria-labelledby="lj"><header><h2 id="lj" data-en="What’s going on with you?">Lagi ngalamin apa?</h2><button class="key g" type="button" id="tutup" data-en="Close">Tutup</button></header><div id="soal"></div></dialog>
 <div id="tip" hidden></div>
 <div id="terbang" aria-hidden="true"></div>
 <div id="toast" role="status" aria-live="polite"></div>

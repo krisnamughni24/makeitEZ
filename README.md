@@ -18,8 +18,11 @@ Then visit http://localhost:8000. Vercel, Netlify and GitHub Pages can serve the
 
 | Path | What it is |
 |---|---|
-| `index.html`, `ideas.json` | The built site. Do not edit these by hand. |
-| `src/page.py` | Builds both files from everything below. |
+| `index.html`, `ideas.json`, `en.json`, `asli-*.json` | The built site. Do not edit these by hand. |
+| `src/page.py` | Builds all of those files from everything below. |
+| `src/terjemah.py` | Loads the translations and reports books whose idea count does not match. |
+| `src/text/en/*.txt` | English. `situations.txt` holds the situation line of every book; the other files hold ideas as `concept \| academic with @ \| headline \| plain`, in the same order as the Indonesian. |
+| `src/text/asli/*.txt` | The academic side in the language each book was written in. `titles.txt` lists the original titles. |
 | `src/shell.html`, `src/app.js` | Markup, styles and behaviour. |
 | `src/tema.py` | Categories and cabinets. |
 | `src/text/buku*.txt` | Books and their ideas, one idea per line. |
@@ -63,3 +66,9 @@ python3 tests/shelf.py
 ## About the text
 
 The academic versions are paraphrases, not quotations. They were written with AI help from articles, publisher pages, official documents and general knowledge of each book, and have not been checked against the books page by page. Check the original before citing.
+
+## Languages
+
+The whole interface switches between Indonesian and English. Book text is translated in stages. A book without an English version falls back to Indonesian and says so on its page.
+
+A book first written in another language also gets a tab with the academic side in that language. That text is a paraphrase too, not a quotation from the original.
