@@ -16,18 +16,17 @@ const ambilBerkas=f=>minta[f]??=fetch(f).then(r=>{if(!r.ok)throw 0;return r.json
 const pustaka=r=>L(r,r.replace(/Karya asli terbit sebagai cerita bersambung/g,"Original work serialized").replace(/Karya asli terbit/g,"Original work published").replace(/Karya asli disampaikan sebagai makalah/g,"Original paper presented").replace(/Kumpulan pertama terbit/g,"First collected").replace(/Ditulis (\d+), terbit/g,"Written $1, published").replace(/Catatan (\d+) sampai (\d+), disusun dan diterbitkan orang lain sejak/g,"Notes from $1 to $2, compiled and published by others from").replace(/ sampai /g," to "));
 /* What the left page shows: the original language when it is wanted and exists */
 const isi=x=>{const [l]=ASLI[x.bk.id]||[],t=st.asli&&TEKS[x.bk.id]?.[x.i-1];return t?{k:t[0],ak:t[1],l}:{k:x.k,ak:x.ak,l:x.l}};
-const siapkan=async d=>{const [l]=ASLI[d.id]||[];if(!st.asli||!ADA.has(d.id)||TEKS[d.id])return false;const m=await ambilBerkas(`data/asli-${d.t}.json`);if(!m)return false;for(const b in m)TEKS[b]=m[b].g;if(l==="ja"&&!$("fj")){const e=document.createElement("link");e.id="fj";e.rel="stylesheet";e.href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&display=swap";document.head.append(e)}return true};
+const siapkan=async d=>{const [l]=ASLI[d.id]||[];if(!st.asli||!ADA.has(d.id)||TEKS[d.id])return false;const m=await ambilBerkas(`data/asli-${d.f}.json`);if(!m)return false;for(const b in m)TEKS[b]=m[b].g;if(l==="ja"&&!$("fj")){const e=document.createElement("link");e.id="fj";e.rel="stylesheet";e.href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&display=swap";document.head.append(e)}return true};
 const tab=d=>ADA.has(d.id)?`<div class="tb" role="group" aria-label="${L("Bahasa halaman ini","Language of this page")}"><button type="button" data-asli="" aria-pressed="${!st.asli}">${BY[d.id][0].l==="en"?"English":"Indonesia"}</button><button type="button" data-asli="1" aria-pressed="${st.asli}" lang="${ASLI[d.id][0]}">${BHS[ASLI[d.id][0]][0]}</button></div>`:"";
-const URUT=Object.keys(THEMES).flatMap(t=>DATA.filter(d=>d.t===t)),BUKU=Object.fromEntries(DATA.map(d=>[d.id,d]));
+const URUT=GRUP.flatMap(f=>DATA.filter(d=>d.f===f)),BUKU=Object.fromEntries(DATA.map(d=>[d.id,d]));
 /* Two rooms side by side: the study holds non-fiction, the music room holds the literature cabinet */
 const FIKSI=new Set(Object.keys(LEMARI.find(l=>l.id==="sastra").t)),fiksi=d=>FIKSI.has(d.t);let RUANG=store.get("ruang","non");const diRak=()=>URUT.filter(d=>fiksi(d)===(RUANG==="fiksi"));
 /* Ideas are fetched one category at a time, in the language you read, the first time one of its books is needed.
    A book without English falls back to Indonesian. BY[book id] is there once its category has arrived. */
 const RAK={en:{},id:{}},TIBA={en:new Set,id:new Set};let BY=RAK[st.lang];
-const TEMA_ID=Object.keys(THEMES);
-async function bacaTema(t){const b=st.lang;if(TIBA[b].has(t))return true;const en=b==="en"&&DATA.some(d=>d.t===t&&!BELUM.has(d.id)),id=b==="id"||DATA.some(d=>d.t===t&&BELUM.has(d.id));
+async function bacaTema(t){const b=st.lang;if(TIBA[b].has(t))return true;const en=b==="en"&&DATA.some(d=>d.f===t&&!BELUM.has(d.id)),id=b==="id"||DATA.some(d=>d.f===t&&BELUM.has(d.id));
   const [m,f]=await Promise.all([en?ambilBerkas(`data/en-${t}.json`):{},id?ambilBerkas(`data/id-${t}.json`):{}]);if(!m||!f)return false;
-  for(const d of DATA)if(d.t===t){const s=b==="en"&&m[d.id]||f[d.id],l=b==="en"&&m[d.id]?"en":"id";RAK[b][d.id]=s.g.map(([k,ak,h,ez,c,r,n],i)=>({k,ak,h,ez,c,n,l,i:i+1,id:i?d.id+"-"+(i+1):d.id,bk:d,ref:r||s.r,own:!!r}))}
+  for(const d of DATA)if(d.f===t){const s=b==="en"&&m[d.id]||f[d.id],l=b==="en"&&m[d.id]?"en":"id";RAK[b][d.id]=s.g.map(([k,ak,h,ez,c,r,n],i)=>({k,ak,h,ez,c,n,l,i:i+1,id:i?d.id+"-"+(i+1):d.id,bk:d,ref:r||s.r,own:!!r}))}
   TIBA[b].add(t);return true}
 /* An idea's id is its book's id, plus its number from the second one on */
 const pecah=id=>{if(BUKU[id])return[BUKU[id],1];const m=id.match(/^(.+)-(\d+)$/),d=m&&BUKU[m[1]];return d&&+m[2]<=d.n?[d,+m[2]]:null},ide=id=>{const p=pecah(id);return p&&BY[p[0].id]?.[p[1]-1]};

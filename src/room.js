@@ -30,14 +30,14 @@ const miring=(dx,dy)=>{for(const b of RUAS)pandang(b,dx,dy)};
 /* The book under the pointer rises, and its paper top with it */
 function angkat(a){const id=a?.dataset.b||"";if(id===aktif)return;const lama=aktif;aktif=id;for(const b of RUAS)if(b.buku.some(x=>x.d.id===id||x.d.id===lama))pandang(b)}
 const DALAM=[4,7,5,9,4,6,8];
-function rakBuku(){const R=[];for(let i=0;i<RAKATAS;i++)for(const [x,w] of [[20-GESER,322+GESER],[362,716],[1098,322+GESER]])R.push([x,78+i*JARAK,w,-30-i*30]);const lagu=RUANG==="fiksi";if(!lagu)for(let i=0;i<3;i++)for(const x of [20-GESER,1098])R.push([x,362+TURUN+i*JARAK,322+GESER,-115]);
-  /* Fiction takes as few shelves as its lettering allows; records fill the rest */
-  let n=R.length,hasil;if(lagu)for(n=3;n<=R.length;n+=3){hasil=susun(R.slice(0,n).map(r=>r[2]-10));if(hasil.f>=14)break}n=Math.min(n,R.length);
+function rakBuku(){const R=[];for(let i=0;i<RAKATAS;i++)for(const [x,w] of [[20-GESER,322+GESER],[362,716],[1098,322+GESER]])R.push([x,78+i*JARAK,w,-30-i*30]);const lagu=RUANG==="fiksi",sisi=()=>{for(let i=0;i<3;i++)for(const x of [20-GESER,1098])R.push([x,362+TURUN+i*JARAK,322+GESER,-115])};if(!lagu)sisi();
+  /* Fiction takes as few shelves as its lettering allows; records fill the rest. When the lettering would get too small, the side alcoves give up their instruments for shelves */
+  let n=R.length,hasil;if(lagu)for(n=3;n<=R.length;n+=3){hasil=susun(R.slice(0,n).map(r=>r[2]-10));if(hasil.f>=14)break}const penuh=lagu&&hasil.f<11;if(penuh){sisi();hasil=susun(R.map(r=>r[2]-10));n=R.length}n=Math.min(n,R.length);
   const {f,bay}=hasil||susun(R.map(r=>r[2]-10)),H=732+TURUN;
   RUAS=[];$("buku").innerHTML=R.map(([x,y,w,eye],k)=>{let p=5;const b={w,h:BB,ex:w/2+(720-x-w/2)*.42,ey:eye,buku:[]};RUAS.push(b);return`<div class="by" style="left:${x}px;top:${y}px;width:${w}px;height:${BB}px"><i class="dd"></i><i class="ln"></i><i class="sd a"></i><i class="sd b"></i>${k>=n?rakLagu(w,k):""}<svg class="gb" width="${w}" height="${BB}" aria-hidden="true"></svg><div class="rk">${(bay[k]||[]).map(({d,u,w:bw,h})=>{const z=-DALAM[URUT.indexOf(d)%7],q={d,x:p,y:BB-h,w:bw,h,z},ey=eye*BB/100;b.buku.push(q);p+=bw+1;
       return`<a class="sp s${gaya(d)}" href="#${d.id}" data-t="${d.t}" data-b="${d.id}" aria-label="${esc(sebut(d))}" style="width:${bw.toFixed(2)}px;height:${h}px;font-size:${f.toFixed(2)}px;--g:translate(${(proy(b.ex,q.x,z)-q.x).toFixed(2)}px,${(proy(ey,q.y,z)-q.y).toFixed(2)}px) scale(${(JAUH/(JAUH-z)).toFixed(4)})">${u.B.map((t,j)=>`<b>${t}${u.satu&&j===u.B.length-1?`<small>${surname(d.a)}</small>`:""}</b>`).join("")}${u.satu?"":`<small class="s">${surname(d.a)}</small>`}${tandai(d)}</a>`}).join("")}</div></div><div class="papan p3" style="left:${x-2}px;width:${w+4}px;top:${y+BB}px"></div>`}).join("")
   +[-GESER,1420+GESER,342,1078].map(x=>`<div class="tg" style="left:${x}px;height:${H}px"></div>`).join("");
-  if(lagu)$("buku").insertAdjacentHTML("beforeend",[[20-GESER,0],[1098,1]].map(([x,sisi])=>{const w=322+GESER;RUAS.push({w,h:408,ex:w/2+(720-x-w/2)*.42,ey:-20,buku:[]});return`<div class="by ceruk" style="left:${x}px;top:${362+TURUN}px;width:${w}px;height:408px"><i class="dd"></i><i class="ln"></i><i class="sd a"></i><i class="sd b"></i>${ceruk(w,sisi)}</div><div class="papan p3" style="left:${x-2}px;width:${w+4}px;top:${770+TURUN}px"></div>`}).join(""));
+  if(lagu&&!penuh)$("buku").insertAdjacentHTML("beforeend",[[20-GESER,0],[1098,1]].map(([x,sisi])=>{const w=322+GESER;RUAS.push({w,h:408,ex:w/2+(720-x-w/2)*.42,ey:-20,buku:[]});return`<div class="by ceruk" style="left:${x}px;top:${362+TURUN}px;width:${w}px;height:408px"><i class="dd"></i><i class="ln"></i><i class="sd a"></i><i class="sd b"></i>${ceruk(w,sisi)}</div><div class="papan p3" style="left:${x-2}px;width:${w+4}px;top:${770+TURUN}px"></div>`}).join(""));
   $("buku").querySelectorAll(".by").forEach((e,i)=>{RUAS[i].el=e;pandang(RUAS[i])});
   labeli()}
 /* Category labels hang under their own books, wherever the category has room for its name */
@@ -49,7 +49,7 @@ function sorotKategori(){for(const b of $("buku").querySelectorAll(".sp"))b.clas
 
 /* The open book on the stand shows where you stopped */
 function bukuMeja(){const l=lanjutan(),C=RUANG==="fiksi"?CONTOH_EN:CONTOH,[d,i]=l?[BUKU[l[0]],Math.min(l[1].i,num20(BUKU[l[0]]))]:pecah(contohMeja??=C[Math.floor(Math.random()*C.length)]),x=BY[d.id]?.[i-1];
-  if(!x)bacaTema(d.t).then(ok=>{if(ok&&!$("depan").hidden)meja()});return x||{bk:d,i,h:"",ak:"",l:st.lang,kosong:true}}
+  if(!x)bacaTema(d.f).then(ok=>{if(ok&&!$("depan").hidden)meja()});return x||{bk:d,i,h:"",ak:"",l:st.lang,kosong:true}}
 let contohMeja;
 const barisKata=(t,f,max)=>{const B=[""];for(const w of t.split(" ")){const n=(B.at(-1)+" "+w).trim();if(B.at(-1)&&lebar(n,`900 ${f}px Gabarito`)>max)B.push(w);else B[B.length-1]=n}return B};
 function terbuka(x){const h=plain(x.h),a=plain(x.ak);let f=17,B;do{f-=.5;B=barisKata(h,f,112)}while(f>9&&(B.length*f*1.18>112||B.some(t=>lebar(t,`900 ${f}px Gabarito`)>114)));

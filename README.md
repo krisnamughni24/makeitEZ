@@ -46,7 +46,7 @@ Then visit http://localhost:8000. Vercel, Netlify and GitHub Pages can serve the
 | `src/oyen.js` | Oyen's ride to a random book. |
 | `src/bench.js` | The open book, its controls and the notes. |
 | `src/app.js` | Overview, lists, search, addresses and events. |
-| `src/tema.py` | Categories and cabinets. |
+| `src/tema.py` | The 11 categories readers see, and the small groups behind them that name the data files. |
 | `src/text/buku*.txt` | Books and their ideas, one idea per line. |
 | `src/text/first51.js`, `src/text/batch*.txt`, `src/text/patch.txt`, `src/kalau.py` | The first 51 books, in an older format. |
 | `tests/shelf.py` | Browser check: page errors, clipped spines, overlapping labels, views that do not fit one screen, text that overflows a page, and the main paths. |
@@ -76,11 +76,11 @@ python3 src/page.py
 
 ## How the shelf fills itself
 
-`susun()` in `src/room.js` measures every title, gives each book the thickness its title needs, and fills the bays in category order. A category starts where the last one stopped, marked by a small label on the board. Nothing has to be placed by hand when a book is added. In the music room the novels take as few shelves as they need, and records and instruments fill the rest. The categories of the `sastra` cabinet in `src/tema.py` go to the music room, all others to the study. `ukur()` sets the scale from the height of the window and widens the side shelves until they reach its edges. Narrow windows get one or two extra rows, so the spines stay readable.
+`susun()` in `src/room.js` measures every title, gives each book the thickness its title needs, and fills the bays in category order. A category starts where the last one stopped, marked by a small label on the board. Nothing has to be placed by hand when a book is added. In the music room the novels take as few shelves as they need, and records and instruments fill the rest. When their lettering would get too small, the side alcoves swap their instruments for shelves. Categories marked `sastra` in `src/tema.py` go to the music room, all others to the study. `ukur()` sets the scale from the height of the window and widens the side shelves until they reach its edges. Narrow windows get one or two extra rows, so the spines stay readable.
 
 ## How it stays light
 
-- `index.html` holds the rooms and a short record per book. The ideas are in `data/`, one file per category and language (`en-`, `id-`, and `asli-` for the original language). A file is fetched the first time one of its books is opened, hovered or shown on the desk. The search box fetches the rest when you click into it.
+- `index.html` holds the rooms and a short record per book. The ideas are in `data/`, one file per group (a subject or a few authors) and language (`en-`, `id-`, and `asli-` for the original language). A file is fetched the first time one of its books is opened, hovered or shown on the desk. The search box fetches the rest when you click into it.
 - The shelves look 3D but are drawn flat. `room.js` works out the perspective of every bay and book and draws the sides and paper tops as plain shapes, so the browser handles about twenty layers. Real CSS 3D needed about a thousand.
 - Only the floating book in the overview is real CSS 3D.
 
