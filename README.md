@@ -1,3 +1,5 @@
+<img src="icon.svg" width="96" height="96" alt="">
+
 # MakeItEZ
 
 A personal reading archive, shown as two rooms with teak shelves: a study around the desk of a hardware, robotics and IoT engineer for non-fiction, and a music room next door for fiction. Every idea appears twice on the same spread: an academic paraphrase with an APA citation on the left, and the same idea in plain words on the right.
@@ -34,6 +36,7 @@ Then visit http://localhost:8000. Vercel, Netlify and GitHub Pages can serve the
 | Path | What it is |
 |---|---|
 | `index.html`, `data/*.json` | The built site. Do not edit these by hand. |
+| `icon.svg`, `icon-32.png`, `icon-180.png` | The logo: EZ on a stroke of green highlighter. The SVG and the small PNG are for browser tabs, the 180 px one for a tablet home screen. |
 | `src/page.py` | Builds all of those files from everything below. |
 | `src/terjemah.py` | Loads the translations and reports books whose idea count does not match. |
 | `src/text/en/*.txt` | English. `situations.txt` holds the situation line of every book; the other files hold ideas as `concept \| academic with @ \| headline \| plain`, in the same order as the Indonesian. |
