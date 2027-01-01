@@ -40,6 +40,7 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}button
 .nis{position:absolute;left:362px;top:360px;width:716px;height:428px;z-index:1!important;background:radial-gradient(circle,#8b9a93 1.7px,transparent 2.1px) 6px 6px/14px 14px,linear-gradient(#dde3df,#c3ccc7);box-shadow:inset 0 20px 26px -12px #0008,inset 14px 0 18px -10px #0006,inset -14px 0 18px -10px #0006}
 [data-lampu=off] .nis{background:radial-gradient(circle,#20282b 1.7px,transparent 2.1px) 6px 6px/14px 14px,radial-gradient(330px 210px at 55% 56%,#f3d690,#a98f55 48%,transparent 100%),linear-gradient(#4a5356,#2b3336)}
 .gelap{z-index:5!important}.byg{position:absolute;background:radial-gradient(closest-side,#000a,transparent)}#niche .byg,#niche .kursi{z-index:6}
+[data-lampu=off] .meong{filter:brightness(.74)}
 .tkn{position:absolute;display:block;padding:0;border:0;background:none;cursor:pointer;border-radius:8px;z-index:7!important;color:inherit}.tkn:hover{background:#ffffff1f}.tkn.bulat{border-radius:50%}
 #oyen{position:absolute;inset:0;z-index:8;pointer-events:none;will-change:transform}#oyen .tkn{pointer-events:auto}#oyen .tkn:hover{background:none}#oy{left:0;top:0;z-index:8}
 
