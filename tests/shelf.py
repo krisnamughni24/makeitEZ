@@ -134,7 +134,35 @@ async def main(url):
             await page.wait_for_timeout(1200)
             expect("Looking for" not in await page.inner_text("#isi"), f"the search for {words} never finished")
             expect(await page.locator("#isi a").count() > 1, f"nothing found for {words}")
+        # A result opens its page; closing it leads back to the same place in the results
+        await page.evaluate("document.querySelectorAll('.ide .dari a')[9].scrollIntoView({block:'center'})")
+        place = await page.evaluate("[Math.round(scrollY), document.querySelectorAll('.ide .dari a')[9].hash]")
+        for way in ("close", "escape", "browser"):
+            await page.locator(".ide .dari a").nth(9).click()
+            await page.wait_for_timeout(1300)
+            expect(await address() == place[1], f"the tenth result opened {await address()}")
+            if way == "close":
+                await page.click(".tk2")
+            elif way == "escape":
+                await page.keyboard.press("Escape")
+            else:
+                await page.go_back()
+            await page.wait_for_timeout(900)
+            back = await page.evaluate("[document.querySelector('#q').value, Math.round(scrollY)]")
+            expect(back == ["Prince", place[0]], f"{way}: back from a result at {back}, not at {place[0]}")
         await page.fill("#q", "")
+        await page.goto(url + "#grit-1")
+        await page.wait_for_timeout(1200)
+        for _ in range(6):
+            await page.keyboard.press("ArrowRight")
+        await page.wait_for_timeout(1200)
+        shown = await page.evaluate("[location.hash, document.querySelector('#kitab .hal.ki .kk span').textContent, document.querySelectorAll('.lipat').length]")
+        expect(shown == ["#grit-7", "7", 0], f"six quick presses lead to {shown}")
+        await page.keyboard.press("Escape")
+        await page.wait_for_timeout(900)
+        await page.keyboard.press("Escape")
+        await page.wait_for_timeout(1500)
+        expect(await page.evaluate("document.activeElement.dataset.b") == "grit", "the focus does not return to the book on the shelf")
         await page.goto(url + "#")
         await page.wait_for_timeout(900)
         await page.click("#oyenbtn")

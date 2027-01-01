@@ -19,7 +19,7 @@ The room is made for computers and for tablets held sideways, and it always fits
 - The switch turns the lamp on for day and off for night.
 - Press Oyen the cat and he drives his rover to the shelf, rides the scissor lift up and taps a random book. Press again to skip the ride.
 - A category label on the shelf highlights the books of that category.
-- The search box takes a title, an author, a situation or any words from an idea.
+- The search box takes a title, an author, a situation or any words from an idea. Closing a book that was opened from the results, or from the Saved drawer, leads back to the same place in that list.
 
 ## Run it
 

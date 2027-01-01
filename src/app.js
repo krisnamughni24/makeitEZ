@@ -10,7 +10,7 @@ const catatanku=x=>catatan[x.id]?`<p class="nt"><b>${L("Catatanmu","Your note")}
 /* Overview: the book floats in front of the room, on one screen */
 function muat(){const o=$("isi").querySelector(".ov"),r=o?.querySelector(".rinci");if(!r)return;const g=getComputedStyle(o),H=o.clientHeight-parseFloat(g.paddingTop)-parseFloat(g.paddingBottom);r.style.zoom=1;for(let z=1;z>.45&&r.getBoundingClientRect().height>H;z-=.04)r.style.zoom=z}
 function tangan(d){const p=prog(d.id),mulai=p.done?L("Baca lagi dari awal","Read it again"):p.i?L(`Lanjut dari gagasan ${p.i}`,`Pick up at idea ${p.i}`):L("Mulai baca","Start reading"),[ol,ob]=ASLI[d.id]||[],on=ol&&L(BHS[ol][1],BHS[ol][2]);
-  return`<section class="ov masuk" data-t="${d.t}"><a class="kembali" href="#" data-rak>${back}${L("Rak","Shelf")}</a><div class="tempat" id="tempat">${box(d)}</div><div class="rinci"><h2 tabindex="-1">${d.b}</h2><p class="oleh">${oleh(d)}</p>${ol?`<p class="asl">${ob.toLowerCase()===d.b.toLowerCase()?L(`Ditulis dalam bahasa ${on}`,`Written in ${on}`):L(`Judul asli dalam bahasa ${on}: `,`Original title in ${on}: `)+`<span lang="${ol}">${ob}</span>`}</p>`:st.lang==="en"&&NUSANTARA.has(d.f)?`<p class="asl">${TERBIT[d.id]?`Written in Indonesian. Published in English as ${TERBIT[d.id]}`:"Written in Indonesian"}</p>`:""}<p class="kl">${L("Cocok dibaca kalau","Read this when")}</p><strong>${kalau(d)}</strong>${st.lang==="en"&&BELUM.has(d.id)?`<p class="blm">This book isn’t in English yet. Its ideas are shown in Indonesian.</p>`:""}
+  return`<section class="ov masuk" data-t="${d.t}">${asal?`<a class="kembali" href="#${asal.di}" data-asal>${back}${asal.q?L("Hasil cari","Results"):L("Tersimpan","Saved")}</a>`:`<a class="kembali" href="#" data-rak>${back}${L("Rak","Shelf")}</a>`}<div class="tempat" id="tempat">${box(d)}</div><div class="rinci"><h2 tabindex="-1">${d.b}</h2><p class="oleh">${oleh(d)}</p>${ol?`<p class="asl">${ob.toLowerCase()===d.b.toLowerCase()?L(`Ditulis dalam bahasa ${on}`,`Written in ${on}`):L(`Judul asli dalam bahasa ${on}: `,`Original title in ${on}: `)+`<span lang="${ol}">${ob}</span>`}</p>`:st.lang==="en"&&NUSANTARA.has(d.f)?`<p class="asl">${TERBIT[d.id]?`Written in Indonesian. Published in English as ${TERBIT[d.id]}`:"Written in Indonesian"}</p>`:""}<p class="kl">${L("Cocok dibaca kalau","Read this when")}</p><strong>${kalau(d)}</strong>${st.lang==="en"&&BELUM.has(d.id)?`<p class="blm">This book isn’t in English yet. Its ideas are shown in Indonesian.</p>`:""}
   <div class="aksi"><a class="key" href="#${d.id}-${p.done||!p.i?1:p.i}">${mulai}</a></div></div></section>`}
 
 /* Search results, saved ideas, sources */
@@ -19,8 +19,10 @@ const idea=x=>{const on=saved.has(x.id);return`<article class="ide" data-id="${x
 <div class="obrol" lang="${x.l}"><h3><span class="hl">${x.h}</span></h3><p>${x.ez}</p>${x.c?`<p class="coba"><b>${L("Coba.","Try it.")}</b> ${x.c}</p>`:""}${catatanku(x)}<button class="t" type="button" data-copy="ez" style="margin-right:20px">${L("Salin versi EZ","Copy the EZ version")}</button><button class="t" type="button" data-nota>${catatan[x.id]?L("Ubah catatan","Edit the note"):L("Tulis catatan","Write a note")}</button></div></article>`};
 function list(title,note,r,books=[]){
   return bar("",L("Rak","Shelf"),title,seg(),"ls")+`<div class="hasil"><h2 tabindex="-1">${title}</h2>${note?`<p>${note}</p>`:""}${books.length?`<div class="punggung">${books.map(d=>`<a href="#${d.id}" data-t="${d.t}">${d.b}<small>${kalau(d)}</small></a>`).join("")}</div>`:""}</div>`+r.slice(0,cap).map(idea).join("")+(r.length>cap?`<div class="lagi"><button class="key" type="button" data-more>${L(`Tampilkan ${num(Math.min(60,r.length-cap))} lagi`,`Show ${num(Math.min(60,r.length-cap))} more`)}</button></div>`:"")}
+let gagal=false;
 function hits(){const w=st.q.toLowerCase().split(/\s+/),belum=GRUP.some(t=>!TIBA[st.lang].has(t)),r=DATA.flatMap(d=>BY[d.id]||[]).filter(x=>w.every(y=>cariDi(x).includes(y))),b=DATA.filter(d=>w.every(y=>(d.b+" "+d.a+" "+(ASLI[d.id]?.[1]||"")+" "+kalau(d)+" "+tema(d.t)).toLowerCase().includes(y)));
-  if(belum){Promise.all(GRUP.map(bacaTema)).then(a=>{if(a.every(Boolean)&&kini.v==="cari")draw()});return list(L(`Mencari “${esc(st.q)}”`,`Looking for “${esc(st.q)}”`),L("Semua gagasan sedang diambil.","Fetching every idea."),r,b)}
+  if(belum&&gagal)return list(L("Sebagian gagasan gagal dimuat","Some ideas didn’t load"),L("Cek koneksimu, lalu coba lagi. Sampai saat itu, hasilnya belum lengkap.","Check your connection, then try again. Until then the results are incomplete.")+`</p><p><button class="key" type="button" data-ulang>${L("Coba lagi","Try again")}</button>`,r,b);
+  if(belum){Promise.all(GRUP.map(bacaTema)).then(a=>{if(kini.v==="cari"){gagal=!a.every(Boolean);const y=scrollY;draw();scrollTo(0,y)}});return list(L(`Mencari “${esc(st.q)}”`,`Looking for “${esc(st.q)}”`),L("Semua gagasan sedang diambil.","Fetching every idea."),r,b)}
   return r.length?list(L(`${num(r.length)} gagasan soal “${esc(st.q)}”`,`${num(r.length)} ${r.length>1?"ideas":"idea"} about “${esc(st.q)}”`),"",r,b):list(L(`Belum ada soal “${esc(st.q)}”`,`Nothing about “${esc(st.q)}” yet`),L("Coba kata yang lebih umum, misalnya gaji, rapat, atau bos. Nama penulis juga bisa.","Try a broader word, such as salary, meeting or boss. Author names work too."),[],b)}
 function simpanan(){const U=new Map(DATA.map((d,i)=>[d,i])),a=milikku().map(ide).filter(Boolean).sort((x,y)=>U.get(x.bk)-U.get(y.bk)||x.i-y.i),n=a.filter(x=>catatan[x.id]).length;
   return list(L("Tersimpan","Saved"),a.length?L(`${num(a.length)} gagasan, ${num(n)} dengan catatan. Semuanya tersimpan di peramban ini saja.`,`${num(a.length)} ${a.length>1?"ideas":"idea"}, ${num(n)} with a note. All of it is kept in this browser only.`):L("Laci ini masih kosong. Buka satu buku, lalu tekan tombol merah untuk menyimpan gagasan, atau tekan cangkir kopinya untuk menulis catatan.","This drawer is still empty. Open a book, press the red button to save an idea, or press the coffee cup to write a note."),a)}
@@ -31,6 +33,9 @@ function sumber(){return bar("",L("Rak","Shelf"),L("Sumber","Sources"))+`<div cl
 function baca_alamat(h){if(!h)return{v:"rak"};if(h==="tersimpan")return{v:"simpan"};if(h==="sumber")return{v:"sumber"};if(BUKU[h])return{v:"tangan",d:BUKU[h]};const m=h.match(/^(.+)-(\d+|semua)$/),d=m&&BUKU[m[1]];if(!d)return{v:"rak"};
   return m[2]==="semua"?{v:"tangan",d}:{v:"buka",d,i:Math.max(1,Math.min(num20(d),+m[2]))}}
 let kini={v:"rak"};
+/* A book opened from the search results or the Saved drawer goes back there, to the same place in the list. langsung: it opened at an idea, without the overview. */
+let asal=null,pulih=null;
+const keAsal=()=>{pulih=asal;asal=null;go(pulih.di)};
 /* Every book lives in one room, so opening it takes you there */
 function masuk(k){if(k===RUANG)return;RUANG=k;store.set("ruang",k);contohMeja=undefined;st.theme=""}
 /* The rooms lie wall to wall, non-fiction on the left and fiction on the right, and a swipe pulls them along.
@@ -64,26 +69,34 @@ function terbang(d,slot,rest,pulang){const w=rest.width,h=rest.height,o=$("terba
   const far={transform:`translate(${ax-bx}px,${ay-by}px) scale(${s})${putar}`},near={transform:"none"},mid={transform:`translate(${(ax-bx)*.32}px,${(ay-by)*.32-34}px) scale(${Math.max(1.06,s)}) rotate(0deg)`,offset:.55},pg={transform:"rotateX(0deg) rotateY(90deg)"},dp={transform:"rotateX(5deg) rotateY(27deg)"};
   const t={duration:pulang?560:860,easing:"cubic-bezier(.35,.02,.2,1)",fill:"both"},q=[far,mid,near];b.animate(pulang?[near,{...mid,offset:.45},far]:q,t);return k.animate(pulang?[dp,pg]:[pg,{...pg,offset:.18},dp],t).finished}
 async function route(first){const to=decodeURIComponent(location.hash.slice(1)),was=here,lama=kini,next=baca_alamat(to);await siapTeks(next);if(to!==decodeURIComponent(location.hash.slice(1)))return;if(lama.v==="rak"&&!$("depan").hidden)homeY=scrollY;
-  $("q").value=st.q="";cap=60;if(lama.v==="buka")basi=true;if($("nota").open)$("nota").close();
-  const fokus=()=>{if(first)return;const e=$("isi").hidden?document.querySelector(`.sp[data-b="${was}"]`):$("isi").querySelector("h2,h3");if(e){if(!e.matches("a,button"))e.tabIndex=-1;e.style.outline="none";e.focus({preventScroll:true});if(e.matches("a"))e.style.outline=""}};
+  if(!pulih&&asal&&to===asal.di)[pulih,asal]=[asal,null];const p=pulih;pulih=null;if(["rak","simpan","sumber"].includes(next.v))asal=null;
+  $("q").value=st.q=p?.q||"";cap=p?.cap||60;if(lama.v==="buka")basi=true;if($("nota").open)$("nota").close();
+  const fokus=()=>{if(first)return;const e=$("isi").hidden?document.querySelector(`.sp[data-b="${pecah(was)?.[0].id}"]`):p&&$("isi").querySelector(`:is(.dari,.punggung) a[href="#${was}"]`)||$("isi").querySelector("h2,h3");if(e){if(!e.matches("a,button"))e.tabIndex=-1;e.style.outline="none";e.focus({preventScroll:true});if(e.matches("a"))e.style.outline=""}};
+  if(p){for(const e of $("buku").querySelectorAll(".pergi"))e.classList.remove("pergi");here=to;draw();scrollTo(0,p.y);return fokus()}
   const sp=next.v==="tangan"&&lama.v==="rak"&&!first?document.querySelector(`.sp[data-b="${next.d.id}"]`):null;
   for(const e of $("buku").querySelectorAll(".pergi"))if(next.v!=="rak"||lama.v!=="tangan")e.classList.remove("pergi");
   if(sp&&!calm){sp.classList.add("tarik");await new Promise(r=>setTimeout(r,RUTE?120:220));const slot=sp.getBoundingClientRect();document.body.dataset.masuk="";here=to;draw();scrollTo(0,0);sp.classList.remove("tarik");sp.classList.add("pergi");const b=document.querySelector("#tempat .b3"),rest=b.getBoundingClientRect();$("tempat").style.visibility="hidden";fokus();await terbang(next.d,slot,rest);if($("tempat"))$("tempat").style.visibility="";delete document.body.dataset.masuk;if(here===to)$("terbang").innerHTML="";return}
   const b0=lama.v==="tangan"&&next.v==="rak"&&!first&&!calm?document.querySelector("#tempat .b3"):null,rest=b0&&b0.getBoundingClientRect();
   here=to;draw();scrollTo(0,next.v==="rak"?(first?scrollY:homeY):0);fokus();
-  if(next.v==="buka"&&!first&&!calm){$("kitab").animate([{transform:"scale(.92) rotateX(14deg)",opacity:.2},{transform:"none",opacity:1}],{duration:380,easing:"cubic-bezier(.2,.8,.3,1)"}).finished.then(()=>{if(kini.v==="buka"&&!sibuk)sorot(true)})}
-  if(rest&&rest.bottom>0){const s=document.querySelector(`.sp[data-b="${lama.d.id}"]`);if(s){const slot=s.getBoundingClientRect();if(slot.bottom>0&&slot.top<innerHeight){s.classList.add("pergi");await terbang(lama.d,slot,rest,true);s.classList.remove("pergi");$("terbang").innerHTML=""}else s.classList.remove("pergi")}}else for(const e of $("buku").querySelectorAll(".pergi"))e.classList.remove("pergi")}
+  if(kini.v==="buka"&&!first&&!calm){$("kitab").animate([{transform:"scale(.92) rotateX(14deg)",opacity:.2},{transform:"none",opacity:1}],{duration:380,easing:"cubic-bezier(.2,.8,.3,1)"}).finished.then(()=>{if(kini.v==="buka"&&!sibuk)sorot(true)})}
+  if(rest&&rest.bottom>0){const s=document.querySelector(`.sp[data-b="${lama.d.id}"]`);if(s){const slot=s.getBoundingClientRect();if(slot.bottom>0&&slot.top<innerHeight){s.classList.add("pergi");await terbang(lama.d,slot,rest,true);s.classList.remove("pergi");$("terbang").innerHTML=""}else s.classList.remove("pergi")}}else for(const e of $("buku").querySelectorAll(".pergi"))e.classList.remove("pergi");
+  if(kini.v==="rak"&&document.activeElement===document.body)fokus()}
 const go=h=>{if(location.hash.slice(1)===h)route();else location.hash=h};
 let tt;const toast=s=>{$("toast").textContent=s;$("toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),1800)};
 async function copy(s){try{await navigator.clipboard.writeText(s)}catch{const a=document.createElement("textarea");a.value=s;document.body.append(a);a.select();const ok=document.execCommand("copy");a.remove();if(!ok)return toast(L("Gagal menyalin. Pilih teksnya lalu salin manual.","Couldn’t copy. Select the text and copy it by hand."))}toast(L("Tersalin","Copied"))}
 $("isi").addEventListener("click",e=>{const b=e.target.closest("button,a");if(!b||b.closest(".lipat"))return;const D=b.dataset;
+  if(D.asal!==undefined&&asal){e.preventDefault();return keAsal()}
+  if(b.tagName==="A"&&D.rak===undefined&&b.getAttribute("href")[0]==="#"&&!(e.ctrlKey||e.metaKey||e.shiftKey)){const h=b.hash.slice(1),sama=h===location.hash.slice(1);if(["cari","simpan"].includes(kini.v))asal=sama?null:{q:st.q,di:here,y:scrollY,cap,langsung:baca_alamat(h).v==="buka"};
+    /* The address is already right, so no hashchange will come: a result that is the page you were on, or a text that failed to load */
+    if(sama){e.preventDefault();return void route()}}
   if(D.asli!==undefined){st.asli=!!D.asli;store.set("asli",st.asli);siapkan(kini.d).then(()=>{segarkan();$("isi").querySelector("[data-asli]")?.focus({preventScroll:true})});return}
   if(D.rak!==undefined){e.preventDefault();if(st.q&&!here){$("q").value=st.q="";draw();scrollTo(0,homeY)}else go("");return}
   if(D.saklar!==undefined)return saklar();
   if(D.m||D.putar!==undefined){st.mode=D.m||{ak:"dua",dua:"ez",ez:"ak"}[st.mode];store.set("mode",st.mode);if(kini.v==="buka"){kenop();pasDua();sorot(st.mode!=="ak");return}
     const e0=[...$("isi").querySelectorAll(".ide")].find(a=>a.getBoundingClientRect().bottom>190),tetap=e0&&e0.getBoundingClientRect().top<140;document.body.dataset.mode=st.mode;for(const s of b.parentNode.children)s.setAttribute("aria-pressed",s===b);if(tetap)e0.scrollIntoView();return}
-  if(D.more!==undefined){cap+=60;const y=scrollY;draw();scrollTo(0,y);return}
-  if(b.id==="next"){if(buka.i<num20(kini.d))balik(kini.d,buka.i+1);else{const p=prog(kini.d.id);p.done=true;baca[kini.d.id]=p;store.set("baca",baca);toast(L("Selesai. Bukunya kembali ke rak.","Finished. The book goes back on the shelf."));go("")}return}
+  if(D.more!==undefined){const n=cap,y=scrollY;cap+=60;draw();scrollTo(0,y);$("isi").querySelectorAll(".ide")[n]?.querySelector(".dari a").focus({preventScroll:true});return}
+  if(D.ulang!==undefined){gagal=false;draw();return}
+  if(b.id==="next"){if(buka.i<num20(kini.d))balik(kini.d,buka.i+1);else{const p=prog(kini.d.id);p.done=true;baca[kini.d.id]=p;store.set("baca",baca);toast(L("Selesai. Bukunya kembali ke rak.","Finished. The book goes back on the shelf."));asal=null;go("")}return}
   if(b.id==="prev")return balik(kini.d,buka.i-1);if(D.ke)return balik(kini.d,+D.ke);
   if(D.copy==="ref")return copy(plain(pustaka(kini.d.ref)));if(b.tagName==="A")return;
   const x=kini.v==="buka"?BY[kini.d.id][buka.i-1]:ide(b.closest(".ide")?.dataset.id||"");if(!x)return;
@@ -99,12 +112,14 @@ $("nota").addEventListener("close",()=>{basi=true;if(["simpan","cari"].includes(
 function saklar(){lampuKe(!TT,true);if(kini.v==="buka"){$("saklar2").innerHTML=lampu(31,756,1.4);$("bangku").querySelector("[data-saklar]").setAttribute("aria-pressed",!TT)}meja();if(!RUTE)oyenDiam()}
 $("depan").addEventListener("click",e=>{if(jalan){e.preventDefault();return oyenSelesai()}const b=e.target.closest("button");if(!b)return;if(b.dataset.saklar!==undefined){saklar();$("niche").querySelector("[data-saklar]").focus({preventScroll:true})}else if(b.dataset.kat){st.theme=st.theme===b.dataset.kat?"":b.dataset.kat;sorotKategori()}else if(b.id==="oyenbtn")oyenJalan()});
 addEventListener("keydown",e=>{if(jalan&&["Escape","Enter"," "].includes(e.key)){e.preventDefault();return oyenSelesai()}if($("nota").open||e.target.matches("input,textarea,summary")||e.altKey||e.ctrlKey||e.metaKey)return;
-  if(kini.v==="buka"){if(e.key==="ArrowRight"&&buka.i<num20(kini.d))balik(kini.d,buka.i+1);if(e.key==="ArrowLeft")balik(kini.d,buka.i-1);if(e.key==="Escape")go(kini.d.id)}else if(kini.v==="rak"&&["ArrowLeft","ArrowRight"].includes(e.key))pindah(e.key==="ArrowRight"?"fiksi":"non");else if(e.key==="Escape"&&kini.v!=="rak")go("");else if(e.key==="Escape"&&st.theme){st.theme="";sorotKategori()}});
+  if(kini.v==="buka"){if(e.key==="ArrowRight"&&buka.i<num20(kini.d))balik(kini.d,buka.i+1);if(e.key==="ArrowLeft")balik(kini.d,buka.i-1);if(e.key==="Escape")asal?.langsung?keAsal():go(kini.d.id)}else if(kini.v==="rak"&&["ArrowLeft","ArrowRight"].includes(e.key))pindah(e.key==="ArrowRight"?"fiksi":"non");else if(e.key==="Escape"&&kini.v!=="rak")asal&&kini.v==="tangan"?keAsal():go("");else if(e.key==="Escape"&&st.theme){st.theme="";sorotKategori()}});
 let sx=null,sy;$("isi").addEventListener("touchstart",e=>{const k=e.target.closest(".kitab");sx=k?e.touches[0].clientX:null;sy=e.touches[0].clientY},{passive:true});
 $("isi").addEventListener("touchend",e=>{if(sx===null)return;const t=e.changedTouches[0],x=t.clientX-sx,y=t.clientY-sy;if(Math.abs(x)>56&&Math.abs(x)>Math.abs(y)*1.6)balik(kini.d,buka.i+(x<0?1:-1));sx=null});
-$("rumah").addEventListener("click",e=>{e.preventDefault();st.q&&!here?(($("q").value=st.q=""),draw()):go("")});
+$("rumah").addEventListener("click",e=>{e.preventDefault();asal=null;st.q&&!here?(($("q").value=st.q=""),draw()):go("")});
 $("q").addEventListener("focus",()=>GRUP.forEach(bacaTema));
-$("q").addEventListener("input",e=>{if(kini.v==="rak")homeY=scrollY;st.q=e.target.value.trim();cap=60;draw();scrollTo(0,0)});
+/* Enter puts the on-screen keyboard away and moves on to the results */
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter"&&kini.v==="cari")$("isi").querySelector("h2")?.focus({preventScroll:true})});
+$("q").addEventListener("input",e=>{gagal=false;if(kini.v==="rak")homeY=scrollY;st.q=e.target.value.trim();cap=60;draw();scrollTo(0,0)});
 addEventListener("hashchange",()=>route());
 
 /* Swipe between the rooms with a finger, a pen or the mouse. A press that stays put is still a click on a book. */
@@ -113,7 +128,7 @@ $("depan").addEventListener("pointermove",e=>{const s=seret;if(!s||e.pointerId!=
   if(!s.gerak){if(Math.hypot(dx,dy)<9)return;if(Math.abs(dy)>Math.abs(dx))return void(seret=null);s.gerak=true;s.x0=e.clientX;habisSeret=true;$("depan").setPointerCapture(s.id);$("depan").classList.add("diseret");hide();return}
   s.jejak=[...s.jejak.filter(j=>e.timeStamp-j[0]<90),[e.timeStamp,e.clientX]];letKamar(s,dx)});
 for(const n of ["pointerup","pointercancel"])$("depan").addEventListener(n,e=>{const s=seret;if(!s||e.pointerId!==s.id)return;seret=null;if(!s.gerak)return;$("depan").classList.remove("diseret");setTimeout(()=>{habisSeret=false},60);
-  const laju=(x,t)=>-s.arah*(e.clientX-x)/Math.max(1,e.timeStamp-t),[a]=s.jejak.filter(j=>e.timeStamp-j[0]<90),v=e.timeStamp-s.mula[1]<350?laju(...s.mula):a?laju(a[1],a[0]):0,maju=-s.arah*s.x/s.W;lepasKamar(s,n==="pointerup"&&!!s.lama&&maju>0&&(v>.4||maju>.22&&v>-.4))});
+  const laju=(x,t)=>-s.arah*(e.clientX-x)/Math.max(1,e.timeStamp-t),[a]=s.jejak.filter(j=>e.timeStamp-j[0]<90),v=e.timeStamp-s.mula[1]<350?laju(...s.mula):a?laju(a[1],a[0]):0,maju=-s.arah*s.x/s.W;lepasKamar(s,n==="pointerup"&&!!s.lama&&maju>0&&(v>.3||maju>.22&&v>-.3))});
 $("depan").addEventListener("click",e=>{if(habisSeret){habisSeret=false;e.preventDefault();e.stopPropagation()}},true);
 $("depan").addEventListener("dragstart",e=>e.preventDefault());
 /* Two fingers sideways on a trackpad, or Shift and the wheel: one walk per push, however long it coasts */
