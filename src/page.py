@@ -20,7 +20,7 @@ data+='\n];'; ids=re.findall(r'\{id:"([^"]+)",s:',data); used=set(re.findall(r',
 kat=[(k,r,i,e,[g for g in gs.split() if g in used]) for k,r,i,e,gs in KATEGORI]; kat=[x for x in kat if x[4]]; grup=[g for x in kat for g in x[4]]; assert used==set(grup),used
 lem=[dict(id=r,t={x[0]:x[2] for x in kat if x[1]==r}) for r in ('non','sastra')]
 R=lambda f:open(P+f,encoding='utf8').read()
-isi=', '.join(x[3] for x in kat).lower().replace('russian','Russian').replace('japanese','Japanese').replace('western','Western').replace('indonesian','Indonesian')
+isi=', '.join(x[3] for x in kat).lower().replace('russian','Russian').replace('japanese','Japanese').replace('chinese','Chinese').replace('western','Western').replace('indonesian','Indonesian')
 js='{\n'+'\n'.join(R(f+'.js').strip() for f in 'core art musik room oyen bench app'.split())+'\n}'
 s=R('shell.html').replace('ISIRAK',isi).replace('JUMLAH',str(n)).replace('CSSCODE',R('style.css').strip()).replace('JSCODE',js).replace('/*LEMARI*/',J(lem))
 import build,terjemah

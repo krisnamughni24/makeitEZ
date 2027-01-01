@@ -330,3 +330,37 @@ kitchen | The house feels empty after a death
 convenience-store-woman | People keep asking when you'll be normal
 memory-police | You are afraid of forgetting what matters
 housekeeper-professor | You care for someone who keeps forgetting
+tao-te-ching | The harder you chase it the further it goes
+analects | Knows the theory and never does it
+great-learning | Wants to fix the world, can't fix the bedroom
+doctrine-of-the-mean | All fired up at the start, gone by the middle
+zhuangzi | Comparing yourself for far too long
+art-of-war | Charge first and plan later
+mencius | Always asked about profit and nothing else
+xunzi | Sure you have no talent
+mozi | Only caring about your own circle
+han-feizi | Clinging to a method long past its date
+shiji | Feeling small in front of history
+li-sao | Loyal all along and pushed out anyway
+nine-songs | Waiting for someone who doesn't come
+heavenly-questions | A head full of questions at two in the morning
+songs-of-chu | Leaving a city you love
+tao-yuanming | Wanting to quit and go back to the village
+li-bai | Alone at night and missing home
+du-fu | The country in chaos and the family far off
+wang-wei | In need of somewhere quiet for a while
+bai-juyi | Losing what you thought was yours for good
+su-shi | Sent to a place you didn't choose
+li-qingzhao | Something's gone and you don't know where to look
+xin-qiji | The fire is there and the chance never comes
+journey-to-the-west | A long trip with exasperating companions
+three-kingdoms | Having to pick whose side you're on
+water-margin | Wronged and with nowhere to complain
+red-chamber | The party is in full swing and you're already sad
+strange-tales | More afraid of people than of ghosts
+the-scholars | Chasing a title until you lose yourself
+flowers-in-the-mirror | So used to it that it no longer seems odd
+madmans-diary | Feeling that everyone is staring at you
+ah-q | Always losing and always with an excuse
+call-to-arms | Shouting and nobody wakes
+wandering | You've been through a lot and nobody wants to hear it again
