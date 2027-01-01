@@ -31,10 +31,11 @@ ${garis("M1122 818C1170 818 1160 770 1216 768",5,"#e4482f")}${garis("M1122 830C1
 ${handphone()}
 <button class="tkn" type="button" data-save id="simpanbtn" style="left:1212px;top:700px;width:188px;height:140px"></button>
 <button class="tkn" type="button" data-saklar style="left:26px;top:750px;width:60px;height:80px" aria-label="${L("Lampu","Lamp")}" aria-pressed="${!TT}"></button></div></div></div>`}
-/* Marks that change from idea to idea: LEDs, page edges, buttons, note light */
+/* Marks that change from idea to idea: LEDs, page edges, buttons, note light.
+   Past 32 ideas the keys are too narrow for every number, so only 1, 5, 10… and the open idea show theirs. */
 function tepian(d,i){const n=num20(d),b=$("bangku"),x=BY[d.id][i-1],p=prog(d.id);if(!p.s.includes(i))p.s=[...p.s,i];p.i=i;p.at=Date.now();baca[d.id]=p;store.set("baca",baca);
   b.querySelector(".tep.ki").style.width=4+i/n*12+"px";b.querySelector(".tep.ka").style.width=4+(n-i)/n*12+"px";
-  for(const e of b.querySelectorAll(".led")){const j=+e.dataset.ke;e.classList.toggle("baca",p.s.includes(j));e.innerHTML=(fiksi(d)?"":ledb(j===i?2:p.s.includes(j)?1:0))+`<span>${j}</span>`;e.setAttribute("aria-current",j===i)}
+  for(const e of b.querySelectorAll(".led")){const j=+e.dataset.ke;e.classList.toggle("baca",p.s.includes(j));e.innerHTML=(fiksi(d)?"":ledb(j===i?2:p.s.includes(j)?1:0))+(n<33||j===i||(j<2||j%5===0)&&Math.abs(j-i)>1?`<span>${j}</span>`:"");e.setAttribute("aria-current",j===i)}
   $("prev").disabled=i<2;$("next").textContent=i<n?L("Berikutnya","Next"):L("Selesai","Finish");simpanLampu(x)}
 function simpanLampu(x){const on=saved.has(x.id);$("simpanteks").textContent=on?L("Disimpan","Saved"):L("Simpan","Save");$("simpanled").setAttribute("opacity",on?1:0);$("simpanbtn").setAttribute("aria-pressed",on);$("simpanbtn").setAttribute("aria-label",on?L("Hapus dari simpanan","Remove from saved"):L("Simpan gagasan ini","Save this idea"));$("adacat").setAttribute("opacity",catatan[x.id]?1:0)}
 /* Turn one leaf. Going forward the leaf carries the old right page and the new left page. A turn asked for during another one finishes that one first, so quick presses all count. */

@@ -40,8 +40,8 @@ const CEK='<svg viewBox="0 0 16 16" fill="none" stroke="#1b1c45" stroke-width="2
 
 const oleh=d=>L(d.a,d.a.replace(" dkk."," et al.").replace("tokoh:","speaker:").replace("Komisi Komite Sentral PKUS(B)","Commission of the Central Committee of the CPSU(B)"));
 /* Chinese names put the family name first, so a spine shows the whole name */
-const utuh=new Set(DATA.filter(d=>ASLI[d.id]?.[0]==="zh").map(d=>d.a)),surname=a=>/^Harvard/.test(a)?"HBR":a==="World Bank"||a==="Tere Liye"||utuh.has(a)?a:a.split(/,| dkk/)[0].replace(/ \(.*/,"").trim().split(" ").pop(),gaya=d=>[0,1,3,2,0,3,1][URUT.indexOf(d)%7];
-const PENDEK={armstrong:"Handbook of HRM Practice",happiness:"Happiness","uses-history":"Uses and Disadvantages of History","david-strauss":"David Strauss",bentham:"Principles of Morals and Legislation","oecd-soe":"OECD Guidelines on SOE Governance"},pendek=d=>PENDEK[d.id]||(d.b.length>34?d.b.split(/:| \(/)[0]:d.b);
+const utuh=new Set(DATA.filter(d=>ASLI[d.id]?.[0]==="zh").map(d=>d.a)),surname=a=>/^Harvard/.test(a)?"HBR":/^Ziggy /.test(a)?"Ziggy":a==="World Bank"||a==="Tere Liye"||utuh.has(a)?a:a.split(/,| dkk/)[0].replace(/ \(.*/,"").trim().split(" ").pop(),gaya=d=>[0,1,3,2,0,3,1][URUT.indexOf(d)%7];
+const PENDEK={"ksatria-puteri":"Ksatria, Puteri, dan Bintang Jatuh",armstrong:"Handbook of HRM Practice",happiness:"Happiness","uses-history":"Uses and Disadvantages of History","david-strauss":"David Strauss",bentham:"Principles of Morals and Legislation","oecd-soe":"OECD Guidelines on SOE Governance"},pendek=d=>PENDEK[d.id]||(d.b.length>34?d.b.split(/:| \(/)[0]:d.b);
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,p)=>a+(b-a)*p,halus=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,lepas=p=>1-Math.pow(1-p,3);
 const kanvas=document.createElement("canvas").getContext("2d"),lebar=(s,f)=>{kanvas.font=f;return kanvas.measureText(s).width};
 /* The lamp: on is the day view, off is the night view. Without a choice it follows the device. */

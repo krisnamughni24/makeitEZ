@@ -41,7 +41,7 @@ async def main(url):
             await page.goto(url)
             await page.wait_for_timeout(1500)
             for language in ("en",):
-                for name, books in (("fiksi", 209), ("non", 192)):
+                for name, books in (("fiksi", 217), ("non", 192)):
                     await page.keyboard.press("ArrowRight" if name == "fiksi" else "ArrowLeft")
                     await page.wait_for_timeout(300)
                     await page.wait_for_function("!document.querySelector('.lama')")
@@ -142,6 +142,14 @@ async def main(url):
         await page.goto(url + "#tersimpan")
         await page.wait_for_timeout(1200)
         expect("A test note" in await page.inner_text("#isi"), "the note is missing from the Saved drawer")
+
+        # The key numbers stay readable in the longest book
+        for idea in (1, 6, 36, 40):
+            await page.goto(url + f"#amba-{idea}")
+            await page.wait_for_timeout(1500)
+            numbers = await page.evaluate("[...document.querySelectorAll('.led span')].map(e=>{const r=document.createRange();r.selectNodeContents(e);const q=r.getBoundingClientRect();return[+e.textContent,q.left,q.right]})")
+            expect(len(numbers) > 6 and idea in [n[0] for n in numbers], f"idea {idea} of Amba shows {len(numbers)} key numbers")
+            expect(all(a[2] + 2 < b[1] for a, b in zip(numbers, numbers[1:])), f"key numbers touch on idea {idea} of Amba")
 
         await page.goto(url + "#sumber")
         await page.wait_for_timeout(1200)
