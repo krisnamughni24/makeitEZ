@@ -4,7 +4,7 @@
 
 A personal reading archive, shown as two rooms with teak shelves: a study around the desk of a hardware, robotics and IoT engineer for non-fiction, and a music room next door for fiction. Every idea appears twice on the same spread: an academic paraphrase with an APA citation on the left, and the same idea in plain words on the right.
 
-Right now it holds 413 books and 8,546 ideas, at least 20 per book. The site is in English. Books first written in another language, Indonesian included, can show that text too.
+Right now it holds 417 books and 8,648 ideas, at least 20 per book. The site is in English. Books first written in another language, Indonesian included, can show that text too.
 
 The room is made for computers and for tablets held sideways, and it always fits one screen without scrolling. Smaller windows get a short message instead.
 
@@ -110,7 +110,7 @@ Another 26 Chinese books run from Lao She to Liu Cixin and Jin Yong. *Rickshaw B
 
 The Indonesian fiction was redone the same way. *Sitti Nurbaya* and *Salah Asuhan* follow the texts on archive.org (the second one is a scan, so a word may be misread), and *Judar Bersaudara* follows the Arabian Nights tale it retells, in Burton's translation. For the others no full text was at hand: each idea paraphrases a line of dialogue or narration that published open-access studies quote from the novel, plus some widely quoted lines. *Ikan-Ikan Hiu, Ido, Homa* and *La Hami* follow open-access studies that quote or report the novels line by line. *Cerita dari Jakarta* uses lines quoted in reviews, articles and search excerpts, except for its first and last entries, which are about the collection as a whole. Books for which no quoted lines could be found were left out.
 
-The 23 contemporary Indonesian novels (Leila S. Chudori, Eka Kurniawan, Laksmi Pamuntjak, Okky Madasari, Ayu Utami, Dee Lestari, Andrea Hirata, Ahmad Fuadi, Ziggy Zezsyazeoviennazabrizkie and Tere Liye) are in copyright, and no full text was at hand. Each idea paraphrases a line that readers have quoted from the novel on Goodreads, read there in the original wording. Part of *Hujan*, *Padang Bulan*, *Cinta di Dalam Gelas*, *Orang-Orang Biasa* and *Maya* uses lines quoted with page numbers in open-access studies of those novels. Quotes picked by readers on Goodreads can contain small errors and carry no page numbers, so check the book before citing.
+The 27 contemporary Indonesian novels (Leila S. Chudori, Eka Kurniawan, Laksmi Pamuntjak, Okky Madasari, Ayu Utami, Dee Lestari, Andrea Hirata, Ahmad Fuadi, Ziggy Zezsyazeoviennazabrizkie and Tere Liye) are in copyright, and no full text was at hand. Each idea paraphrases a line that readers have quoted from the novel on Goodreads, read there in the original wording. Part of *Hujan*, *Sang Pemimpi*, *Edensor*, *Maryamah Karpov*, *Padang Bulan*, *Cinta di Dalam Gelas*, *Orang-Orang Biasa*, *Lalita* and *Maya* uses lines quoted in open-access studies and reviews of those novels, most of them with page numbers. Quotes picked by readers on Goodreads can contain small errors and carry no page numbers, so check the book before citing.
 
 The non-fiction shelves got the same check: about 130 ideas that only reported an event or talked about the book were replaced by claims the books make, in every language they are shown in. Books that misled their readers (the Soviet textbooks above all) state their own claims on the academic side, and the plain side says what they left out. Biographies and memoirs still contain life events, since those are their subject.
 
@@ -122,7 +122,7 @@ The other academic versions are paraphrases, not quotations. They were written w
 
 Real covers come from [Open Library](https://openlibrary.org), straight from its cover service, one at a time when a book is picked up. No cover image is kept in this repository: `src/text/sampul.txt` holds only the cover number and the colour of the binding edge, which the spine on the shelf wears. The covers belong to their publishers and designers. The edition shown may differ from the one cited.
 
-299 of the 413 books have one. Each was looked at before it went on the list: title-page scans, blank cloth, study guides and covers of other books were left out. A book without one, a computer that is offline or a host that blocks outside images gets the cover drawn by the site.
+300 of the 417 books have one. Each was looked at before it went on the list: title-page scans, blank cloth, study guides and covers of other books were left out. A book without one, a computer that is offline or a host that blocks outside images gets the cover drawn by the site.
 
 ## About the summaries
 
@@ -130,6 +130,6 @@ The summaries on the phone were written for this site, in English and with AI he
 
 ## Languages
 
-The interface is in English. Every book also has Indonesian text in `data/id-*.json`, and the interface wording is kept in both languages in the source (`L(indonesian, english)`), but the site has no language switch. For the 90 books by Pramoedya, Ahmad Tohari, Hamka, Marah Rusli, Abdul Muis, Armijn Pane, Mochtar Lubis, Mangunwijaya, Leila S. Chudori, Eka Kurniawan, Laksmi Pamuntjak, Okky Madasari, Ayu Utami, Dee Lestari, Andrea Hirata, Ahmad Fuadi, Ziggy Zezsyazeoviennazabrizkie and Tere Liye, Indonesian is the original language, and the button at the foot of the page shows it. Except for the three older books named above, they were written without the full text at hand, so check the book before quoting.
+The interface is in English. Every book also has Indonesian text in `data/id-*.json`, and the interface wording is kept in both languages in the source (`L(indonesian, english)`), but the site has no language switch. For the 94 books by Pramoedya, Ahmad Tohari, Hamka, Marah Rusli, Abdul Muis, Armijn Pane, Mochtar Lubis, Mangunwijaya, Leila S. Chudori, Eka Kurniawan, Laksmi Pamuntjak, Okky Madasari, Ayu Utami, Dee Lestari, Andrea Hirata, Ahmad Fuadi, Ziggy Zezsyazeoviennazabrizkie and Tere Liye, Indonesian is the original language, and the button at the foot of the page shows it. Except for the three older books named above, they were written without the full text at hand, so check the book before quoting.
 
 The 219 books first written in another language can also show the academic side in it: Japanese (74), Chinese (60), German (37), Russian (20), French (17), Ancient Greek (5), Danish (3), Latin (2) and Swedish (1). Apart from the Japanese, Chinese, Russian and German works mentioned above, those texts are paraphrases written with AI help too, not quotations from the original, and no native reader has checked them.
