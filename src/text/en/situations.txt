@@ -169,7 +169,6 @@ nyanyi-sunyi-1 | You feel you have no control over your life
 nyanyi-sunyi-2 | You want to write down your own life
 hoakiau | You hear one group being made the scapegoat
 realisme-sosialis | You wonder whether art has to take a side
-laila-majnun | You love someone so much you lose yourself
 kenang-kenangan-hidup | Your education is a mess and you fear it is too late
 ayahku | You have a difficult parent and want to understand them
 tasawuf-modern | You have everything and still no peace
@@ -177,7 +176,6 @@ falsafah-hidup | You ask what all this is for
 lembaga-budi | You hold a post and fear it will change you
 tafsir-al-azhar | You want to read scripture as an ordinary person
 la-hami | You do not know where you come from and want to prove yourself
-surapati | You are belittled because of your position
 cut-nyak-din | You have to go on leading after a loss
 manusia-indonesia | You are ready to hear criticism of yourself
 ikan-ikan-hiu | You feel small amid the fights of the powerful
