@@ -44,7 +44,7 @@ Then visit http://localhost:8000. Vercel, Netlify and GitHub Pages can serve the
 | `src/shell.html`, `src/style.css` | Markup and styles. |
 | `src/core.js` | Data, languages, saved state and small helpers. |
 | `src/art.js` | Drawings: Oyen, the robot arm, the tools and the lamp. |
-| `src/musik.js` | Drawings for the music room: instruments, records and the desk devices. |
+| `src/musik.js` | Drawings for the music room: everything on and around the music desk. |
 | `src/room.js` | Both rooms: how the books are placed, and the desks. |
 | `src/oyen.js` | Oyen's ride to a random book. |
 | `src/bench.js` | The open book, its controls and the notes. |

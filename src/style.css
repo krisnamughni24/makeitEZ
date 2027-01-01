@@ -44,12 +44,10 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}button
 .tkn{position:absolute;display:block;padding:0;border:0;background:none;cursor:pointer;border-radius:8px;z-index:7!important;color:inherit}.tkn:hover{background:#ffffff1f}.tkn.bulat{border-radius:50%}
 #oyen{position:absolute;inset:0;z-index:8;pointer-events:none;will-change:transform}#oyen .tkn{pointer-events:auto}#oyen .tkn:hover{background:none}#oy{left:0;top:0;z-index:8}
 
-/* The music room: acoustic panels instead of a pegboard, records and instruments instead of shelves of non-fiction */
-[data-ruang=fiksi] .nis,.ceruk .dd{--b1:light-dark(#3d8f94,#2b5f66);--b2:light-dark(#2f7a80,#214c53);--b3:light-dark(#27686e,#1b3f45);--b4:light-dark(#348489,#265760)}
+/* The music room: acoustic panels instead of a pegboard */
+[data-ruang=fiksi] .nis{--b1:light-dark(#3d8f94,#2b5f66);--b2:light-dark(#2f7a80,#214c53);--b3:light-dark(#27686e,#1b3f45);--b4:light-dark(#348489,#265760)}
 [data-ruang=fiksi] .nis{background:linear-gradient(#0000,#0002),conic-gradient(from 45deg,var(--b2) 0 25%,var(--b3) 0 50%,var(--b4) 0 75%,var(--b1) 0) 7px 7px/39px 39px}
 [data-lampu=off] [data-ruang=fiksi] .nis{background:radial-gradient(330px 210px at 55% 56%,#f3d69055,transparent 100%),linear-gradient(#0a121666,#0a121666),conic-gradient(from 45deg,var(--b2) 0 25%,var(--b3) 0 50%,var(--b4) 0 75%,var(--b1) 0) 7px 7px/39px 39px}
-.ceruk .dd{background:linear-gradient(#0009,transparent 22% 70%,#0005),linear-gradient(90deg,#0006,transparent 12% 88%,#0006),conic-gradient(from 45deg,var(--b2) 0 25%,var(--b3) 0 50%,var(--b4) 0 75%,var(--b1) 0) 7px 7px/39px 39px}
-.isiL{left:0;top:0;filter:drop-shadow(0 0 5px #0007)}
 
 /* Shelves: every bay is a box with its own vanishing point; every book has a spine, a side and a paper top. room.js works out the perspective. */
 @property --ox{syntax:"<length>";inherits:true;initial-value:0px}@property --oy{syntax:"<length>";inherits:true;initial-value:0px}
