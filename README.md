@@ -2,7 +2,7 @@
 
 A personal reading archive, shown as two rooms with teak shelves: a study around the desk of a hardware, robotics and IoT engineer for non-fiction, and a music room next door for fiction. Every idea appears twice on the same spread: an academic paraphrase with an APA citation on the left, and the same idea in plain words on the right.
 
-Right now it holds 332 books and 6,799 ideas, at least 20 per book. English is the default language and Indonesian is one click away.
+Right now it holds 392 books and 8,023 ideas, at least 20 per book. English is the default language and Indonesian is one click away.
 
 The room is made for computers and for tablets held sideways, and it always fits one screen without scrolling. Smaller windows get a short message instead.
 
@@ -97,6 +97,8 @@ Every idea should carry something the book itself says: a claim, a line of dialo
 
 The Chinese shelf starts with 34 older works, from the *Tao Te Ching* to Lu Xun. Each idea follows one passage, and the Chinese page quotes it between “ ” in simplified characters. The quotations were checked by a script against open text collections (NiuTrans/Classical-Modern and chinese-poetry for the classics and poems, plain-text editions of the Ming and Qing novels, and a public collection of Lu Xun, all on GitHub). Where editions differ the better-known reading is used. Single poems do not make a book of their own here: they sit in one volume per poet, so *Quiet Night Thought* is in *Selected Poems of Li Bai*. *The Way and Its Power* is Arthur Waley's translation of the *Tao Te Ching*, so both titles share one book.
 
+Another 26 Chinese books run from Lao She to Liu Cixin and Jin Yong. *Rickshaw Boy*, *Teahouse*, *Cat Country* and *Miss Sophie's Diary* were checked against their texts. The other 22 are still in copyright (Ba Jin, Shen Congwen, Qian Zhongshu, Eileen Chang, Yu Hua, Liu Cixin, Han Shaogong, Chen Zhongshi, Jin Yong and Gu Long): each idea paraphrases a well-known line, without the full text at hand, and the Chinese page is a paraphrase as well. Check those before citing.
+
 The Indonesian fiction was redone the same way. *Sitti Nurbaya* and *Salah Asuhan* follow the texts on archive.org (the second one is a scan, so a word may be misread), and *Judar Bersaudara* follows the Arabian Nights tale it retells, in Burton's translation. For the others no full text was at hand: each idea paraphrases a line of dialogue or narration that published open-access studies quote from the novel, plus some widely quoted lines. *Ikan-Ikan Hiu, Ido, Homa* and *La Hami* follow open-access studies that quote or report the novels line by line. *Cerita dari Jakarta* uses lines quoted in reviews, articles and search excerpts, except for its first and last entries, which are about the collection as a whole. *Surapati* has four entries taken from quoted passages; the rest of it, and all of *Laila Majnun*, still tell the story, because no more quoted lines could be found.
 
 The non-fiction shelves got the same check: about 130 ideas that only reported an event or talked about the book were replaced by claims the books make, in every language they are shown in. Books that misled their readers (the Soviet textbooks above all) state their own claims on the academic side, and the plain side says what they left out. Biographies and memoirs still contain life events, since those are their subject.
@@ -107,6 +109,6 @@ The other academic versions are paraphrases, not quotations. They were written w
 
 ## Languages
 
-The interface is complete in English and Indonesian. All 332 books have English and Indonesian text. For the 69 books by Pramoedya, Ahmad Tohari, Hamka, Marah Rusli, Abdul Muis, Armijn Pane, Mochtar Lubis and Mangunwijaya, Indonesian is the original language. Except for the three books named above, they were written without the full text at hand, so check the book before quoting.
+The interface is complete in English and Indonesian. Every book has English and Indonesian text. For the 69 books by Pramoedya, Ahmad Tohari, Hamka, Marah Rusli, Abdul Muis, Armijn Pane, Mochtar Lubis and Mangunwijaya, Indonesian is the original language. Except for the three books named above, they were written without the full text at hand, so check the book before quoting.
 
 The 159 books first written in another language can also show the academic side in it: German (37), Japanese (74), Russian (20), French (17), Ancient Greek (5), Danish (3), Latin (2) and Swedish (1). Apart from the Japanese, Russian and German works mentioned above, those texts are paraphrases written with AI help too, not quotations from the original, and no native reader has checked them.
