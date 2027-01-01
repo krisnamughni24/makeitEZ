@@ -8,12 +8,12 @@ perburuan | The Fugitive
 bukan-pasar-malam | It's Not an All Night Fair
 cerita-dari-blora | All That Is Gone
 cerita-dari-jakarta | Tales from Djakarta
-nyanyi-sunyi-1 | The Mute's Soliloquy
-nyanyi-sunyi-2 | The Mute's Soliloquy
+nyanyi-sunyi-1 | The Mute's Soliloquy, a selection from volumes I and II
+nyanyi-sunyi-2 | part of The Mute's Soliloquy
 hoakiau | The Chinese in Indonesia
-ronggeng-dukuh-paruk | The Dancer
-lintang-kemukus | The Dancer
-jantera-bianglala | The Dancer
+ronggeng-dukuh-paruk | the first part of The Dancer
+lintang-kemukus | the second part of The Dancer
+jantera-bianglala | the third part of The Dancer
 bekisar-merah | The Red Bekisar
 siti-nurbaya | Sitti Nurbaya
 salah-asuhan | Never the Twain

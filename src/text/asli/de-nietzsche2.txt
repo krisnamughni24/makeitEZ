@@ -79,7 +79,7 @@ Liebe ohne Zucker | In Carmen wird die Liebe in die Natur zurückübersetzt: zyn
 Drei Forderungen | Er schließt mit drei Forderungen: Das Theater soll nicht Herr über die Künste werden, der Schauspieler nicht der Verführer der Echten, die Musik nicht eine Kunst zu lügen @.
 Ein heiterer Brief | Er wählt die Form eines witzigen Briefes und sagt manches Schwere im scherzenden Ton @.
 Die Wagnerianer | Lästiger als Wagner sind seine Anhänger, die in Gehorsam und Verschwommenheit versinken @.
-Ehrlich gegen sich | Der moderne Mensch lebt in widersprechenden Werten, ohne es zu merken. Er sitzt zwischen zwei Stühlen und sagt in einem Atemzug Ja und Nein @.
+Zwischen zwei Stühlen | Der moderne Mensch lebt in widersprechenden Werten, ohne es zu merken. Er sitzt zwischen zwei Stühlen und sagt in einem Atemzug Ja und Nein @.
 Der alte Zauberer | Nietzsche gibt zu, selbst verzaubert gewesen zu sein, und staunt, was der alte Zauberer ihnen alles vorgespielt hat @.
 Süden gegen Norden | Die Musik soll wieder mittelländisch werden: zurück zu Natur, Gesundheit, Heiterkeit und Jugend @.
 Wozu ein Gegner gut ist | Ein Philosoph kann das Gefühl haben, Wagner nicht entbehren zu können, denn durch ihn redet die Moderne am offensten @.
@@ -124,7 +124,7 @@ Methoden als Schatz | Die wertvollsten Einsichten werden zuletzt gefunden, und d
 Der Untergang Roms | Nietzsche betrauert Rom als großen Bau, der von innen ausgehöhlt wurde. Historiker sehen heute weit mehr Ursachen @.
 Die Renaissance | Die Renaissance preist er als Versuch, die Werte umzukehren, den nach seiner Ansicht Luther zunichtemachte @.
 Ein Urteil ohne Gnade | Das Buch endet mit dem härtesten Urteil über das Christentum. Der Ton ist weit entfernt von dem Autor, der einst viele Augen für eine Sache lobte @.
-Nur einen Christen | Im Grunde, schreibt Nietzsche, habe es nur einen einzigen Christen gegeben, und der sei am Kreuz gestorben @.
+Angst vor der Wissenschaft | Der Anfang der Bibel, schreibt Nietzsche, erzähle in Wahrheit von der Höllenangst Gottes vor der Wissenschaft @.
 === ecce-homo
 Freche Kapiteltitel | Die Kapitel heißen Warum ich so weise bin, Warum ich so klug bin und Warum ich so gute Bücher schreibe. Bis heute streiten Leser, was davon Eitelkeit und was Scherz ist @.
 Werden, was man ist | Um zu werden, was man ist, darf man nicht zu früh ahnen, was man ist. Auch Fehlgriffe und Umwege haben ihren Sinn @.
@@ -166,7 +166,7 @@ Der Krankheit dankbar | Seiner Krankheit verdankt er mehr als seiner Gesundheit.
 Ein neuer Geschmack | Aus solchen Abgründen kehrt man neugeboren zurück, gehäutet, empfindlicher, boshafter und mit feinerer Zunge für alle guten Dinge @.
 Manchen Schleier lassen | Wir glauben nicht mehr, dass Wahrheit noch Wahrheit bleibt, wenn man ihr alle Schleier abzieht. Manches bleibt besser verhüllt @.
 Die Oberfläche als Weisheit | Wer auf dem Grund war, lernt Form, Ton und Wort lieben, wie es die Griechen taten @.
-Der letzte Befreier | Der große Schmerz, sagt Nietzsche, sei der letzte Befreier des Geistes, weil er den tiefen Verdacht lehrt @.
+Eine leichtere Kunst | Wer eben genesen ist und noch Kunst braucht, der braucht eine andere, sagt Nietzsche: eine spöttische, leichte, flüchtige @.
 === dithyrambs
 Lieder für sich selbst | Es seien die Lieder Zarathustras, heißt es zu Beginn, die er sich selber sang, um seine letzte Einsamkeit zu ertragen @.
 Dithyrambus | Der Dithyrambus war ursprünglich ein Preislied auf Dionysos. Nietzsche belebte ihn neu als Sprache dessen, der mit sich allein redet @.
@@ -193,7 +193,7 @@ Erst hassen, dann lieben | Dionysos fragt Ariadne, ob man einander nicht erst ha
 Zwei Jahrhunderte | Nietzsche notiert, was er erzähle, sei die Geschichte der nächsten zwei Jahrhunderte, die Heraufkunft des Nihilismus @.
 Missbraucht | Elisabeths Auswahl und Bearbeitung erleichterten es den Nationalsozialisten, Nietzsche zu vereinnahmen, obwohl er gegen den Antisemitismus schrieb. Eine kritische Ausgabe stellte die Texte später richtig @.
 Nihilismus | Nihilismus heißt, dass die obersten Werte sich entwerten. Es fehlt das Ziel, und die Frage nach dem Warum bleibt ohne Antwort @.
-Der Gast vor der Tür | Der Nihilismus steht vor der Tür und gilt als unheimlichster aller Gäste. Nietzsche sagt, er erzähle die Geschichte der nächsten zwei Jahrhunderte @.
+Der Gast vor der Tür | Der Nihilismus steht vor der Tür, der unheimlichste aller Gäste. Seinen Ursprung sucht Nietzsche in der moralischen Auslegung der Welt, soziale Not reicht ihm als Erklärung nicht aus @.
 Aktiv und passiv | Es gibt einen passiven Nihilismus, Zeichen eines müden Geistes, und einen aktiven, Zeichen einer Kraft, die alte Ziele abbaut @.
 Keine Tatsachen | Gegen den Positivismus, der bei den Tatsachen stehen bleibt, heißt es hier: Gerade Tatsachen gibt es nicht, nur Interpretationen @.
 Die Welt als Kraft | Die Welt zeichnet er als ein Meer von Kräften ohne Anfang und Ende, strömend, ebbend und schwellend, und das ist der Wille zur Macht @.
