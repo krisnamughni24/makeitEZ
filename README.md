@@ -29,7 +29,7 @@ It is a static site with no dependencies and no build step on the host. `index.h
 python3 -m http.server 8000
 ```
 
-Then visit http://localhost:8000. Vercel, Netlify and GitHub Pages can serve the repository root as it is.
+Then visit http://localhost:8000. Vercel, Netlify and GitHub Pages can serve the repository root as it is. `.vercelignore` keeps the sources and tests out of the Vercel copy.
 
 ## Files
 
