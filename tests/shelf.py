@@ -44,7 +44,7 @@ async def main(url):
                 if language == "id":
                     await page.click("#bhs button:nth-child(2)")
                     await page.wait_for_timeout(400)
-                for name, books in (("fiksi", 198), ("non", 192)):
+                for name, books in (("fiksi", 209), ("non", 192)):
                     await page.keyboard.press("ArrowRight" if name == "fiksi" else "ArrowLeft")
                     await page.wait_for_timeout(300)
                     await page.wait_for_function("!document.querySelector('.lama')")
