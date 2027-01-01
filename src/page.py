@@ -21,8 +21,9 @@ kat=[(k,r,i,e,[g for g in gs.split() if g in used]) for k,r,i,e,gs in KATEGORI];
 lem=[dict(id=r,t={x[0]:x[2] for x in kat if x[1]==r}) for r in ('non','sastra')]
 R=lambda f:open(P+f,encoding='utf8').read()
 isi=', '.join(x[3] for x in kat).lower().replace('russian','Russian').replace('japanese','Japanese').replace('chinese','Chinese').replace('western','Western').replace('indonesian','Indonesian')
-js='{\n'+'\n'.join(R(f+'.js').strip() for f in 'core art meong musik room oyen bench app'.split())+'\n}'
-s=R('shell.html').replace('ISIRAK',isi).replace('JUMLAH',str(n)).replace('CSSCODE',R('style.css').strip()).replace('JSCODE',js).replace('/*LEMARI*/',J(lem))
+js='{\n'+'\n'.join(R(f+'.js').strip() for f in 'core art meong musik room oyen bench hp app'.split())+'\n}'
+lagu=json.load(open(OUT+'musik/lagu.json',encoding='utf8'))  # the phone's songs; src/lagu.py makes them
+s=R('shell.html').replace('ISIRAK',isi).replace('JUMLAH',str(n)).replace('CSSCODE',R('style.css').strip()).replace('JSCODE',js).replace('/*LEMARI*/',J(lem)).replace('/*PUTARAN*/',J([{k:l[k] for k in('id','k','b','a','d')} for l in lagu]))
 import build,terjemah
 out=build.lama()+rec
 lead=re.findall(r'\bh:"((?:[^"\\]|\\.)*)"',data); awal=dict(zip(ids,re.findall(r'\bak:"((?:[^"\\]|\\.)*)"',data))); ideas={i:[awal[i]] for i in ids}

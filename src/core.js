@@ -8,7 +8,7 @@ const CONTOH_EN=["war-and-peace-2","crime-punishment-2","the-plague-9","metamorp
 const $=i=>document.getElementById(i),plain=s=>{const d=document.createElement("div");d.innerHTML=s;return d.textContent},num=n=>n.toLocaleString(st.lang==="en"?"en-GB":"id-ID"),esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem("makeitez-"+k))??d}catch{return d}},set(k,v){try{localStorage.setItem("makeitez-"+k,JSON.stringify(v))}catch{}}};
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,shuffle=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
-let saved=new Set(store.get("saved",[])),baca=store.get("baca",{}),catatan=store.get("catatan",{}),st={lang:"en",asli:store.get("asli",false),mode:store.get("mode","dua"),theme:"",q:""},cap=60,here="",homeY=0,sibuk=false;
+let saved=new Set(store.get("saved",[])),baca=store.get("baca",{}),catatan=store.get("catatan",{}),st={lang:"en",asli:store.get("asli",false),theme:"",q:""},cap=60,here="",homeY=0,sibuk=false;
 /* Language. L() picks the interface wording, TEKS holds originals. */
 const L=(i,e)=>st.lang==="en"?e:i,tema=k=>L(THEMES[k],TEMA_EN[k]),kalau=d=>L(d.s,SIT[d.id]),TEKS={},minta={};
 const BHS={id:["Bahasa Indonesia","Indonesia","Indonesian"],ru:["Русский","Rusia","Russian"],ja:["日本語","Jepang","Japanese"],zh:["中文","Mandarin","Chinese"],de:["Deutsch","Jerman","German"],fr:["Français","Prancis","French"],da:["Dansk","Denmark","Danish"],sv:["Svenska","Swedia","Swedish"],grc:["Ἑλληνική","Yunani Kuno","Ancient Greek"],la:["Latina","Latin","Latin"]};

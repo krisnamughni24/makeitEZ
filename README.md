@@ -13,11 +13,11 @@ The room is made for computers and for tablets held sideways, and it always fits
 - The two rooms lie side by side. The sign on the top beam names the room you are in. Press it to walk to the other one, or swipe: left for fiction, right for non-fiction. A finger, the mouse, two fingers on a trackpad and the left and right arrow keys all work, and a short pull falls back. A book always opens in the room it belongs to.
 - Pick a book and it floats out for an overview in front of the blurred room. From there you start reading.
 - The open book lies on a workbench. The breadboard has one LED per idea, and in the music room it is a piano with one key per idea. The arrow keys turn the pages.
-- The multimeter, or the audio knob in the music room, shows the book side, the EZ side, or both.
+- The phone plays music while you read: six piano pieces (Satie, Debussy, Chopin, Schumann, Bach) and four lofi tracks made for this site. It keeps playing when you close the book, and a small button in the top beam then pauses it.
 - The espresso cup opens a note on the current idea. Notes and saved ideas are kept in the red Saved drawer, in the browser's own storage.
 - The button at the right end of the top beam opens the room in full screen.
 - The switch turns the lamp on for day and off for night.
-- Press Oyen the cat and he drives his rover to the shelf, rides the scissor lift up and taps a random book. Press again to skip the ride.
+- Press Oyen the cat and he fetches a random book. In the study he drives his rover to the shelf and rides the scissor lift up; in the music room he goes on a flying carpet. Press again to skip the ride.
 - A category label on the shelf highlights the books of that category.
 - The search box takes a title, an author, a situation or any words from an idea. Closing a book that was opened from the results, or from the Saved drawer, leads back to the same place in that list.
 
@@ -36,8 +36,9 @@ Then visit http://localhost:8000. Vercel, Netlify and GitHub Pages can serve the
 | Path | What it is |
 |---|---|
 | `index.html`, `data/*.json` | The built site. Do not edit these by hand. |
+| `musik/` | The phone's music: `lagu.json` holds the notes, `piano/` 25 piano samples. |
 | `icon.svg`, `icon-32.png`, `icon-180.png` | The logo: EZ on a stroke of green highlighter. The SVG and the small PNG are for browser tabs, the 180 px one for a tablet home screen. |
-| `src/page.py` | Builds all of those files from everything below. |
+| `src/page.py` | Builds `index.html` and `data/` from everything below. |
 | `src/terjemah.py` | Loads the translations and reports books whose idea count does not match. |
 | `src/text/en/*.txt` | English. `situations.txt` holds the situation line of every book; the other files hold ideas as `concept \| academic with @ \| headline \| plain`, in the same order as the Indonesian. |
 | `src/text/asli/*.txt` | The academic side in the language each book was written in. `titles.txt` lists the original titles. |
@@ -46,8 +47,10 @@ Then visit http://localhost:8000. Vercel, Netlify and GitHub Pages can serve the
 | `src/art.js` | Drawings: Oyen, the robot arm, the tools and the lamp. |
 | `src/musik.js` | Drawings for the music room: everything on and around the music desk. |
 | `src/room.js` | Both rooms: how the books are placed, and the desks. |
-| `src/oyen.js` | Oyen's ride to a random book. |
+| `src/oyen.js` | Oyen's ride to a random book, by rover or by carpet. |
 | `src/bench.js` | The open book, its controls and the notes. |
+| `src/hp.js` | The phone: the player, and the sounds it makes in the browser. |
+| `src/lagu.py`, `src/midi/` | The songs. Run `python3 src/lagu.py` (needs `pip install mido`) after changing one; it writes `musik/lagu.json`. |
 | `src/app.js` | Overview, lists, search, addresses and events. |
 | `src/tema.py` | The 11 categories readers see, and the small groups behind them that name the data files. |
 | `src/text/buku*.txt` | Books and their ideas, one idea per line. |
@@ -79,13 +82,15 @@ python3 src/page.py
 
 ## How the shelf fills itself
 
-`susun()` in `src/room.js` measures every title, gives each book the thickness its title needs, and fills the bays in category order. A category starts where the last one stopped, marked by a small label on the board. Nothing has to be placed by hand when a book is added. In the music room the novels take as few shelves as they need, and records and instruments fill the rest. When their lettering would get too small, the side alcoves swap their instruments for shelves. Categories marked `sastra` in `src/tema.py` go to the music room, all others to the study. `ukur()` sets the scale from the height of the window and widens the side shelves until they reach its edges. Narrow windows get one or two extra rows, so the spines stay readable.
+`susun()` in `src/room.js` measures every title, gives each book the thickness its title needs, and fills the bays in category order. A category starts where the last one stopped, marked by a small label on the board. Nothing has to be placed by hand when a book is added. Categories marked `sastra` in `src/tema.py` go to the music room, all others to the study. `ukur()` sets the scale from the height of the window and widens the side shelves until they reach its edges. Narrow windows get one or two extra rows, so the spines stay readable.
 
 ## How it stays light
 
 - `index.html` holds the rooms and a short record per book. The ideas are in `data/`, one file per group (a subject or a few authors) and language (`en-`, `id-`, and `asli-` for the original language). A file is fetched the first time one of its books is opened, hovered or shown on the desk. The search box fetches the rest when you click into it.
 - The shelves look 3D but are drawn flat. `room.js` works out the perspective of every bay and book and draws the sides and paper tops as plain shapes, so the browser handles about twenty layers. Real CSS 3D needed about a thousand.
 - Only the floating book in the overview is real CSS 3D.
+
+- No music is downloaded until you press play. Then the phone loads the notes and the piano samples once (about 0.9 MB) and plays every song live, so a five-minute piece costs no more than a short one.
 
 ## Test
 
@@ -96,7 +101,7 @@ pip install playwright && playwright install chromium
 python3 tests/shelf.py
 ```
 
-The first two read the built data: no idea twice, and every citation the same in each language and in line with its reference. The last one opens both rooms at seven screen sizes.
+The first two read the built data: no idea twice, and every citation the same in each language and in line with its reference. The last one opens both rooms at seven screen sizes and plays a song.
 
 ## About the text
 
@@ -115,6 +120,10 @@ The non-fiction shelves got the same check: about 130 ideas that only reported a
 No idea should appear twice. `python3 tests/duplicates.py` stops on a repeated book, reference, topic, headline or sentence in any language. It compares text, so two books that say the same thing in different words still need a reader: when that happens the idea stays with the book it is best known from, and the other book gets a different claim of its own.
 
 The other academic versions are paraphrases, not quotations. They were written with AI help from articles, publisher pages, official documents and general knowledge of each book, and have not been checked against the books page by page. Check the original before citing.
+
+## About the music
+
+The six piano pieces are out of copyright. Their notes come from public-domain (CC0) scores of the [Mutopia Project](https://www.mutopiaproject.org), turned into MIDI with LilyPond. `src/lagu.py` adds what a score leaves to the pianist: a voiced melody, a pedal, dynamics and a tempo that breathes. The piano is [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) by Alexander Holm, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), cut to 25 short samples. The four lofi tracks were written for this site and are in `src/lagu.py` bar by bar; their electric piano, bass, drums, vinyl and rain are made in the browser.
 
 ## Languages
 
