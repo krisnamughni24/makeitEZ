@@ -38,7 +38,7 @@ Erschöpfte Gelehrte | Die Gelehrten sind mit ihrer Arbeit so beschäftigt, dass
 Zur falschen Zeit gelassen | Die Ruhe dessen, der angekommen zu sein glaubt, steckt Schüler und Leser an, bis eine ganze Generation nicht mehr strebt @.
 Auf das Symptom gezielt | Später erklärte Nietzsche, er habe den Namen Strauß als Vergrößerungsglas benutzt, um einen schwer fassbaren allgemeinen Zustand sichtbar zu machen @.
 Eine grausame Kritik | Viele heutige Leser finden den Angriff übertrieben. Strauß selbst wunderte sich, wie ein Mann, dem er nie begegnet war, so wütend auf ihn sein konnte @.
-Unzeitgemäß | Die Schrift eröffnet die Reihe der Unzeitgemäßen Betrachtungen, geschrieben gegen die Zeit und zugunsten einer kommenden @.
+Gegen die Zeit | Diese Betrachtungen, sagt Nietzsche, sollen gegen die eigene Zeit wirken und damit hoffentlich für eine kommende @.
 Teure Ehrlichkeit | Nietzsche verlangte den Mut zuzugeben, dass noch keine Kultur da sei. Dieses Geständnis ist die Bedingung, mit ihrem Aufbau zu beginnen @.
 === uses-history
 Die vergessliche Herde | Die Herde lebt ganz im Augenblick, weil sie immer vergisst. Der Mensch beneidet sie, doch die Kette des Vergangenen läuft mit ihm mit @.
@@ -98,7 +98,7 @@ Musik für das Volk | Wagner träumte, seine Kunst gehöre dem Volk und nicht ei
 Der Held, der die Macht aufgibt | Der Ring des Nibelungen zeigt einen Gott, der sich durch Macht gebunden hat und sie zuletzt um eines freien Menschen willen loslässt @.
 Lernen bis zur Meisterschaft | Wagner eignete sich vieles an: Geschichte, Sprache, Musik, Bühne. Was er lernte, verwandelte er in Werke @.
 Nachfolger und Zukunft | Ein großes Werk richtet sich nicht an die eigene Zeit. Es wartet auf Menschen, die es einst verstehen können @.
-Bewunderung und Abstand | Hinter dem Lob stehen scharfe Beobachtungen über Wagners Machthunger. Viele Leser sehen darin den Beginn der Trennung @.
+Deuter einer Vergangenheit | Am Schluss nennt Nietzsche Wagner keinen Seher der Zukunft, sondern den Deuter, der eine Vergangenheit verklärt @.
 Hoffnung und Wirklichkeit | Als Nietzsche im selben Jahr nach Bayreuth kam, enttäuschten ihn das reiche Publikum und die Festlaune, und er reiste ab @.
 Große Menschen aus der Nähe | Die Nähe eines leidenschaftlichen Menschen kostet viel, weil er alle in seine Aufgabe hineinzieht @.
 Mit Liebe urteilen | Um einen Werdenden zu verstehen, braucht es einen Blick, der aus Liebe kommt und dennoch die Mängel zu sehen wagt @.
@@ -124,7 +124,7 @@ Der Wanderer | Wer zur Freiheit der Vernunft gekommen ist, kann sich auf Erden n
 Krankheit als Lehrerin | In der Vorrede beschreibt Nietzsche Krankheit und Einsamkeit als einen Weg zu einer größeren Gesundheit @.
 Schaden aus Unkenntnis | Böse genannte Handlungen entspringen oft der Selbsterhaltung und dem Unwissen darüber, wie weh sie dem anderen tun @.
 Politik ohne Raserei | Große Parteien verlangen Schwarz und Weiß. Wer klar denkt, wird schwerlich ein gutes Parteimitglied @.
-Kurz schreiben | In diesem Buch beginnt Nietzsche in kurzen Stücken zu schreiben. Etwas kurz Gesagtes kann die Frucht langen Nachdenkens sein @.
+Frucht des langen Denkens | Etwas kurz Gesagtes, schreibt Nietzsche, könne Frucht und Ernte von vielem lange Gedachten sein @.
 === mixed-opinions
 Schreiben nach dem Überwinden | Man soll nur reden, wo man nicht schweigen darf, und nur von dem, was man überwunden hat @.
 Freundschaft mit einem Buch | Die besten Bücher geben dem Leser das Gefühl, sein eigener Gedanke habe eben seine Worte gefunden @.
@@ -147,7 +147,7 @@ Werke beurteilen | Gut nennen wir ein Werk, das wir in Gedanken nachmachen könn
 Weitergehen | Wer weit gekommen ist, sehe sich nicht danach um, wie viele ihm folgen @.
 Wahrheit braucht keine Diener | Für seine Meinungen ließe man sich nicht verbrennen, dazu ist man ihrer nicht sicher genug. Vielleicht aber für das Recht, sie zu haben und zu ändern @.
 === wanderer-shadow
-Gespräch mit dem Schatten | Das Buch beginnt und endet mit dem Gespräch eines Wanderers mit seinem Schatten, der daran erinnert, dass Licht das Dunkel braucht @.
+Schatten so nötig wie Licht | Damit ein Gesicht schön und eine Rede deutlich werde, sagt der Wanderer, sei der Schatten so nötig wie das Licht @.
 Die nächsten Dinge | Man vernachlässigt die nächsten Dinge, Essen, Schlafen, Wohnen und die Einteilung des Tages, und müht sich um die fernsten. Daraus kommen viele Schwächen von Leib und Seele @.
 Freiheit des Willens | Am stärksten glauben wir an den freien Willen, wenn wir uns am lebendigsten fühlen. Ketten bemerkt man nur, solange sie neu sind @.
 Tausch und Gerechtigkeit | Gerechtigkeit begann als Gleichgewicht zwischen ungefähr gleich Mächtigen, denen Verhandeln mehr nützte als gegenseitiges Schaden @.

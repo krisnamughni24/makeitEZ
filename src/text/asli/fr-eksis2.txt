@@ -62,7 +62,7 @@ La loi et la norme | La loi fonctionne toujours davantage comme une norme, et la
 Un pouvoir qui se masque | Le pouvoir n'est tolérable qu'en cachant une grande part de lui-même. Sa réussite se mesure à ce qu'il parvient à dissimuler @.
 Le sourire de l'avenir | Il imagine qu'un jour on s'étonnera de notre ardeur à arracher un aveu à cette ombre @.
 === order-of-things
-L'encyclopédie de Borges | Le livre est né d'un rire de Foucault devant une classification des animaux inventée par Borges : à l'empereur, embaumés, cochons de lait, qui de loin semblent des mouches @.
+Le rire de Borges | Foucault dit avoir longtemps ri de la liste d'animaux inventée par Borges : ceux de l'Empereur, les embaumés, les cochons de lait, ceux qui de loin semblent des mouches @.
 L'épistémè | Chaque époque possède un ordre profond qui décide de ce qui peut valoir comme savoir. Foucault le nomme épistémè @.
 L'âge de la ressemblance | À la Renaissance, savoir c'était trouver des ressemblances. La graine d'aconit, pareille à un œil, passait pour guérir les yeux @.
 Don Quichotte | Don Quichotte cherche des ressemblances dans un monde qui ne les reconnaît plus, et marque ainsi la fin d'un âge @.
@@ -81,4 +81,4 @@ L'impensé | À côté de l'homme se tient toujours ce qu'il n'a pas pensé, com
 L'archéologie | Il appelle archéologie sa méthode : creuser les couches qui rendent un savoir possible, au lieu de noter qui a découvert quoi @.
 Une parenté inattendue | Des disciplines éloignées d'une même époque, comme la grammaire et l'économie, se révèlent partager les mêmes règles @.
 Nietzsche et la fin de l'homme | Nietzsche passe pour ouvrir la pensée à venir, car la mort de Dieu signifie aussi la disparition de l'homme qui l'avait remplacé @.
-Lire avec prudence | Beaucoup d'historiens ont critiqué l'image trop uniforme que ce livre donne des époques. Foucault lui-même a changé de démarche par la suite @.
+Consoler ou inquiéter | Les utopies apaisent, dit Foucault, tandis que les hétérotopies troublent, car elles défont le langage qui tient ensemble les mots et les choses @.

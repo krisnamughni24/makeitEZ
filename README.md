@@ -97,6 +97,8 @@ Every idea should carry something the book itself says: a claim, a line of dialo
 
 The Indonesian fiction was redone the same way. *Sitti Nurbaya* and *Salah Asuhan* follow the texts on archive.org (the second one is a scan, so a word may be misread), and *Judar Bersaudara* follows the Arabian Nights tale it retells, in Burton's translation. For the others no full text was at hand: each idea paraphrases a line of dialogue or narration that published open-access studies quote from the novel, plus some widely quoted lines. Five books still tell the story instead, because no quoted lines could be found for them: *Cerita dari Jakarta*, *Laila Majnun*, *La Hami*, *Surapati* and *Ikan-Ikan Hiu, Ido, Homa*.
 
+The non-fiction shelves got the same check: about 130 ideas that only reported an event or talked about the book were replaced by claims the books make, in every language they are shown in. Books that misled their readers (the Soviet textbooks above all) state their own claims on the academic side, and the plain side says what they left out. Biographies and memoirs still contain life events, since those are their subject.
+
 The other academic versions are paraphrases, not quotations. They were written with AI help from articles, publisher pages, official documents and general knowledge of each book, and have not been checked against the books page by page. Check the original before citing.
 
 ## Languages
