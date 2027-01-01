@@ -135,6 +135,11 @@ async def main(url):
         leftovers = [r for r in references if re.search(r"\b(terbit|[Dd]alam|hlm|Jil|Penerj|ditulis|[Dd]isusun|sampai|Naskah|Kepengarangan|oleh|dan)\b", r)]
         expect(references and not leftovers, f"Indonesian words in the English references: {leftovers[:3]}")
 
+        await page.fill("#q", "pulang")
+        await page.wait_for_timeout(1500)
+        cards = await page.evaluate("[...document.querySelectorAll('.punggung a')].map(a => a.innerText)")
+        expect([c.split("\n")[0] for c in cards[:2]] == ["Pulang", "Pulang"], "title matches do not come first")
+        expect("Chudori" in cards[0] and "Tere Liye" in cards[1], "two books with one title do not name their authors")
         for words in ("Dazai", "斜陽", "Prince"):
             await page.fill("#q", words)
             await page.wait_for_timeout(1200)
