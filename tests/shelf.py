@@ -118,6 +118,10 @@ async def main(url):
             expect(not await page.evaluate(PAGES), f"text overflows at {await address()}")
         expect(await address() == "#the-setting-sun-4", f"three pages on is {await address()}")
         # The phone: a summary where there is one, a plain line where there is none, and the same over a page turn
+        expect("Kazuko" in await page.inner_text(".hpisi"), "the summary of The Setting Sun is missing")
+        expect(await page.inner_text(".hpkaki") == "Main source: New Directions" and await page.get_attribute(".hpkaki a", "href") == "https://www.ndbooks.com/book/the-setting-sun/", "the summary does not name its source")
+        await page.goto(url + "#kenang-kenangan-hidup-2")
+        await page.wait_for_timeout(1500)
         expect(await page.inner_text(".hpkosong") == "Summary not available yet.", "a book without a summary does not say so")
         await page.goto(url + "#nudge-3")
         await page.wait_for_timeout(1500)

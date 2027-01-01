@@ -13,7 +13,7 @@ The room is made for computers and for tablets held sideways, and it always fits
 - The two rooms lie side by side. The sign on the top beam names the room you are in. Press it to walk to the other one, or swipe: left for fiction, right for non-fiction. A finger, the mouse, two fingers on a trackpad and the left and right arrow keys all work, and a short pull falls back. A book always opens in the room it belongs to.
 - Pick a book and it floats out for an overview in front of the blurred room. Start reading always opens the first idea: the site does not keep track of what you have opened.
 - The open book lies on a workbench. The breadboard has one LED per idea, and in the music room it is a piano with one key per idea. The arrow keys turn the pages.
-- The phone shows a short summary of the open book. 83 books have one so far; for the others it says that the summary is not available yet.
+- The phone shows a short summary of the open book. 263 books have one so far, each with a link to its main source; for the others it says that the summary is not available yet.
 - The espresso cup opens a note on the current idea. Notes and saved ideas are kept in the red Saved drawer, in the browser's own storage.
 - The button at the right end of the top beam opens the room in full screen.
 - The switch turns the lamp on for day and off for night.
@@ -49,7 +49,7 @@ Then visit http://localhost:8000. Vercel, Netlify and GitHub Pages can serve the
 | `src/oyen.js` | Oyen's ride to a random book, by rover or by carpet. |
 | `src/bench.js` | The open book, its controls and the notes. |
 | `src/hp.js` | The phone with the book's summary. |
-| `src/text/ringkas.txt`, `src/ringkas.py` | The summaries, one line per book as `id \| page on F15 Library \| summary`, and the script that checks them. |
+| `src/text/ringkas.txt`, `src/ringkas.py` | The summaries, one line per book as `id \| source \| summary`, and the script that checks them. |
 | `src/app.js` | Overview, lists, search, addresses and events. |
 | `src/tema.py` | The 11 categories readers see, and the small groups behind them that name the data files. |
 | `src/text/buku*.txt` | Books and their ideas, one idea per line. |
@@ -126,7 +126,12 @@ Real covers come from [Open Library](https://openlibrary.org), straight from its
 
 ## About the summaries
 
-The summaries on the phone were written for this site, in English and with AI help. They cover the 83 books that [F15 Library](https://www.f15library.com) also covers, and each one links to its longer version there, in Indonesian. Nothing was copied or translated from that site: its terms ask not to republish its texts, so only the list of books it covers was used. To add one, append a line to `src/text/ringkas.txt` (45 to 95 words) and build.
+The summaries on the phone were written for this site, in English and with AI help. Each one names its main source and links to it:
+
+- 180 were written after reading what a publisher or a reference work says about the book: the Ensiklopedia Sastra Indonesia of Badan Bahasa for 25 Indonesian novels, the Stanford Encyclopedia of Philosophy, ChinaKnowledge, the Marxists Internet Archive, and the pages of publishers such as Penguin Random House, New Directions, Macmillan, Princeton, Columbia and Gramedia. Details that the source page leaves out come from general knowledge of the book, so check those before citing.
+- 83 belong to books that [F15 Library](https://www.f15library.com) also covers, and link to its longer version in Indonesian. Nothing was copied or translated from that site: its terms ask not to republish its texts, so only the list of books it covers was used.
+
+To add one, append a line to `src/text/ringkas.txt` (45 to 145 words) with a source code from `src/ringkas.py`, and build.
 
 ## Languages
 
