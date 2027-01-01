@@ -1,4 +1,4 @@
-/* The workbench: an open book on a cutting mat, one LED per idea, a phone that plays music, an espresso for notes.
+/* The workbench: an open book on a cutting mat, one LED per idea, a phone with a summary of the book, an espresso for notes.
    Drawn on a 1440 by 834 board and scaled to fit the window without scrolling. */
 let SB=1;
 const mj=()=>{const w=akar.clientWidth,h=innerHeight-66;SB=Math.max(.4,Math.min(w/1440,h/834));const e=$("bangku");if(e)e.style.transform=`translate(${Math.max(0,(w-1440*SB)/2)}px,${Math.max(0,(h-834*SB)/2)}px) scale(${SB})`};
@@ -28,14 +28,14 @@ ${garis("M1122 818C1170 818 1160 770 1216 768",5,"#e4482f")}${garis("M1122 830C1
 <svg class="obj" id="lenganbox" width="1440" height="834" viewBox="0 66 1440 834" aria-hidden="true">${(x=>mus?x.replaceAll(Ku2,"#7d868d").replaceAll(Ku,"#d5dadd").replaceAll("#fff6d0","#ffffff"):x)(`<g id="lengan">${garis("M1282 -570L1140 178",50,Ku2)}${garis("M1282 -570L1140 178",40,Ku)}${garis("M1274 -540L1142 160",6,"#fff6d0")}<circle cx="1138" cy="186" r="33" fill="${Kn}"/><circle cx="1138" cy="186" r="14" fill="#8b949b"/>${garis("M1138 186L1098 252",31,Ku2)}${garis("M1138 186L1098 252",24,Ku)}<g transform="translate(1086 272) rotate(41)"><rect x="-17" y="-34" width="34" height="150" rx="7" fill="#a5ff3d"/><rect x="6" y="-34" width="11" height="150" rx="5" fill="#6fcf16"/><rect x="-17" y="34" width="34" height="18" fill="#1c2036"/><path d="M-14 116H14L9 144H-9Z" fill="#1c2036"/><path d="M-9 144H9L8 158-7 170Z" fill="#7fe01f"/><rect x="-32" y="-34" width="64" height="26" rx="9" fill="${Kn}"/><path d="M-30-12q-15 28 2 56h12q-10-26 0-54ZM30-12q15 28-2 56H16q10-26 0-54Z" fill="#59636b"/></g></g>`)}</svg>
 <a class="tkn tk2" href="#${d.id}"${asal?.langsung?" data-asal":""} style="left:14px;top:78px;width:94px;height:40px">${back}${L("Tutup","Close")}</a>
 <button class="tkn" type="button" id="catbtn" style="left:1212px;top:92px;width:188px;height:214px" aria-label="${L("Tulis catatan untuk gagasan ini","Write a note on this idea")}"></button>
-${handphone()}
+${handphone(d)}
 <button class="tkn" type="button" data-save id="simpanbtn" style="left:1212px;top:700px;width:188px;height:140px"></button>
 <button class="tkn" type="button" data-saklar style="left:26px;top:750px;width:60px;height:80px" aria-label="${L("Lampu","Lamp")}" aria-pressed="${!TT}"></button></div></div></div>`}
 /* Marks that change from idea to idea: LEDs, page edges, buttons, note light.
    Past 32 ideas the keys are too narrow for every number, so only 1, 5, 10… and the open idea show theirs. */
-function tepian(d,i){const n=num20(d),b=$("bangku"),x=BY[d.id][i-1],p=prog(d.id);if(!p.s.includes(i))p.s=[...p.s,i];p.i=i;p.at=Date.now();baca[d.id]=p;store.set("baca",baca);
+function tepian(d,i){const n=num20(d),b=$("bangku"),x=BY[d.id][i-1];
   b.querySelector(".tep.ki").style.width=4+i/n*12+"px";b.querySelector(".tep.ka").style.width=4+(n-i)/n*12+"px";
-  for(const e of b.querySelectorAll(".led")){const j=+e.dataset.ke;e.classList.toggle("baca",p.s.includes(j));e.innerHTML=(fiksi(d)?"":ledb(j===i?2:p.s.includes(j)?1:0))+(n<33||j===i||(j<2||j%5===0)&&Math.abs(j-i)>1?`<span>${j}</span>`:"");e.setAttribute("aria-current",j===i)}
+  for(const e of b.querySelectorAll(".led")){const j=+e.dataset.ke;e.innerHTML=(fiksi(d)?"":ledb(j===i))+(n<33||j===i||(j<2||j%5===0)&&Math.abs(j-i)>1?`<span>${j}</span>`:"");e.setAttribute("aria-current",j===i)}
   $("prev").disabled=i<2;$("next").textContent=i<n?L("Berikutnya","Next"):L("Selesai","Finish");simpanLampu(x)}
 function simpanLampu(x){const on=saved.has(x.id);$("simpanteks").textContent=on?L("Disimpan","Saved"):L("Simpan","Save");$("simpanled").setAttribute("opacity",on?1:0);$("simpanbtn").setAttribute("aria-pressed",on);$("simpanbtn").setAttribute("aria-label",on?L("Hapus dari simpanan","Remove from saved"):L("Simpan gagasan ini","Save this idea"));$("adacat").setAttribute("opacity",catatan[x.id]?1:0)}
 /* Turn one leaf. Going forward the leaf carries the old right page and the new left page. A turn asked for during another one finishes that one first, so quick presses all count. */

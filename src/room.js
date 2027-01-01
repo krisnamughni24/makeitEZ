@@ -16,8 +16,7 @@ function susun(rak,URUT=diRak(),FMAX=RUANG==="fiksi"?21:17){
   const cari=(a,b,g)=>{if(g(b))return b;for(let i=0;i<8;i++){const m=(a+b)/2;g(m)?a=m:b=m}return a};
   const f=cari(8,FMAX,v=>isi(v,0)),tebal=cari(0,40,v=>isi(f,v)),hasil=isi(f,tebal)||isi(f,0,true);
   return{f,bay:hasil.map(([b,x],k)=>{const e=tebal+cl((rak[k]-x)/Math.max(1,b.length),0,9);return b.map(([d,u])=>({d,u,w:u.w+e,h:tinggi(d)}))})}}
-const tandai=d=>prog(d.id).done?`<span class="ok">${CEK}</span>`:"";
-const sebut=d=>{const p=prog(d.id);return`${d.b}, ${plain(oleh(d))}. ${L("Tema","Theme:")} ${tema(d.t)}${p.done?L(". Sudah selesai",". Finished"):p.i?L(`. Sampai gagasan ${p.i}`,`. Read up to idea ${p.i}`):""}`};
+const sebut=d=>`${d.b}, ${plain(oleh(d))}. ${L("Tema","Theme:")} ${tema(d.t)}`;
 /* The shelves are 3D boxes seen by one eye per bay. The projection is worked out here and drawn flat, so the whole room is a few layers
    for the browser and not a thousand. sudut() places the walls of a bay, muka() the sides and paper tops of its books. */
 const JAUH=820,DLM=62,TEBAL=48,proy=(e,v,z)=>e+(v-e)*JAUH/(JAUH-z),px1=v=>v.toFixed(1);let RUAS=[],aktif="";
@@ -37,7 +36,7 @@ function letak(){const kunci=[RUANG,RAKATAS,GESER.toFixed(2),hurufSiap].join(),a
 let nanti;function letakSebelah(){const r=RUANG;RUANG=r==="non"?"fiksi":"non";try{letak()}finally{RUANG=r}}
 function rakBuku(){const {R,f,bay}=letak(),H=732+TURUN;
   RUAS=[];$("buku").innerHTML=R.map(([x,y,w,eye],k)=>{let p=5;const b={w,h:BB,ex:w/2+(720-x-w/2)*.42,ey:eye,buku:[]};RUAS.push(b);return`<div class="by" style="left:${x}px;top:${y}px;width:${w}px;height:${BB}px"><i class="dd"></i><i class="ln"></i><i class="sd a"></i><i class="sd b"></i><svg class="gb" width="${w}" height="${BB}" aria-hidden="true"></svg><div class="rk">${(bay[k]||[]).map(({d,u,w:bw,h})=>{const z=-DALAM[URUT.indexOf(d)%7],q={d,x:p,y:BB-h,w:bw,h,z},ey=eye*BB/100;b.buku.push(q);p+=bw+1;
-      return`<a class="sp s${gaya(d)}" href="#${d.id}" data-t="${d.t}" data-b="${d.id}" aria-label="${esc(sebut(d))}" style="${warna(d)}width:${bw.toFixed(2)}px;height:${h}px;font-size:${f.toFixed(2)}px;--g:translate(${(proy(b.ex,q.x,z)-q.x).toFixed(2)}px,${(proy(ey,q.y,z)-q.y).toFixed(2)}px) scale(${(JAUH/(JAUH-z)).toFixed(4)})">${u.B.map((t,j)=>`<b>${t}${u.satu&&j===u.B.length-1?`<small>${surname(d.a)}</small>`:""}</b>`).join("")}${u.satu?"":`<small class="s">${surname(d.a)}</small>`}${tandai(d)}</a>`}).join("")}</div></div><div class="papan p3" style="left:${x-2}px;width:${w+4}px;top:${y+BB}px"></div>`}).join("")
+      return`<a class="sp s${gaya(d)}" href="#${d.id}" data-t="${d.t}" data-b="${d.id}" aria-label="${esc(sebut(d))}" style="${warna(d)}width:${bw.toFixed(2)}px;height:${h}px;font-size:${f.toFixed(2)}px;--g:translate(${(proy(b.ex,q.x,z)-q.x).toFixed(2)}px,${(proy(ey,q.y,z)-q.y).toFixed(2)}px) scale(${(JAUH/(JAUH-z)).toFixed(4)})">${u.B.map((t,j)=>`<b>${t}${u.satu&&j===u.B.length-1?`<small>${surname(d.a)}</small>`:""}</b>`).join("")}${u.satu?"":`<small class="s">${surname(d.a)}</small>`}</a>`}).join("")}</div></div><div class="papan p3" style="left:${x-2}px;width:${w+4}px;top:${y+BB}px"></div>`}).join("")
   +[-GESER,1420+GESER,342,1078].map(x=>`<div class="tg" style="left:${x}px;height:${H}px"></div>`).join("");
   $("buku").querySelectorAll(".by").forEach((e,i)=>{RUAS[i].el=e;pandang(RUAS[i])});
   labeli()}
@@ -48,14 +47,14 @@ function labeli(){const o=$("dalam").getBoundingClientRect(),G={};for(const z of
   sorotKategori()}
 function sorotKategori(){for(const b of $("buku").querySelectorAll(".sp"))b.classList.toggle("redup",!!st.theme&&b.dataset.t!==st.theme);miring(0,0);for(const b of $("buku").querySelectorAll(".lb"))b.setAttribute("aria-pressed",b.dataset.t===st.theme)}
 
-/* The open book on the stand shows where you stopped */
-function bukuMeja(){const l=lanjutan(),C=RUANG==="fiksi"?CONTOH_EN:CONTOH,[d,i]=l?[BUKU[l[0]],Math.min(l[1].i,num20(BUKU[l[0]]))]:pecah(contohMeja??=C[Math.floor(Math.random()*C.length)]),x=BY[d.id]?.[i-1];
+/* The open book on the stand shows one of a few good openers */
+function bukuMeja(){const C=RUANG==="fiksi"?CONTOH_EN:CONTOH,[d,i]=pecah(contohMeja??=C[Math.floor(Math.random()*C.length)]),x=BY[d.id]?.[i-1];
   if(!x)bacaTema(d.f).then(ok=>{if(ok&&!$("depan").hidden)meja()});return x||{bk:d,i,h:"",ak:"",l:st.lang,kosong:true}}
 let contohMeja;
 const barisKata=(t,f,max)=>{const B=[""];for(const w of t.split(" ")){const n=(B.at(-1)+" "+w).trim();if(B.at(-1)&&lebar(n,`900 ${f}px Gabarito`)>max)B.push(w);else B[B.length-1]=n}return B};
 function terbuka(x){const h=plain(x.h),a=plain(x.ak);let f=17,B;do{f-=.5;B=barisKata(h,f,112)}while(f>9&&(B.length*f*1.18>112||B.some(t=>lebar(t,`900 ${f}px Gabarito`)>114)));
-  return`<a class="terbuka" id="bmeja" href="#${x.bk.id}-${x.i}" data-t="${x.bk.t}" aria-label="${esc(L("Lanjut baca ","Continue reading ")+x.bk.b)}" title="${esc(x.bk.b)}"><i class="kv"></i><i class="tep" style="left:-3px;top:0;bottom:8px;width:6px"></i><i class="tep" style="right:-5px;top:0;bottom:8px;width:9px"></i><span class="lk">${!x.kosong?`<span class="ka1" lang="${x.l}">${a.length>172?a.slice(0,a.lastIndexOf(" ",168)).replace(/[,.;(]*$/,"")+"…":a}</span><span class="ka2" lang="${x.l}" style="font-size:${f}px">${sorotan(B)}</span>`:'<span class="ka1"></span><span class="ka2"></span>'}</span><i class="dudukan"></i></a>`}
-/* Everything in the niche. Redrawn when the lamp, the language or your progress changes. */
+  return`<a class="terbuka" id="bmeja" href="#${x.bk.id}-${x.i}" data-t="${x.bk.t}" aria-label="${esc(L("Baca ","Read ")+x.bk.b)}" title="${esc(x.bk.b)}"><i class="kv"></i><i class="tep" style="left:-3px;top:0;bottom:8px;width:6px"></i><i class="tep" style="right:-5px;top:0;bottom:8px;width:9px"></i><span class="lk">${!x.kosong?`<span class="ka1" lang="${x.l}">${a.length>172?a.slice(0,a.lastIndexOf(" ",168)).replace(/[,.;(]*$/,"")+"…":a}</span><span class="ka2" lang="${x.l}" style="font-size:${f}px">${sorotan(B)}</span>`:'<span class="ka1"></span><span class="ka2"></span>'}</span><i class="dudukan"></i></a>`}
+/* Everything in the niche. Redrawn when the lamp, the language or the Saved drawer changes. */
 function meja(){if(RUANG==="fiksi")return mejaMusik();const x=bukuMeja(),simpan=milikku().length;
   $("niche").style.top=TURUN+"px";$("niche").innerHTML=`<div class="nis"></div>
 <svg class="obj" style="left:360px;top:364px" width="720" height="421" viewBox="0 0 720 421"><defs><radialGradient id="kb"><stop stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><linearGradient id="dk" x2="0" y2="1"><stop stop-color="#000" stop-opacity=".38"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient><linearGradient id="dl"><stop stop-color="var(--j3)"/><stop offset="1" stop-color="var(--j2)"/></linearGradient><linearGradient id="dr"><stop stop-color="var(--j2)"/><stop offset="1" stop-color="var(--j3)"/></linearGradient></defs>
@@ -103,7 +102,7 @@ ${TT?`<svg class="obj gelap" style="left:0;top:0" width="1440" height="920"><def
 function ukur(){const w=akar.clientWidth,h=innerHeight-66,coba=r=>{const H=854+(r-2)*JARAK,sk=Math.min(w/1440,h/H),g=(w/sk-1440)/2,P=r*706+(r+3)*2*(312+g);return{r,sk,g,P,lega:h/sk-H,huruf:sk*Math.min(FMAX,P*.0024)}};
   let c=coba(2);if(c.P>9500)c=coba(1);else for(let r=3;r<6&&c.huruf<10;r++){const n=coba(r);if(n.huruf>c.huruf)c=n}
   RAKATAS=c.r;TURUN=(c.r-2)*JARAK;SK=c.sk;GESER=Math.max(0,c.g);LEGA=Math.max(0,c.lega)}
-/* paksa: "buku" when marks or language changed, "" when only the window did */
+/* paksa: "buku" when the language changed, "" when only the window did */
 function ruangan(paksa){ukur();const W=1440+2*GESER,H=854+TURUN+LEGA,k=[RAKATAS,GESER.toFixed(1),LEGA.toFixed(),RUANG,st.lang,hurufSiap].join();$("skala").style.cssText=`width:${W*SK}px;height:${H*SK}px`;$("ruang").style.cssText=`width:${W}px;height:${H}px;transform:scale(${SK});--g:${GESER}px;--l:${LEGA}px`;$("lantai").style.top=796+TURUN+"px";$("plint").style.top=786+TURUN+"px";
   $("ruang").dataset.ruang=RUANG;papan();if(paksa||k!==kunciBuku){kunciBuku=k;$("buku").setAttribute("aria-label",RUANG==="fiksi"?L("Rak fiksi. Geser ke kanan atau tekan panah kiri untuk ke nonfiksi","Fiction shelf. Swipe right or press the left arrow for non-fiction"):L("Rak nonfiksi. Geser ke kiri atau tekan panah kanan untuk ke fiksi","Non-fiction shelf. Swipe left or press the right arrow for fiction"));rakBuku();meja();oyenDiam();clearTimeout(nanti);nanti=setTimeout(()=>(window.requestIdleCallback||setTimeout)(letakSebelah),400)}}
 /* The sign on the top beam, in the middle of the room: a screwed metal plate in the study, lit letter tiles in the music room. Pressing it walks next door.

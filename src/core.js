@@ -1,4 +1,4 @@
-/* Data, language and state. Everything in src/*.js is joined into one block by page.py, in this order: core, art, room, oyen, bench, app. */
+/* Data, language and state. Everything in src/*.js is joined into one block by page.py, in the order given there. */
 // A book: id, b title, a author, t theme, s "read this when" in Indonesian (SIT has the English), n number of ideas. The ideas themselves are in data/*.json.
 const LEMARI=/*LEMARI*/,THEMES=Object.assign({},...LEMARI.map(l=>l.t));
 /*DATA*/
@@ -8,7 +8,9 @@ const CONTOH_EN=["war-and-peace-2","crime-punishment-2","the-plague-9","metamorp
 const $=i=>document.getElementById(i),plain=s=>{const d=document.createElement("div");d.innerHTML=s;return d.textContent},num=n=>n.toLocaleString(st.lang==="en"?"en-GB":"id-ID"),esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem("makeitez-"+k))??d}catch{return d}},set(k,v){try{localStorage.setItem("makeitez-"+k,JSON.stringify(v))}catch{}}};
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,shuffle=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
-let saved=new Set(store.get("saved",[])),baca=store.get("baca",{}),catatan=store.get("catatan",{}),st={lang:"en",asli:store.get("asli",false),theme:"",q:""},cap=60,here="",homeY=0,sibuk=false;
+let saved=new Set(store.get("saved",[])),catatan=store.get("catatan",{}),st={lang:"en",asli:store.get("asli",false),theme:"",q:""},cap=60,here="",homeY=0,sibuk=false;
+/* Left over from earlier versions: which ideas were opened, and the music player */
+for(const k of ["baca","lagu","putaran"])try{localStorage.removeItem("makeitez-"+k)}catch{}
 /* Language. L() picks the interface wording, TEKS holds originals. */
 const L=(i,e)=>st.lang==="en"?e:i,tema=k=>L(THEMES[k],TEMA_EN[k]),kalau=d=>L(d.s,SIT[d.id]),TEKS={},minta={};
 const BHS={id:["Bahasa Indonesia","Indonesia","Indonesian"],ru:["Русский","Rusia","Russian"],ja:["日本語","Jepang","Japanese"],zh:["中文","Mandarin","Chinese"],de:["Deutsch","Jerman","German"],fr:["Français","Prancis","French"],da:["Dansk","Denmark","Danish"],sv:["Svenska","Swedia","Swedish"],grc:["Ἑλληνική","Yunani Kuno","Ancient Greek"],la:["Latina","Latin","Latin"]};
@@ -26,17 +28,15 @@ const URUT=GRUP.flatMap(f=>DATA.filter(d=>d.f===f)),BUKU=Object.fromEntries(DATA
 const FIKSI=new Set(Object.keys(LEMARI.find(l=>l.id==="sastra").t)),fiksi=d=>FIKSI.has(d.t);let RUANG=store.get("ruang","non");const diRak=()=>URUT.filter(d=>fiksi(d)===(RUANG==="fiksi"));
 /* Ideas are fetched one category at a time, in the language you read, the first time one of its books is needed.
    A book without English falls back to Indonesian. BY[book id] is there once its category has arrived. */
-const RAK={en:{},id:{}},TIBA={en:new Set,id:new Set};let BY=RAK[st.lang];
+const RINGKAS={},RAK={en:{},id:{}},TIBA={en:new Set,id:new Set};let BY=RAK[st.lang];
 async function bacaTema(t){const b=st.lang;if(TIBA[b].has(t))return true;const en=b==="en"&&DATA.some(d=>d.f===t&&!BELUM.has(d.id)),id=b==="id"||DATA.some(d=>d.f===t&&BELUM.has(d.id));
   const [m,f]=await Promise.all([en?ambilBerkas(`data/en-${t}.json`):{},id?ambilBerkas(`data/id-${t}.json`):{}]);if(!m||!f)return false;
-  for(const d of DATA)if(d.f===t){const s=b==="en"&&m[d.id]||f[d.id],l=b==="en"&&m[d.id]?"en":"id";RAK[b][d.id]=s.g.map(([k,ak,h,ez,c,r,n],i)=>({k,ak,h,ez,c,n,l,i:i+1,id:i?d.id+"-"+(i+1):d.id,bk:d,ref:r||s.r,own:!!r}))}
+  for(const d of DATA)if(d.f===t){const s=b==="en"&&m[d.id]||f[d.id];if(s.s)RINGKAS[d.id]=s.s;const l=b==="en"&&m[d.id]?"en":"id";RAK[b][d.id]=s.g.map(([k,ak,h,ez,c,r,n],i)=>({k,ak,h,ez,c,n,l,i:i+1,id:i?d.id+"-"+(i+1):d.id,bk:d,ref:r||s.r,own:!!r}))}
   TIBA[b].add(t);return true}
 /* An idea's id is its book's id, plus its number from the second one on */
 const pecah=id=>{if(BUKU[id])return[BUKU[id],1];const m=id.match(/^(.+)-(\d+)$/),d=m&&BUKU[m[1]];return d&&+m[2]<=d.n?[d,+m[2]]:null},ide=id=>{const p=pecah(id);return p&&BY[p[0].id]?.[p[1]-1]};
 const milikku=()=>[...new Set([...saved,...Object.keys(catatan)])].filter(pecah);
 const cariDi=x=>x.hay??=[x.bk.b,x.bk.a,x.i===1?x.bk.s+" "+SIT[x.bk.id]:"",ASLI[x.bk.id]?.[1]||TERBIT[x.bk.id]||"",x.own?x.ref:"",x.k,x.ak,x.h,x.ez,x.c||"",tema(x.bk.t)].join(" ").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").toLowerCase();
-const prog=id=>baca[id]||{i:0,s:[]};
-const CEK='<svg viewBox="0 0 16 16" fill="none" stroke="#1b1c45" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.500 3.300 3.300L13 4.500"/></svg>';
 
 const oleh=d=>L(d.a,d.a.replace(" dkk."," et al.").replace("tokoh:","speaker:").replace("Komisi Komite Sentral PKUS(B)","Commission of the Central Committee of the CPSU(B)"));
 /* Chinese names put the family name first, so a spine shows the whole name */
@@ -57,5 +57,3 @@ const kanvas=document.createElement("canvas").getContext("2d"),lebar=(s,f)=>{kan
 const akar=document.documentElement;let TT=false;
 const lampuKe=(gelap,ingat)=>{TT=gelap;akar.dataset.lampu=gelap?"off":"on";if(ingat)store.set("lampu",akar.dataset.lampu)};
 lampuKe((store.get("lampu",null)??(akar.dataset.theme?akar.dataset.theme==="dark"?"off":"on":matchMedia("(prefers-color-scheme:dark)").matches?"off":"on"))==="off");
-/* The idea on the desk: where you stopped, or one of a few good openers */
-const lanjutan=()=>Object.entries(baca).filter(([id,p])=>BUKU[id]&&p.i&&!p.done).filter(([id])=>fiksi(BUKU[id])===(RUANG==="fiksi")).sort((a,b)=>b[1].at-a[1].at)[0];

@@ -22,8 +22,7 @@ lem=[dict(id=r,t={x[0]:x[2] for x in kat if x[1]==r}) for r in ('non','sastra')]
 R=lambda f:open(P+f,encoding='utf8').read()
 isi=', '.join(x[3] for x in kat).lower().replace('russian','Russian').replace('japanese','Japanese').replace('chinese','Chinese').replace('western','Western').replace('indonesian','Indonesian')
 js='{\n'+'\n'.join(R(f+'.js').strip() for f in 'core art meong musik room oyen bench hp app'.split())+'\n}'
-lagu=json.load(open(OUT+'musik/lagu.json',encoding='utf8'))  # the phone's songs; src/lagu.py makes them
-s=R('shell.html').replace('ISIRAK',isi).replace('JUMLAH',str(n)).replace('CSSCODE',R('style.css').strip()).replace('JSCODE',js).replace('/*LEMARI*/',J(lem)).replace('/*PUTARAN*/',J([{k:l[k] for k in('id','k','b','a','d')} for l in lagu]))
+s=R('shell.html').replace('ISIRAK',isi).replace('JUMLAH',str(n)).replace('CSSCODE',R('style.css').strip()).replace('JSCODE',js).replace('/*LEMARI*/',J(lem))
 import build,terjemah
 out=build.lama()+rec
 lead=re.findall(r'\bh:"((?:[^"\\]|\\.)*)"',data); awal=dict(zip(ids,re.findall(r'\bak:"((?:[^"\\]|\\.)*)"',data))); ideas={i:[awal[i]] for i in ids}
@@ -46,12 +45,13 @@ import glob
 os.makedirs(OUT+'data',exist_ok=True)
 for f in glob.glob(OUT+'data/*.json'): os.remove(f)
 def tulis(f,o):
-    if o: open(OUT+'data/'+f+'.json','w',encoding='utf8').write('{\n'+',\n'.join(J(k)+':{"r":'+J(v['r'])+',"g":[\n'+',\n'.join(J(x) for x in v['g'])+'\n]}' for k,v in o.items())+'\n}\n')
+    if o: open(OUT+'data/'+f+'.json','w',encoding='utf8').write('{\n'+',\n'.join(J(k)+':{"r":'+J(v['r'])+(',"s":'+J(v['s']) if v.get('s') else '')+',"g":[\n'+',\n'.join(J(x) for x in v['g'])+'\n]}' for k,v in o.items())+'\n}\n')
+import ringkas as rk; ringkas=rk.muat(ids)  # a short summary for the phone, for some books
 semua_asli={b:x for v in asli.values() for b,x in v.items()}
 for t in GRUP:
     B=[d for d in buku if d['t']==t]; G={d['id']:[d]+lain[d['id']] for d in B}
     tulis('id-'+t,{d['id']:dict(r=d['ref'],g=[baris(o['k'],o['ak'],o['h'],o['ez'],o.get('c'),o.get('ref') if o is not d else 0,o.get('n')) for o in G[d['id']]]) for d in B})
-    tulis('en-'+t,{d['id']:dict(r=d['ref'],g=[baris(*e[:4],e[4] if len(e)>4 else 0,o.get('ref') if o is not d else 0) for e,o in zip(en[d['id']],G[d['id']])]) for d in B if d['id'] in en})
+    tulis('en-'+t,{d['id']:dict(r=d['ref'],s=ringkas.get(d['id']),g=[baris(*e[:4],e[4] if len(e)>4 else 0,o.get('ref') if o is not d else 0) for e,o in zip(en[d['id']],G[d['id']])]) for d in B if d['id'] in en})
     tulis('asli-'+t,{d['id']:dict(r=0,g=[baris(*e) for e in semua_asli[d['id']]]) for d in B if d['id'] in semua_asli})
 open(OUT+'data/ref.json','w',encoding='utf8').write('{\n'+',\n'.join(J(d['id'])+':'+J(d['ref']) for d in buku)+'\n}\n')
 s=re.sub(r'(\.\d)00(?![0-9])',r'\1',s)
@@ -62,3 +62,4 @@ print('dup headlines',[h for h,c in H.items() if c>1])
 cnt=collections.Counter(o['b'] for o in out); print(len(s),'chars',n,'books',len(out)+n,'ideas; min per book',min(cnt[i] for i in ids)+1)
 
 print('english',len(en),'books; original',{l:len(v) for l,v in asli.items()})
+print('summaries',len(ringkas))

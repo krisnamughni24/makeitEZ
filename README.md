@@ -11,9 +11,9 @@ The room is made for computers and for tablets held sideways, and it always fits
 ## Around the rooms
 
 - The two rooms lie side by side. The sign on the top beam names the room you are in. Press it to walk to the other one, or swipe: left for fiction, right for non-fiction. A finger, the mouse, two fingers on a trackpad and the left and right arrow keys all work, and a short pull falls back. A book always opens in the room it belongs to.
-- Pick a book and it floats out for an overview in front of the blurred room. From there you start reading.
+- Pick a book and it floats out for an overview in front of the blurred room. Start reading always opens the first idea: the site does not keep track of what you have opened.
 - The open book lies on a workbench. The breadboard has one LED per idea, and in the music room it is a piano with one key per idea. The arrow keys turn the pages.
-- The phone plays music while you read: six piano pieces (Satie, Debussy, Chopin, Schumann, Bach) and four lofi tracks made for this site. It keeps playing when you close the book, and a small button in the top beam then pauses it.
+- The phone shows a short summary of the open book. 83 books have one so far; for the others it says that the summary is not available yet.
 - The espresso cup opens a note on the current idea. Notes and saved ideas are kept in the red Saved drawer, in the browser's own storage.
 - The button at the right end of the top beam opens the room in full screen.
 - The switch turns the lamp on for day and off for night.
@@ -36,7 +36,6 @@ Then visit http://localhost:8000. Vercel, Netlify and GitHub Pages can serve the
 | Path | What it is |
 |---|---|
 | `index.html`, `data/*.json` | The built site. Do not edit these by hand. |
-| `musik/` | The phone's music: `lagu.json` holds the notes, `piano/` 25 piano samples. |
 | `icon.svg`, `icon-32.png`, `icon-180.png` | The logo: EZ on a stroke of green highlighter. The SVG and the small PNG are for browser tabs, the 180 px one for a tablet home screen. |
 | `src/page.py` | Builds `index.html` and `data/` from everything below. |
 | `src/terjemah.py` | Loads the translations and reports books whose idea count does not match. |
@@ -49,8 +48,8 @@ Then visit http://localhost:8000. Vercel, Netlify and GitHub Pages can serve the
 | `src/room.js` | Both rooms: how the books are placed, and the desks. |
 | `src/oyen.js` | Oyen's ride to a random book, by rover or by carpet. |
 | `src/bench.js` | The open book, its controls and the notes. |
-| `src/hp.js` | The phone: the player, and the sounds it makes in the browser. |
-| `src/lagu.py`, `src/midi/` | The songs. Run `python3 src/lagu.py` (needs `pip install mido`) after changing one; it writes `musik/lagu.json`. |
+| `src/hp.js` | The phone with the book's summary. |
+| `src/text/ringkas.txt`, `src/ringkas.py` | The summaries, one line per book as `id \| page on F15 Library \| summary`, and the script that checks them. |
 | `src/app.js` | Overview, lists, search, addresses and events. |
 | `src/tema.py` | The 11 categories readers see, and the small groups behind them that name the data files. |
 | `src/text/buku*.txt` | Books and their ideas, one idea per line. |
@@ -90,8 +89,6 @@ python3 src/page.py
 - The shelves look 3D but are drawn flat. `room.js` works out the perspective of every bay and book and draws the sides and paper tops as plain shapes, so the browser handles about twenty layers. Real CSS 3D needed about a thousand.
 - Only the floating book in the overview is real CSS 3D.
 
-- No music is downloaded until you press play. Then the phone loads the notes and the piano samples once (about 0.9 MB) and plays every song live, so a five-minute piece costs no more than a short one.
-
 ## Test
 
 ```bash
@@ -101,7 +98,7 @@ pip install playwright && playwright install chromium
 python3 tests/shelf.py
 ```
 
-The first two read the built data: no idea twice, and every citation the same in each language and in line with its reference. The last one opens both rooms at seven screen sizes and plays a song.
+The first two read the built data: no idea twice, and every citation the same in each language and in line with its reference. The last one opens both rooms at seven screen sizes and walks through the main paths.
 
 ## About the text
 
@@ -127,9 +124,9 @@ Real covers come from [Open Library](https://openlibrary.org), straight from its
 
 299 of the 413 books have one. Each was looked at before it went on the list: title-page scans, blank cloth, study guides and covers of other books were left out. A book without one, a computer that is offline or a host that blocks outside images gets the cover drawn by the site.
 
-## About the music
+## About the summaries
 
-The six piano pieces are out of copyright. Their notes come from public-domain (CC0) scores of the [Mutopia Project](https://www.mutopiaproject.org), turned into MIDI with LilyPond. `src/lagu.py` adds what a score leaves to the pianist: a voiced melody, a pedal, dynamics and a tempo that breathes. The piano is [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3) by Alexander Holm, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), cut to 25 short samples. The four lofi tracks were written for this site and are in `src/lagu.py` bar by bar; their electric piano, bass, drums, vinyl and rain are made in the browser.
+The summaries on the phone were written for this site, in English and with AI help. They cover the 83 books that [F15 Library](https://www.f15library.com) also covers, and each one links to its longer version there, in Indonesian. Nothing was copied or translated from that site: its terms ask not to republish its texts, so only the list of books it covers was used. To add one, append a line to `src/text/ringkas.txt` (45 to 95 words) and build.
 
 ## Languages
 
