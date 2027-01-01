@@ -183,6 +183,14 @@ xin-qiji | zh | 辛弃疾词选
 ah-q | zh | 阿Q正传
 call-to-arms | zh | 呐喊
 wandering | zh | 彷徨
+journey-to-the-west | zh | 西游记
+three-kingdoms | zh | 三国演义
+water-margin | zh | 水浒传
+red-chamber | zh | 红楼梦
+strange-tales | zh | 聊斋志异
+the-scholars | zh | 儒林外史
+flowers-in-the-mirror | zh | 镜花缘
+madmans-diary | zh | 狂人日记
 rickshaw-boy | zh | 骆驼祥子
 teahouse | zh | 茶馆
 cat-country | zh | 猫城记
@@ -192,28 +200,20 @@ margins-of-life | zh | 写在人生边上
 love-fallen-city | zh | 倾城之恋
 red-rose-white-rose | zh | 红玫瑰与白玫瑰
 golden-cangue | zh | 金锁记
-three-body-problem | zh | 三体
-dark-forest | zh | 三体II 黑暗森林
-deaths-end | zh | 三体III 死神永生
+family-ba-jin | zh | 家
+border-town | zh | 边城
+to-live | zh | 活着
+blood-merchant | zh | 许三观卖血记
+seventh-day | zh | 第七天
+condor-heroes | zh | 射雕英雄传
+return-condor | zh | 神雕侠侣
+heaven-sword | zh | 倚天屠龙记
 demi-gods | zh | 天龙八部
 smiling-wanderer | zh | 笑傲江湖
 deer-cauldron | zh | 鹿鼎记
 maqiao | zh | 马桥词典
 white-deer-plain | zh | 白鹿原
 sentimental-swordsman | zh | 多情剑客无情剑
-condor-heroes | zh | 射雕英雄传
-return-condor | zh | 神雕侠侣
-heaven-sword | zh | 倚天屠龙记
-journey-to-the-west | zh | 西游记
-three-kingdoms | zh | 三国演义
-water-margin | zh | 水浒传
-red-chamber | zh | 红楼梦
-strange-tales | zh | 聊斋志异
-the-scholars | zh | 儒林外史
-flowers-in-the-mirror | zh | 镜花缘
-madmans-diary | zh | 狂人日记
-family-ba-jin | zh | 家
-border-town | zh | 边城
-to-live | zh | 活着
-blood-merchant | zh | 许三观卖血记
-seventh-day | zh | 第七天
+three-body-problem | zh | 三体
+dark-forest | zh | 三体II 黑暗森林
+deaths-end | zh | 三体III 死神永生

@@ -4,7 +4,7 @@ Fails if the page throws, a book is missing, a spine is clipped, two shelf label
 or the workbench does not fit one screen, a page of the open book overflows, the first visit
 downloads too much, or one of the main paths stops working.
 """
-import asyncio, functools, http.server, os, threading
+import asyncio, functools, http.server, os, re, threading
 from playwright.async_api import async_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -107,6 +107,12 @@ async def main(url):
         await page.goto(url + "#tersimpan")
         await page.wait_for_timeout(1200)
         expect("A test note" in await page.inner_text("#isi"), "the note is missing from the Saved drawer")
+
+        await page.goto(url + "#sumber")
+        await page.wait_for_timeout(1200)
+        references = await page.evaluate("[...document.querySelectorAll('.pustaka li')].map(e=>{const c=e.cloneNode(true);c.querySelectorAll('i,a').forEach(x=>x.remove());return c.textContent})")
+        leftovers = [r for r in references if re.search(r"\b(terbit|[Dd]alam|hlm|Jil|Penerj|ditulis|[Dd]isusun|sampai|Naskah|Kepengarangan|oleh|dan)\b", r)]
+        expect(references and not leftovers, f"Indonesian words in the English references: {leftovers[:3]}")
 
         for words in ("Dazai", "斜陽", "Prince"):
             await page.fill("#q", words)

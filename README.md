@@ -87,9 +87,13 @@ python3 src/page.py
 ## Test
 
 ```bash
+python3 tests/duplicates.py
+python3 tests/citations.py
 pip install playwright && playwright install chromium
 python3 tests/shelf.py
 ```
+
+The first two read the built data: no idea twice, and every citation the same in each language and in line with its reference. The last one opens both rooms at seven screen sizes.
 
 ## About the text
 

@@ -9,7 +9,9 @@ KOMISI='Komisi Komite Sentral PKUS(B)'
 def cite(ak,nama):
     if KOMISI in ak: return 'Commission of the Central Committee of the CPSU(B), 1938/1939'
     m=re.findall(r'\(([^()]*\b(?:1[5-9]|20)\d\d[^()]*)\)',ak); c=m[-1] if m else ''
-    if not re.search('[A-Za-z]{3}',c): c=f'{nama}, {c}'
+    if not re.search(r'[^\W\d_]',re.sub(r'hlm\.|ca\.|SM',' ',c)):  # "Dewar, Keller, dan Malhotra (2022) ..." names its authors before the bracket
+        n=re.match(r"((?:[A-ZÀ-Ý][\w'’-]*(?:,? dan |, | )?)+(?:dkk\.)?) ?\("+re.escape(c)+r'\)',ak); a=re.split(r',? dan |, ',n[1].strip()) if n else [nama]
+        c=f"{a[0]+' dkk.' if len(a)>2 else ' dan '.join(a)}, {c}"
     return re.sub(r'^dalam ','in ',c.replace('; dalam ','; in ').replace(', dalam ',', in ').replace(' dkk.',' et al.').replace('hlm. ','p. ').replace(' SM/',' BCE/')).replace(' dan ',' & ')
 def blok(pola,lewat,isian):
     B={};bad=[]

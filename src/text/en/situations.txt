@@ -356,6 +356,14 @@ xin-qiji | The fire is there and the chance never comes
 ah-q | Always losing and always with an excuse
 call-to-arms | Shouting and nobody wakes
 wandering | You've been through a lot and nobody wants to hear it again
+journey-to-the-west | A long trip with exasperating companions
+three-kingdoms | Having to pick whose side you're on
+water-margin | Wronged and with nowhere to complain
+red-chamber | The party is in full swing and you're already sad
+strange-tales | More afraid of people than of ghosts
+the-scholars | Chasing a title until you lose yourself
+flowers-in-the-mirror | So used to it that it no longer seems odd
+madmans-diary | Feeling that everyone is staring at you
 rickshaw-boy | Working yourself to death and getting nowhere
 teahouse | Times change and you've only the one shop
 cat-country | Your own country looks absurd from outside
@@ -365,28 +373,20 @@ margins-of-life | Fond of comments and too lazy for a review
 love-fallen-city | Unsure whether it's love or need
 red-rose-white-rose | Always picturing the choice you didn't make
 golden-cangue | Hurt and passing it on
-three-body-problem | Suspecting the world isn't as certain as you were taught
-dark-forest | Unable to trust anyone
-deaths-end | A kind decision that ends badly
+family-ba-jin | The family decides your life for you
+border-town | Waiting without knowing if they'll come back
+to-live | One loss after another and still having to get up
+blood-merchant | The family needs money and all you've left is your strength
+seventh-day | Reading the news and feeling the world is upside down
+condor-heroes | Feeling slower than everyone else
+return-condor | Loving someone you're told you can't
+heaven-sword | Unable to choose, afraid of offending
 demi-gods | Caught between two sides
 smiling-wanderer | Sick of factions and their politics
 deer-cauldron | Serving two masters at once
 maqiao | One word, two meanings
 white-deer-plain | Wanting to hold out as everything falls
 sentimental-swordsman | Giving way and regretting it
-condor-heroes | Feeling slower than everyone else
-return-condor | Loving someone you're told you can't
-heaven-sword | Unable to choose, afraid of offending
-journey-to-the-west | A long trip with exasperating companions
-three-kingdoms | Having to pick whose side you're on
-water-margin | Wronged and with nowhere to complain
-red-chamber | The party is in full swing and you're already sad
-strange-tales | More afraid of people than of ghosts
-the-scholars | Chasing a title until you lose yourself
-flowers-in-the-mirror | So used to it that it no longer seems odd
-madmans-diary | Feeling that everyone is staring at you
-family-ba-jin | The family decides your life for you
-border-town | Waiting without knowing if they'll come back
-to-live | One loss after another and still having to get up
-blood-merchant | The family needs money and all you've left is your strength
-seventh-day | Reading the news and feeling the world is upside down
+three-body-problem | Suspecting the world isn't as certain as you were taught
+dark-forest | Unable to trust anyone
+deaths-end | A kind decision that ends badly
