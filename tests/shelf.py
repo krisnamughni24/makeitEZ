@@ -45,7 +45,7 @@ async def main(url):
                     await page.click("#bhs button:nth-child(2)")
                     await page.wait_for_timeout(400)
                 for name, books in (("fiksi", 198), ("non", 192)):
-                    await page.click(f"#kamar [data-ruang={name}]")
+                    await page.keyboard.press("ArrowRight" if name == "fiksi" else "ArrowLeft")
                     await page.wait_for_timeout(300)
                     await page.wait_for_function("!document.querySelector('.lama')")
                     await page.wait_for_timeout(300)
@@ -84,8 +84,23 @@ async def main(url):
         await page.wait_for_timeout(600)
         expect(not await page.evaluate("!!document.fullscreenElement"), "full screen does not close")
 
-        await page.click("#kamar [data-ruang=fiksi]")
-        await page.wait_for_timeout(1000)
+        async def swipe(start, end):
+            await page.mouse.move(start, 500)
+            await page.mouse.down()
+            for step in range(1, 13):
+                await page.mouse.move(start + (end - start) * step / 12, 500)
+                await page.wait_for_timeout(40)
+            await page.mouse.up()
+            await page.wait_for_timeout(1000)
+            return await page.get_attribute("#ruang", "data-ruang")
+
+        expect(await swipe(900, 760) == "non", "a short pull should fall back to the same room")
+        expect(await swipe(500, 1100) == "non", "there is no room to the left of non-fiction")
+        expect(await swipe(1100, 500) == "fiksi", "a swipe to the left does not lead to the music room")
+        expect(await address() == "", "a swipe that starts on a book opened the book")
+        expect(await swipe(500, 1100) == "non", "a swipe to the right does not lead back to the study")
+        await page.mouse.wheel(120, 0)
+        await page.wait_for_timeout(1200)
         expect(await page.locator("#skala").count() == 1, "the old room is still there after the walk")
         await page.click('.sp[data-b="the-setting-sun"]')
         await page.wait_for_timeout(1800)

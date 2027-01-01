@@ -43,11 +43,10 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}button
 .bhs{display:flex;flex:none}.bhs button{min-width:42px;height:38px;padding:0 10px;border:0;border-radius:6px;background:none;color:#fff;font:700 17px/1 var(--al);cursor:pointer}.bhs [aria-pressed=true]{background:#fff;color:#4b2b10}
 #penuh{flex:none;display:grid;place-items:center;width:42px;height:42px;margin-left:-10px;border:0;border-radius:6px;background:none;color:#fff;cursor:pointer}#penuh:hover{background:#0004}#penuh .tutup2,#penuh.on .buka{display:none}#penuh.on .tutup2{display:inline}
 
-.top h1{margin-right:14px}.kamar{margin-right:auto;gap:2px;background:#0004;border-radius:8px;padding:2px}.kamar button{padding:0 16px}
 
 /* The room */
-#depan{position:relative;background:var(--serat) 0 0,linear-gradient(90deg,var(--j2),var(--j1) 12% 88%,var(--j2));overflow:hidden}
-#skala{position:relative;margin:0 auto;overflow:hidden}#skala.lama{position:absolute;left:0;top:0}.ruang{position:relative;transform-origin:0 0;font:600 17px/1.3 var(--al);overflow:hidden;background:var(--jd)}#dalam{position:absolute;left:var(--g);width:1440px;top:-66px;bottom:0}
+#depan{position:relative;cursor:grab;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;background:var(--serat) 0 0,linear-gradient(90deg,var(--j2),var(--j1) 12% 88%,var(--j2));overflow:hidden}
+#skala{position:relative;margin:0 auto;overflow:hidden}#skala.lama{position:absolute;left:0;top:0}#depan.diseret,#depan.diseret *{cursor:grabbing!important}.ruang{position:relative;transform-origin:0 0;font:600 17px/1.3 var(--al);overflow:hidden;background:var(--jd)}#dalam{position:absolute;left:var(--g);width:1440px;top:-66px;bottom:0}
 .obj{position:absolute;overflow:visible;pointer-events:none}
 #lantai{position:absolute;left:calc(-1*var(--g));right:calc(-1*var(--g));height:calc(130px + var(--l));overflow:hidden;perspective:520px;perspective-origin:50% -120px}#lantai svg{position:absolute;left:-45%;top:0;width:190%;height:520px;transform-origin:50% 0;transform:rotateX(64deg)}#lantai::after{content:"";position:absolute;inset:0;background:linear-gradient(#000a,#0003 34%,transparent 70%)}
 #plint{position:absolute;left:calc(-1*var(--g));right:calc(-1*var(--g));height:13px;background:linear-gradient(#0005,transparent),var(--j4);z-index:2}
@@ -57,7 +56,6 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}button
 .gelap{z-index:5!important}.byg{position:absolute;background:radial-gradient(closest-side,#000a,transparent)}#niche .byg,#niche .kursi{z-index:6}
 .tkn{position:absolute;display:block;padding:0;border:0;background:none;cursor:pointer;border-radius:8px;z-index:7!important;color:inherit}.tkn:hover{background:#ffffff1f}.tkn.bulat{border-radius:50%}
 #oyen{position:absolute;inset:0;z-index:8;pointer-events:none;will-change:transform}#oyen .tkn{pointer-events:auto}#oyen .tkn:hover{background:none}#oy{left:0;top:0;z-index:8}
-.cap{position:absolute;z-index:7;background:#fffdf6;color:#3a2110;border-radius:8px;padding:8px 13px;font:700 15.5px/1.15 var(--al);box-shadow:0 5px 12px -3px #0007;white-space:nowrap}.cap::after{content:"";position:absolute;left:-6px;top:50%;margin-top:-6px;width:13px;height:13px;background:inherit;transform:rotate(45deg);border-radius:2px}
 
 /* The music room: acoustic panels instead of a pegboard, records and instruments instead of shelves of non-fiction */
 [data-ruang=fiksi] .nis,.ceruk .dd{--b1:light-dark(#3d8f94,#2b5f66);--b2:light-dark(#2f7a80,#214c53);--b3:light-dark(#27686e,#1b3f45);--b4:light-dark(#348489,#265760)}
@@ -191,7 +189,6 @@ details{margin-top:8px;font-size:16px;line-height:1.45}summary{cursor:pointer;co
 <body data-mode="dua" data-v="rak">
 <header class="top">
   <h1><a href="#" id="rumah" aria-label="MakeItEZ, kembali ke rak" data-en-aria="MakeItEZ, back to the shelf">MakeIt<b>EZ</b></a></h1>
-  <div class="bhs kamar" id="kamar" role="group" aria-label="Ruangan" data-en-aria="Room"><button type="button" data-ruang="non" data-en="Non-fiction">Nonfiksi</button><button type="button" data-ruang="fiksi" data-en="Fiction">Fiksi</button></div>
   <input id="q" type="search" placeholder="Cari buku, penulis, atau keadaan" data-en-ph="Search a book, author or situation" aria-label="Cari buku, penulis, keadaan, atau kata kunci" data-en-aria="Search books, authors, situations or keywords" autocomplete="off">
   <div class="bhs" id="bhs" role="group" aria-label="Language, bahasa"><button type="button" data-lang="en" aria-pressed="true" title="English">EN</button><button type="button" data-lang="id" aria-pressed="false" title="Bahasa Indonesia">ID</button></div>
   <button type="button" id="penuh"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="buka" d="M3 8V3h5M14 3h5v5M19 14v5h-5M8 19H3v-5"/><path class="tutup2" d="M8 3v5H3M19 8h-5V3M14 19v-5h5M3 14h5v5"/></svg></button>
@@ -199,7 +196,7 @@ details{margin-top:8px;font-size:16px;line-height:1.45}summary{cursor:pointer;co
 <div id="depan"><div id="skala"><div class="ruang" id="ruang"><div id="dalam">
   <div id="lantai"><svg preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="pk" width="72" height="72" patternUnits="userSpaceOnUse" patternTransform="scale(1.7) rotate(45)"><rect width="72" height="72" fill="var(--pk1)"/><rect width="72" height="18" fill="var(--pk3)"/><rect y="36" width="72" height="18" fill="var(--pk2)"/><path d="M0 0h18v72H0Z" fill="var(--pk2)" opacity=".55"/><path d="M36 0h18v72H36Z" fill="var(--pk3)" opacity=".5"/><path d="M0 0H72M0 18H72M0 36H72M0 54H72M0 0V72M18 0V72M36 0V72M54 0V72" stroke="#0003" stroke-width="1.5"/></pattern></defs><rect width="100%" height="100%" fill="url(#pk)"/></svg></div>
   <div id="plint"></div>
-  <nav id="buku" aria-label="Rak buku" data-en-aria="Bookshelf"></nav>
+  <nav id="buku"></nav>
   <div id="niche"></div>
   <div id="oyen"></div>
 </div></div></div></div>
@@ -772,10 +769,14 @@ const miring=(dx,dy)=>{for(const b of RUAS)pandang(b,dx,dy)};
 /* The book under the pointer rises, and its paper top with it */
 function angkat(a){const id=a?.dataset.b||"";if(id===aktif)return;const lama=aktif;aktif=id;for(const b of RUAS)if(b.buku.some(x=>x.d.id===id||x.d.id===lama))pandang(b)}
 const DALAM=[4,7,5,9,4,6,8];
-function rakBuku(){const R=[];for(let i=0;i<RAKATAS;i++)for(const [x,w] of [[20-GESER,322+GESER],[362,716],[1098,322+GESER]])R.push([x,78+i*JARAK,w,-30-i*30]);const lagu=RUANG==="fiksi",sisi=()=>{for(let i=0;i<3;i++)for(const x of [20-GESER,1098])R.push([x,362+TURUN+i*JARAK,322+GESER,-115])};if(!lagu)sisi();
+/* Where every book goes. Fitting the lettering is the slow part, so the answer is kept, and the next room's is worked out while nothing else happens: a swipe then starts at once. */
+const LETAK=new Map;
+function letak(){const kunci=[RUANG,RAKATAS,GESER.toFixed(2),hurufSiap].join(),ada=LETAK.get(kunci);if(ada)return ada;const R=[];for(let i=0;i<RAKATAS;i++)for(const [x,w] of [[20-GESER,322+GESER],[362,716],[1098,322+GESER]])R.push([x,78+i*JARAK,w,-30-i*30]);const lagu=RUANG==="fiksi",sisi=()=>{for(let i=0;i<3;i++)for(const x of [20-GESER,1098])R.push([x,362+TURUN+i*JARAK,322+GESER,-115])};if(!lagu)sisi();
   /* Fiction takes as few shelves as its lettering allows; records fill the rest. When the lettering would get too small, the side alcoves give up their instruments for shelves */
   let n=R.length,hasil;if(lagu)for(n=3;n<=R.length;n+=3){hasil=susun(R.slice(0,n).map(r=>r[2]-10));if(hasil.f>=14)break}const penuh=lagu&&hasil.f<11;if(penuh){sisi();hasil=susun(R.map(r=>r[2]-10));n=R.length}n=Math.min(n,R.length);
-  const {f,bay}=hasil||susun(R.map(r=>r[2]-10)),H=732+TURUN;
+  hasil||=susun(R.map(r=>r[2]-10));if(LETAK.size>7)LETAK.clear();const o={R,n,penuh,lagu,f:hasil.f,bay:hasil.bay};LETAK.set(kunci,o);return o}
+let nanti;function letakSebelah(){const r=RUANG;RUANG=r==="non"?"fiksi":"non";try{letak()}finally{RUANG=r}}
+function rakBuku(){const {R,n,penuh,lagu,f,bay}=letak(),H=732+TURUN;
   RUAS=[];$("buku").innerHTML=R.map(([x,y,w,eye],k)=>{let p=5;const b={w,h:BB,ex:w/2+(720-x-w/2)*.42,ey:eye,buku:[]};RUAS.push(b);return`<div class="by" style="left:${x}px;top:${y}px;width:${w}px;height:${BB}px"><i class="dd"></i><i class="ln"></i><i class="sd a"></i><i class="sd b"></i>${k>=n?rakLagu(w,k):""}<svg class="gb" width="${w}" height="${BB}" aria-hidden="true"></svg><div class="rk">${(bay[k]||[]).map(({d,u,w:bw,h})=>{const z=-DALAM[URUT.indexOf(d)%7],q={d,x:p,y:BB-h,w:bw,h,z},ey=eye*BB/100;b.buku.push(q);p+=bw+1;
       return`<a class="sp s${gaya(d)}" href="#${d.id}" data-t="${d.t}" data-b="${d.id}" aria-label="${esc(sebut(d))}" style="width:${bw.toFixed(2)}px;height:${h}px;font-size:${f.toFixed(2)}px;--g:translate(${(proy(b.ex,q.x,z)-q.x).toFixed(2)}px,${(proy(ey,q.y,z)-q.y).toFixed(2)}px) scale(${(JAUH/(JAUH-z)).toFixed(4)})">${u.B.map((t,j)=>`<b>${t}${u.satu&&j===u.B.length-1?`<small>${surname(d.a)}</small>`:""}</b>`).join("")}${u.satu?"":`<small class="s">${surname(d.a)}</small>`}${tandai(d)}</a>`}).join("")}</div></div><div class="papan p3" style="left:${x-2}px;width:${w+4}px;top:${y+BB}px"></div>`}).join("")
   +[-GESER,1420+GESER,342,1078].map(x=>`<div class="tg" style="left:${x}px;height:${H}px"></div>`).join("");
@@ -846,7 +847,7 @@ function ukur(){const w=akar.clientWidth,h=innerHeight-66,coba=r=>{const H=854+(
   RAKATAS=c.r;TURUN=(c.r-2)*JARAK;SK=c.sk;GESER=Math.max(0,c.g);LEGA=Math.max(0,c.lega)}
 /* paksa: "buku" when marks or language changed, "" when only the window did */
 function ruangan(paksa){ukur();const W=1440+2*GESER,H=854+TURUN+LEGA,k=[RAKATAS,GESER.toFixed(1),LEGA.toFixed(),RUANG,st.lang,hurufSiap].join();$("skala").style.cssText=`width:${W*SK}px;height:${H*SK}px`;$("ruang").style.cssText=`width:${W}px;height:${H}px;transform:scale(${SK});--g:${GESER}px;--l:${LEGA}px`;$("lantai").style.top=796+TURUN+"px";$("plint").style.top=786+TURUN+"px";
-  $("ruang").dataset.ruang=RUANG;if(paksa||k!==kunciBuku){kunciBuku=k;rakBuku();meja();oyenDiam()}}
+  $("ruang").dataset.ruang=RUANG;if(paksa||k!==kunciBuku){kunciBuku=k;$("buku").setAttribute("aria-label",RUANG==="fiksi"?L("Rak fiksi. Geser ke kanan atau tekan panah kiri untuk ke nonfiksi","Fiction shelf. Swipe right or press the left arrow for non-fiction"):L("Rak nonfiksi. Geser ke kiri atau tekan panah kanan untuk ke fiksi","Non-fiction shelf. Swipe left or press the right arrow for fiction"));rakBuku();meja();oyenDiam();clearTimeout(nanti);nanti=setTimeout(()=>(window.requestIdleCallback||setTimeout)(letakSebelah),400)}}
 let hurufSiap=0;
 /* Oyen: press him and the rover drives under a random book, a hydraulic scissor lift goes up, he taps the book, and it floats out.
    pose(t) draws any moment of the ride, so the same code serves the still cat, the animation and the tests. Coordinates are those of the 1440 px board. */
@@ -884,11 +885,10 @@ function pose(t){const R=RUTE,S=R?.s,T=R?.t,q=i=>$(i),at=(k,e=halus)=>R?e(cl((t-
   const D=`M11-31Q${lerp(22,(11+px)/2+3,ra)} ${lerp(-16,(-31+py)/2+7,ra)} ${px} ${py}`;for(const e of["tgn0","tgn2"])q(e).setAttribute("d",D);q("tgn3").setAttribute("d",`M${lerp(17,(11+px)/2-3,ra)} ${lerp(-22,(-31+py)/2-1,ra)}l5 5`);q("cakar").setAttribute("transform",`translate(${px} ${py}) rotate(${lerp(180,80,ra)})`);
   const lh=ra>0?1:nv>0?.8:gerak?.6:0,ly=nv>0&&ra<=0?-1:0;q("p1").setAttribute("cx",-8.5+lh*1.7);q("p2").setAttribute("cx",8.5+lh*1.7);for(const e of["p1","p2"])q(e).setAttribute("cy",-52+ly*1.6);
   const senang=tk>=.5;q("mata").style.display=senang?"none":"";q("senyum").style.display=senang?"":"none";
-  if(R)R.el.style.transform=tk>0?`var(--g) scale(${(1-.035*Math.sin(tk*Math.PI)).toFixed(4)})`:"";
-  $("ajak").style.opacity=R?1-cl(t/.2):1}
+  if(R)R.el.style.transform=tk>0?`var(--g) scale(${(1-.035*Math.sin(tk*Math.PI)).toFixed(4)})`:"";}
 /* Back to sleep in his corner */
 function oyenDiam(){cancelAnimationFrame(jalan);jalan=0;if(RUTE){RUTE.el.style.transform="";RUTE=null}
-  $("oyen").innerHTML=oyen()+`<button class="tkn" type="button" id="oyenbtn" style="left:${130-GESER}px;top:${776+TURUN}px;width:160px;height:122px" aria-label="${L("Oyen si kucing: ambilkan buku acak","Oyen the cat: pick a random book")}"></button><span class="cap" id="ajak" style="left:${296-GESER}px;top:${832+TURUN}px" aria-hidden="true">${L("Tekan Oyen,<br>dapat buku acak","Press Oyen for<br>a random book")}</span>`;pose(0)}
+  $("oyen").innerHTML=oyen()+`<button class="tkn" type="button" id="oyenbtn" style="left:${130-GESER}px;top:${776+TURUN}px;width:160px;height:122px" aria-label="${L("Oyen si kucing: ambilkan buku acak","Oyen the cat: pick a random book")}"></button>`;pose(0)}
 let terakhir="";
 function oyenJalan(){if(jalan)return oyenSelesai();const P=diRak().filter(d=>d.id!==terakhir&&(!st.theme||d.t===st.theme)),d=P[Math.floor(Math.random()*P.length)]||diRak()[0];terakhir=d.id;const el=$("buku").querySelector(`[data-b="${d.id}"]`);if(calm||!el)return go(d.id);
   hide();RUTE=rencana(el);const t0=performance.now();
@@ -982,13 +982,18 @@ function baca_alamat(h){if(!h)return{v:"rak"};if(h==="tersimpan")return{v:"simpa
   return m[2]==="semua"?{v:"tangan",d}:{v:"buka",d,i:Math.max(1,Math.min(num20(d),+m[2]))}}
 let kini={v:"rak"};
 /* Every book lives in one room, so opening it takes you there */
-function masuk(k){if(k===RUANG)return;RUANG=k;store.set("ruang",k);contohMeja=undefined;st.theme="";tandaKamar()}
-const tandaKamar=()=>{for(const b of $("kamar").children)b.setAttribute("aria-pressed",b.dataset.ruang===RUANG)};
-/* Walk to the room next door: the old room slides out while the new one slides in, wall to wall */
-function pindah(k){if(k===RUANG||kini.v!=="rak"||calm){masuk(k);return here||st.q?go(""):draw()}
-  const lama=$("skala").cloneNode(true),arah=k==="fiksi"?1:-1,cara={duration:760,easing:"cubic-bezier(.6,.02,.2,1)"};masuk(k);draw();
-  lama.classList.add("lama");lama.inert=true;lama.setAttribute("aria-hidden","true");$("depan").append(lama);$("skala").animate([{transform:`translateX(${arah*100}%)`},{transform:"none"}],cara);
-  lama.animate([{transform:"none"},{transform:`translateX(${-arah*100}%)`}],{...cara,fill:"forwards"}).finished.then(()=>lama.remove(),()=>{})}
+function masuk(k){if(k===RUANG)return;RUANG=k;store.set("ruang",k);contohMeja=undefined;st.theme=""}
+/* The rooms lie wall to wall, non-fiction on the left and fiction on the right, and a swipe pulls them along.
+   bukaSebelah puts a still copy of this room where it was and draws the next room beside it; letKamar moves both; lepasKamar glides to one of them. */
+let seret=null,luncur=null,habisSeret=false;
+const gerakan=()=>({arah:RUANG==="non"?1:-1,W:$("depan").clientWidth,x:0,jejak:[]});
+function bukaSebelah(s){const o=$("skala").cloneNode(true);s.dulu=[RUANG,st.theme,contohMeja];masuk(s.arah>0?"fiksi":"non");draw();o.classList.add("lama");o.inert=true;o.setAttribute("aria-hidden","true");$("depan").append(o);s.lama=o}
+function letKamar(s,dx){const maju=dx*s.arah<0;if(maju&&!s.lama)bukaSebelah(s);s.x=maju?cl(dx,-s.W,s.W):cl(dx*.18,-70,70);if(s.lama)s.lama.style.transform=`translateX(${s.x}px)`;$("skala").style.transform=`translateX(${s.x+(s.lama?s.arah*s.W:0)}px)`}
+function lepasKamar(s,jadi,cara){const baru=$("skala"),T=jadi?-s.arah*s.W:0,beda=s.lama?s.arah*s.W:0;cara=calm?{duration:0}:cara||{duration:200+420*Math.abs(T-s.x)/s.W,easing:"cubic-bezier(.2,.7,.2,1)"};
+  const A=[[baru,beda],...(s.lama?[[s.lama,0]]:[])].map(([e,g])=>e.animate([{transform:`translateX(${s.x+g}px)`},{transform:`translateX(${T+g}px)`}],{...cara,fill:"forwards"}));
+  const usai=luncur=()=>{if(luncur!==usai)return;luncur=null;for(const a of A)a.cancel();baru.style.transform="";s.lama?.remove();if(s.lama&&!jadi&&kini.v==="rak"){masuk(s.dulu[0]);[,st.theme,contohMeja]=s.dulu;draw()}};A[0].finished.then(usai,()=>{})}
+/* Arrow keys and the trackpad walk all the way at once */
+function pindah(k){if(k===RUANG||kini.v!=="rak"||jalan||seret?.gerak)return;luncur?.();if(k===RUANG)return;hide();const s=gerakan();bukaSebelah(s);lepasKamar(s,true,{duration:760,easing:"cubic-bezier(.6,.02,.2,1)"})}
 /* Text a view needs before it can be drawn */
 const butuh=r=>r.v==="buka"?[r.d.f]:r.v==="simpan"?[...new Set(milikku().map(i=>pecah(i)[0].f))]:[];
 async function siapTeks(r){if(r.v==="sumber"&&!REF.insight){const m=await ambilBerkas("data/ref.json");if(m)REF=m}
@@ -1044,7 +1049,7 @@ $("nota").addEventListener("close",()=>{basi=true;if(["simpan","cari"].includes(
 function saklar(){lampuKe(!TT,true);if(kini.v==="buka"){$("saklar2").innerHTML=lampu(31,756,1.4);$("bangku").querySelector("[data-saklar]").setAttribute("aria-pressed",!TT)}meja();if(!RUTE)oyenDiam()}
 $("depan").addEventListener("click",e=>{if(jalan){e.preventDefault();return oyenSelesai()}const b=e.target.closest("button");if(!b)return;if(b.dataset.saklar!==undefined){saklar();$("niche").querySelector("[data-saklar]").focus({preventScroll:true})}else if(b.dataset.kat){st.theme=st.theme===b.dataset.kat?"":b.dataset.kat;sorotKategori()}else if(b.id==="oyenbtn")oyenJalan()});
 addEventListener("keydown",e=>{if(jalan&&["Escape","Enter"," "].includes(e.key)){e.preventDefault();return oyenSelesai()}if($("nota").open||e.target.matches("input,textarea,summary")||e.altKey||e.ctrlKey||e.metaKey)return;
-  if(kini.v==="buka"){if(e.key==="ArrowRight"&&buka.i<num20(kini.d))balik(kini.d,buka.i+1);if(e.key==="ArrowLeft")balik(kini.d,buka.i-1);if(e.key==="Escape")go(kini.d.id)}else if(e.key==="Escape"&&kini.v!=="rak")go("");else if(e.key==="Escape"&&st.theme){st.theme="";sorotKategori()}});
+  if(kini.v==="buka"){if(e.key==="ArrowRight"&&buka.i<num20(kini.d))balik(kini.d,buka.i+1);if(e.key==="ArrowLeft")balik(kini.d,buka.i-1);if(e.key==="Escape")go(kini.d.id)}else if(kini.v==="rak"&&["ArrowLeft","ArrowRight"].includes(e.key))pindah(e.key==="ArrowRight"?"fiksi":"non");else if(e.key==="Escape"&&kini.v!=="rak")go("");else if(e.key==="Escape"&&st.theme){st.theme="";sorotKategori()}});
 let sx=null,sy;$("isi").addEventListener("touchstart",e=>{const k=e.target.closest(".kitab");sx=k?e.touches[0].clientX:null;sy=e.touches[0].clientY},{passive:true});
 $("isi").addEventListener("touchend",e=>{if(sx===null)return;const t=e.changedTouches[0],x=t.clientX-sx,y=t.clientY-sy;if(Math.abs(x)>56&&Math.abs(x)>Math.abs(y)*1.6)balik(kini.d,buka.i+(x<0?1:-1));sx=null});
 $("rumah").addEventListener("click",e=>{e.preventDefault();st.q&&!here?(($("q").value=st.q=""),draw()):go("")});
@@ -1052,12 +1057,24 @@ $("q").addEventListener("focus",()=>GRUP.forEach(bacaTema));
 $("q").addEventListener("input",e=>{if(kini.v==="rak")homeY=scrollY;st.q=e.target.value.trim();cap=60;draw();scrollTo(0,0)});
 addEventListener("hashchange",()=>route());
 
+/* Swipe between the rooms with a finger, a pen or the mouse. A press that stays put is still a click on a book. */
+$("depan").addEventListener("pointerdown",e=>{habisSeret=false;if(e.button||!e.isPrimary||kini.v!=="rak"||jalan)return;luncur?.();seret={...gerakan(),id:e.pointerId,x0:e.clientX,y0:e.clientY,mula:[e.clientX,e.timeStamp]}});
+$("depan").addEventListener("pointermove",e=>{const s=seret;if(!s||e.pointerId!==s.id)return;if(!e.buttons&&!s.gerak)return void(seret=null);const dx=e.clientX-s.x0,dy=e.clientY-s.y0;
+  if(!s.gerak){if(Math.hypot(dx,dy)<9)return;if(Math.abs(dy)>Math.abs(dx))return void(seret=null);s.gerak=true;s.x0=e.clientX;habisSeret=true;$("depan").setPointerCapture(s.id);$("depan").classList.add("diseret");hide();return}
+  s.jejak=[...s.jejak.filter(j=>e.timeStamp-j[0]<90),[e.timeStamp,e.clientX]];letKamar(s,dx)});
+for(const n of ["pointerup","pointercancel"])$("depan").addEventListener(n,e=>{const s=seret;if(!s||e.pointerId!==s.id)return;seret=null;if(!s.gerak)return;$("depan").classList.remove("diseret");setTimeout(()=>{habisSeret=false},60);
+  const laju=(x,t)=>-s.arah*(e.clientX-x)/Math.max(1,e.timeStamp-t),[a]=s.jejak.filter(j=>e.timeStamp-j[0]<90),v=e.timeStamp-s.mula[1]<350?laju(...s.mula):a?laju(a[1],a[0]):0,maju=-s.arah*s.x/s.W;lepasKamar(s,n==="pointerup"&&!!s.lama&&maju>0&&(v>.4||maju>.22&&v>-.4))});
+$("depan").addEventListener("click",e=>{if(habisSeret){habisSeret=false;e.preventDefault();e.stopPropagation()}},true);
+$("depan").addEventListener("dragstart",e=>e.preventDefault());
+/* Two fingers sideways on a trackpad, or Shift and the wheel: one walk per push, however long it coasts */
+let gulung=0,sudah=false,jeda;$("depan").addEventListener("wheel",e=>{if(kini.v!=="rak"||e.ctrlKey)return;const d=(e.deltaX||(e.shiftKey?e.deltaY:0))*(e.deltaMode?16:1);if(!d||!e.shiftKey&&Math.abs(d)<=Math.abs(e.deltaY))return;e.preventDefault();clearTimeout(jeda);jeda=setTimeout(()=>{gulung=0;sudah=false},180);if(sudah)return;gulung+=d;if(Math.abs(gulung)>40){sudah=true;pindah(gulung>0?"fiksi":"non")}},{passive:false});
+
 /* Shelf: hover card, and a slight lean toward the pointer */
-let condong=0;const tip=$("tip"),hide=()=>{tip.hidden=true;angkat(null)},show=e=>{const a=e.target.closest(".sp");if(!a||jalan||kini.v!=="rak"||(e.type==="pointerover"&&e.pointerType==="touch"))return;const d=BUKU[a.dataset.b],r=a.getBoundingClientRect();bacaTema(d.f);angkat(a);
+let condong=0;const tip=$("tip"),hide=()=>{tip.hidden=true;angkat(null)},show=e=>{const a=e.target.closest(".sp");if(!a||jalan||seret?.gerak||kini.v!=="rak"||(e.type==="pointerover"&&e.pointerType==="touch"))return;const d=BUKU[a.dataset.b],r=a.getBoundingClientRect();bacaTema(d.f);angkat(a);
   tip.dataset.t=d.t;tip.innerHTML=`<b>${d.b}</b><small>${oleh(d)}</small><p>${kalau(d)}</p>`;tip.hidden=false;const h=tip.offsetHeight,up=r.top-h-80>0;
   tip.style.left=cl(r.left+r.width/2-120,12,innerWidth-256)+scrollX+"px";tip.style.top=(up?r.top-h-14:r.bottom+20)+scrollY+"px"};
 $("buku").addEventListener("pointerover",show);$("buku").addEventListener("focusin",e=>{if(e.target.matches(":focus-visible"))show(e)});$("buku").addEventListener("pointerleave",hide);$("buku").addEventListener("pointerout",e=>{if(!e.relatedTarget?.closest?.(".sp"))hide()});$("buku").addEventListener("focusout",hide);
-if(!calm&&matchMedia("(hover:hover)").matches){$("depan").addEventListener("pointermove",e=>{if(kini.v!=="rak"||jalan)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;cancelAnimationFrame(condong);condong=requestAnimationFrame(()=>{miring(x*90,y*26)})});
+if(!calm&&matchMedia("(hover:hover)").matches){$("depan").addEventListener("pointermove",e=>{if(kini.v!=="rak"||jalan||seret?.gerak)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;cancelAnimationFrame(condong);condong=requestAnimationFrame(()=>{miring(x*90,y*26)})});
   $("isi").addEventListener("pointermove",e=>{const b=$("isi").querySelector(".tempat .b3k");if(!b)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;b.style.setProperty("--ty",(27+x*34).toFixed(1)+"deg");b.style.setProperty("--tx",(5-y*12).toFixed(1)+"deg")})}
 let ubah=0;addEventListener("resize",()=>{cancelAnimationFrame(ubah);ubah=requestAnimationFrame(()=>{hide();if(!$("depan").hidden)ruangan();if(kini.v==="tangan")muat();if(kini.v==="buka"){mj();sorot(false)}})});
 /* Titles were measured with fallback fonts until these arrive */
@@ -1066,14 +1083,13 @@ if(document.fonts?.load)Promise.all(['800 14px "Sofia Sans Extra Condensed"','60
 /* Full screen. Some frames refuse it, so a refusal points to the F11 key. */
 const layar=()=>document.fullscreenElement||document.webkitFullscreenElement;
 const labelPenuh=()=>{const on=!!layar(),t=on?L("Keluar dari layar penuh","Exit full screen"):L("Layar penuh","Full screen");$("penuh").classList.toggle("on",on);$("penuh").title=t;$("penuh").setAttribute("aria-label",t)};
-$("kamar").addEventListener("click",e=>{const b=e.target.closest("[data-ruang]");if(b&&(b.dataset.ruang!==RUANG||kini.v!=="rak"))pindah(b.dataset.ruang)});
 $("penuh").addEventListener("click",async()=>{try{if(layar())await(document.exitFullscreen||document.webkitExitFullscreen).call(document);else await(akar.requestFullscreen||akar.webkitRequestFullscreen).call(akar)}catch{toast(L("Layar penuh ditolak di sini. Coba tekan F11.","Full screen is blocked here. Try pressing F11."))}});
 for(const n of ["fullscreenchange","webkitfullscreenchange"])document.addEventListener(n,labelPenuh);
 
 /* EN / ID */
 const terap=()=>{akar.lang=st.lang;for(const e of document.querySelectorAll("[data-en]")){e.dataset.id??=e.innerHTML;e.innerHTML=st.lang==="en"?e.dataset.en:e.dataset.id}
   for(const [a,k] of [["placeholder","enPh"],["aria-label","enAria"]])for(const e of document.querySelectorAll(`[data-${k==="enPh"?"en-ph":"en-aria"}]`)){e.dataset[k+"0"]??=e.getAttribute(a);e.setAttribute(a,st.lang==="en"?e.dataset[k]:e.dataset[k+"0"])}
-  for(const b of $("bhs").children)b.setAttribute("aria-pressed",b.dataset.lang===st.lang);tandaKamar();labelPenuh()};
+  for(const b of $("bhs").children)b.setAttribute("aria-pressed",b.dataset.lang===st.lang);labelPenuh()};
 $("bhs").addEventListener("click",async e=>{const b=e.target.closest("[data-lang]");if(!b||b.dataset.lang===st.lang)return;st.lang=b.dataset.lang;store.set("lang",st.lang);BY=RAK[st.lang];contohMeja=undefined;terap();await siapTeks(kini);const y=scrollY;draw();scrollTo(0,y)});
 const start=d=>{Object.assign(st,d||{});BY=RAK[st.lang];terap();if(st.q){const q=st.q;route(true).then(()=>{$("q").value=st.q=q;draw()})}else route(true)};
 window.claude?.hot?.snapshot?.(()=>({lang:st.lang,asli:st.asli,mode:st.mode,theme:st.theme,q:st.q}));

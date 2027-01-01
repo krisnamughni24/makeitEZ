@@ -30,10 +30,14 @@ const miring=(dx,dy)=>{for(const b of RUAS)pandang(b,dx,dy)};
 /* The book under the pointer rises, and its paper top with it */
 function angkat(a){const id=a?.dataset.b||"";if(id===aktif)return;const lama=aktif;aktif=id;for(const b of RUAS)if(b.buku.some(x=>x.d.id===id||x.d.id===lama))pandang(b)}
 const DALAM=[4,7,5,9,4,6,8];
-function rakBuku(){const R=[];for(let i=0;i<RAKATAS;i++)for(const [x,w] of [[20-GESER,322+GESER],[362,716],[1098,322+GESER]])R.push([x,78+i*JARAK,w,-30-i*30]);const lagu=RUANG==="fiksi",sisi=()=>{for(let i=0;i<3;i++)for(const x of [20-GESER,1098])R.push([x,362+TURUN+i*JARAK,322+GESER,-115])};if(!lagu)sisi();
+/* Where every book goes. Fitting the lettering is the slow part, so the answer is kept, and the next room's is worked out while nothing else happens: a swipe then starts at once. */
+const LETAK=new Map;
+function letak(){const kunci=[RUANG,RAKATAS,GESER.toFixed(2),hurufSiap].join(),ada=LETAK.get(kunci);if(ada)return ada;const R=[];for(let i=0;i<RAKATAS;i++)for(const [x,w] of [[20-GESER,322+GESER],[362,716],[1098,322+GESER]])R.push([x,78+i*JARAK,w,-30-i*30]);const lagu=RUANG==="fiksi",sisi=()=>{for(let i=0;i<3;i++)for(const x of [20-GESER,1098])R.push([x,362+TURUN+i*JARAK,322+GESER,-115])};if(!lagu)sisi();
   /* Fiction takes as few shelves as its lettering allows; records fill the rest. When the lettering would get too small, the side alcoves give up their instruments for shelves */
   let n=R.length,hasil;if(lagu)for(n=3;n<=R.length;n+=3){hasil=susun(R.slice(0,n).map(r=>r[2]-10));if(hasil.f>=14)break}const penuh=lagu&&hasil.f<11;if(penuh){sisi();hasil=susun(R.map(r=>r[2]-10));n=R.length}n=Math.min(n,R.length);
-  const {f,bay}=hasil||susun(R.map(r=>r[2]-10)),H=732+TURUN;
+  hasil||=susun(R.map(r=>r[2]-10));if(LETAK.size>7)LETAK.clear();const o={R,n,penuh,lagu,f:hasil.f,bay:hasil.bay};LETAK.set(kunci,o);return o}
+let nanti;function letakSebelah(){const r=RUANG;RUANG=r==="non"?"fiksi":"non";try{letak()}finally{RUANG=r}}
+function rakBuku(){const {R,n,penuh,lagu,f,bay}=letak(),H=732+TURUN;
   RUAS=[];$("buku").innerHTML=R.map(([x,y,w,eye],k)=>{let p=5;const b={w,h:BB,ex:w/2+(720-x-w/2)*.42,ey:eye,buku:[]};RUAS.push(b);return`<div class="by" style="left:${x}px;top:${y}px;width:${w}px;height:${BB}px"><i class="dd"></i><i class="ln"></i><i class="sd a"></i><i class="sd b"></i>${k>=n?rakLagu(w,k):""}<svg class="gb" width="${w}" height="${BB}" aria-hidden="true"></svg><div class="rk">${(bay[k]||[]).map(({d,u,w:bw,h})=>{const z=-DALAM[URUT.indexOf(d)%7],q={d,x:p,y:BB-h,w:bw,h,z},ey=eye*BB/100;b.buku.push(q);p+=bw+1;
       return`<a class="sp s${gaya(d)}" href="#${d.id}" data-t="${d.t}" data-b="${d.id}" aria-label="${esc(sebut(d))}" style="width:${bw.toFixed(2)}px;height:${h}px;font-size:${f.toFixed(2)}px;--g:translate(${(proy(b.ex,q.x,z)-q.x).toFixed(2)}px,${(proy(ey,q.y,z)-q.y).toFixed(2)}px) scale(${(JAUH/(JAUH-z)).toFixed(4)})">${u.B.map((t,j)=>`<b>${t}${u.satu&&j===u.B.length-1?`<small>${surname(d.a)}</small>`:""}</b>`).join("")}${u.satu?"":`<small class="s">${surname(d.a)}</small>`}${tandai(d)}</a>`}).join("")}</div></div><div class="papan p3" style="left:${x-2}px;width:${w+4}px;top:${y+BB}px"></div>`}).join("")
   +[-GESER,1420+GESER,342,1078].map(x=>`<div class="tg" style="left:${x}px;height:${H}px"></div>`).join("");
@@ -104,5 +108,5 @@ function ukur(){const w=akar.clientWidth,h=innerHeight-66,coba=r=>{const H=854+(
   RAKATAS=c.r;TURUN=(c.r-2)*JARAK;SK=c.sk;GESER=Math.max(0,c.g);LEGA=Math.max(0,c.lega)}
 /* paksa: "buku" when marks or language changed, "" when only the window did */
 function ruangan(paksa){ukur();const W=1440+2*GESER,H=854+TURUN+LEGA,k=[RAKATAS,GESER.toFixed(1),LEGA.toFixed(),RUANG,st.lang,hurufSiap].join();$("skala").style.cssText=`width:${W*SK}px;height:${H*SK}px`;$("ruang").style.cssText=`width:${W}px;height:${H}px;transform:scale(${SK});--g:${GESER}px;--l:${LEGA}px`;$("lantai").style.top=796+TURUN+"px";$("plint").style.top=786+TURUN+"px";
-  $("ruang").dataset.ruang=RUANG;if(paksa||k!==kunciBuku){kunciBuku=k;rakBuku();meja();oyenDiam()}}
+  $("ruang").dataset.ruang=RUANG;if(paksa||k!==kunciBuku){kunciBuku=k;$("buku").setAttribute("aria-label",RUANG==="fiksi"?L("Rak fiksi. Geser ke kanan atau tekan panah kiri untuk ke nonfiksi","Fiction shelf. Swipe right or press the left arrow for non-fiction"):L("Rak nonfiksi. Geser ke kiri atau tekan panah kanan untuk ke fiksi","Non-fiction shelf. Swipe left or press the right arrow for fiction"));rakBuku();meja();oyenDiam();clearTimeout(nanti);nanti=setTimeout(()=>(window.requestIdleCallback||setTimeout)(letakSebelah),400)}}
 let hurufSiap=0;

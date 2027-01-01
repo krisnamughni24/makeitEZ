@@ -10,7 +10,7 @@ The room is made for computers and for tablets held sideways, and it always fits
 
 ## Around the rooms
 
-- The buttons beside the logo take you from one room to the other. A book always opens in the room it belongs to.
+- The two rooms lie side by side: swipe left for fiction, right for non-fiction. A finger, the mouse, two fingers on a trackpad and the left and right arrow keys all work, and a short pull falls back. A book always opens in the room it belongs to.
 - Pick a book and it floats out for an overview in front of the blurred room. From there you start reading.
 - The open book lies on a workbench. The breadboard has one LED per idea, and in the music room it is a piano with one key per idea. The arrow keys turn the pages.
 - The multimeter, or the audio knob in the music room, shows the book side, the EZ side, or both.

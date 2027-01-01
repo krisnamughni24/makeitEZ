@@ -32,13 +32,18 @@ function baca_alamat(h){if(!h)return{v:"rak"};if(h==="tersimpan")return{v:"simpa
   return m[2]==="semua"?{v:"tangan",d}:{v:"buka",d,i:Math.max(1,Math.min(num20(d),+m[2]))}}
 let kini={v:"rak"};
 /* Every book lives in one room, so opening it takes you there */
-function masuk(k){if(k===RUANG)return;RUANG=k;store.set("ruang",k);contohMeja=undefined;st.theme="";tandaKamar()}
-const tandaKamar=()=>{for(const b of $("kamar").children)b.setAttribute("aria-pressed",b.dataset.ruang===RUANG)};
-/* Walk to the room next door: the old room slides out while the new one slides in, wall to wall */
-function pindah(k){if(k===RUANG||kini.v!=="rak"||calm){masuk(k);return here||st.q?go(""):draw()}
-  const lama=$("skala").cloneNode(true),arah=k==="fiksi"?1:-1,cara={duration:760,easing:"cubic-bezier(.6,.02,.2,1)"};masuk(k);draw();
-  lama.classList.add("lama");lama.inert=true;lama.setAttribute("aria-hidden","true");$("depan").append(lama);$("skala").animate([{transform:`translateX(${arah*100}%)`},{transform:"none"}],cara);
-  lama.animate([{transform:"none"},{transform:`translateX(${-arah*100}%)`}],{...cara,fill:"forwards"}).finished.then(()=>lama.remove(),()=>{})}
+function masuk(k){if(k===RUANG)return;RUANG=k;store.set("ruang",k);contohMeja=undefined;st.theme=""}
+/* The rooms lie wall to wall, non-fiction on the left and fiction on the right, and a swipe pulls them along.
+   bukaSebelah puts a still copy of this room where it was and draws the next room beside it; letKamar moves both; lepasKamar glides to one of them. */
+let seret=null,luncur=null,habisSeret=false;
+const gerakan=()=>({arah:RUANG==="non"?1:-1,W:$("depan").clientWidth,x:0,jejak:[]});
+function bukaSebelah(s){const o=$("skala").cloneNode(true);s.dulu=[RUANG,st.theme,contohMeja];masuk(s.arah>0?"fiksi":"non");draw();o.classList.add("lama");o.inert=true;o.setAttribute("aria-hidden","true");$("depan").append(o);s.lama=o}
+function letKamar(s,dx){const maju=dx*s.arah<0;if(maju&&!s.lama)bukaSebelah(s);s.x=maju?cl(dx,-s.W,s.W):cl(dx*.18,-70,70);if(s.lama)s.lama.style.transform=`translateX(${s.x}px)`;$("skala").style.transform=`translateX(${s.x+(s.lama?s.arah*s.W:0)}px)`}
+function lepasKamar(s,jadi,cara){const baru=$("skala"),T=jadi?-s.arah*s.W:0,beda=s.lama?s.arah*s.W:0;cara=calm?{duration:0}:cara||{duration:200+420*Math.abs(T-s.x)/s.W,easing:"cubic-bezier(.2,.7,.2,1)"};
+  const A=[[baru,beda],...(s.lama?[[s.lama,0]]:[])].map(([e,g])=>e.animate([{transform:`translateX(${s.x+g}px)`},{transform:`translateX(${T+g}px)`}],{...cara,fill:"forwards"}));
+  const usai=luncur=()=>{if(luncur!==usai)return;luncur=null;for(const a of A)a.cancel();baru.style.transform="";s.lama?.remove();if(s.lama&&!jadi&&kini.v==="rak"){masuk(s.dulu[0]);[,st.theme,contohMeja]=s.dulu;draw()}};A[0].finished.then(usai,()=>{})}
+/* Arrow keys and the trackpad walk all the way at once */
+function pindah(k){if(k===RUANG||kini.v!=="rak"||jalan||seret?.gerak)return;luncur?.();if(k===RUANG)return;hide();const s=gerakan();bukaSebelah(s);lepasKamar(s,true,{duration:760,easing:"cubic-bezier(.6,.02,.2,1)"})}
 /* Text a view needs before it can be drawn */
 const butuh=r=>r.v==="buka"?[r.d.f]:r.v==="simpan"?[...new Set(milikku().map(i=>pecah(i)[0].f))]:[];
 async function siapTeks(r){if(r.v==="sumber"&&!REF.insight){const m=await ambilBerkas("data/ref.json");if(m)REF=m}
@@ -94,7 +99,7 @@ $("nota").addEventListener("close",()=>{basi=true;if(["simpan","cari"].includes(
 function saklar(){lampuKe(!TT,true);if(kini.v==="buka"){$("saklar2").innerHTML=lampu(31,756,1.4);$("bangku").querySelector("[data-saklar]").setAttribute("aria-pressed",!TT)}meja();if(!RUTE)oyenDiam()}
 $("depan").addEventListener("click",e=>{if(jalan){e.preventDefault();return oyenSelesai()}const b=e.target.closest("button");if(!b)return;if(b.dataset.saklar!==undefined){saklar();$("niche").querySelector("[data-saklar]").focus({preventScroll:true})}else if(b.dataset.kat){st.theme=st.theme===b.dataset.kat?"":b.dataset.kat;sorotKategori()}else if(b.id==="oyenbtn")oyenJalan()});
 addEventListener("keydown",e=>{if(jalan&&["Escape","Enter"," "].includes(e.key)){e.preventDefault();return oyenSelesai()}if($("nota").open||e.target.matches("input,textarea,summary")||e.altKey||e.ctrlKey||e.metaKey)return;
-  if(kini.v==="buka"){if(e.key==="ArrowRight"&&buka.i<num20(kini.d))balik(kini.d,buka.i+1);if(e.key==="ArrowLeft")balik(kini.d,buka.i-1);if(e.key==="Escape")go(kini.d.id)}else if(e.key==="Escape"&&kini.v!=="rak")go("");else if(e.key==="Escape"&&st.theme){st.theme="";sorotKategori()}});
+  if(kini.v==="buka"){if(e.key==="ArrowRight"&&buka.i<num20(kini.d))balik(kini.d,buka.i+1);if(e.key==="ArrowLeft")balik(kini.d,buka.i-1);if(e.key==="Escape")go(kini.d.id)}else if(kini.v==="rak"&&["ArrowLeft","ArrowRight"].includes(e.key))pindah(e.key==="ArrowRight"?"fiksi":"non");else if(e.key==="Escape"&&kini.v!=="rak")go("");else if(e.key==="Escape"&&st.theme){st.theme="";sorotKategori()}});
 let sx=null,sy;$("isi").addEventListener("touchstart",e=>{const k=e.target.closest(".kitab");sx=k?e.touches[0].clientX:null;sy=e.touches[0].clientY},{passive:true});
 $("isi").addEventListener("touchend",e=>{if(sx===null)return;const t=e.changedTouches[0],x=t.clientX-sx,y=t.clientY-sy;if(Math.abs(x)>56&&Math.abs(x)>Math.abs(y)*1.6)balik(kini.d,buka.i+(x<0?1:-1));sx=null});
 $("rumah").addEventListener("click",e=>{e.preventDefault();st.q&&!here?(($("q").value=st.q=""),draw()):go("")});
@@ -102,12 +107,24 @@ $("q").addEventListener("focus",()=>GRUP.forEach(bacaTema));
 $("q").addEventListener("input",e=>{if(kini.v==="rak")homeY=scrollY;st.q=e.target.value.trim();cap=60;draw();scrollTo(0,0)});
 addEventListener("hashchange",()=>route());
 
+/* Swipe between the rooms with a finger, a pen or the mouse. A press that stays put is still a click on a book. */
+$("depan").addEventListener("pointerdown",e=>{habisSeret=false;if(e.button||!e.isPrimary||kini.v!=="rak"||jalan)return;luncur?.();seret={...gerakan(),id:e.pointerId,x0:e.clientX,y0:e.clientY,mula:[e.clientX,e.timeStamp]}});
+$("depan").addEventListener("pointermove",e=>{const s=seret;if(!s||e.pointerId!==s.id)return;if(!e.buttons&&!s.gerak)return void(seret=null);const dx=e.clientX-s.x0,dy=e.clientY-s.y0;
+  if(!s.gerak){if(Math.hypot(dx,dy)<9)return;if(Math.abs(dy)>Math.abs(dx))return void(seret=null);s.gerak=true;s.x0=e.clientX;habisSeret=true;$("depan").setPointerCapture(s.id);$("depan").classList.add("diseret");hide();return}
+  s.jejak=[...s.jejak.filter(j=>e.timeStamp-j[0]<90),[e.timeStamp,e.clientX]];letKamar(s,dx)});
+for(const n of ["pointerup","pointercancel"])$("depan").addEventListener(n,e=>{const s=seret;if(!s||e.pointerId!==s.id)return;seret=null;if(!s.gerak)return;$("depan").classList.remove("diseret");setTimeout(()=>{habisSeret=false},60);
+  const laju=(x,t)=>-s.arah*(e.clientX-x)/Math.max(1,e.timeStamp-t),[a]=s.jejak.filter(j=>e.timeStamp-j[0]<90),v=e.timeStamp-s.mula[1]<350?laju(...s.mula):a?laju(a[1],a[0]):0,maju=-s.arah*s.x/s.W;lepasKamar(s,n==="pointerup"&&!!s.lama&&maju>0&&(v>.4||maju>.22&&v>-.4))});
+$("depan").addEventListener("click",e=>{if(habisSeret){habisSeret=false;e.preventDefault();e.stopPropagation()}},true);
+$("depan").addEventListener("dragstart",e=>e.preventDefault());
+/* Two fingers sideways on a trackpad, or Shift and the wheel: one walk per push, however long it coasts */
+let gulung=0,sudah=false,jeda;$("depan").addEventListener("wheel",e=>{if(kini.v!=="rak"||e.ctrlKey)return;const d=(e.deltaX||(e.shiftKey?e.deltaY:0))*(e.deltaMode?16:1);if(!d||!e.shiftKey&&Math.abs(d)<=Math.abs(e.deltaY))return;e.preventDefault();clearTimeout(jeda);jeda=setTimeout(()=>{gulung=0;sudah=false},180);if(sudah)return;gulung+=d;if(Math.abs(gulung)>40){sudah=true;pindah(gulung>0?"fiksi":"non")}},{passive:false});
+
 /* Shelf: hover card, and a slight lean toward the pointer */
-let condong=0;const tip=$("tip"),hide=()=>{tip.hidden=true;angkat(null)},show=e=>{const a=e.target.closest(".sp");if(!a||jalan||kini.v!=="rak"||(e.type==="pointerover"&&e.pointerType==="touch"))return;const d=BUKU[a.dataset.b],r=a.getBoundingClientRect();bacaTema(d.f);angkat(a);
+let condong=0;const tip=$("tip"),hide=()=>{tip.hidden=true;angkat(null)},show=e=>{const a=e.target.closest(".sp");if(!a||jalan||seret?.gerak||kini.v!=="rak"||(e.type==="pointerover"&&e.pointerType==="touch"))return;const d=BUKU[a.dataset.b],r=a.getBoundingClientRect();bacaTema(d.f);angkat(a);
   tip.dataset.t=d.t;tip.innerHTML=`<b>${d.b}</b><small>${oleh(d)}</small><p>${kalau(d)}</p>`;tip.hidden=false;const h=tip.offsetHeight,up=r.top-h-80>0;
   tip.style.left=cl(r.left+r.width/2-120,12,innerWidth-256)+scrollX+"px";tip.style.top=(up?r.top-h-14:r.bottom+20)+scrollY+"px"};
 $("buku").addEventListener("pointerover",show);$("buku").addEventListener("focusin",e=>{if(e.target.matches(":focus-visible"))show(e)});$("buku").addEventListener("pointerleave",hide);$("buku").addEventListener("pointerout",e=>{if(!e.relatedTarget?.closest?.(".sp"))hide()});$("buku").addEventListener("focusout",hide);
-if(!calm&&matchMedia("(hover:hover)").matches){$("depan").addEventListener("pointermove",e=>{if(kini.v!=="rak"||jalan)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;cancelAnimationFrame(condong);condong=requestAnimationFrame(()=>{miring(x*90,y*26)})});
+if(!calm&&matchMedia("(hover:hover)").matches){$("depan").addEventListener("pointermove",e=>{if(kini.v!=="rak"||jalan||seret?.gerak)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;cancelAnimationFrame(condong);condong=requestAnimationFrame(()=>{miring(x*90,y*26)})});
   $("isi").addEventListener("pointermove",e=>{const b=$("isi").querySelector(".tempat .b3k");if(!b)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;b.style.setProperty("--ty",(27+x*34).toFixed(1)+"deg");b.style.setProperty("--tx",(5-y*12).toFixed(1)+"deg")})}
 let ubah=0;addEventListener("resize",()=>{cancelAnimationFrame(ubah);ubah=requestAnimationFrame(()=>{hide();if(!$("depan").hidden)ruangan();if(kini.v==="tangan")muat();if(kini.v==="buka"){mj();sorot(false)}})});
 /* Titles were measured with fallback fonts until these arrive */
@@ -116,14 +133,13 @@ if(document.fonts?.load)Promise.all(['800 14px "Sofia Sans Extra Condensed"','60
 /* Full screen. Some frames refuse it, so a refusal points to the F11 key. */
 const layar=()=>document.fullscreenElement||document.webkitFullscreenElement;
 const labelPenuh=()=>{const on=!!layar(),t=on?L("Keluar dari layar penuh","Exit full screen"):L("Layar penuh","Full screen");$("penuh").classList.toggle("on",on);$("penuh").title=t;$("penuh").setAttribute("aria-label",t)};
-$("kamar").addEventListener("click",e=>{const b=e.target.closest("[data-ruang]");if(b&&(b.dataset.ruang!==RUANG||kini.v!=="rak"))pindah(b.dataset.ruang)});
 $("penuh").addEventListener("click",async()=>{try{if(layar())await(document.exitFullscreen||document.webkitExitFullscreen).call(document);else await(akar.requestFullscreen||akar.webkitRequestFullscreen).call(akar)}catch{toast(L("Layar penuh ditolak di sini. Coba tekan F11.","Full screen is blocked here. Try pressing F11."))}});
 for(const n of ["fullscreenchange","webkitfullscreenchange"])document.addEventListener(n,labelPenuh);
 
 /* EN / ID */
 const terap=()=>{akar.lang=st.lang;for(const e of document.querySelectorAll("[data-en]")){e.dataset.id??=e.innerHTML;e.innerHTML=st.lang==="en"?e.dataset.en:e.dataset.id}
   for(const [a,k] of [["placeholder","enPh"],["aria-label","enAria"]])for(const e of document.querySelectorAll(`[data-${k==="enPh"?"en-ph":"en-aria"}]`)){e.dataset[k+"0"]??=e.getAttribute(a);e.setAttribute(a,st.lang==="en"?e.dataset[k]:e.dataset[k+"0"])}
-  for(const b of $("bhs").children)b.setAttribute("aria-pressed",b.dataset.lang===st.lang);tandaKamar();labelPenuh()};
+  for(const b of $("bhs").children)b.setAttribute("aria-pressed",b.dataset.lang===st.lang);labelPenuh()};
 $("bhs").addEventListener("click",async e=>{const b=e.target.closest("[data-lang]");if(!b||b.dataset.lang===st.lang)return;st.lang=b.dataset.lang;store.set("lang",st.lang);BY=RAK[st.lang];contohMeja=undefined;terap();await siapTeks(kini);const y=scrollY;draw();scrollTo(0,y)});
 const start=d=>{Object.assign(st,d||{});BY=RAK[st.lang];terap();if(st.q){const q=st.q;route(true).then(()=>{$("q").value=st.q=q;draw()})}else route(true)};
 window.claude?.hot?.snapshot?.(()=>({lang:st.lang,asli:st.asli,mode:st.mode,theme:st.theme,q:st.q}));
