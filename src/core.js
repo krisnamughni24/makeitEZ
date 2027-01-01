@@ -40,7 +40,16 @@ const CEK='<svg viewBox="0 0 16 16" fill="none" stroke="#1b1c45" stroke-width="2
 
 const oleh=d=>L(d.a,d.a.replace(" dkk."," et al.").replace("tokoh:","speaker:").replace("Komisi Komite Sentral PKUS(B)","Commission of the Central Committee of the CPSU(B)"));
 /* Chinese names put the family name first, so a spine shows the whole name */
-const utuh=new Set(DATA.filter(d=>ASLI[d.id]?.[0]==="zh").map(d=>d.a)),surname=a=>/^Harvard/.test(a)?"HBR":/^Ziggy /.test(a)?"Ziggy":a==="World Bank"||a==="Tere Liye"||utuh.has(a)?a:a.split(/,| dkk/)[0].replace(/ \(.*/,"").trim().split(" ").pop(),gaya=d=>[0,1,3,2,0,3,1][URUT.indexOf(d)%7];
+const utuh=new Set(DATA.filter(d=>ASLI[d.id]?.[0]==="zh").map(d=>d.a)),surname=a=>/^Harvard/.test(a)?"HBR":/^Ziggy /.test(a)?"Ziggy":a==="World Bank"||a==="Tere Liye"||utuh.has(a)?a:a.split(/,| dkk/)[0].replace(/ \(.*/,"").trim().split(" ").pop(),gaya=d=>SAMPUL[d.id]?9:[0,1,3,2,0,3,1][URUT.indexOf(d)%7];
+/* Real covers: [Open Library cover number, colour of the cover's binding edge, lettering colour].
+   The picture itself is fetched from Open Library when a book is picked up and is never kept here. The spine wears the cover's colour.
+   Without a picture (no cover known, offline, or a host that blocks outside images) the drawn cover shows. */
+const SAMPUL=/*SAMPUL*/,KENA=new Set,LUPUT=new Set,warna=d=>{const s=SAMPUL[d.id];return s?`--w:#${s[1]};--ti:${s[2]?"#fff":"#1b1c45"};`:""};
+const alamatSampul=id=>`https://covers.openlibrary.org/b/id/${SAMPUL[id][0]}-L.jpg?default=false`,bolehSampul=id=>SAMPUL[id]&&!LUPUT.has(id)&&(KENA.size||LUPUT.size<3);
+const sampulAsli=d=>bolehSampul(d.id)?`<img class="smp" data-smp="${d.id}" src="${alamatSampul(d.id)}" alt="" draggable="false" referrerpolicy="no-referrer"><i class="kilap"></i>`:"";
+const ambilSampul=id=>{if(bolehSampul(id)&&!KENA.has(id)){const i=new Image;i.referrerPolicy="no-referrer";i.onload=()=>KENA.add(id);i.onerror=()=>LUPUT.add(id);i.src=alamatSampul(id)}};
+document.addEventListener("load",e=>{const i=e.target;if(!i.dataset?.smp)return;const r=i.naturalWidth/i.naturalHeight;if(i.naturalWidth<60){LUPUT.add(i.dataset.smp);return i.remove()}KENA.add(i.dataset.smp);i.classList.toggle("utuh",r<.58||r>.8);i.classList.add("on");if($("asalsampul"))$("asalsampul").style.visibility=""},true);
+document.addEventListener("error",e=>{const i=e.target;if(i?.dataset?.smp){LUPUT.add(i.dataset.smp);i.remove()}},true);
 const PENDEK={"ksatria-puteri":"Ksatria, Puteri, dan Bintang Jatuh",armstrong:"Handbook of HRM Practice",happiness:"Happiness","uses-history":"Uses and Disadvantages of History","david-strauss":"David Strauss",bentham:"Principles of Morals and Legislation","oecd-soe":"OECD Guidelines on SOE Governance"},pendek=d=>PENDEK[d.id]||(d.b.length>34?d.b.split(/:| \(/)[0]:d.b);
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,p)=>a+(b-a)*p,halus=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,lepas=p=>1-Math.pow(1-p,3);
 const kanvas=document.createElement("canvas").getContext("2d"),lebar=(s,f)=>{kanvas.font=f;return kanvas.measureText(s).width};

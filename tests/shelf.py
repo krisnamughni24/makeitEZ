@@ -4,7 +4,7 @@ Fails if the page throws, a book is missing, a spine is clipped, two shelf label
 or the workbench does not fit one screen, a page of the open book overflows, the first visit
 downloads too much, or one of the main paths stops working.
 """
-import asyncio, functools, http.server, os, re, threading
+import asyncio, base64, functools, http.server, os, re, threading
 from playwright.async_api import async_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -41,7 +41,7 @@ async def main(url):
             await page.goto(url)
             await page.wait_for_timeout(1500)
             for language in ("en",):
-                for name, books in (("fiksi", 217), ("non", 192)):
+                for name, books in (("fiksi", 221), ("non", 192)):
                     await page.keyboard.press("ArrowRight" if name == "fiksi" else "ArrowLeft")
                     await page.wait_for_timeout(300)
                     await page.wait_for_function("!document.querySelector('.lama')")
@@ -142,6 +142,30 @@ async def main(url):
         await page.goto(url + "#tersimpan")
         await page.wait_for_timeout(1200)
         expect("A test note" in await page.inner_text("#isi"), "the note is missing from the Saved drawer")
+
+        # Real covers: nothing is asked for before a book is picked up; a cover that fails leaves the drawn one
+        asked = []
+        dot = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAEYAAABjCAIAAACpLeFWAAAAcUlEQVR42u3PMQ0AMAgAMJgTbhyifip4SOugOV1xy4tzlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlJSUlFZ8AHgBjP/JpGcAAAAASUVORK5CYII=")
+
+        async def cover(request):
+            asked.append(request.request.url)
+            if GAGAL in request.request.url:
+                await request.abort()
+            else:
+                await request.fulfill(body=dot, content_type="image/png")
+        known = re.findall(r"(?m)^([\w-]+) \| (\d+) \|", open(os.path.join(ROOT, "src/text/sampul.txt"), encoding="utf8").read())
+        GAGAL = f"/{known[1][1]}-"
+        drawn = next(b for b in await page.evaluate("[...document.querySelectorAll('.sp')].map(e=>e.dataset.b)") if b not in dict(known))
+        await page.route("**://covers.openlibrary.org/**", cover)
+        await page.goto(url)
+        await page.wait_for_timeout(900)
+        expect(not asked, "a cover was asked for before a book was picked up")
+        for book, shown in ((known[0][0], 1), (known[1][0], 0), (drawn, 0)):
+            await page.goto(url + f"#{book}")
+            await page.wait_for_timeout(1500)
+            expect(await page.locator("#tempat .smp.on").count() == shown, f"{book} {'does not show' if shown else 'shows'} a real cover")
+            expect(await page.locator("#tempat .dp b").count() == 1, f"{book} has no drawn cover underneath")
+        expect(all(known[k][1] in " ".join(asked) for k in (0, 1)) and len({u for u in asked}) == 2, f"covers asked for: {sorted(set(asked))}")
 
         # The key numbers stay readable in the longest book
         for idea in (1, 6, 36, 40):

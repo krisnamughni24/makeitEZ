@@ -24,11 +24,11 @@ const JAUH=820,DLM=62,TEBAL=48,proy=(e,v,z)=>e+(v-e)*JAUH/(JAUH-z),px1=v=>v.toFi
 const sudut=(b,ex,ey)=>{b.el.style.cssText+=`;--x0:${px1(proy(ex,0,-DLM))}px;--x1:${px1(b.w-proy(ex,b.w,-DLM))}px;--y0:${px1(Math.max(0,proy(ey,0,-DLM)))}px;--y1:${px1(b.h-proy(ey,b.h,-DLM))}px`};
 const segi=(...p)=>{let s="M";for(let i=0;i<p.length;i+=2)s+=(i?"L":"")+px1(p[i])+" "+px1(p[i+1]);return s+"Z"};
 const muka=(b,ex,ey)=>b.buku.map(({d,x,y,w,h,z})=>{const z1=z-TEBAL,l=proy(ex,x,z),r=proy(ex,x+w,z),t=proy(ey,y,z),a=proy(ey,y+h,z),l1=proy(ex,x,z1),r1=proy(ex,x+w,z1),t1=proy(ey,y,z1),a1=proy(ey,y+h,z1),e=2.5;
-  return`<g data-t="${d.t}" class="s${gaya(d)}${d.id===aktif?" naik":""}${st.theme&&st.theme!==d.t?" redup":""}">${ex<x?`<path class="si" d="${segi(l,t,l1,t1,l1,a1,l,a)}"/>`:ex>x+w?`<path class="si" d="${segi(r,t,r1,t1,r1,a1,r,a)}"/>`:""}<path class="si" d="${segi(l,t+1,r,t+1,r1,t1,l1,t1)}"/><path class="at" d="${segi(l+e,t+1,r-e,t+1,r1-e,t1,l1+e,t1)}"/></g>`}).join("");
+  return`<g data-t="${d.t}" class="s${gaya(d)}${d.id===aktif?" naik":""}${st.theme&&st.theme!==d.t?" redup":""}" style="${warna(d)}">${ex<x?`<path class="si" d="${segi(l,t,l1,t1,l1,a1,l,a)}"/>`:ex>x+w?`<path class="si" d="${segi(r,t,r1,t1,r1,a1,r,a)}"/>`:""}<path class="si" d="${segi(l,t+1,r,t+1,r1,t1,l1,t1)}"/><path class="at" d="${segi(l+e,t+1,r-e,t+1,r1-e,t1,l1+e,t1)}"/></g>`}).join("");
 const pandang=(b,dx=0,dy=0)=>{const ex=b.ex+dx,ey=(b.ey+dy)*b.h/100;sudut(b,ex,ey);if(b.buku.length)b.el.querySelector(".gb").innerHTML=muka(b,ex,ey)};
 const miring=(dx,dy)=>{for(const b of RUAS)pandang(b,dx,dy)};
 /* The book under the pointer rises, and its paper top with it */
-function angkat(a){const id=a?.dataset.b||"";if(id===aktif)return;const lama=aktif;aktif=id;for(const b of RUAS)if(b.buku.some(x=>x.d.id===id||x.d.id===lama))pandang(b)}
+function angkat(a){const id=a?.dataset.b||"";if(id===aktif)return;const lama=aktif;aktif=id;if(id)setTimeout(()=>id===aktif&&ambilSampul(id),150);for(const b of RUAS)if(b.buku.some(x=>x.d.id===id||x.d.id===lama))pandang(b)}
 const DALAM=[4,7,5,9,4,6,8];
 /* Where every book goes. Fitting the lettering is the slow part, so the answer is kept, and the next room's is worked out while nothing else happens: a swipe then starts at once. */
 const LETAK=new Map;
@@ -37,7 +37,7 @@ function letak(){const kunci=[RUANG,RAKATAS,GESER.toFixed(2),hurufSiap].join(),a
 let nanti;function letakSebelah(){const r=RUANG;RUANG=r==="non"?"fiksi":"non";try{letak()}finally{RUANG=r}}
 function rakBuku(){const {R,f,bay}=letak(),H=732+TURUN;
   RUAS=[];$("buku").innerHTML=R.map(([x,y,w,eye],k)=>{let p=5;const b={w,h:BB,ex:w/2+(720-x-w/2)*.42,ey:eye,buku:[]};RUAS.push(b);return`<div class="by" style="left:${x}px;top:${y}px;width:${w}px;height:${BB}px"><i class="dd"></i><i class="ln"></i><i class="sd a"></i><i class="sd b"></i><svg class="gb" width="${w}" height="${BB}" aria-hidden="true"></svg><div class="rk">${(bay[k]||[]).map(({d,u,w:bw,h})=>{const z=-DALAM[URUT.indexOf(d)%7],q={d,x:p,y:BB-h,w:bw,h,z},ey=eye*BB/100;b.buku.push(q);p+=bw+1;
-      return`<a class="sp s${gaya(d)}" href="#${d.id}" data-t="${d.t}" data-b="${d.id}" aria-label="${esc(sebut(d))}" style="width:${bw.toFixed(2)}px;height:${h}px;font-size:${f.toFixed(2)}px;--g:translate(${(proy(b.ex,q.x,z)-q.x).toFixed(2)}px,${(proy(ey,q.y,z)-q.y).toFixed(2)}px) scale(${(JAUH/(JAUH-z)).toFixed(4)})">${u.B.map((t,j)=>`<b>${t}${u.satu&&j===u.B.length-1?`<small>${surname(d.a)}</small>`:""}</b>`).join("")}${u.satu?"":`<small class="s">${surname(d.a)}</small>`}${tandai(d)}</a>`}).join("")}</div></div><div class="papan p3" style="left:${x-2}px;width:${w+4}px;top:${y+BB}px"></div>`}).join("")
+      return`<a class="sp s${gaya(d)}" href="#${d.id}" data-t="${d.t}" data-b="${d.id}" aria-label="${esc(sebut(d))}" style="${warna(d)}width:${bw.toFixed(2)}px;height:${h}px;font-size:${f.toFixed(2)}px;--g:translate(${(proy(b.ex,q.x,z)-q.x).toFixed(2)}px,${(proy(ey,q.y,z)-q.y).toFixed(2)}px) scale(${(JAUH/(JAUH-z)).toFixed(4)})">${u.B.map((t,j)=>`<b>${t}${u.satu&&j===u.B.length-1?`<small>${surname(d.a)}</small>`:""}</b>`).join("")}${u.satu?"":`<small class="s">${surname(d.a)}</small>`}${tandai(d)}</a>`}).join("")}</div></div><div class="papan p3" style="left:${x-2}px;width:${w+4}px;top:${y+BB}px"></div>`}).join("")
   +[-GESER,1420+GESER,342,1078].map(x=>`<div class="tg" style="left:${x}px;height:${H}px"></div>`).join("");
   $("buku").querySelectorAll(".by").forEach((e,i)=>{RUAS[i].el=e;pandang(RUAS[i])});
   labeli()}
