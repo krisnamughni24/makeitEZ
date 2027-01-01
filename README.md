@@ -4,18 +4,18 @@
 
 A personal reading archive, shown as two rooms with teak shelves: a study around the desk of a hardware, robotics and IoT engineer for non-fiction, and a music room next door for fiction. Every idea appears twice on the same spread: an academic paraphrase with an APA citation on the left, and the same idea in plain words on the right.
 
-Right now it holds 401 books and 8,241 ideas, at least 20 per book. English is the default language and Indonesian is one click away.
+Right now it holds 401 books and 8,241 ideas, at least 20 per book. The site is in English. Books first written in another language, Indonesian included, can show that text too.
 
 The room is made for computers and for tablets held sideways, and it always fits one screen without scrolling. Smaller windows get a short message instead.
 
 ## Around the rooms
 
-- The two rooms lie side by side. Press the green sticker on the floor (Next, or Back) to walk to the other one, or swipe: left for fiction, right for non-fiction. A finger, the mouse, two fingers on a trackpad and the left and right arrow keys all work, and a short pull falls back. A book always opens in the room it belongs to.
+- The two rooms lie side by side. The sign on the top beam names the room you are in. Press it to walk to the other one, or swipe: left for fiction, right for non-fiction. A finger, the mouse, two fingers on a trackpad and the left and right arrow keys all work, and a short pull falls back. A book always opens in the room it belongs to.
 - Pick a book and it floats out for an overview in front of the blurred room. From there you start reading.
 - The open book lies on a workbench. The breadboard has one LED per idea, and in the music room it is a piano with one key per idea. The arrow keys turn the pages.
 - The multimeter, or the audio knob in the music room, shows the book side, the EZ side, or both.
 - The espresso cup opens a note on the current idea. Notes and saved ideas are kept in the red Saved drawer, in the browser's own storage.
-- The button beside the language choice opens the room in full screen.
+- The button at the right end of the top beam opens the room in full screen.
 - The switch turns the lamp on for day and off for night.
 - Press Oyen the cat and he drives his rover to the shelf, rides the scissor lift up and taps a random book. Press again to skip the ride.
 - A category label on the shelf highlights the books of that category.
@@ -118,6 +118,6 @@ The other academic versions are paraphrases, not quotations. They were written w
 
 ## Languages
 
-The interface is complete in English and Indonesian. Every book has English and Indonesian text. For the 78 books by Pramoedya, Ahmad Tohari, Hamka, Marah Rusli, Abdul Muis, Armijn Pane, Mochtar Lubis, Mangunwijaya, Leila S. Chudori, Eka Kurniawan, Dee Lestari, Andrea Hirata, Ahmad Fuadi and Tere Liye, Indonesian is the original language. Except for the three older books named above, they were written without the full text at hand, so check the book before quoting.
+The interface is in English. Every book also has Indonesian text in `data/id-*.json`, and the interface wording is kept in both languages in the source (`L(indonesian, english)`), but the site has no language switch. For the 78 books by Pramoedya, Ahmad Tohari, Hamka, Marah Rusli, Abdul Muis, Armijn Pane, Mochtar Lubis, Mangunwijaya, Leila S. Chudori, Eka Kurniawan, Dee Lestari, Andrea Hirata, Ahmad Fuadi and Tere Liye, Indonesian is the original language, and the button at the foot of the page shows it. Except for the three older books named above, they were written without the full text at hand, so check the book before quoting.
 
 The 219 books first written in another language can also show the academic side in it: Japanese (74), Chinese (60), German (37), Russian (20), French (17), Ancient Greek (5), Danish (3), Latin (2) and Swedish (1). Apart from the Japanese, Chinese, Russian and German works mentioned above, those texts are paraphrases written with AI help too, not quotations from the original, and no native reader has checked them.

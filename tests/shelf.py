@@ -40,10 +40,7 @@ async def main(url):
             page.on("pageerror", lambda e: errors.append(str(e)))
             await page.goto(url)
             await page.wait_for_timeout(1500)
-            for language in ("en", "id"):
-                if language == "id":
-                    await page.click("#bhs button:nth-child(2)")
-                    await page.wait_for_timeout(400)
+            for language in ("en",):
                 for name, books in (("fiksi", 209), ("non", 192)):
                     await page.keyboard.press("ArrowRight" if name == "fiksi" else "ArrowLeft")
                     await page.wait_for_timeout(300)
@@ -99,12 +96,14 @@ async def main(url):
         expect(await swipe(1100, 500) == "fiksi", "a swipe to the left does not lead to the music room")
         expect(await address() == "", "a swipe that starts on a book opened the book")
         expect(await swipe(500, 1100) == "non", "a swipe to the right does not lead back to the study")
-        await page.click("#stiker")
+        await page.click("#papan")
         await page.wait_for_timeout(1200)
-        expect(await page.get_attribute("#ruang", "data-ruang") == "fiksi", "the floor sticker does not lead to the music room")
-        await page.click("#stiker")
+        expect(await page.get_attribute("#ruang", "data-ruang") == "fiksi", "the sign does not lead to the music room")
+        expect(await page.inner_text("#papan") == "Fiction", "the sign does not name the music room")
+        await page.click("#papan")
         await page.wait_for_timeout(1200)
-        expect(await page.get_attribute("#ruang", "data-ruang") == "non", "the floor sticker does not lead back to the study")
+        expect(await page.get_attribute("#ruang", "data-ruang") == "non", "the sign does not lead back to the study")
+        await page.mouse.move(700, 500)
         await page.mouse.wheel(120, 0)
         await page.wait_for_timeout(1200)
         expect(await page.locator("#skala").count() == 1, "the old room is still there after the walk")
