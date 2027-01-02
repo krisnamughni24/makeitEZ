@@ -35,7 +35,7 @@ for o in out: lain[o['b']].append(o)
 belum=[i for i in ids if i not in en]
 DATA=[dict(id=d['id'],b=d['b'],a=d['a'],t=GRUP[d['t']],f=d['t'],s=d['s'],n=1+len(lain[d['id']])) for d in buku]
 import sampul; s=s.replace('/*SAMPUL*/',J(sampul.muat(ids)))
-s=s.replace('/*DATA*/','const DATA=['+',\n'.join(J(d) for d in DATA)+'];').replace('/*BAHASA*/','const TEMA_EN='+J({x[0]:x[3] for x in kat})+',GRUP='+J(grup)+',SIT='+J(terjemah.SITUASI)+',NUSANTARA=new Set('+J('sejarah iman karya pramoedya tohari hamka awal lubis mangun leila eka laksmi okky ayu dee hirata fuadi ziggy tereliye'.split())+'),TERBIT='+J(terjemah.TERBIT)+',ASLI='+J(terjemah.JUDUL)+',ADA=new Set('+J(sorted(b for v in asli.values() for b in v))+'),BELUM=new Set('+J(belum)+');')
+s=s.replace('/*DATA*/','const DATA=['+',\n'.join(J(d) for d in DATA)+'];').replace('/*BAHASA*/','const TEMA_EN='+J({x[0]:x[3] for x in kat})+',GRUP='+J(grup)+',SIT='+J(terjemah.SITUASI)+',NUSANTARA=new Set('+J('sejarah iman karya pramoedya tohari hamka awal lubis mangun leila eka laksmi okky ayu dee hirata fuadi ziggy tereliye yusi'.split())+'),TERBIT='+J(terjemah.TERBIT)+',ASLI='+J(terjemah.JUDUL)+',ADA=new Set('+J(sorted(b for v in asli.values() for b in v))+'),BELUM=new Set('+J(belum)+');')
 # One idea: [concept, academic, headline, plain, thing to try, own reference, caveat], without the empty tail
 def baris(*v):
     v=[x or 0 for x in v]

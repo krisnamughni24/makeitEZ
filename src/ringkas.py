@@ -54,6 +54,9 @@ SUMBER = {
     'OEC': ('OECD', 'https://www.oecd.org/'),
     'WBK': ('World Bank', 'https://openknowledge.worldbank.org/'),
     'ADK': ('Angela Duckworth’s website', 'https://angeladuckworth.com/'),
+    'HSK': ('Jurnal Pembelajaran Sastra, HISKI Malang', 'https://journal.hiskimalang.com/index.php/hiskimalang/article/view/'),
+    'YYG': ('Yinyang, a journal of gender studies', 'https://pdfs.semanticscholar.org/'),
+    'BSB': ('Basabasi, a review in Indonesian', 'https://basabasi.co/'),
     'AKL': ('University of Auckland', 'https://profiles.auckland.ac.nz/'),
 }
 
