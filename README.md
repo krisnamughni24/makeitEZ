@@ -27,7 +27,7 @@ The room is made for computers and for tablets held sideways, and it always fits
 - My display holds five books of your own choice. Put on display is in the overview of every textbook; with five on it already, you choose which one goes back.
 - A book that several courses use stands on the shelf once, and a book on display has left its place, so nothing is there twice.
 - Start reading opens a long summary: the chapters on the left, key terms in the margin, drawings and formulas in the text, and a ruler under the header that fills up as you read. Each chapter can have a note.
-- A long summary is only written when the full text of the book is free to read, and it is checked against that text. The other books say that the summary is not available yet. Six are ready: *Linear Algebra Done Right*, *Operating Systems: Three Easy Pieces*, *Game Programming Patterns*, *Dive into Deep Learning*, *Software Engineering at Google* and *Mastering Bitcoin*.
+- A long summary is only written when the full text of the book is free to read, and it is checked against that text. The other books say that the summary is not available yet. Thirteen are ready: *Linear Algebra Done Right*, *Discrete Mathematics: An Open Introduction*, *OpenIntro Statistics*, *Think Python*, *Operating Systems: Three Easy Pieces*, *Artificial Intelligence: Foundations of Computational Agents*, *Dive into Deep Learning*, *Natural Language Processing with Python*, *Software Engineering at Google*, *Test-Driven Development with Python*, *Eloquent JavaScript*, *Game Programming Patterns* and *Mastering Bitcoin*.
 
 ## Run it
 

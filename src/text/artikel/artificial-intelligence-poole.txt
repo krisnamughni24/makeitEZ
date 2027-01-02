@@ -1,0 +1,67 @@
+# Checked against the online third edition (artint.info/3e): sections 1.1, 1.2, 1.5, 2.1, 3.5, 3.6, 4.1, 7.1, 9.1, 9.3, 12.1, 13.1, 13.4, 18.1 to 18.3 and 19.2
+dek Artificial intelligence as one question, asked again under harder and harder conditions: **what should it do now?**
+sumber https://artint.info | The third edition can be read free online:
+
+## Judge it by what it does
+:: Agent | Something that acts in a world. A dog, a thermostat and a company all count.
+David Poole and Alan Mackworth begin with a definition that avoids a lot of arguing. AI studies agents that act intelligently, and an agent is judged by its actions alone. Whether there's anybody home doesn't come into it. Two agents that do the same things are equally good.
+And acting intelligently is a matter of degree. It means doing what suits your goals and your circumstances, changing your mind when things change, learning from what happened, and **coping with the fact that you never know everything and never have all day.**
+! aip-agen.svg | **Figure 1.** Every agent in the book has this shape. The chapters differ in what goes on inside the green box.
+
+## 1 How hard is the world?
+:: Bounded rationality | Choosing the best action you can find with the time and the computing power you have.
+Instead of a list of techniques, the book gives you a list of dials. Does the agent look one step ahead or far into the future? Can it see everything or only a part? Does it know what its actions lead to? Is it alone, or are there others with plans of their own? Is it given its knowledge, or does it have to learn?
+With all the dials turned low you have a puzzle. With all of them turned up you have ordinary life. Each chapter turns up one or two, and that explains why there are so many methods: **they belong to different worlds.**
+One dial concerns time. A perfect answer that comes too late is a bad answer. A useful method has something to say at any moment and gets better the longer you let it think.
+
+## 2 Looking ahead
+:: Search | Trying out sequences of actions in your head until one of them reaches the goal.
+:: Frontier | The paths you've found but haven't yet followed any further.
+:: Heuristic | A quick estimate of how far it still is.
+The simplest world is a map that doesn't change. You know where you are, where you want to go and what every step costs. Then thinking is a matter of search: keep a collection of paths, take one, make it a step longer, and repeat.
+What matters is which one you take. Always the oldest and you move out evenly in all directions. Always the newest and you dive into one corner. It gets clever once you can estimate what's left. The method called A* adds up what a path has cost and what it will cost at the least:
+$$ f(p)=\operatorname{cost}(p)+h(p)
+! aip-cari.svg | **Figure 2.** The path by way of D looks promising, because what's behind you and what's ahead are counted together.
+There's a condition. **The estimate must never be too high.** The straight-line distance is safe, because no road is shorter than that. With such an estimate the first path that reaches the goal is also the cheapest.
+> A* combines the cost of a partial path with a heuristic estimate of the remaining cost, and it returns an optimal solution if that heuristic never overestimates (Poole & Mackworth, 2023, Chapter 3).
+
+## 3 Ruling things out
+:: Constraint | A condition that a combination of values must meet.
+For some problems the route doesn't matter, only the result. A timetable, a crossword, a seating plan. You have a number of blanks, a list of options for each, and rules about what goes together.
+You could try all combinations, and there are usually far too many. It's better to cross things out first. If the hall is taken on Monday, strike Monday for everybody who needs the hall, and see what that rules out in turn. Sometimes the answer simply remains. Sometimes you have to guess one and continue. Anyone who does sudokus knows the method.
+
+## 4 Learning
+:: Supervised learning | Learning from examples that come with the right answer.
+:: Bias | What makes a learner prefer one explanation over another before it has seen the data.
+Nobody can think of everything in advance, so the agent has to get better on its own. And better has to mean something. The book insists that you measure it on new cases, because remembering the old ones is no achievement.
+It has a surprise in store about bias. In daily life that's a bad word. In learning you can't do without it. Infinitely many rules fit the same examples, so **a learner without any preference can't say anything about tomorrow.** What you can do is know what your preferences are and choose them with care.
+
+## 5 Not being sure
+:: Prior | What you believe before you see the evidence.
+:: Posterior | What you believe afterwards.
+:: Belief network | A drawing of which things influence one another directly.
+Most of the time you don't know how things stand. Then you still have to act, and the authors say what that amounts to: you're gambling. Probability is the arithmetic that goes with it.
+They take probability as a measure of belief. Two people with different information can rightly believe different things, and there's nothing arbitrary about that. New evidence changes your belief in a fixed way:
+$$ P(h\mid e)=\frac{P(e\mid h)\,P(h)}{P(e)}
+With a hundred things to keep track of this becomes hopeless, unless you notice that most of them don't affect each other directly. The alarm goes off because of smoke, whatever the smoke came from. Draw only the arrows that matter and **a monstrous calculation falls apart into small ones.**
+
+## 6 What do you want?
+:: Utility | A number for how much an outcome is worth to you.
+Knowing the odds isn't enough. An agent also needs to know what it prefers, and how strongly. From a few reasonable demands, for example that you don't go round in circles between three options, it follows that you can describe preferences with numbers. You then choose the action with the best average result.
+The demands are meant to be questioned. Would you always want to follow them? People often don't, and the book discusses that too.
+
+## 7 Learning from rewards
+:: Reinforcement learning | Learning what to do from rewards and punishments.
+:: Exploration | Trying something in order to learn from it, even if it doesn't look best.
+Turn up all the dials at once. The agent doesn't know how the world works. It does something, and now and then there's a reward.
+Two things make that hard. The reward often comes long after the action that earned it, so which one deserves the credit? And there's the choice you make each time you go out for coffee.
+! aip-coba.svg | **Figure 3.** Go where it was good, or try something you hardly know? This example was made up for the summary.
+Always take what you know and you may never find the best place. Always try something new and you drink a lot of bad coffee. **You need both**, and more of the trying at the beginning.
+
+## 8 For whom?
+In the last part the authors look at the world outside the laboratory. Systems that learn from the past repeat the past, unfairness included. Every system that makes decisions carries values in it, so they ask whose those are. Usually they're the values of whoever built it or owns it. The profits of the technology and its damage don't land with the same people.
+They don't offer an easy way out. They want the people who build these systems to treat such questions as **part of the work and not as something for afterwards.**
+> Any AI-based decision system embeds values, typically those of its designer, its owner or its training data, which makes it necessary to ask whose values they are (Poole & Mackworth, 2023, Chapter 18).
+
+## What to take with you
+Next time you read about a new system, take out the dials. What can it see? How far does it look ahead? Who told it what's good? Does it learn while it works, or did it stop learning long ago? You'll know more after four questions than after most of the headlines.

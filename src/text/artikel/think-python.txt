@@ -1,0 +1,66 @@
+# Checked against the notebooks of the third edition (github.com/AllenDowney/ThinkPython, branch v3): preface and chapters 1 to 10, 12, 14, 15, 17 and 19
+dek A first programming course in small steps. Python is the language, and **the way of thinking** is the subject.
+sumber https://allendowney.github.io/ThinkPython | The third edition is free to read as notebooks:
+
+## Two languages at once
+Learning to program, says Allen Downey, means learning two languages. One is Python. The other is the vocabulary that programmers use to talk about programs. Skip the second and you can't read an error message, ask a good question or follow the answer. So every new term gets a definition, and each chapter ends with the full list.
+The book is written for people who have never programmed. It's short on purpose, because effort spent on reading is effort you can't spend on practice. The third edition also shows how to use a chatbot as a study partner.
+
+## 1 A computer takes you at your word
+:: Formal language | A language designed for a purpose, in which every sentence has one meaning.
+:: Syntax error | A mistake in the form. The program doesn't start.
+:: Runtime error | Something goes wrong while the program runs, and Python stops with a message.
+:: Semantic error | The program runs fine and does something you didn't mean.
+People leave out half of what they mean and still understand each other. A program has exactly one meaning, and it's the one you wrote down.
+That gives you three kinds of mistakes, and it helps to know which one you're dealing with. The first two announce themselves. The third doesn't. If you want the average of 1 and 3 and type `1 + 3 / 2`, you get 2.5 and no complaint. **Python did what you said.**
+
+## 2 Give it a name
+:: Function | A group of steps with a name.
+:: Argument | A value you hand to a function.
+:: Refactoring | Improving the code without changing what it does.
+As soon as a few lines belong together, put them in a function. You can read the name from then on, and if something has to change, you change it in one place.
+Downey shows how this goes with a turtle that draws as it walks. First there's a handful of lines for a square. They become a function. Then the size becomes an argument, then the number of sides, and suddenly you can draw any polygon. With enough sides it's nearly a circle. Nobody designs this in one go. **You start with something that works and make it more general.**
+
+## 3 Small steps
+:: Incremental development | Adding a little code, testing it, and only then adding more.
+Spending a lot of time looking for mistakes is a sign that you wrote too much before you tried it. Write two lines and run them. If something breaks, you know where to look.
+Put in extra lines that print what's going on and take them out once you're satisfied. It feels slow. In practice it's faster than writing a whole page and then wondering which line is to blame.
+
+## 4 A function that calls itself
+:: Recursion | Solving a problem by having a function call itself on a smaller version of it.
+:: Base case | The version so small that the answer is obvious.
+This is the idea that beginners stare at longest. A countdown from 3 prints 3 and then asks for a countdown from 2.
+! tp-rekursi.svg | **Figure 1.** Every call hands a smaller number to the next. At zero there's nothing left to hand on.
+It works as long as each step gets closer to the base case. Forget that one and the calls pile up until Python gives up. When you read such a function, don't follow it all the way down. Trust that the smaller call does its job, and check whether this step is right.
+
+## 5 Words, lists and a trap
+:: Mutable | Can be changed after it was made.
+:: Alias | A second name for the same object.
+In 1939 a novel appeared that didn't contain the letter e anywhere. How hard is that? You loop over a list of 113,783 English words, count the ones with an e, and find that they make up two thirds. A question, a loop and a counter: a surprising number of programs look like this.
+Strings can't be changed and lists can, and that leads to a trap. Write `b = a` and you don't get a second list. You get a second name.
+! tp-alias.svg | **Figure 2.** Two lists can look the same and still be two lists. With two names for one list, a change through one shows up under the other.
+> Assigning one variable to another creates a second reference to the same object, so a change made to a mutable object through one name is visible through the other (Downey, 2024, Chapter 9).
+
+## 6 The dictionary
+:: Dictionary | A collection in which you look up a value by its key.
+:: Memo | An answer that you keep because you'll need it again.
+Downey counts the dictionary among the best things in Python. You give it a key and it gives you the value, and it takes about the same time whether it holds ten items or a million.
+He shows what that means. Which words in the list are also words when you read them backwards? Search the list again for each word and you need almost 13 billion comparisons. Put the words in a dictionary first and the answer is there before you've let go of the key.
+It also gives a forgetful function a memory. Write down each answer you've worked out, look there first, and something that took ages is instant. **Time saved by using a bit of space** is a trade you'll make again and again.
+
+## 7 A program that writes
+:: Markov analysis | Keeping track of which words follow which in a text.
+One chapter takes *Dr. Jekyll and Mr. Hyde* apart. The program counts the words and then remembers, for each word, every word that came after it. Choose one of those at random, look up what follows that one, and go on.
+! tp-markov.svg | **Figure 3.** One step of the writer. A word that followed more often has a bigger chance. The words here are only an example.
+The result sounds like Stevenson on a confused day. With two words as the key it gets better. It's a pleasant surprise how far you come with one dictionary and a loop, and it makes you look differently at the chatbot next to it.
+
+## 8 Types of your own
+:: Class | A description of a new type of object.
+:: Pure function | A function that gives back a result and changes nothing else.
+:: Inheritance | Making a new class as a variation on an existing one.
+In the last part you make your own types: a time of day, a playing card, a deck. Downey first does it with ordinary functions and only then moves them into the class. That way you see that a method is just a function that belongs to something.
+His advice is to change as little as possible. Let a function make a new object and leave the old one alone, unless there's a good reason not to. And before you patch the same function for the third time, stop and look at the problem again. Adding up hours, minutes and seconds takes a lot of fuss, until you notice that a time is simply a number of seconds.
+Inheritance comes last. A hand of cards is a deck with a few extra wishes, so you describe only what's different.
+
+## What to take with you
+Very little here is about Python alone. Name things. Take small steps. Look at what the program really does before you decide what's wrong with it. And when something gets complicated, suspect that there's a simpler way to see it.

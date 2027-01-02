@@ -1,0 +1,77 @@
+# Checked against the book's source text (github.com/marijnh/Eloquent-JavaScript): the introduction and chapters 1, 3, 4, 5, 6, 7, 8, 10, 11, 12, 14, 15 and 20
+dek Learn to program with the language that every browser speaks, from **a first line of code to a small language of your own.**
+sumber https://eloquentjavascript.net | The fourth edition is free to read on the author’s site:
+
+## Building without getting lost
+Marijn Haverbeke doesn't promise that programming is easy. The rules are simple, he says, but whatever you build on them soon has rules of its own. You're making your own maze, and you might get lost in it.
+So the book is mostly about keeping things clear. Part one covers the language, part two the browser, and the last part takes JavaScript out of the browser with Node.js. In between there are projects, and you learn most by typing them in and breaking them.
+He also has a word for the days when nothing makes sense: you're fine, keep at it. Take a break and read the passage again.
+
+## 1 Everything is a value
+:: Value | A piece of data, such as a number, a text or true and false.
+:: Binding | A name that holds on to a value. Other books call it a variable.
+Inside a computer there are only bits, billions of them. To keep from drowning, a language bundles them into values. JavaScript has numbers, strings, Booleans and a few more, and you get one simply by writing it down.
+The language is easygoing about mixing them, which is pleasant until it isn't. Multiply 8 by nothing and you get 0. Write "5" minus 1 and you get 4, but "5" plus 1 gives you "51". **Nobody warns you.** The safe habit is to compare with three equals signs, which never converts anything behind your back.
+
+## 2 Functions, and what they remember
+:: Scope | The part of a program in which a name can be used.
+:: Closure | A function that keeps access to the names around it, even after the surrounding code has finished.
+A function is a piece of program with a name on it. Use it well and you read the name instead of the twenty lines behind it.
+Every function can see the names in the code around it, and nobody outside can see the names within. It keeps that view when you hand it to somebody else:
+```
+function multiplier(factor) {
+  return number => number * factor;
+}
+const twice = multiplier(2);
+twice(21);   // 42
+```
+The function called twice still knows that its factor is 2. **Functions are values**, so you can store them, pass them along and create new ones while the program runs.
+
+## 3 A man who turns into a squirrel
+:: Array | A list of values in a fixed order.
+:: Object | A bundle of named values.
+To explain data, Haverbeke tells a story. Now and then Jacques changes into a squirrel at night, and he'd like to know why. He keeps a diary of everything he does. The days go into an array, and each day is an object that holds a list of activities and whether it happened.
+Then a program goes through all the activities and works out how strongly each is connected to the change.
+! ejs-tupai.svg | **Figure 1.** Jacques's diary for pizza. There's hardly any connection.
+Peanuts score high, and brushing his teeth seems to protect him. Combine the two and the match is perfect. It happens exactly on the days when he eats peanuts and doesn't brush his teeth. A few lines of code found what he had missed for years.
+
+## 4 Words for bigger steps
+:: Abstraction | A word for a whole set of steps, so you can leave the steps out.
+:: Higher-order function | A function that takes another function as input or gives one back.
+There are two ways to write a recipe for pea soup. One tells you to put a cup of peas in a container, to add water until they're covered, and so on down to the last movement. The other says: soak the peas for twelve hours. The second is shorter because it trusts you to know some words.
+Programs are the same. A loop that picks out some items is the long recipe. With filter, map and reduce you say what you want:
+```
+people.filter(p => p.age > 30).map(p => p.name)
+```
+The long version isn't wrong, but it gives mistakes more room to hide. **Notice when you're working at too low a level.**
+> Haverbeke (2024, Chapter 5) argues that program size carries a cost of its own, since a larger program is harder to understand and leaves more room for mistakes.
+
+## 5 Keeping the insides inside
+:: Interface | The part of an object or module that others may use.
+:: Module | A file that says what it needs from others and what it offers them.
+Give each piece of a program a small front door and keep the rest private. As long as the door stays the same, you can rebuild everything behind it. And anything that has the same door can take its place.
+Without this you end up with what programmers call a big ball of mud. Everything sticks to everything, and when you pull out one piece the whole thing comes along.
+One project shows what it's like to do it well. A robot delivers parcels in a village. Instead of an object for each parcel, house and robot, the whole village is one value, and a move produces a new village and leaves the old one as it was. That makes it easy to test, and easy to let two robots compete.
+
+## 6 When it goes wrong
+:: Exception | A way to stop the normal course of a program and report a problem to whoever can deal with it.
+JavaScript lets you get away with a lot, so you have to look for mistakes yourself. Write small tests that run by themselves. Doing it by hand gets boring, and then you skip it.
+When something does break, there's a strong urge to change things at random and see if it helps. Don't. **Think first.** Look at what happens, come up with an explanation, and test the explanation.
+
+## 7 Doing something while you wait
+:: Asynchronous | Started now and finished later, while the program carries on.
+:: Promise | A receipt for a value that isn't there yet.
+A processor is fast and a network is slow. A program that stands still until an answer arrives wastes most of its time.
+! ejs-tunggu.svg | **Figure 2.** The same two requests. If you start the second before the first has come back, you're ready sooner.
+JavaScript therefore never stands still. You start something and say what should happen when it's done. At first that led to functions inside functions inside functions. A promise made it tidier, and with the words async and await the code reads from top to bottom again, although it still waits in between.
+There's one rule to remember. **Only one piece of your code runs at a time.** If it takes long, nothing else gets a turn, and the page freezes.
+
+## 8 The page is a tree
+:: DOM | The browser's model of the page, which a program can read and change.
+:: Event handler | A function that the browser calls when something happens, such as a click.
+To you a page looks flat. The browser sees boxes within boxes and keeps them as a tree.
+! ejs-pohon.svg | **Figure 3.** A tiny page and its tree. Change a branch and the screen changes with it.
+Your program can walk through the tree, add a branch or take one away. And instead of asking over and over whether somebody has clicked, you leave a function behind and the browser calls it. That's all you need for the projects at the end: a platform game, a paint program and a website where people share their skills.
+
+## What to take with you
+Halfway through, the book builds a programming language of its own called Egg, in about the space of one chapter. It's a playful way to make a serious point. **A language is only a program**, and so is everything else that looked like magic. If you can take it apart, you can build it.

@@ -223,7 +223,7 @@ art-of-software-testing | The Art of Software Testing | Glenford J. Myers, Corey
 foundations-of-software-testing | Foundations of Software Testing | Dorothy Graham, Erik van Veenendaal, Isabel Evans, Rex Black | 2008 | Rev. | Cengage | 2031871 | 7ab | 
 xunit-test-patterns | xUnit Test Patterns | Gerard Meszaros | 2007 |  | Addison-Wesley | 87721 | 222 | 
 lessons-learned-in-kaner | Lessons Learned in Software Testing | Cem Kaner, James Bach, Bret Pettichord | 2002 |  | Wiley | 300601 | 135 | Lessons in Software Testing
-test-driven-development-percival | Test-Driven Development with Python | Harry Percival | 2017 | 2 | O’Reilly | 8508810 | fff | 
+test-driven-development-percival | Test-Driven Development with Python | Harry Percival | 2025 | 3 | O’Reilly | 8508810 | fff | 
 
 @ Apps and interaction | #ffa394
 = Web Application Development | Ask politely,/get a page back | GET → 200 OK | web

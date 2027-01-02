@@ -1,0 +1,64 @@
+# Checked against the online fourth edition (discrete.openmathbooks.org/dmoi4): sections 0.1, 1.1 to 1.4, 2.1 to 2.5, 3.1 to 3.4 and 4.1 to 4.6
+dek Mathematics about things you can count one by one: statements, networks, choices and sequences. **Every topic begins with a puzzle.**
+sumber https://discrete.openmathbooks.org/dmoi4 | The fourth edition can be read free online:
+
+## What makes it discrete
+Ask everyone who reads a book how many children they have. You'll get 0, 1, 2, perhaps 6. Nobody has 1.32419. That's the difference with calculus. Here the possible answers stand apart from one another, and there's nothing in between.
+Oscar Levin wrote the book for students in their first years, and many of his own wanted to become teachers. Each section starts with a question you can begin on right away. Ten people at a party all shake hands: how many handshakes is that? You're meant to try before you read on, and **the trying is half the course.**
+
+## 1 Saying exactly what you mean
+:: Implication | A statement of the form "if P, then Q".
+:: Converse | The same statement turned round: "if Q, then P".
+:: Contrapositive | "If not Q, then not P". It always says the same as the original.
+A mother tells her son: if you don't eat your broccoli, you won't get any ice cream. He eats it all. Does he get ice cream? She never said. She told him what happens if he doesn't eat it, and nothing about what happens if he does.
+In conversation you'd guess what she means. In mathematics you may only use what's there. So an implication is false in a single case, when the first part is true and the second isn't. In every other case it stands, even if the first part is nonsense.
+Turn it round and you have a different claim. If he got ice cream, he must have eaten the broccoli: that does follow. Mixing these two up is **one of the most common mistakes in reasoning**, and not only in mathematics.
+
+## 2 Proving it
+:: Direct proof | Starting from what you know and working your way to the conclusion.
+:: Proof by contradiction | Assuming that the claim is false and showing that this leads to nonsense.
+:: Induction | Proving a statement for the first number, and proving that each number passes it on to the next.
+A few examples don't prove anything, however many there are. A proof covers all cases at once.
+You can go straight ahead. Or you suppose the opposite and follow it until it crashes. People who solve sudokus do this all the time. If the 7 goes here, there's no room for the 3 over there, so the 7 doesn't go here.
+For claims about all whole numbers there's a third way, and Levin explains it with dominoes.
+! dm-domino.svg | **Figure 1.** Two things have to be right. The first one falls, and every one that falls knocks over the next.
+You never touch the thousandth domino. **You only show that it can't stay standing.**
+> Induction establishes a claim for every natural number by proving a base case and by proving that the truth of the claim for one number implies its truth for the next (Levin, 2025, Chapter 4).
+
+## 3 Dots and lines
+:: Graph | A set of points, some of which are connected by lines.
+:: Degree | The number of lines that meet at a point.
+:: Euler trail | A route that uses every line exactly once.
+The town of Königsberg had seven bridges, and people wondered whether you could take a walk that crossed each of them once. Leonhard Euler settled the matter in 1735. He threw away the streets, the distances and the shape of the islands, and kept what matters: which piece of land is connected to which.
+! dm-jembatan.svg | **Figure 2.** The town, and what's left of it when you only ask what is connected. The numbers count the bridges at each place.
+Now look at a place you pass through on the way. You come in by one bridge and leave by another, so its bridges go in pairs. Only the start and the finish may have an odd number. In Königsberg all four are odd, so the walk doesn't exist. **Nobody has to try all the routes.**
+Once you have the picture, you see it everywhere. Towns and roads, people and friendships, radio stations that would disturb each other on the same frequency.
+
+## 4 Crossing lines and coloring maps
+:: Planar graph | A graph you can draw without any lines crossing.
+:: Chromatic number | The smallest number of colors with which connected points always differ.
+Three houses each need water, gas and electricity. Can you draw the nine pipes without a crossing? You can keep trying, and it will keep failing. Euler found that in a flat drawing the points, lines and areas always add up in the same way:
+$$ v-e+f=2
+With that you can show that the nine pipes would need more room than a flat sheet has.
+A map is a graph too. Put a point in each country and connect the neighbors. However complicated the map is, four colors are enough. For graphs that don't come from a map there's no such limit, and **nobody knows a quick way to find the number.**
+
+## 5 Counting without counting
+:: Permutation | An arrangement in which the order matters.
+:: Combination | A selection in which the order doesn't matter.
+With 2 shirts, 4 pairs of pants and 18 bow ties you have 144 outfits. Each choice multiplies the ones before it. You add only when it's one thing or the other, like a shirt and a skirt or else a dress.
+Most mistakes come from one question that wasn't asked: does the order matter? A first, second and third prize for three people out of ten is different from a committee of three. Every committee turns up six times among the prizes, so you divide by six:
+$$ \binom{10}{3}=\frac{10\cdot9\cdot8}{3\cdot2\cdot1}=120
+All these numbers sit together in one triangle, where each number is the sum of the two above it.
+! dm-pascal.svg | **Figure 3.** Pascal's triangle. To choose 2 out of 4, either you take the last one and need 1 more from the other three, or you skip it and need 2 from those three.
+Blaise Pascal wrote about it in 1653, and it was known in China centuries before. Levin likes proofs in this style. Count the same thing in two ways, and the two answers must be equal.
+
+## 6 What comes next?
+:: Recursive definition | A rule that gets each term from the ones before it.
+:: Closed formula | A rule that gives you any term directly.
+A tower of disks has to move from one peg to another, one disk at a time, and never a larger one on a smaller one. How many moves does it take? Don't start with the whole tower. Do one disk, then two, then three, and write down the answers. They form a sequence, and in a sequence you can look for a pattern.
+The differences between the terms tell you a lot. If they're all the same, the formula is a straight line. If the differences themselves have a constant difference, there's a square in it. That also settles the handshakes. The first person shakes nine hands, the next one eight more, and so on:
+$$ 9+8+\cdots+1=\frac{9\cdot10}{2}=45
+> A combinatorial proof establishes an identity by showing that both of its sides count the same collection of objects (Levin, 2025, Chapter 3).
+
+## What to take with you
+The book keeps making the same move. Take a question with too much in it, throw out everything that doesn't matter, and look at what's left. Most of the work is in deciding what to throw out. After that the answer is often short.

@@ -1,0 +1,66 @@
+# Checked against the book's LaTeX source (github.com/OpenIntroStat/openintro-statistics): chapters 1 to 5, 8 and 9
+dek How to learn something from data **without fooling yourself**, with real studies from the first page on.
+sumber https://www.openintro.org/book/os | The PDF can be downloaded free through the publisher’s site:
+
+## It starts with a surprise
+Doctors had high hopes for stents, small tubes that keep a blood vessel open. They help heart patients, so why not people at risk of a stroke? In one study 451 patients took part, and chance decided who got a stent.
+! os-stent.svg | **Figure 1.** The result after a year. The group with the stents did worse.
+The book opens with this case because it shows what statistics is for. The idea was reasonable and the specialists believed in it. The data said otherwise. The authors add a warning straight away: these were particular patients and one particular stent, so **don't stretch the result further than it reaches.**
+
+## 1 Where the data come from
+:: Observational study | You watch what happens and don't interfere.
+:: Experiment | You decide who gets what, usually by drawing lots.
+:: Confounding variable | Something else that is connected to both of the things you're looking at.
+"A man on the news got mercury poisoning from eating swordfish, so swordfish must be dangerous." The man may well exist. But you heard about him because his case was unusual. One striking story tells you little about the rest.
+Better data start with a random sample, so that nobody gets to choose the convenient cases. And if you want to know about causes, you need more than a good sample. Chance has to decide who gets the treatment. Then both groups are alike in everything else, including things you never thought of.
+Without that, something in the background can play a trick on you. People who use more sunscreen have more skin cancer. They're also the ones who spend more time in the sun.
+> A causal conclusion is best supported when treatments have been assigned at random, because observational data leave open that a confounding variable explains the association (Diez et al., 2019, Chapter 1).
+
+## 2 Look before you calculate
+:: Median | The value in the middle when you line everything up.
+:: Standard deviation | Roughly how far a typical value lies from the average.
+Draw the data first. A histogram shows at a glance whether there's one hump or two, and whether there's a long tail on one side. The average won't tell you.
+A single extreme value can drag the average along with it. The median hardly notices. That's why you hear about the median income and not the average one. Which of the two is right depends on your question, so **say which one you use.**
+
+## 3 Could it be luck?
+:: Simulation | Letting a computer play out chance many times to see what it can do.
+A small trial of a malaria vaccine had 20 volunteers. Of the six who got a placebo, all six were infected. Of the fourteen who got the vaccine, five were. That looks convincing, but it's a small group. Could it have been chance?
+The authors answer with a pack of cards before any formula appears. Write the twenty outcomes on cards, shuffle them, and deal them into a group of fourteen and a group of six. Now the vaccine can't matter. Look at the difference and do it again, a hundred times. A gap as large as the real one turned up in only about two of the hundred.
+So either something rare happened, or the vaccine did something. **That's the whole idea behind a statistical test**, and everything later is a faster way to get there.
+
+## 4 Turning a question round
+:: Conditional probability | The chance of one thing, given that you already know another.
+One example in the book is about breast screening in Canada. In a given year about 0.35 percent of women develop the disease. The test misses 11 percent of the cases, and it raises a false alarm for 7 percent of the healthy women. Somebody gets a positive result. How likely is it that she's ill?
+Most people guess high. In these figures it's about 4 percent:
+$$ \frac{0.0035\times0.89}{0.0035\times0.89+0.9965\times0.07}\approx0.04
+Healthy women are so much more numerous that their false alarms outnumber the real cases. It's an example with the book's own numbers and no advice to anyone. But the lesson holds everywhere: **the chance of a positive test when you're ill is not the chance of being ill when the test is positive.**
+
+## 5 How sure are you?
+:: Standard error | How much an estimate would vary if you repeated the study.
+:: Confidence interval | A range of plausible values around the estimate.
+A poll asks 1,000 Americans about solar energy and 88.7 percent are in favor. Ask another thousand and you get a slightly different number. Do it ten thousand times on a computer and the results pile up into a bell shape around the true value. That happens so reliably that it has a name, the central limit theorem, and it tells you how wide the bell is:
+$$ SE=\sqrt{\frac{p\,(1-p)}{n}}
+For this poll it's about one percentage point. Go roughly two of those to either side and you have the 95 percent confidence interval, from 86.7 to 90.7.
+! os-interval.svg | **Figure 2.** Polls played out by a computer. Each bar is one poll's 95 percent interval. About one in twenty misses the truth, and in real life nobody tells you which.
+Notice the square root in the formula. To cut the uncertainty in half you need four times as many people.
+
+## 6 Innocent until proven otherwise
+:: Null hypothesis | The cautious assumption that nothing special is going on.
+:: P-value | How likely data at least this extreme would be if the null hypothesis were true.
+A test works like a court. You begin with the assumption that there's nothing there. Only when the evidence would be very strange in that case do you let go of it. If you don't, you haven't proved that there's nothing. You've only failed to show that there's something.
+Courts make two kinds of mistakes. They convict an innocent person or let a guilty one go, and being stricter about the first means more of the second. In research the usual line is 5 percent, but it's a habit. Where a false alarm does real damage, choose a stricter one.
+With enough data, even a trivial difference passes the test. **Significant means hard to explain by luck. It doesn't mean important.**
+> The smaller the p-value, the harder it is to reconcile the data with the null hypothesis, although it says nothing about the size or the importance of an effect (Diez et al., 2019, Chapter 5).
+
+## 7 A line through the cloud
+:: Residual | The distance between a point and the line.
+:: Least squares | Choosing the line that makes the squares of those distances as small as possible.
+Researchers caught 104 possums in Australia, measured them and let them go. Longer animals have longer heads. A line sums that up:
+$$ \hat{y}=41+0.59\,x
+For each extra centimeter of body, expect about 0.6 millimeters more head. What's left over, the distances to the line, deserves a look of its own. If you see a pattern there, a straight line was the wrong choice.
+And stop where your data stop.
+! os-garis.svg | **Figure 3.** A sketch, without the real measurements. Inside the shaded part the line rests on data. Beyond it you're guessing.
+The book quotes the comedian Stephen Colbert, who noticed that it had been 10 degrees in February and nearly 80 in spring, and worked out that it would be 220 by August.
+
+## What to take with you
+Before you believe a number, ask four things. Where did these data come from? Was anything decided by chance? Could luck have done this by itself? And is the difference large enough to care about? You can ask all four without a single formula.

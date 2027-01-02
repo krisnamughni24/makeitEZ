@@ -1,0 +1,54 @@
+# Checked against the book's source text, third edition (github.com/hjwp/Book-TDD-Web-Dev-Python): preface, chapters 1 to 5, 7, 19, 20 and 27, and the epilogue
+dek Write the test first, watch it fail, and only then write the code. Percival shows **how that feels** by building a real website with you.
+sumber https://www.obeythetestinggoat.com | The book is free to read on the author’s site:
+
+## How he came to it
+Harry Percival thought testing was a fine idea, a bit like flossing. Then he got a first real project with a real deadline, and the good idea went out of the window. The site was small. He could click through it himself.
+It grew. Parts began to depend on other parts, and one day he noticed that he was afraid to touch his own code. Later he joined a company where everybody wrote tests first. He argued against every rule and came out convinced.
+He wrote the book for the person he used to be. You build a website for to-do lists from an empty folder, and you do it together with the Testing Goat, who is stubborn and only ever takes one step at a time.
+
+## 1 The test comes first
+:: Test-driven development | Writing a failing test before you write the code that makes it pass.
+The very first thing you type isn't code for the site. It's a test that opens a browser and looks for a site that doesn't exist yet. It fails, and that's what you want. **You've seen that the test can fail**, so you can believe it when it passes.
+Then you write just enough to get past the failure. The message changes. You write a little more.
+It seems childish when the thing you're testing is a line or two. Percival knows. If the test is that simple, he says, it won't take long to write, so get on with it. And small functions grow. When the first if arrives, the test is already there.
+
+## 2 Two loops
+:: Functional test | A test that uses the whole program the way a user would.
+:: Unit test | A test that checks one small piece from the programmer's side.
+There are two kinds of tests in the book, one inside the other. The outer one tells the story of a user. Edith has heard of a new site. She opens it, types in something she needs to buy, and sees it appear in a list. It reads like a description of what you're going to make.
+The inner ones are about your own pieces of code.
+! tdd-putaran.svg | **Figure 1.** You go round the inner loop until the outer test gets a little further. Then the next failure tells you what to do.
+The outer test keeps you from building something nobody asked for. The inner ones help you write code that's clean. **When you've lost your way, run the outer test**, and it tells you where you were.
+> Percival (2025) combines functional tests, which describe the application from the user's point of view, with unit tests, which drive the design of the code from the programmer's point of view.
+
+## 3 A bucket in a well
+:: Refactoring | Changing the structure of code while it keeps doing the same thing.
+:: Regression | Something that used to work and has been broken.
+Why so many tests? Percival borrows a picture from Kent Beck. You're pulling up a bucket of water on a rope. If the well isn't deep, it's easy. If it's very deep, you'll tire at some point, and then it's good to have a ratchet. You can let go, take a break, and the bucket stays where it is.
+On a good day you don't need tests. They're for the other days.
+They also make it possible to tidy up. Change the structure or change what it does, but never both at the same time. And don't tidy too soon. He uses a simple rule: **the third time you write the same thing, take out the repetition.** With two you can't yet see what they have in common.
+
+## 4 From one working state to the next
+:: YAGNI | "You ain't gonna need it." Don't build what nobody has asked for yet.
+Halfway through part one the design turns out to be wrong. There's one list for the whole world, and everyone should have their own. Every programmer knows the urge that follows. Pull it all apart, put it together properly, and have nothing that works for two days.
+! tdd-langkah.svg | **Figure 2.** The goat's way up. It's longer, and you never hang in the air.
+Percival admits that he feels that urge himself, and makes himself go the other way. He writes down where he wants to go and then changes one thing at a time. After each change all the tests pass again. It may not be the fastest route. But you can stop at any point, and **if something breaks, it was the last thing you did.**
+All the other bright ideas go on a scrap of paper beside the keyboard.
+
+## 5 When you don't know what you're doing
+:: Spike | Trying something out without tests, in order to learn how it works.
+:: Mock | A stand-in for something you don't want to use in a test, like a mail server.
+Sometimes you can't write a test first, because you've no idea how the thing works. Then the rules are suspended. Set up an experiment, leave out the tests, and poke around until it does something. Percival calls this a spike. What you've learned stays and the code goes. You do it over, this time with tests.
+Other parts are a nuisance to test because they reach outside. You don't want to send a hundred emails a day to see if your login works. A mock takes the place of the mail function and remembers how it was called.
+He uses mocks and distrusts them. A mock has to imitate the details of your code, so if you rearrange the code, the test breaks although nothing is wrong. If you need a great many of them, **your code is trying to tell you something.**
+
+## 6 The database is hot lava
+:: Isolated test | A test that depends on nothing outside the piece it tests.
+Near the end he looks back critically at his own tests. Most of his unit tests used the database, and strictly speaking that makes them something else. He doesn't care much about the name. He cares about the time. A suite that takes a few seconds is run all day long. One that takes ten minutes is run before lunch, if at all.
+His way out is to change the design. Put the decisions in the middle, in code that knows nothing about databases or mail. Keep the contact with the outside world in a thin layer around it.
+! tdd-inti.svg | **Figure 3.** Decisions are quick to test because nothing has to be started up. A few slow tests check that everything hangs together.
+> Rethinking the architecture so that business logic does not depend on databases and other outside services is presented as a better remedy for slow tests than an extensive use of mocks (Percival, 2025, Chapter 27).
+
+## What to take with you
+In the epilogue the goat is serious for once. Testing isn't hard to do. It's hard to keep doing, because the reward comes months later and you never see the trouble you were spared. So treat your tests as part of what you make, and keep them as tidy as the rest. And when it takes too long or you don't know how to go on, take a smaller step.

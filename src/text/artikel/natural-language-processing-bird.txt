@@ -1,0 +1,61 @@
+# Checked against the online edition for NLTK 3 (nltk.org/book): preface and chapters 1 to 3, 5 to 8 and 10
+dek How a computer gets a grip on ordinary language, **one small experiment at a time**, from counting words to reading sentences.
+sumber https://www.nltk.org/book | The updated online edition is free to read:
+
+## Learning by asking a text questions
+Steven Bird, Ewan Klein and Edward Loper wrote the Natural Language Toolkit, a free collection of texts and tools for Python, and this book goes with it. You don't read about a technique first. You type a line, something comes out, and then you ask why.
+It was written for people from both sides: linguists who can't program yet and programmers who last thought about grammar at school. The book dates from 2009, before neural networks took over the field. What it says about language itself, and about how to test an idea honestly, hasn't aged.
+
+## 1 A text as a list of words
+:: Token | One occurrence of a word or punctuation mark.
+:: Type | A word as an entry in the vocabulary, however often it occurs.
+Load *Moby Dick* and ask where the word "monstrous" turns up. You get every occurrence with a few words around it, and you see that Melville uses it for sizes and for bad paintings. Ask which other words appear in the same surroundings. Then do the same with Jane Austen, and the answers are different, because for her it's closer to "very".
+Counting is the next step. The book of Genesis has 44,764 tokens and only 2,789 different ones, so on average each word is used 16 times.
+And the most frequent words tell you next to nothing. In *Moby Dick* the top fifty make up almost half the book, and "whale" is the only one that gives away the subject. The rest is plumbing. **What you want is in between**: words that are common here and rare elsewhere.
+
+## 2 Collections of text
+:: Corpus | A large body of text, collected with a purpose.
+:: Conditional frequency | How often something occurs, counted separately for each group.
+One book is one voice. To say something about a language you need many, and chosen with care, so that news, fiction and sermons all get their share.
+Once texts carry a date or a genre, you can compare them. The authors take the inaugural speeches of American presidents, count how often words beginning with "citizen" and "america" occur, and set the result out by year. A few lines of Python, and you're looking at **two centuries of change in a single graph.**
+
+## 3 From a mess to words
+:: Tokenization | Cutting a text into words and punctuation.
+:: Stemming | Cutting off endings, so that different forms of a word count as one.
+Real text is untidy. A web page comes with menus and code. A downloaded novel has a license at the beginning and the end. Even cutting at the spaces goes wrong as soon as you meet "don't" or "New York".
+There's no perfect way, only one that suits what you want to know. If you're looking for a subject, "fishing" and "fished" may as well be the same. If you're studying grammar, you've just thrown away the evidence. **Every cleaning step is a decision**, so write down which ones you made.
+
+## 4 Nouns, verbs and a stubborn minority
+:: Part of speech | The role of a word in a sentence, such as noun or verb.
+:: Baseline | A simple method that anything cleverer has to beat.
+"They refuse to permit us to obtain the refuse permit." Two words, each used in two ways. A computer that reads it aloud has to know which is which.
+How do you build a program that labels words? Begin with something silly, say the authors. Call everything a noun.
+! nltk-label.svg | **Figure 1.** Most of the gain comes from a simple step. After that every point is hard work.
+Looking up the most common label for each word gets you to 81 percent on new text. Looking at the label before it adds a little. If that combination has never been seen, the program falls back on the simpler method.
+Two lessons come along with this. Report your score next to that of a simple method, or nobody knows what it's worth. And **test on sentences the program hasn't seen**, since otherwise it only shows you its memory.
+> A tagger that assigns each word its most frequent tag already reaches about 81 percent on unseen news text, which illustrates why more elaborate methods should be compared with a simple baseline (Bird et al., 2009, Chapter 5).
+
+## 5 Learning from examples
+:: Feature | A property of an example that the program is allowed to look at.
+:: Development set | Examples set apart for finding mistakes while you're still working.
+Can you tell from an English first name whether it belongs to a man or a woman? Look only at the last letter and you're already right about three times out of four. The program learned that by itself from a list of names.
+So you give it more: the first letter, the length, every letter that occurs. In the book the score doesn't improve, it drops slightly. With so many details and so few names, the program picks up accidents. The authors call this throwing in the kitchen sink.
+It works better to look at the names it got wrong, see what they have in common, and add one feature for that. But once you've looked at them, those names are no longer a fair test.
+! nltk-bagi.svg | **Figure 2.** Three separate parts. The last one stays closed until you're finished.
+
+## 6 Digging out facts
+:: Named entity | A name of something, such as a person, a place or a company.
+:: Chunking | Grouping words into short phrases without working out the whole sentence.
+A question like "which organizations are based in Atlanta?" is easy for a table and hard for a newspaper. To get from one to the other, the program goes down a line of small jobs: find the sentences, the words and the labels, then the names, and then look at what stands between two names. A person, "works for", a company: there's your row in the table.
+No single step is clever, and mistakes made early travel along. It still works well enough to be useful, which tells you **how far you can come without understanding.**
+
+## 7 The elephant in the pajamas
+:: Parse tree | A drawing of how the parts of a sentence belong together.
+:: Ambiguity | Having more than one meaning or structure.
+The best example in the book comes from Groucho Marx. "I shot an elephant in my pajamas," he says, and adds that he'll never know how it got into them.
+! nltk-gajah.svg | **Figure 3.** The words are the same and so is their order. The difference is in what belongs to what.
+To see that joke, a program needs more than the order of the words. It needs a grammar, and a grammar with only a handful of rules already finds both readings. In a sentence of ordinary length there can be a great many, most of which you'd never notice. **Picking the sensible one is the real problem**, and for that you need to know something about elephants.
+> Sentences with the same words in the same order can have several syntactic structures, so an account of meaning requires more than the analysis of word sequences (Bird et al., 2009, Chapter 8).
+
+## What to take with you
+Today you can hand most of these jobs to a large language model. It's still worth doing them by hand once. You find out how much of language is habit, how soon a simple count runs out, and how easily a good score fools you. Then you know what to ask of the big machine.
