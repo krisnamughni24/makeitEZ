@@ -49,19 +49,17 @@ async def classroom(page, expect):
               return [...t.querySelectorAll('li,h3,.kpr,.inti p')].filter(e=>{const r=e.getBoundingClientRect();return r.bottom>q.bottom+3||r.right>q.right+3||r.top<q.top-3}).map(e=>e.textContent.slice(0,40))})()""")
             expect(not out, f"course {number}: runs off the board: {out}")
     expect(courses == 58 and len(seen) == 266, f"{courses} courses show {len(seen)} books")
-    # The same label again takes the next course; after the last one the light goes out
+    # The same label again takes the next course, and no book on the shelf is dimmed
     for area in (areas[0], areas[3]):
         await page.click(f'[data-kat="{areas[1]}"]')
-        names, lit = [], []
-        count = None
+        names, count = [], None
         while count is None or len(names) <= count:
             await page.click(f'[data-kat="{area}"]')
             await page.wait_for_timeout(60)
             count = await page.locator("#tulisan [data-mk]").count()
             names.append(await page.evaluate("document.querySelector('#tabp button').textContent"))
-            lit.append(await page.get_attribute(f'[data-kat="{area}"]', "aria-pressed"))
+            expect(await page.locator("#buku .redup").count() == 0, f"{area}: books are dimmed")
         expect(len(set(names[:-1])) == count and names[-1] == names[0], f"{area}: pressing the label again gives {names}")
-        expect(lit == ["true"] * count + ["false"], f"{area}: the light is {lit}")
     # My display: five of your own, and a sixth asks which one goes back
     mine = ["understanding-deep-learning", "game-programming-patterns", "linear-algebra-done-right", "code-complete", "sicp"]
     everything = await page.evaluate("[...document.querySelectorAll('.sp')].map(e=>e.dataset.b)")

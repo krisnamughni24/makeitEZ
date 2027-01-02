@@ -18,7 +18,7 @@ The room is made for computers and for tablets held sideways, and it always fits
 - The button at the right end of the top beam opens the room in full screen.
 - The switch turns the lamp on for day and off for night.
 - Press Oyen the cat and he fetches a random book. In the study he drives his rover to the shelf and rides the scissor lift up; in the music room he goes on a flying carpet, and in the classroom on a paper plane. Press again to skip the ride.
-- A category label on the shelf highlights the books of that category.
+- In the non-fiction and fiction rooms a category label on the shelf highlights the books of that category.
 - The magnifier on the top beam opens into a search box. It takes a title, an author, a situation or any words from an idea. Closing a book that was opened from the results, or from the Saved drawer, leads back to the same place in that list.
 
 ## The classroom
