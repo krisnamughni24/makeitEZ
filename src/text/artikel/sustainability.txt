@@ -1,0 +1,55 @@
+# Checked against the Connexions edition of 2012 (col11325, full text at archive.org): sections 1.1 to 1.5, 3.2 to 3.4, 4.3, 5.2, 5.3, 6.2, 6.6, 9.2 and 10.4
+dek Everybody is in favor of sustainability. This textbook asks **how you'd measure it**, who pays, and what went wrong the last time.
+sumber https://archive.org/details/ost-earth-sciences-col11325-138 | The book is free, under an open license:
+
+## A word that means too much
+:: Sustainable development | Meeting the needs of today without taking away what later generations need.
+In 1987 a commission of the United Nations under Gro Harlem Brundtland, a doctor who'd been prime minister of Norway, gave the word its best known meaning. Live in such a way that the people after you can also live.
+It brings together three things that are usually dealt with in different buildings: the economy, nature and society. That's its strength. It's also why you can hang it on anything. Tom Theis and Jonathan Tomkin asked specialists from many subjects to write a part each, so you get climate next to economics, and sewage next to ethics.
+**The numbers in this book are from around 2010.** Read them for the way of reasoning, and look up today's figures yourself.
+
+## 1 A sum for the back of an envelope
+:: IPAT | Impact = people × what each of them uses × the harm done per unit.
+:: Rebound effect | Using more of something because it's become cheaper to use.
+How much cleaner do we have to get? The authors start with the simplest sum there is:
+$$ I=P\times A\times T
+Say that the population grows by about a third by 2050, and that the economy becomes four times as large. If you want to do no more harm than now, each dollar has to do far less. The authors arrive at about a fifth. If you count the extra people only once, since they're already in the growth of the economy, it's a quarter.
+! su-ipat.svg | **Figure 1.** What has to happen for the harm to stay the same. Based on the growth figures in section 1.3.
+Either way, a bit more careful won't do it.
+And there's a catch that William Jevons saw in 1865. Steam engines had become more economical, and England burned more coal than ever, because steam had become cheap. Economists still argue about how strong that effect is. **Saving per use doesn't mean saving in total.**
+
+## 2 The air keeps the bill
+:: Greenhouse gas | A gas that lets sunlight in and keeps part of the heat from getting out.
+For thousands of years there were about 280 parts of carbon dioxide in every million parts of air. When the book was written there were 390. That sounds like next to nothing. But without that trace the earth would be a great deal colder, so a trace is what you have to watch.
+The book takes time to explain what else moves the climate: the sun, volcanoes, slow changes in the earth's orbit. That makes the case stronger. You know how much those can do, and the calculation shows that **the sun can't explain the warming since the 1800s.**
+
+## 3 How to lose a lake
+:: Irrigation | Leading water from a river to the fields.
+In 1960 the Aral Sea was the fourth largest lake in the world. Then the Soviet Union led its two rivers to the desert to grow cotton. As a plan for cotton it was a success. Uzbekistan became one of the largest exporters in the world.
+! su-aral.svg | **Figure 2.** The Aral Sea before and after. The circles show its size, the bars show the salt.
+The lake went down to a tenth of its size. The salt became ten times as strong, 24 kinds of fish disappeared and with them the fishermen. Now there are ships lying in the sand, and the wind blows salt and pesticides into the towns. And many of the canals leaked.
+Nobody wanted that. They **looked at one goal and got what they'd asked for.**
+
+## 4 Why sensible people ruin things together
+:: Externality | A cost that falls on someone who had no say in it.
+:: Common-pool resource | Something everyone can take from, where what you take is gone for the others.
+You don't need bad people for this. Take a fishing ground that belongs to no one. If you leave a fish for next year, somebody else will catch it tomorrow. So everyone hurries, and the fish are gone. Each of them was being sensible.
+It's the same with exhaust fumes. The driver has the ride and the whole street has the air. As long as the price doesn't tell, there will be too much of it.
+It can be solved. Governments can forbid, tax, or give out a limited number of permits that can be traded. And Elinor Ostrom, who got a Nobel prize for it, studied places where it went well, because people who know each other **can work out rules of their own.**
+> Overuse of shared resources is likeliest where the stakes are high, the users many and the social ties between them weak; it isn't inevitable (cf. Theis and Tomkin, 2012, Section 6.2).
+
+## 5 Count the whole life
+:: Life cycle assessment | Adding up what a product costs the world, from the mine to the dump.
+:: Functional unit | What you compare: the same job done, and never simply one piece of each.
+Is fuel from corn better than fuel from oil? It grows in your own country and it sounds natural. Then food prices rose, other countries cleared land, and fertilizer ran down the rivers into the sea. Seen from one side it was a good idea.
+! su-daur.svg | **Figure 3.** Look at one box only and you'll improve that box.
+So look at the whole chain. Decide first what you're comparing. A bar of soap against a bottle of soap says nothing. A thousand washed hands against a thousand washed hands does. Then you see where the real damage is, **and you can put the effort there.**
+
+## 6 See the connections
+:: Ecosystem services | What nature does for us without sending a bill.
+:: Systems literacy | Being able to see how things hang together.
+Nature cleans water, holds on to soil and pollinates crops. A study by more than a thousand experts found that 15 of the 24 services they looked at were going downhill, and that the poor bear the most of it.
+The last chapters say that this calls for a different kind of schooling, one in which you learn to follow the connections between subjects that universities have kept apart.
+
+## What to take with you
+Ask of every clever solution: and then what? Ask what's being compared, who pays for it, and who isn't at the table. You don't have to be a scientist for that, and it's what was missing at the Aral Sea.

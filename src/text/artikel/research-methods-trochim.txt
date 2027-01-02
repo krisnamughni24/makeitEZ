@@ -1,0 +1,62 @@
+# Checked against the author's web edition (conjointly.com/kb): structure, problem formulation, cause and effect, validity, sampling, reliability, measurement error, single group threats, regression to the mean, selection and assignment, design types, ethics and write-up
+dek You've found something. **How could you be wrong?** William Trochim has been asking his students that for decades, and this book is the list of answers.
+sumber https://conjointly.com/kb/ | The author's web edition is free to read:
+
+## Start wide, go narrow, end wide
+:: Research question | A question that's small enough to answer.
+Trochim compares a project to an hourglass. You begin with something big, such as whether computers help children with math. That's too much for a lifetime. So you make it smaller until it fits: this program, this school, this year. You measure. And then you slowly widen again and ask what it says about the big question.
+The narrow part is where the work gets done.
+He's honest about the beginning too. You'll find out that **almost everything has been thought of before.** His students regularly tell him that there's nothing written about their subject. Every time it turned out that they'd looked only for exactly the same subject.
+
+## 1 Nobody owns the truth, but you can come closer
+:: Validity | How close a conclusion comes to the truth.
+We say that a test is valid, or a sample. Trochim doesn't allow it. Only a conclusion can be valid, because only a conclusion says something.
+He asks four questions of it, and each builds on the one before. Is there a connection at all? Did the one cause the other? Did you measure what you think you measured? And does it hold for other people, in other places? **When two people quarrel about a study, ask which of the four they mean.** It may not be the same one.
+
+## 2 A measurement is a guess
+:: Reliability | You'd get the same result if you did it again.
+:: True score | What you'd find if measuring were perfect. You never get to see it.
+A student gets 85. Perhaps she slept badly, and she's really an 89. What you see is always the real thing plus something else.
+! rm-sasaran.svg | **Figure 1.** Every shot is one measurement. The center is what you wanted to know.
+That something can go in all directions, a good mood here and a headache there. Then it averages out if you've got enough people. It can also go the same way for everybody, such as traffic outside the window during the test. That doesn't average out, **however many people you ask.**
+> Random error adds variability but leaves the group average alone, while systematic error shifts the average itself and so produces bias (cf. Trochim, web edition, "Measurement Error").
+
+## 3 Drawing by lot, twice
+:: Random selection | Chance decides who takes part.
+:: Random assignment | Chance decides who gets what.
+These two look alike, and mixing them up is the classic mistake.
+! rm-undian.svg | **Figure 2.** First a draw to choose the people, then another draw to divide them.
+If chance picks your people out of everyone, they're a small copy of everyone, and you may say something about all of them. If chance divides them into two groups, the groups are alike at the start, and a difference at the end must come from what you did. You can have the one without the other. **Plenty of studies in schools have neither:** two classes were simply available. Then you have to work harder to be believed.
+
+## 4 Who got lost on the way
+:: Population | Everybody you'd like to say something about.
+:: Sampling frame | The list you draw your people from.
+You want to know something about all homeless men in the cities of a large country. There's no list of them. So you take the ones you can reach, in two cities. Then you need a list after all, and the one you find is out of date. You draw a hundred names from it. Some can't be found, some say no, and some stop halfway.
+What's left is called "the sample" in the report. At every step it's become a little less like the people you began with. Trochim quotes his own teacher on it: for distant cousins of the amoeba, **it's amazing that we know anything at all.**
+It helps to say exactly who took part, and who didn't. It helps even more to do the study again, somewhere else, with other people.
+
+## 5 What makes a cause a cause
+:: Third variable | Something that lies behind both things you're looking at.
+:: Control group | People who go through the same, except for the thing you're testing.
+Three things have to be right. The cause came first. When the one is there, the other is too, and when it's gone, so is the other. And there's no other good explanation left.
+It's always the third that hurts. Students who use a computer a lot get better grades. So computers help? Perhaps they've got richer parents, who can pay for the computer and for a good deal more.
+So you look for the explanations your worst critic would give. Something happened in the meantime. The children simply got older. The second test was easier. The weakest ones dropped out. **A second group that didn't get the program answers most of them in one go.**
+Often you can't divide people by lot. The school has two classes and that's that. Studies of this kind are far more common than real experiments, and purists get a queasy feeling from them. They can still be good. You measure both groups before and after, and you look even harder for what else was different.
+
+## 6 The trap that nobody sees
+:: Regression to the mean | Extreme scores are usually less extreme the next time.
+Take the weakest tenth of a school and give them extra lessons. At the second test they do better. A success?
+! rm-ratarata.svg | **Figure 3.** Two hundred thousand invented pupils, two tests, no lessons at all.
+Some of them were weak, and some had a bad day. The bad day doesn't come back. So the group goes up by itself, whatever you do. In the same way the best tenth goes down.
+It applies to the group and not to any single person. And it's everywhere: after the worst month comes a better one, and **somebody takes the credit.**
+
+## 7 People aren't material
+:: Informed consent | Knowing what you're getting into and then saying yes.
+:: Anonymity | Nobody knows who gave which answer, including you.
+Taking part has to be voluntary, and you have to know the risks beforehand. Trochim also shows that it isn't simple. In the nineties, seriously ill patients protested against rules that were meant to protect them, because the rules kept new medicines away from them. Rules don't settle it. So somebody other than the researcher has to look at the plan.
+
+## 8 Find the story
+When all the numbers are in, the hardest part begins. You've had your head in the sand for months. Every project has a story in it, says Trochim, and you have to step back to see it. Then ask who's going to read it, and tell it to them. **Leave out what they don't need, however much work it was.**
+
+## What to take with you
+Before you begin, write down how you could turn out to be wrong. Do it on one sheet, as if you were somebody who doesn't like you. Then change the plan until the sheet is nearly empty. You'll save yourself a year.

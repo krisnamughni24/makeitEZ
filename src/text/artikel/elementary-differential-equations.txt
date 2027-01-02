@@ -1,0 +1,60 @@
+# Checked against the LibreTexts edition (math.libretexts.org, Trench): sections 1.1, 1.3, 2.1 to 2.3, 3.1, 3.3, 4.1 to 4.3, 5.2, 5.3, 6.1, 6.2, 8.1 and 8.3
+dek Often you don't know how things are, but you do know **how fast they're changing.** This book shows how to get from the one to the other.
+sumber https://digitalcommons.trinity.edu/mono/9/ | Since 2013 there's a free edition from the author's university:
+
+## Knowing only the change
+:: Differential equation | An equation that contains an unknown function and its rate of change.
+:: Initial condition | The value at the start. It picks one solution out of many.
+Nature tends to tell you about changes. Hot coffee loses heat faster the hotter it is compared with the room. A population grows faster the larger it is. What you'd like to have is the temperature at ten o'clock or the number of rabbits next spring.
+William Trench writes for science and engineering students who've just finished calculus and want to see every step. He begins each subject with a real problem, and he warns you right away: a model is good when its answers agree with what you measure. If they don't, **it's the assumptions that have to change.**
+
+## 1 Growing without end, and with one
+:: Exponential growth | Growth in proportion to what's already there.
+:: Logistic growth | Growth that slows down as the limit comes closer.
+Say that every animal has on average the same number of young per year. Then the growth is proportional to the number of animals:
+$$ P'=aP\qquad\text{so}\qquad P=P_0\,e^{at}
+It's a fine rule for bacteria on their first day. Keep it up and they fill the universe. So Pierre Verhulst added a brake that hardly matters while there are few and bites when it gets crowded:
+$$ P'=aP\,(1-\alpha P)
+The same first rule, with a minus sign, describes things that disappear. A radioactive substance loses half of what's left in every period of the same length. That's how you date old bones: a living thing keeps its share of carbon 14 constant, and after death the clock starts to run. **One equation serves for bacteria, bones and savings accounts.**
+
+## 2 You can see it before you can solve it
+:: Direction field | A picture with a short stroke at every point that shows which way the solution goes there.
+For many equations nobody can write down a formula. Trench doesn't wait with that news. You can calculate the slope at any point, though, and if you draw enough of those little strokes you see where things are heading.
+! de-medan.svg | **Figure 1.** Verhulst's equation. Wherever you start, with too few or too many, you drift to the same level.
+Start anywhere and follow the strokes. Without having solved a thing you know how it ends. **For a good many questions that's the whole answer.**
+> A direction field gives qualitative information about the solutions of a first order equation without requiring an explicit formula for any of them (Trench, 2013, Section 1.3).
+
+## 3 The equations you can crack
+:: Separable equation | An equation in which everything about one variable can be moved to one side.
+:: Linear equation | An equation in which the unknown and its derivatives aren't squared, multiplied together or put inside another function.
+Solving is a matter of recognizing. If you can get all the y's on one side and all the x's on the other, integrate both sides and you're nearly there. If the equation is linear, there's a fixed recipe that always works.
+Trench uses a water tank to show it. It holds 600 gallons with 40 pounds of salt. Water with half a pound per gallon runs in at 4 gallons a minute, and the mixture runs out just as fast. How salty is it after an hour? Don't think about the salt. Think about the change: what comes in, minus what goes out.
+$$ Q'=2-\frac{Q}{150}
+**Rate in minus rate out.** Keep that one, because you can use it for anything that flows.
+
+## 4 When there's no formula
+:: Euler's method | Taking small straight steps in the direction that the equation gives you.
+:: Truncation error | The error you make because your method is only an approximation.
+Then let the computer walk. You stand at a point and the equation tells you the slope. Take a small step that way, look again, and take the next one.
+! de-euler.svg | **Figure 2.** An example from the book, worked out again for this page. Smaller steps stay closer to the truth.
+With Euler's method half the step gives about half the error, so precision is expensive. The method of Runge and Kutta looks at the slope in four places before each step. There half the step gives about a sixteenth of the error, which is why it's the one that's used the most.
+There's a second kind of error too. A computer works with a fixed number of digits and rounds off all the time. Trench leaves that one aside, but he wants you to know it's there.
+> With a fourth-order method such as Runge-Kutta, halving the step size reduces the global truncation error by a factor of about sixteen, against a factor of two for Euler's method (cf. Trench, 2013, Chapter 3).
+
+## 5 A spring, and what brings it to rest
+:: Second order equation | An equation that involves the rate of change of the rate of change.
+:: Damping | Resistance that takes energy out of a movement.
+:: Critical damping | Just enough resistance to stop the bouncing.
+Newton said that force causes acceleration, and acceleration is a change of a change. So everything that moves leads to an equation of the second order. The model for all of them is a weight on a spring:
+$$ my''+cy'+ky=F
+The trick is to guess. Try a solution of the form $e^{rt}$ and the equation turns into an ordinary quadratic one for *r*. It has two answers, or one, or none among the ordinary numbers, and **those three cases are three ways of moving.**
+! de-pegas.svg | **Figure 3.** The same spring with three amounts of resistance. A good door closer is like the green line.
+Push the spring from outside, in its own rhythm, and without resistance each swing is larger than the last. That's resonance. It's why a strong wind can shake a bridge to pieces, and an engine an airplane wing.
+
+## 6 Turning calculus into algebra
+:: Laplace transform | A way to rewrite a function so that differentiating becomes multiplying.
+The last great tool is a detour. You translate the whole problem into another language. There a derivative is simply a multiplication, and the starting values are already in it. You solve an ordinary equation and translate back with the help of a table.
+It's most useful when somebody throws a switch. A current that's suddenly turned on, or a blow with a hammer, is a nuisance in the old language and **one line in the new one.**
+
+## What to take with you
+You'll forget the recipes, and you can look them up. Keep three questions. What comes in and what goes out? Where does it end up, whatever the start? And how much does my answer change when I take smaller steps? They're good questions for anything that moves.

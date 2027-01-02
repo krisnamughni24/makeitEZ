@@ -1,0 +1,55 @@
+# Checked against the author's own PDF (computervisionmodels.com, 667 pages): foreword, preface and chapters 1, 6, 7, 12 to 14, 16 and 19
+dek A camera sees numbers. Turning those numbers into "there's a cup on the table" is harder than it looks, **because your brain hides the work from you.**
+sumber https://computervisionmodels.com | The author keeps a complete PDF on the book's own site:
+
+## Why seeing is hard
+:: Computer vision | Getting useful information about the world out of images.
+Put a lump of coal in the sun and a sheet of paper in a dim room. More light reaches your eye from the coal than from the paper. Still you see black coal and white paper. Something in your head has corrected it before you noticed.
+A computer doesn't get that help. It gets a grid of numbers, and in those numbers the coal is the brighter one. Add that almost everything in a real photo is half hidden behind something else, and you see why thousands of clever people had been at it for forty years when this book came out, and still weren't done.
+Simon Prince wrote this in 2012, just before deep networks took over the field. **The questions he asks haven't aged,** and he asks them more clearly than most.
+
+## 1 Say what you want before you say how
+:: World state | What you want to know: how far, which object, whose face.
+:: Model | A description of how the picture and the world hang together.
+Beginners start with a recipe. Make it gray, pick a threshold, fill the holes. It works on three pictures and fails on the fourth, and then a step is added. Nobody has ever written down what the recipe is supposed to find.
+Prince turns it around. First write down how the thing you want to know is connected with what you can measure. Then look for a calculation that gets it out. **If it fails, you know which of the two was wrong.**
+A picture can almost never tell you one thing for certain. So the honest answer is a list: this is probably it, that's possible too, and here's how probable each of them is.
+> The full answer to a vision problem is a probability distribution over the possible states of the world, since one set of measurements may fit several of them (cf. Prince, 2012, Chapter 6).
+
+## 2 Two ways to guess
+:: Discriminative model | Goes straight from the picture to the answer.
+:: Generative model | Describes what the picture would look like for each answer, and then compares.
+Is this pixel skin? The first way is to learn a direct rule from color to yes or no. That's quick, and you waste no effort on things that don't matter.
+The second way is to describe what skin looks like and what everything else looks like, and see which fits better. It's more work. But it follows the way the picture came about, so you can put in what you know already, and it can cope when a part of the picture is missing.
+**There's no winner.** Prince gives a list of considerations and leaves the choice to you.
+
+## 3 One average face isn't a face
+:: Hidden variable | Something that you can't see but that explains what you do see.
+Take all the faces you have and describe them with one average and the spread around it. That doesn't work well, because there are faces in the light and in the dark, seen from the left and from the right. The average of all those is a blur, and one strange picture can pull it out of place.
+So pretend that there's a hidden label on every picture, such as "lit from the left". You don't know the labels. Guess them, adjust the groups, guess again. This goes back and forth until it settles, and then the mixture describes real faces **much better than any single average.**
+
+## 4 Ask the neighbors
+:: Markov random field | A model in which every pixel prefers to agree with the ones next to it.
+What's a single dot worth? On its own, not much. But the world consists of things, and things are bigger than a pixel. So a black dot among white ones is probably a mistake.
+! cv-bersih.svg | **Figure 1.** One dot in ten was flipped. The cleaned picture is calculated for this page, from the damaged one only.
+You give two instructions: stay close to what was measured, and agree with your neighbors. How strongly each of them counts is up to you. Too much of the second and **a thin line disappears along with the noise.** The same idea cuts a person out of a background and finds depth in a pair of photos.
+
+## 5 From flat back to deep
+:: Pinhole camera | The simplest camera: a dark box with a tiny hole.
+:: Epipolar line | The line in the second picture on which a point from the first one has to lie.
+A photo has lost the distance. A small ball close by and a large ball far away make the same round spot.
+! cv-kamera.svg | **Figure 2.** With one camera you know the direction. With two you know the place.
+A second camera gives it back. From the first one you know that the point lies somewhere on a ray. Seen from the second camera, that ray is a line, so you need to search only along that line and not in the whole picture. Where the two rays meet is the point. With many photos you can rebuild a whole building that way.
+
+## 6 Follow what moves
+:: Kalman filter | Predicting where something will be, looking, and then settling on a point in between.
+Every separate measurement is off a little. If you follow a hand or a ball, though, you know where it was a moment ago. So first predict. Then look. Then mix the two, and trust the one that's the more certain.
+! cv-lacak.svg | **Figure 3.** A made-up path with noisy measurements. The green line uses only what was known up to that moment.
+It's the same thought as with the neighbors, except that now **the neighbor is the previous moment.**
+
+## 7 The dull part that decides
+:: Preprocessing | Cleaning and preparing an image before the real work starts.
+Somewhere near the middle there's a modest chapter on evening out the light, finding edges and picking points that you can recognize again in another picture. Prince says plainly that this choice matters at least as much as the choice of the model. It's the easiest part to hurry through, so don't.
+
+## What to take with you
+When a program sees something that isn't there, ask three things. What did it measure? What did it take for granted? And which second answer did it have up its sleeve? They work for people too.

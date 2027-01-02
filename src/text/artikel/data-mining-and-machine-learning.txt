@@ -1,0 +1,57 @@
+# Checked against the authors' online edition (dataminingbook.info): preface and chapters 1 to 3, 6 to 8, 13, 14, 16, 19 and 22
+dek You've got a table with a hundred thousand rows and nobody knows what's in it. This book is about **finding out without fooling yourself.**
+sumber https://dataminingbook.info | The authors keep the whole book online for your own reading:
+
+## A table is a cloud of points
+:: Data matrix | A table with one row per thing and one column per property.
+:: Dimension | One column. A table with four columns has four dimensions.
+Every row is somebody or something: a customer, a flower, a web page. Every column is something you know about it. Mohammed Zaki and Wagner Meira ask you to look at that table in two ways at once.
+In the first, each row is a point in space, and rows that are alike lie close together. In the second, the table is a sample, drawn by chance from a much larger world that you can't see. The first way gives you distances and angles. The second keeps you modest. **Almost everything in the book comes from switching between the two.**
+Their favorite example is a small one: 150 irises, each measured in four places. Three species, and the question whether the numbers give them away.
+
+## 1 Look before you dig
+:: Robust | Not thrown off by a few extreme values.
+:: Trimmed mean | An average after throwing away a few of the largest and smallest values.
+An average is a fine summary until one billionaire walks into the room. The authors say it in so many words: the mean isn't robust. The median hardly moves, and a trimmed mean is a good compromise.
+An average can also be something that never occurs. In 2008 there were 0.45 cars for every American, and nobody drives 0.45 of a car. The number says something about the group and **nothing about anyone in it.**
+
+## 2 Which things go together
+:: Support | In how many baskets a combination occurs.
+:: Confidence | How often the second thing is there when the first one is.
+A supermarket has a list of everything that went through the till. Are there things that are bought together more often than you'd think?
+! dm-keranjang.svg | **Figure 1.** The small example of the book. Each row is one customer.
+The trouble is the number of combinations. With five products there are 32. With thousands of products there are more than you could ever count. The way out is one plain remark: if milk and cereal together are rare, then milk, cereal and bananas are at least as rare. **So once a combination is too rare, you can skip everything that contains it.** That idea is called Apriori, and it makes an impossible search possible.
+> Because support can only fall as items are added, every superset of an infrequent itemset may be discarded without counting it (cf. Zaki and Meira, 2020, Chapter 8).
+
+## 3 Groups that nobody named
+:: Clustering | Dividing things into groups without knowing the groups beforehand.
+:: Centroid | The middle of a group.
+Now suppose you've got customers and a feeling that there are a few kinds of them. K-means is the method the book begins with. Put down a few centers at random. Give each point to the nearest center. Move each center to the middle of its points. Do it again until nothing changes.
+! dm-kelompok.svg | **Figure 2.** The crosses are the centers. They start anywhere and walk to the middle of their group.
+It always stops, though not always at the best answer, because a bad start can lead to a bad end. So you run it several times and keep the best result. It also only finds round, bulging groups. For a group in the shape of a banana you need something else, and the book has it.
+Notice that you had to say how many groups there are. **The computer doesn't know, and it won't tell you that you asked for the wrong number.**
+
+## 4 Where your intuition stops
+:: High-dimensional space | What you get when a table has many columns.
+More columns means more knowledge, you'd think. But space with many dimensions is a strange place. Put the largest possible ball in a box. In a flat square, a circle takes up 79 percent. In a cube it's 52. With ten dimensions it's a quarter of one percent.
+! dm-bola.svg | **Figure 3.** How much of the box the ball fills. Calculated for this page with the formula in chapter 6.
+All the room is in the corners, and the middle is as good as empty. So with many columns, a typical case in the middle of the cloud is the last thing you should expect.
+The remedy is to look for the few directions in which the data really differ, and to drop the rest. That's what principal component analysis does.
+
+## 5 Learning to tell things apart
+:: Classifier | A rule that gives each new case a label.
+:: Decision tree | A list of yes-or-no questions that ends in an answer.
+Sometimes you do know the groups, from examples that someone has labeled. Then you want a rule for the next case. A decision tree asks questions, one after the other. Is the petal shorter than this? Then it's that species. Each time it picks the question that leaves the two heaps as unmixed as possible.
+Its charm is that you can read it. Every path from the top to the bottom is a rule in plain words, if this and that, then so, and someone who knows the subject can check it.
+It can also go too far. Keep asking and in the end each example gets a question of its own. So you stop as soon as a heap is small or nearly pure.
+
+## 6 Did it learn, or does it only remember?
+:: Test set | Examples that you keep apart and never show during training.
+:: Cross-validation | Giving each part of the data one turn as the test set.
+:: Bias and variance | Being wrong in the same way each time, and being wrong in a different way each time.
+A rule that gets every example right that it's already seen has proved nothing. Divide the data into five or ten parts, train on all but one, test on the one you left out, and let every part have its turn.
+The book splits the error in two. A model that's too simple is wrong in the same way each time. One that's too flexible changes its mind with every new sample. **Push one down and the other usually comes up, so you look for the balance.** One clever trick is to train many unsteady models on slightly different data and let them vote.
+> Expected loss reflects both bias and variance, and since reducing one commonly raises the other, model choice amounts to finding an acceptable compromise (cf. Zaki and Meira, 2020, Chapter 22).
+
+## What to take with you
+Before you start any method, draw the data. Before you believe a result, ask what it would've done with data it has never seen. And when a computer hands you neat groups, remember that it was told to make them.

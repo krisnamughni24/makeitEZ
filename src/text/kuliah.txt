@@ -27,7 +27,7 @@ elementary-differential-equations-boyce | Elementary Differential Equations and 
 a-first-course-zill | A First Course in Differential Equations with Modeling Applications | Dennis G. Zill | 2018 | 11 | Cengage | 363906 | 112 | A First Course in Differential Equations
 differential-equations-and-edwards | Differential Equations and Boundary Value Problems | C. Henry Edwards, David E. Penney, David Calvis | 2015 | 5 | Pearson | 84081 | cde | Differential Equations and BVPs
 fundamentals-of-differential-nagle | Fundamentals of Differential Equations | R. Kent Nagle, Edward B. Saff, Arthur D. Snider | 2018 | 9 | Pearson | 10119503 | 000 | 
-elementary-differential-equations | Elementary Differential Equations | William F. Trench | 2000 |  | Brooks/Cole | 363854 | 000 | 
+elementary-differential-equations | Elementary Differential Equations | William F. Trench | 2013 |  | Trinity University | 363854 | 000 | 
 = Discrete Mathematics | Seven bridges,/no round trip | Σ deg = 2¦<i>E</i>¦ | jembatan
 discrete-mathematics-and-rosen | Discrete Mathematics and Its Applications | Kenneth H. Rosen | 2019 | 8 | McGraw-Hill | 10375823 | ba9 | 
 discrete-mathematics-with-epp | Discrete Mathematics with Applications | Susanna S. Epp | 2020 | 5 | Cengage | 14855782 | 89b | 

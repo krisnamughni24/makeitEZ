@@ -1,0 +1,54 @@
+# Checked against the open online edition of the 2016 volume (dhdebates.gc.cuny.edu): introduction and chapters 3, 4, 9, 12, 18, 19, 21, 32, 36, 44 and 47 to 49
+dek What happens when people who read for a living get a computer that can read a million books? **They argue,** and that's what makes this book worth your time.
+sumber https://dhdebates.gc.cuny.edu/projects/debates-in-the-digital-humanities-2016 | The publisher keeps the whole volume online:
+
+## A book of arguments
+:: Digital humanities | Studying history, literature, art and language with the help of computers, and studying computers with the help of those.
+This isn't a textbook that tells you how things are. Matthew Gold and Lauren Klein collected some fifty pieces by people who build databases, teach in small colleges, draw maps, or don't trust any of it. They disagree, often by name.
+In 2012 the field still had to prove that it existed. Four years later it's arrived, say the editors, and now the better questions begin. They don't want one big tent that everybody has to fit into. They'd like to know how the different corners **speak to each other and where they clash.**
+
+## 1 Near and far
+:: Close reading | Taking a short piece of text and weighing every word.
+:: Distant reading | Looking for patterns in more books than anyone could read.
+A good reader knows a hundred novels very well. But thousands were printed, and nobody has opened the rest for a century. Count something in all of them and you can see changes that no reader ever noticed.
+! dh-jarak.svg | **Figure 1.** Two ways to know something about books. Each is blind to what the other sees.
+Ted Underwood likes the term and has doubts about it too. It sounds as if this is a new quarrel about how to read a novel. He'd say it's closer to what social scientists do: learning from many examples, with all the care that takes.
+And Michael Hancher points to something smaller that changed his work even more. You can search. Quotations in the margin of a pirated *Christmas Carol* that he'd never been able to place, a source that his own careful research had missed: **one search and there it was.**
+
+## 2 The machine reads in its own way
+:: Topic modeling | A method that puts words that turn up together into one heap.
+Let a computer find the subjects in a pile of texts and it comes up with lists like "passions, passion, pleasure". That looks like understanding. It isn't. The program has thrown away the order of the words and counted which ones keep each other company.
+Jeffrey Binder calls it alien reading. Much of this technology was made for sorting news reports, and it brings along ideas about what normal language is. He doesn't want to ban it. He wants us to **keep noticing how strange it is.**
+
+## 3 When a story was bent into a circle
+:: Smoothing | Leaving out the small ups and downs so that the large line shows.
+This is the best detective story in the book. A program drew the emotional line of novels, from happy to sad, and it was welcomed with applause. Then Joanna Swafford looked inside. The filter that made the lines smooth comes from the world of sound, where waves repeat forever. So it takes for granted that **the end joins up with the beginning.**
+! dh-lingkaran.svg | **Figure 2.** An invented tragedy, put through the same kind of filter for this page. The last pages are suddenly cheerful.
+Benjamin Schmidt shows what that does to *Madame Bovary*: after her death she's as well off as before her troubles began. You don't have to be able to program to see that this can't be right.
+He draws the lesson from it. You don't need to know each step inside the machine. You do need to know what it does to your material, and **what it assumes.**
+> Scholars can leave an algorithm's inner steps to others, but they need to grasp the transformation it performs and the assumptions built into it (cf. Schmidt, 2016, Chapter 48).
+
+## 4 Days to run, months to understand
+:: Black box | Something of which you only see what goes in and what comes out.
+Dennis Tenen is on the side of the people who make things, and he tells a story against himself. He had a pile of documents and a ready-made piece of software that divides texts into groups. Within a few days he had groups. It took him months to find out what they could mean.
+The program had asked him one innocent question: how many groups would you like? Whoever fills in twelve gets twelve. The answer to what he wanted to know was already half in the question.
+He doesn't blame the tool. A button that's easy to press just makes it easy to stop thinking. So use tools that explain themselves, he says, and best of all are the ones **you've made yourself, because you know what's inside.**
+
+## 5 What doesn't fit in the form
+:: Metadata | Information about a thing: who, when, where.
+A letter is from "around 1500". The database wants a day. So somebody types the first of January, and from then on it's a fact.
+! dh-tanggal.svg | **Figure 3.** A doubt goes in and a certainty comes out.
+Miriam Posner says that this goes deeper than sloppy typing. The tools were borrowed from business, and the maps came out of the age of empires. They're good at showing what's known and bad at showing doubt. If you want to study people who never fitted into a box, she says, **you'll have to build different boxes.**
+
+## 6 Who isn't in it
+:: Canon | The works that everybody's supposed to know.
+What gets scanned is what was already famous. So the computer repeats an old choice and makes it look like arithmetic. Amy Earhart and Toniesha Taylor had their students do the opposite: they collected papers on racial violence in their own part of Texas, and recorded the stories of women who'd worked at the university for decades and weren't in its history books.
+Kim Gallon calls that recovery, and she wants it at the center: a humanities that first asks **who has been counted as human.**
+
+## 7 On paper, online, in public
+:: Public humanities | Work that's made with and for people outside the university.
+Libraries wonder whether they still need a shelf full of old books that have been scanned. Andrew Stauffer went to look at many copies of one and the same title. They turned out not to be the same. There were differences in the pictures, and there was a dedication from December 1903. One scan would've hidden all of that.
+Sheila Brennan has a warning for the other side. A website isn't public because anybody can open it. You have to know who it's for, and **begin with them.**
+
+## What to take with you
+Ryan Cordell proposed a course on this subject and his colleagues turned it down. Later he found that they'd been right. Students don't care what the field is called, they want to do something with it. His advice now is to start small. Take one text that you love and one tool, and ask what the tool has made of it.
