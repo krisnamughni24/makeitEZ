@@ -48,7 +48,7 @@ async def classroom(page, expect):
             out = await page.evaluate("""(()=>{const t=document.querySelector('.tulis'),q=t.getBoundingClientRect();
               return [...t.querySelectorAll('li,h3,.kpr,.inti p')].filter(e=>{const r=e.getBoundingClientRect();return r.bottom>q.bottom+3||r.right>q.right+3||r.top<q.top-3}).map(e=>e.textContent.slice(0,40))})()""")
             expect(not out, f"course {number}: runs off the board: {out}")
-    expect(courses == 58 and len(seen) == 274, f"{courses} courses show {len(seen)} books")
+    expect(courses == 58 and len(seen) == 282, f"{courses} courses show {len(seen)} books")
     # The same label again takes the next course, and no book on the shelf is dimmed
     for area in (areas[0], areas[3]):
         await page.click(f'[data-kat="{areas[1]}"]')
@@ -132,7 +132,7 @@ async def main(url):
             await page.goto(url)
             await page.wait_for_timeout(1500)
             for language in ("en",):
-                for name, books in (("fiksi", 232), ("ie", 274), ("fiksi", 232), ("non", 192)):
+                for name, books in (("fiksi", 232), ("ie", 282), ("fiksi", 232), ("non", 192)):
                     before = await page.get_attribute("#ruang", "data-ruang")
                     await page.keyboard.press("ArrowRight" if before == "non" or name == "ie" else "ArrowLeft")
                     await page.wait_for_timeout(300)

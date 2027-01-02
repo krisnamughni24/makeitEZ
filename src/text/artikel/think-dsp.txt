@@ -1,0 +1,51 @@
+# Checked against the author's free online edition (Green Tea Press, first edition): chapters 1 to 4, 6 to 11
+dek A violin and a flute play the same note, and you hear the difference at once. **Your ear takes sound apart.** In this book you let a computer do it.
+sumber https://greenteapress.com/thinkdsp/html/index.html | The author offers the whole book free online, with the code:
+
+## Listen first
+:: Signal | Something that changes over time, such as the pressure of the air at your ear.
+:: Sampling | Measuring it very often and writing down the numbers.
+Courses on signals usually begin with a month of mathematics. Allen Downey begins with a bell, a violin and a few lines of Python. If you can program, he reasons, you can use that to learn something else.
+So in the first chapter you're already taking sounds apart, throwing out a piece and listening to what's left. Only later do you find out what was going on inside. **You've heard it by then,** and that makes the formulas a lot less strange.
+
+## 1 Everything is made of waves
+:: Spectrum | Which frequencies are in a sound, and how much of each.
+:: Harmonics | Frequencies that are two, three, four times as high as the lowest one.
+A tuning fork gives a pure tone, a smooth wave. Nothing else in the orchestra does. What you hear as one note on a violin is a whole stack: the note itself, and above it others that go twice as fast, and three times.
+! sp-lapis.svg | **Figure 1.** Three smooth waves, and what you get when you add them up.
+The lowest decides which note it is. The ones above decide whether it's a violin or a flute. The discovery behind the book is that this always works. However odd the signal, **you can build it out of smooth waves,** and there's a fast way of finding out which ones. Your phone does it all day.
+
+## 2 Too slow to see it
+:: Aliasing | A fast wave that looks like a slow one, because you don't measure often enough.
+In a film the wheels of a car sometimes turn backward. The camera's too slow and catches them just before they've gone all the way around.
+Sound does that too. Downey makes a tone with an overtone of 5,500 vibrations and measures it 10,000 times a second. In the result there's something at 4,500, which was never there.
+! sp-lipat.svg | **Figure 2.** Ten measurements of a wave that goes up and down nine times. They fit just as well on a wave that does it once.
+You can't repair it afterward, because the numbers are the same. You have to measure at least twice as often as the fastest thing you want to hear. Our ears go up to about 20,000, **and that's why a CD has 44,100 a second.**
+
+## 3 When, or which?
+:: Spectrogram | A picture with time from left to right and pitch from low to high.
+:: Gabor limit | The more exactly you know the time, the less exactly you know the pitch.
+A spectrum of a whole song tells you which notes were in it, and not when. So you cut the song into short pieces and make a spectrum of each. Put them side by side and you can see the melody.
+How short should the pieces be? There's no good answer. In a very short piece there's hardly one full vibration, so you can't say how high it is. In a long piece you don't know where the note began. It's a law of nature and no fault of the program. **You have to choose what you want to know.**
+> Time and frequency resolution trade off against each other, so a spectrogram's segment length has to be chosen according to the features of interest (cf. Downey, 2016, Chapter 3).
+
+## 4 There's more than one kind of noise
+:: White noise | Every frequency equally strong.
+:: Red noise | Each value is the last one with a small random step.
+Noise is what we call everything we don't want to hear. But it has a character. White noise hisses like a badly tuned radio. In red noise each moment depends on the one before, and it sounds much lower. Pink is in between, and it turns up in a surprising number of places in nature.
+You can tell them apart by looking at how quickly the spectrum goes down. **Even chance has a fingerprint.**
+
+## 5 Smearing it out
+:: Convolution | Replacing each point by an average of its neighbors, each with its own weight.
+:: Filter | Something that lets some frequencies through and holds back others.
+Take the price of a share and replace each day by the average of the days around it. The jumps are gone, and you see the line. What you've done is called smoothing, and in sound it takes away the high tones. It gets duller, as if somebody had closed a door.
+You can get the same result in another way. Go to the spectrum and make the high frequencies smaller. Smearing out on one side is multiplying on the other. It's the most beautiful fact in the book, and **it turns hours of calculating into seconds.**
+
+## 6 Fire a gun in a church
+:: Impulse response | What a room or a machine makes of one very short bang.
+What does a violin sound like in a cathedral? You don't need to take it there. Fire a starting pistol in the church, or pop a balloon, and record what comes back.
+! sp-gema.svg | **Figure 3.** Drawn for this page. Each note gets its own echo, and you hear the sum.
+In that one bang is everything the room does to sound. A piece of music is nothing but a great many little bangs in a row, each with its own strength. So you give every one of them that same echo and add it all up. Downey does it with a gunshot and a recording of a violin. **You're sitting in your room, and you hear the other one.**
+
+## What to take with you
+Record ten seconds with your phone: a door, a voice, rain on the window. Look at it with a free spectrogram program. You'll see things you didn't hear, and afterward you hear them too.

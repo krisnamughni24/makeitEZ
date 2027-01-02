@@ -1,0 +1,46 @@
+# Checked against the official PDF (JCGM 100:2008, free from BIPM): the introduction, clauses 2 to 8 and annexes D to G
+dek "The table is 120 centimeters." Is it? **A number without its doubt isn't finished,** say the people who look after the meter and the kilogram.
+sumber https://www.bipm.org/en/committees/jc/jcgm/publications | The international bureau offers the guide as a free PDF:
+
+## The rest of the number
+:: Measurand | The thing you want to know, described exactly.
+:: Uncertainty | How much room there is around your result.
+This is the strangest book in the room, for it reads like a law. Eight international organizations stand behind it, and laboratories all over the world keep to it. People in the trade just call it the GUM.
+Its message fits in a sentence. If you give a result, say how good it is, or nobody can use it. Somebody gets 20.1 in Jakarta and somebody else 20.4 in Paris. Are they measuring the same? You can't say. Not until you know whether they mean "give or take one" or "give or take a hundredth". **The doubt belongs to the answer.**
+
+## 1 You don't know your error
+:: Error | The distance to the true value, which you can't know.
+:: Correction | What you add because you know it's off.
+At school you learned to speak of errors. The guide would like you to stop. An error is how far you are from the truth, and if you knew the truth you wouldn't be measuring. What you do know is how much you doubt, and why.
+So the two are kept apart. If you know that your scale always shows 50 grams too much, you take 50 grams off. That's a correction. What remains after that is uncertainty. It doesn't mean you did something wrong. **Everyone has it, and a good laboratory knows how much.**
+
+## 2 First say what you mean
+How long is a steel bar? At which temperature? It grows when it's warm. Measured where, if the ends aren't quite flat? If you want it to a millimeter, none of that matters. For a thousandth of a millimeter, it's all you'll be thinking about.
+So the question has to be as exact as the answer that you want. That's a source of doubt as well, and people forget it, because **it isn't in the instrument, it's in the sentence.**
+
+## 3 Two ways to find out
+:: Type A | Found by measuring many times and looking at the spread.
+:: Type B | Found in any other way: a certificate, a manual, experience.
+Measure it ten times and you get ten numbers. The average is your result. How much it would jump around if you did it all again, you can work out from the spread, and it gets smaller the more you measure. Four times as many gives you half the doubt.
+! gu-sebar.svg | **Figure 1.** Measurements made up for this page by chance. The green band is how well you know the average.
+But repeating doesn't show you everything. If your ruler's too short, it's too short all ten times. So you also use what you know: what it says on the certificate, what the maker promises, what you've seen in twenty years. The guide says that the second kind can be just as reliable as the first, **especially if you've only measured a few times.**
+
+## 4 Adding up doubt
+:: Combined uncertainty | The doubt of the whole, from the doubt of the parts.
+The ruler isn't perfect, your eye isn't, and the temperature goes up and down. What does it all come to together? You don't add them up. It would be a great coincidence if all of them were off the same way at the same moment.
+! gu-gabung.svg | **Figure 2.** An uncertainty of 3 and one of 4 together make 5.
+You do it like the long side of a triangle. Square them, add, and take the root. From that follows something practical. If one of them is large, the others hardly count. Three and one make 3.2. So look for the largest and work on that one. **Improving the small ones is a waste of your Saturday.**
+> Because independent components combine in quadrature, effort is best directed at the dominant source of uncertainty (cf. JCGM, 2008, Clause 5).
+
+## 5 How sure do you want to be?
+:: Coverage factor | The number by which you multiply to be surer, usually 2.
+With the plain number, you're right about two times out of three. That's too little if somebody's building a bridge with it. So you make the band wider, usually twice as wide, and then it's about 95 times out of 100.
+! gu-lebar.svg | **Figure 3.** The same result with two bands around it.
+There's nothing secret about the 2. You're just agreeing on how careful you'll be. What matters is that you write it down, because "plus or minus 0.2" means nothing if I don't know which of the two you mean. And don't write more digits than make sense. **Two digits of doubt are enough.**
+
+## 6 Write it so that somebody else can follow
+The guide likes to see everything on paper: what you measured, each source of doubt, where you got the number from, how you put them together. Rather too much than too little. In ten years somebody may have a better value for one of them, and then he only has to change that one.
+And then, in the middle of all those formulas, there's a passage you don't expect. No rule replaces thinking, it says, or honesty, or knowing your trade. It isn't a routine job and it isn't pure mathematics. **You have to understand what you're doing.**
+
+## What to take with you
+Measure something at home three times, and do it on three different days. The width of a door will do. Look at the differences, and write it down the way the guide would: this much, give or take that much. You'll never look at a number in the newspaper in the same way again.

@@ -1,0 +1,52 @@
+# Checked against the author's open edition (archive.org, revision of 2020): chapters 0, 1, 4, 5, 9, 11, 14, 16, 23 and 33 to 35
+dek Why can a small insect fall off a table and walk away? **Physics is asking that kind of question** and not being satisfied too soon.
+sumber https://www.lightandmatter.com/lm/ | The author offers the whole book free on his own site:
+
+## How do you know?
+:: Theory | An explanation that predicts something you can check.
+Benjamin Crowell taught physics at a community college in California, and he gives his textbook away. It goes from a falling stone to the atom, and the tone is that of somebody who'd like you to argue with him.
+He asks two things of a theory. It has to predict something that you can go and see. And it has to explain a lot with a little. "Because that's the way it is" doesn't count. Every chapter begins with something you can see for yourself. **If it says otherwise in the book, trust your eyes and look for the mistake.**
+
+## 1 Why there are no giants
+:: Scaling | What happens to a thing when you make it larger or smaller.
+Galileo noticed that a small boat stands safely on the beach, and that a large one of the same shape collapses under its own weight.
+! lm-skala.svg | **Figure 1.** The same shape, twice and four times as large.
+Make something twice as long, and its legs get four times as strong and its body eight times as heavy. So size changes everything. An elephant can't be an enlarged mouse, and it has legs like tree trunks. An insect has hardly any weight for all that skin, so it floats down. **A giant ape in a film couldn't even stand up.**
+
+## 2 Moving needs no reason
+:: Inertia | What's moving keeps moving, and what's still stays still.
+:: Force | A push or a pull, which changes the motion.
+For two thousand years people believed Aristotle: if something moves, something has to be pushing it. That fits with what you see when you push a cart. An arrow had to be explained too, and so he let the air rush around it and push from behind.
+Galileo and Newton saw that we've been asking the wrong question. It's not the moving that needs a cause, it's the changing. A cart stops because something's holding it back. Take that away and it goes on forever. **You feel nothing in an airplane at 900 kilometers an hour,** and everything when it brakes.
+
+## 3 It always takes two
+:: Newton's third law | If you push something, it pushes back just as hard.
+You lean against a wall and the wall leans against you. You pull the earth up as hard as it pulls you down. You only don't notice, because it's so much heavier.
+There's a mistake that nearly everyone makes here, and Crowell takes his time for it. If the two are always equal, how can anything ever start to move? Because they work on different things. The one is on the wall and the other is on you. **Ask with every force who's doing it, and to whom.** Then the trouble's over.
+
+## 4 Keeping accounts
+:: Energy | A quantity that changes its form and never its total.
+:: Conservation law | A rule that says: this amount stays the same.
+Working out all the forces is often far too much. So there's another way. You don't follow how it happens, you only compare before and after.
+! lm-energi.svg | **Figure 2.** A skater in a bowl without friction, drawn for this page. The total never changes.
+Height becomes speed and speed becomes height. When you brake, it becomes heat, and it's all still there, in the brakes. Nobody's ever found a case in which something got lost. There are a few more of those accounts, for momentum and for turning. With them you can say a lot about a crash **without knowing anything about the crash itself.**
+> Conservation laws constrain outcomes without requiring knowledge of the intermediate forces, which makes them applicable where direct dynamical analysis is impractical (cf. Crowell, 2020, Chapter 11).
+
+## 5 Why it never un-breaks
+:: Entropy | A measure of how many ways there are in which it could be like this.
+If nothing's ever lost, why do we have to save energy? Because it isn't all equally useful. You can turn motion entirely into heat. The other way around you never get all of it back.
+It's a matter of counting. There are very few ways in which all the molecules in a room move to the left, and unimaginably many in which they go every which way. Nothing forbids the first. **It's only that it never comes up.** That's the one place in physics where there's a difference between yesterday and tomorrow.
+
+## 6 Time isn't the same for everyone
+:: Time dilation | A moving clock is slower.
+In 1971 two scientists bought plane tickets for a few atomic clocks and flew them around the world. When they came back, the clocks no longer agreed with the one that had stayed at home. It was a matter of billionths of a second, and it was just what Einstein had predicted.
+It sounds like a riddle, and it follows from something simple. Nature has no fixed point from which you can say who's really standing still. If everyone's equally right, and if light still has the same speed for everybody, **then it's time that has to give way.** The navigation in your phone has to allow for it every day.
+
+## 7 One at a time
+:: Photon | The smallest portion of light.
+Send light through two narrow slits and you get stripes on the wall, as with waves that meet. Now make it so weak that only one photon is on its way at any time. Each arrives as a dot, in one place.
+! lm-celah.svg | **Figure 3.** Dots drawn by chance with the rule for two slits, for this page: 40, 400 and 4,000 of them.
+And still the stripes appear. Who told that one photon about the other slit? It's both, a wave and a particle, and electrons do it as well. Crowell doesn't pretend that it's easy to imagine. He shows you what was measured **and lets you be astonished for a while.**
+
+## What to take with you
+Today, ask of one thing that you take for granted: how do we know that? Why's the sky dark at night, why does a wet cloth cool? Make a guess first and then look. Guessing first is the whole trick, because then you find out what you thought.

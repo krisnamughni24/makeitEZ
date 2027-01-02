@@ -1,0 +1,53 @@
+# Checked against the authors' open edition (Dartmouth, GNU Free Documentation License): chapters 1 to 4, 6, 8, 9, 11 and 12
+dek A gambler lost money and asked a mathematician why. **Since then we can calculate with chance,** and this book lets you try everything yourself.
+sumber https://math.dartmouth.edu/~prob/prob/prob.pdf | The authors have made the whole book free:
+
+## A scandal at the gaming table
+:: Probability | A number between 0 and 1 that says how likely something is.
+In France, in the seventeenth century, the Chevalier de Méré used to bet that he'd throw at least one six in four rolls. He won a little more often than not. Then he thought of a new game: a double six, in 24 rolls of two dice. Six times as difficult and six times as many rolls. It ought to come to the same thing.
+! gs-mere.svg | **Figure 1.** How often he wins. Calculated for this page.
+He lost. It was a scandal, he said, that mathematics was wrong. His question came to Pascal, who wrote to Fermat, and from their letters the whole subject grew. The mathematics was right, by the way. He'd gone from just above a half to just below it, **and he'd noticed that with his purse.**
+
+## 1 Just try it
+:: Simulation | Letting a computer play the game, thousands of times.
+Charles Grinstead and Laurie Snell start with a program and not with a definition. Toss a coin ten times and you might get seven heads. Toss it 10,000 times, as they did, and you get 5,039. If you don't know how to work something out, you let it happen.
+Their warning is just as useful. They played De Méré's first game a thousand times and won 48.6 percent. So it was a bad bet? With 10,000 games it came to just under 52. A thousand is a lot of games, **and it was still too few to tell.**
+
+## 2 With 23 people in the room
+:: Complement | The chance that it doesn't happen, which is often easier.
+How many people do you need before you can bet that two of them have the same birthday? Most people guess far too high. It's 23. With 40 you can hardly lose.
+We go wrong because we think of our own birthday. But everyone can match with everyone, and with 23 people there are 253 pairs. The trick for working it out is to turn the question around. What's the chance that they're all different? Each newcomer has to avoid one more day, **and that soon goes wrong.**
+
+## 3 News changes the chance
+:: Conditional probability | How likely it is, now that you know this.
+:: Bayes's rule | The way to get from "how likely is this sign if it's true" to "how likely is it that it's true".
+You're on a television show with three doors. Behind one of them is a car. You pick a door, and the host, who knows where it is, opens another one with a goat behind it. Do you want to switch?
+! gs-pintu.svg | **Figure 2.** You picked door 1. The three things that can be the case, all equally likely.
+You do. Switching wins two times out of three. Thousands of people wrote angry letters about that, professors among them. What they missed is that **the host isn't opening just any door.** He knows something, and by opening it he's told you a part of it.
+> A probability is conditional on how information was obtained, so identical observations may warrant different conclusions under different reporting procedures (cf. Grinstead and Snell, 1997, Chapter 4).
+
+## 4 On average
+:: Expected value | What it comes to per game if you play for a very long time.
+:: Variance | How far it usually is from the average.
+The average tells you whether a game is worth it. It doesn't tell you what you'll go through. Here's an old puzzle about that. Toss a coin until it's heads. If that takes one toss you get 2 dollars, with two tosses 4, with three 8, and so on. What would you pay to play?
+On average it pays an infinite amount. Hardly anybody would give more than a few dollars for it, and they're right. That enormous average comes from wins that you'll never live to see. **So always ask for the spread as well.**
+
+## 5 Long enough
+:: Law of large numbers | The average of many tries comes close to what you'd expect.
+:: Central limit theorem | The sum of many small chances has the shape of a bell.
+If you toss often enough, the share of heads goes toward a half. People draw the wrong conclusion from it. After five times tails, heads isn't "due". The coin doesn't remember anything. The five tails aren't made up for, **they're only drowned by all the tosses that follow.**
+And what you get around that half always has the same shape. Add up many small things that have nothing to do with each other, and there's the bell. It doesn't matter what you started with. That's why you meet it everywhere, in heights, in mistakes of measurement and in exam results.
+
+## 6 The weather in Oz
+:: Markov chain | A process in which only today counts for tomorrow.
+In the Land of Oz there are never two nice days in a row. After a nice day it's rain or snow, each just as likely. After rain or snow there's an even chance of the same again, and otherwise it's nice half of the time.
+! gs-oz.svg | **Figure 3.** The example from chapter 11, with a chance at every arrow.
+What's the weather like in a year? You'd think that it depends on today. It doesn't. After a week it's been forgotten, and from then on it's 40 percent rain, 40 percent snow and 20 percent nice. Later on, Google ranked web pages with this idea. **You let somebody wander around, and count where he is most often.**
+
+## 7 The one who goes broke
+:: Random walk | Each time one step, left or right, by chance.
+Two people toss for a dollar at a time. One has ten dollars, the other a thousand. The game's completely fair, and the one with ten will almost certainly end up with nothing. He only has to have bad luck once. The other one can wait.
+And then there's something nobody believes. You'd think that in a fair game they'd each be ahead about half of the time. It's most likely that **one of them is ahead nearly all evening.** So don't look for a reason too soon if somebody's been winning for a while.
+
+## What to take with you
+When somebody says "that can't be a coincidence", first work out how often it would happen by coincidence. Count all the cases in which you'd have been just as surprised. Or let a computer play it ten thousand times. It takes five lines.

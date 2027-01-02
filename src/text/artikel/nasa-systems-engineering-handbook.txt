@@ -1,0 +1,49 @@
+# Checked against NASA's own PDF (SP-2016-6105 Rev 2): chapters 2 to 6
+dek Ten thousand parts, made by hundreds of companies, and after the launch nobody can get at it any more. **How do you make sure that it works?** NASA wrote it down.
+sumber https://www.nasa.gov/reference/systems-engineering-handbook/ | NASA offers the whole handbook free on its site:
+
+## Somebody has to see the whole
+:: Systems engineering | Looking after the whole while others look after the parts.
+:: System | Everything that's needed to do the job: the machine, the people, the software, the procedures.
+Whoever makes the engine wants a better engine. Whoever makes the antenna wants it larger. Each of them's right, and if you gave them all their way, it'd never leave the ground. So there has to be somebody who doesn't fall in love with any part.
+This handbook is for that person. It's dry, it's full of abbreviations, and it's been paid for with real accidents. After the loss of the space shuttle Columbia, among others, NASA went through its own way of working and put the lessons in here. **For a school project it's far too much, and the order is exactly right.**
+
+## 1 The cheapest hour is the first
+:: Life cycle | From the first idea to clearing it away.
+Nobody spends much at the beginning. There are a few people with a whiteboard. And yet that's when most of the money goes.
+! na-biaya.svg | **Figure 1.** How much of the total you've spent, and how much you can no longer change. Read from figure 2.5-1 in the handbook.
+By the time the design's been drawn up, you've used 15 percent, and three quarters of the costs have been settled. Changing something a little later costs three to six times as much. During the tests it may be five hundred times. So think longer when it's still paper. **Impatience in the first month is the most expensive thing there is.**
+> Because early decisions commit most of the life-cycle cost, analysis effort yields its greatest return before detailed design begins (cf. NASA, 2016, Section 2.5).
+
+## 2 What do they really want?
+:: Stakeholder | Anyone who has something to gain or to lose by it.
+:: Concept of operations | A description of a day with the finished thing, as the user would tell it.
+The first step isn't technical. Who's this for, and when will they be satisfied? Ask everyone: the one who pays, the one who'll operate it, and also the one who has to repair it. They'll contradict each other. It's better that they do it now.
+Then write down a day in its life. Who switches it on? What happens if the connection drops? You don't need to know yet how it's made. Such a story brings out more than a list, **because people see what's missing.**
+
+## 3 Say it so that you can check it
+:: Requirement | One thing that it has to be able to do, written so that you can test it.
+"Easy to use" isn't a requirement. "A new user can send the report in three minutes" is. NASA's sentences always have the same form: the system shall. One thing per sentence, no "and/or", no "as quickly as possible", and with a number in it if you can.
+And for each one you write down right away how you're going to test it. If you can't think of a test, you don't know yet what you mean. Write down as well where it came from. In a year somebody will ask why it has to be 40 kilograms, **and then there has to be somebody who knows.**
+
+## 4 Down one side, up the other
+:: Decomposition | Cutting up the problem until each part is small enough to build.
+:: Integration | Putting the parts together and checking at each step.
+You go down from the whole to the parts, and when they've been built you climb back up. At every height you meet what you wrote down there on the way.
+! na-lembah.svg | **Figure 2.** The way down and the way up, simplified. Each line across is a promise that you have to keep.
+Most of it doesn't go wrong in the parts. It goes wrong in between, where the one thought that the other would do it. One team in inches and the other in centimeters, a plug that doesn't fit. So each of those borders gets its own piece of paper, signed by both sides. **The gap between two teams belongs to nobody, unless you give it to somebody.**
+
+## 5 Built right, and the right thing
+:: Verification | Does it do what we wrote down?
+:: Validation | Does it do what they needed?
+These are two different questions, and people mix them up.
+! na-dua.svg | **Figure 3.** You can get one of them right and the other wrong.
+You can build a bridge that meets every line of the contract, and that nobody uses because it's in the wrong place. Was it made right? Yes. Was it the right thing? No. For the first you need a list. For the second you have to put it in the hands of real people, in a place where they'd really use it. **And don't save that for the last day.**
+
+## 6 Write down what could go wrong
+:: Risk | Something that could go wrong, with how likely it is and how bad it would be.
+Every project has a list of worries, and in most of them it's in somebody's head. Put it on paper. What could happen, how likely is it, what would it do to us? Then decide for each: remove it, make it smaller, keep an eye on it, or accept it. Accepting is allowed. **Not having seen it isn't.**
+At a few fixed moments everybody stops. Outsiders come and look, and only if they're convinced does it go on. It's annoying, and it's meant to be. It's much easier to stop a thing on paper than one with flames coming out of it.
+
+## What to take with you
+For your next project, take one sheet and draw a large V. On the left, from top to bottom: what they want, what it has to do, how it's divided up. On the right, at the same height, how you're going to show each of those. Any line that stays empty on the right is a surprise that you've ordered for the last week.

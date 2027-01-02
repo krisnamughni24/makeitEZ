@@ -1,0 +1,46 @@
+# Checked against the official PDF (NIST SP 800-86, 2006): chapters 2 to 6 and 8
+dek Something happened on a computer, and now you've got to find out what. **The first thing you touch may be the evidence.**
+sumber https://csrc.nist.gov/pubs/sp/800/86/final | The American standards institute offers it as a free PDF:
+
+## Slowly, when everyone's in a hurry
+:: Digital forensics | Finding out what happened on a computer in such a way that others can check it.
+:: Incident | Something that shouldn't have happened: a break-in, a virus, data that's gone.
+When something's wrong on a network, everyone wants to do something. Switch it off, clean it up, go on. Karen Kent and three colleagues wrote this guide for the one person in the room who says: wait.
+It's from 2006 and the programs in it are old. The way of working isn't. They say clearly what it's not, as well. It isn't a handbook for the police, and it isn't legal advice. What's allowed differs from country to country. So first find out **whose computer it is, and whether you may look.**
+
+## 1 Four steps, in this order
+:: Collection, examination, analysis, reporting | Get it, sift it, understand it, tell it.
+! fo-empat.svg | **Figure 1.** The four steps from chapter 3, and what you have after each.
+It seems obvious, and under pressure everybody does it in the wrong order. They've got a suspicion and go looking for what fits. In this order you first secure everything, then you take out what may matter, and only then do you ask what it means.
+The outcome may also be that you don't know. They say so explicitly. If there are two explanations, you write down both. **A report with a doubt in it is worth more than a nice story.**
+
+## 2 First what's about to disappear
+:: Volatile data | What's gone when the power goes off.
+What's in the memory lives on electricity: which connections are open, who's logged in, which programs are running. Pull the plug and it's gone. That may be just what you needed.
+So there's an order, and the most fleeting comes first.
+! fo-hilang.svg | **Figure 2.** The recommended order from section 5.2.
+Sometimes you have to pull the plug all the same, because files are being wiped at that moment. And everything you do on a running machine changes it a little. There's no perfect choice. **Decide beforehand who decides,** since in the middle of it there's no time.
+
+## 3 Never work on the original
+:: Write blocker | A device that lets you read a disk and never write to it.
+:: Hash | A short code worked out from all the data, which changes completely if a single bit does.
+Just opening a file changes it, because the computer writes down when that was. So you make a copy, bit by bit, with something in between that stops any writing. Then another copy of that. You work on the second, and the first goes into the safe.
+How do you show that they're the same? You work out a hash of both. If it's the same code, it's the same disk. Write down who had it, when and why, every time it changes hands. It feels like bureaucracy, until somebody asks: **how do we know that you didn't put it there yourself?**
+> Evidential value depends on demonstrating that data remained unaltered from acquisition onward, through verified copies and a documented chain of custody (cf. Kent et al., 2006, Chapter 3).
+
+## 4 Thrown away isn't gone
+:: Slack space | The rest of a block that a file doesn't fill.
+When you delete a file, usually only its entry in the list is removed. The contents stay where they are until something else needs the space. That may take a minute, or years.
+! fo-sisa.svg | **Figure 3.** The example from chapter 4. A file of 7 takes a block of 32, and in the remaining 25 there may be something old.
+Even then something may be left. A disk is given out in blocks, and what the new file doesn't fill stays as it was. Besides that there are files that computers keep for themselves, such as a part of the memory that was put on the disk for a while. **Good to know if you're looking for something. And if you're selling your old laptop.**
+
+## 5 Every clock is off
+One computer has the moment of the break-in in its log as 14:02, the next has 13:58, and a third is in another time zone. Who was first? You don't know until you know how much each clock was off. So write that down for every machine.
+Then you lay the sources side by side: the log of the firewall, that of the mail server, the files. Each of them knows only a small part. **When three that don't know each other tell the same story,** you've got something.
+
+## 6 The best work is done beforehand
+A company that only starts thinking about this on the day itself is too late. Is anything being recorded? For how long? Do the clocks run the same? Are there backups, and does anyone know who may look at what?
+They advise you to put that in writing, including who you call: a lawyer, the boss, sometimes the police. And to practice, because tools that you've never used will let you down. It makes ordinary problems easier to solve as well. **You find out why it broke, and not only that it's working again.**
+
+## What to take with you
+Look up three things about your own computer today. Does it record who logs in? Is the clock right? Where's your last backup? If you can't answer one of them, then you've found out what you'd have been missing.

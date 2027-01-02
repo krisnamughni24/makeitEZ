@@ -1,0 +1,57 @@
+# Checked against the author's open edition (MIT OpenCourseWare, third edition): chapters 0 to 6, 10, 11, 13, 14 and 15
+dek Your car has two dials. One says how far, the other says how fast. **All of calculus is getting from one to the other.**
+sumber https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/ | The author and MIT offer the whole book as a free PDF:
+
+## Two dials
+:: Derivative | How fast something's changing at this moment.
+:: Integral | All the small changes added up.
+Suppose the speedometer is broken and you've only got the trip meter. Can you still find out how fast you were going? Yes: look at how quickly the number goes up. And if the trip meter's broken, you can get the distance back from the speed.
+Gilbert Strang taught at MIT for more than sixty years, and he begins with that and keeps coming back to it. Each dial holds everything the other one knows. He writes as he talks, with a joke and with a remark about the traffic in Boston. **The formulas come after you've understood it.**
+
+## 1 The speed at one moment
+:: Limit | The number you get closer and closer to.
+At a steady 50 miles an hour it's simple, you divide. But what's your speed at exactly three o'clock? In no time at all you don't go any distance, and nothing divided by nothing isn't anything.
+So take a short stretch around it. And then a shorter one.
+! ka-garis.svg | **Figure 1.** The steepness between two points, and then closer together. The green line is where it's going.
+The steepness settles down to one number, and you call that one the speed. It took people two thousand years to trust it. For $x^2$ it comes out as $2x$, and after a few of these you'll see the patterns by yourself.
+> The derivative gives meaning to an instantaneous rate by defining it as the limit of average rates over shrinking intervals (cf. Strang, 2017, Chapter 2).
+
+## 2 At the top it's flat
+:: Maximum | The highest point.
+:: Critical point | A place where the steepness is zero.
+When you throw a ball up, there's a moment at which it doesn't rise and doesn't fall. That's the highest point. So whoever's looking for the best, the cheapest or the quickest looks for the place where the steepness is zero.
+His example is his own way to work. He can take the small roads straight to MIT, or make a detour to the highway, where he can go twice as fast.
+! ka-jalan.svg | **Figure 2.** Calculated for this page with the speeds from the book, for a house 3 miles from the highway and 8 miles of highway.
+Join it too early and you drive back for nothing. Too late, and you've crawled along. In between is the lowest point of the curve. For years he took the second entrance, he writes, and now he takes the first. **Some mornings he suspects that he's found the maximum.**
+
+## 3 One inside the other
+:: Chain rule | If one thing changes with a second and that one with a third, multiply the rates.
+You climb, and it gets six degrees colder for every kilometer. You're going up at half a kilometer an hour. So it's getting three degrees colder every hour. You've just used the chain rule.
+It's the most useful rule there is, because nearly everything hangs together in this way. When a computer learns to recognize faces, it does this and little else, millions of times in a row. **Long chains are only short ones, multiplied.**
+
+## 4 Adding up what's infinitely small
+:: Fundamental theorem | Adding up all the changes gives you the difference between the end and the beginning.
+How large is the area under a curve? Cut it into narrow strips and add them up. The narrower they are, the better it gets, and the more work it is.
+Then comes the surprise, and it's the reason that it's all called one subject. You don't need to add anything. Look for the other dial, the function that has this one as its steepness, and read it at the beginning and at the end.
+$$ \int_a^b f'(x)\,dx = f(b) - f(a)
+It's obvious in the car. If you want to know how far you went, **nobody adds up the speeds.** You read the meter before and after.
+
+## 5 The function that is its own speed
+:: e | About 2.718, what you end up with if you grow by a whole and do it all the time.
+Put a dollar in a bank that pays 100 percent a year. After a year you've got two. If they pay half of it after six months, you'll have 2.25, because you get interest on the interest. Every month gives 2.61. And every second? It doesn't get out of hand. It stops at 2.718.
+! ka-e.svg | **Figure 3.** One dollar at 100 percent, with the interest paid more and more often.
+From this number comes a function that's exactly as steep as it is high. The more there is, the faster it grows. Money does that, and bacteria, and a rumor. Strang says that it's the one function that calculus has made itself, **and algebra could never have done it.**
+
+## 6 Out on the mountain
+:: Partial derivative | How steep it is if you go in only one direction.
+:: Gradient | The direction in which it goes up the most, and how steep it is there.
+So far there was one road. On a mountainside you can go in any direction, and there's a steepness for each. It turns out that you only need two: one toward the east and one toward the north. All the others follow from those.
+Put the two together and you've got an arrow that points straight uphill. Walk along it and you climb as fast as possible. Turn a quarter and you stay at the same height, and that's a line on your hiking map. **Turn around and you're going down the steepest way,** and that's how a machine looks for its smallest mistake.
+
+## 7 What goes in comes out
+:: Flux | How much flows out through a surface.
+At the end there are theorems with the names of Green, Gauss and Stokes, and students are afraid of them. They all say the same. If you want to know how much water is added inside a garden, you can look at every sprinkler. You can also walk around the fence and see how much runs out.
+That's the same thought as with the two dials, in more dimensions. What happens inside can be read at the edge. **The whole book is one idea** that keeps getting larger.
+
+## What to take with you
+Of every number that you follow, ask for the other one. If you know how much there is, ask how fast it's changing. If you only hear how fast it's going, ask how much there is by now. Newspapers give you one of the two, and usually the one that makes the most noise.

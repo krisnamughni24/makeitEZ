@@ -1,0 +1,46 @@
+# Checked against the free online edition (aosabook.org, volume II): the introduction and the chapters on web systems, Git, nginx, matplotlib and MediaWiki
+dek Architects study thousands of buildings. Programmers know a few large programs, mostly their own. **Here the makers show you around in theirs.**
+sumber https://aosabook.org/en/ | The editors keep all the volumes free online:
+
+## A tour with the builder
+:: Architecture | The choices in a program that are hard to change afterward.
+An architect has seen many houses from the inside before he builds one. Most programmers get to know a handful of large systems well in their whole lives. So everyone makes the same mistakes again, say Amy Brown and Greg Wilson, and they asked the makers of well-known open programs to write a chapter each.
+It isn't a textbook with rules. They're stories: what we wanted, what we did, what we'd do differently now. That last part is the best. **Nobody boasts in it,** and you find out why something looks strange that always looked strange to you.
+
+## 1 A website for photos
+:: Service | One part of a system that does one job and can be reached by the others.
+Kate Matsudaira starts with something that looks simple. People put up a photo, and others look at it. With a hundred visitors anything works.
+With a million it gets stuck, and you can tell where. Putting up a photo is slow and keeps a connection busy. Looking is quick. If one machine does both, then those who are looking have to wait for those who are uploading. So you separate the two, and each can grow by itself.
+! ar-foto.svg | **Figure 1.** The example from chapter 1, before and after.
+It sounds like more work, and at first it is. But now you can see which of the two is in trouble. **Cut where the speed is different.**
+> Separating functions with different performance profiles into independent services allows each to be scaled and diagnosed on its own (cf. Brown and Wilson, 2012, Chapter 1).
+
+## 2 Keep it close by
+:: Cache | A copy of what's asked for often, in a quicker place.
+:: Load balancer | Somebody at the door who divides the visitors.
+Reading from memory can be a hundred thousand times as fast as jumping around on a disk. She compares it with a drawer full of candy in your desk. You don't walk to the shop each time.
+! ar-jarak.svg | **Figure 2.** Where the answer comes from. The further down, the longer it takes.
+And have two of everything. What there's only one of will be the thing that breaks. With each of these steps it gets faster and safer, and there's one more thing that can contradict the others. She doesn't hide that. Everything you gain here, **you pay for somewhere else.**
+
+## 3 Git remembers snapshots
+:: Commit | A picture of the whole project at one moment, with a pointer to the one before.
+:: Hash | A short name worked out from the contents.
+In 2005 the makers of Linux lost the program with which they kept their versions. Linus Torvalds wrote a new one. Others recorded what had changed. His keeps the whole thing each time, and a file that stayed the same isn't stored twice.
+! ar-git.svg | **Figure 3.** Three commits. The notes changed once, so there are two versions of them, and the photo is only there once.
+Each piece is named after its contents. If a single letter changes, it gets another name, so you notice at once if something's been damaged. Everyone has everything, and nobody needs a central computer. **Out of one good idea about storing, all the rest follows,** including why it's so fast and why it has so many strange commands.
+
+## 4 One waiter for a thousand tables
+:: Event loop | One worker that goes around and only stops where something's happened.
+The old web servers gave each visitor a helper of his own. With ten thousand visitors there were ten thousand helpers, most of them standing around waiting for somebody with a slow connection. They took up all the memory.
+Igor Sysoev built nginx differently. There are only a few workers, and each has thousands of visitors. It never waits. It brings something, goes on to the next table and comes back when there's something to do. Every good waiter works like that. **If it's mostly waiting, you don't need more people.**
+
+## 5 Borrow, and be grateful
+Matplotlib draws charts in Python. Its makers were scientists who wanted to get on with their work, and they say frankly that it wasn't right the first time. What saved them was that they took over the commands of a program that everyone already knew. People could switch in an afternoon.
+Since then they've rebuilt large parts of the inside. On the outside hardly anything changed. That's the other lesson: **keep the front door where it is,** and you can do what you like behind it.
+
+## 6 Old and alive
+MediaWiki is the program under Wikipedia. It began small, for volunteers, in PHP, and it became one of the busiest sites in the world. You can see that from the code. Its makers say themselves that the language probably wasn't the best choice.
+Starting again would be tempting. But there are a great many extensions, and countless other wikis run on it. So they improve it bit by bit while it's running, and keep promises that were made long ago. **A program that's used a lot always looks a bit worn.** One that looks perfect usually hasn't met anyone yet.
+
+## What to take with you
+Take a program that you use every day and that's open. Read the page on how it's put together, half an hour, no more. Then ask two things. What was it made for at the beginning? And what do they regret? You'll look at your own work in another way afterward.

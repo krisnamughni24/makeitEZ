@@ -16,12 +16,14 @@ thomas-calculus | Thomas’ Calculus | George B. Thomas, Maurice D. Weir, Joel H
 calculus-spivak | Calculus | Michael Spivak | 2008 | 4 | Publish or Perish | 10431964 | 222 | 
 calculus-apostol | Calculus | Tom M. Apostol | 1967 | 2 | Wiley | 13345876 | 320 | 
 calculus-adams | Calculus: A Complete Course | Robert A. Adams, Christopher Essex | 2018 | 9 | Pearson | 15451825 | 111 | Calculus
+calculus-strang | Calculus | Gilbert Strang | 2017 | 3 | Wellesley-Cambridge Press | 13538883 | bb9 |
 = Multivariable Calculus | Walk uphill by/the steepest way | ∇<i>f</i> | kontur
 + calculus-stewart
 + thomas-calculus
 vector-calculus-marsden | Vector Calculus | Jerrold E. Marsden, Anthony Tromba | 2012 | 6 | W. H. Freeman | 455909 | 543 | 
 vector-calculus-colley | Vector Calculus | Susan J. Colley | 2012 | 4 | Pearson | 88634 | 335 | 
 vector-calculus-linear-hubbard | Vector Calculus, Linear Algebra, and Differential Forms | John H. Hubbard, Barbara Burke Hubbard | 2015 | 5 | Matrix Editions | 12132976 | 862 | Vector Calculus and Differential Forms
++ calculus-strang
 = Differential Equations | Know the slope,/draw the path | <i>y</i>′ = <i>ky</i> | medan
 elementary-differential-equations-boyce | Elementary Differential Equations and Boundary Value Problems | William E. Boyce, Richard C. DiPrima, Douglas B. Meade | 2017 | 11 | Wiley | 304748 | 28b | Elementary Differential Equations
 a-first-course-zill | A First Course in Differential Equations with Modeling Applications | Dennis G. Zill | 2018 | 11 | Cengage | 363906 | 112 | A First Course in Differential Equations
@@ -40,6 +42,7 @@ introduction-to-probability | Introduction to Probability | Joseph K. Blitzstein
 probability-and-statistics-devore | Probability and Statistics for Engineering and the Sciences | Jay L. Devore | 2016 | 9 | Cengage | 8709884 | 359 | Probability and Statistics for Engineering
 probability-random-variables-papoulis | Probability, Random Variables, and Stochastic Processes | Athanasios Papoulis, S. Unnikrishna Pillai | 2002 | 4 | McGraw-Hill | 1088652 | 64a | Probability and Stochastic Processes
 introduction-to-probability-models | Introduction to Probability Models | Sheldon M. Ross | 2019 | 12 | Academic Press | 8778971 | 233 | 
+introduction-to-probability-grinstead | Introduction to Probability | Charles M. Grinstead, J. Laurie Snell | 1997 | 2 | American Mathematical Society | 621448 | 185 |
 = Statistics | One line through/a cloud of points | <i>ŷ</i> = <i>a</i> + <i>bx</i> | sebar
 openintro-statistics | OpenIntro Statistics | David M. Diez, Christopher D. Barr, Mine Çetinkaya-Rundel | 2019 | 4 | OpenIntro | 10793380 | 000 | 
 statistics | Statistics | David Freedman, Robert Pisani, Roger Purves | 2007 | 4 | W. W. Norton | 252677 | eed | 
@@ -60,18 +63,21 @@ university-physics-with-young | University Physics with Modern Physics | Hugh D.
 physics-for-scientists-serway | Physics for Scientists and Engineers | Raymond A. Serway, John W. Jewett | 2019 | 10 | Cengage | 10231643 | 112 | 
 physics-for-scientists-knight | Physics for Scientists and Engineers: A Strategic Approach | Randall D. Knight | 2023 | 5 | Pearson | 12763320 | dcb | Physics for Scientists and Engineers
 modern-physics | Modern Physics | Kenneth S. Krane | 2020 | 4 | Wiley | 12432071 | 095 | 
+light-and-matter | Light and Matter | Benjamin Crowell | 2020 |  | lightandmatter.com | 8082524 | d00 |
 = Basic Science Laboratory | A number needs/its plus or minus | 9.8 ± 0.2 | galat
 an-introduction-to-error-analysis | An Introduction to Error Analysis | John R. Taylor | 1997 | 2 | University Science Books | 714276 | a02 | Error Analysis
 data-reduction-and-bevington | Data Reduction and Error Analysis for the Physical Sciences | Philip R. Bevington, D. Keith Robinson | 2003 | 3 | McGraw-Hill | 63522 | 356 | Data Reduction and Error Analysis
 practical-physics | Practical Physics | G. L. Squires | 2001 | 4 | Cambridge University Press | 10671935 | 889 | 
 experiments-in-modern-physics | Experiments in Modern Physics | Adrian C. Melissinos, Jim Napolitano | 2003 | 2 | Academic Press | 8370638 | 344 | 
 art-of-experimental-physics | The Art of Experimental Physics | Daryl W. Preston, Eric R. Dietz | 1991 |  | Wiley | 307193 | 7bb | 
+guide-to-uncertainty-in-measurement | Guide to the Expression of Uncertainty in Measurement | JCGM | 2008 |  | BIPM |  |  | Uncertainty in Measurement
 = Signals and Systems | Every beat is/a pile of waves | Σ <i>a</i> sin <i>kωt</i> | kotak
 signals-and-systems-oppenheim | Signals and Systems | Alan V. Oppenheim, Alan S. Willsky, S. Hamid Nawab | 1997 | 2 | Prentice Hall | 13832168 | 714 | 
 signals-and-systems-haykin | Signals and Systems | Simon Haykin, Barry Van Veen | 2003 | 2 | Wiley | 301471 | 456 | 
 linear-systems-and-signals | Linear Systems and Signals | B. P. Lathi | 2005 | 2 | Oxford University Press | 8688498 | 000 | 
 signals-and-systems-ziemer | Signals and Systems | Rodger E. Ziemer, William H. Tranter, D. Ronald Fannin | 1998 | 4 | Prentice Hall | 90721 | 56a | 
 understanding-digital-signal-lyons | Understanding Digital Signal Processing | Richard G. Lyons | 2011 | 3 | Prentice Hall | 86148 | e54 | Understanding DSP
+think-dsp | Think DSP | Allen B. Downey | 2016 |  | O’Reilly |  |  |
 = Modeling and Simulation | Build a small one/and let it run | <i>L</i> = <i>λW</i> | antre
 simulation-modeling-and-analysis | Simulation Modeling and Analysis | Averill M. Law | 2015 | 5 | McGraw-Hill | 55509 | ccc | 
 discrete-event-system-simulation | Discrete-Event System Simulation | Jerry Banks, John S. Carson II, Barry L. Nelson, David M. Nicol | 2010 | 5 | Pearson | 8788063 | 423 | 
@@ -210,6 +216,7 @@ software-architecture-in-practice | Software Architecture in Practice | Len Bass
 fundamentals-of-software-richards | Fundamentals of Software Architecture | Mark Richards, Neal Ford | 2025 | 2 | O’Reilly | 10193363 | fff | 
 software-systems-architecture | Software Systems Architecture | Nick Rozanski, Eóin Woods | 2011 | 2 | Addison-Wesley | 8997652 | 997 | 
 art-of-systems-architecting | The Art of Systems Architecting | Mark W. Maier, Eberhardt Rechtin | 2009 | 3 | CRC Press
+architecture-of-open-source-applications | The Architecture of Open Source Applications, Volume II | Amy Brown, Greg Wilson | 2012 |  | aosabook.org | 15223991 | 246 | Architecture of Open Source Applications
 = Application and Information Integration | Two systems,/one queue between | send → queue → read | antrean
 enterprise-integration-patterns | Enterprise Integration Patterns | Gregor Hohpe, Bobby Woolf | 2003 |  | Addison-Wesley | 14857292 | 233 | 
 enterprise-application-integration | Enterprise Application Integration | David S. Linthicum | 2000 |  | Addison-Wesley | 10048112 | 4ac | 
@@ -294,6 +301,7 @@ file-system-forensic-analysis | File System Forensic Analysis | Brian Carrier | 
 guide-to-computer-nelson | Guide to Computer Forensics and Investigations | Bill Nelson, Amelia Phillips, Christopher Steuart | 2018 | 6 | Cengage | 12640571 | 557 | Guide to Computer Forensics
 digital-forensics-investigation-easttom | Digital Forensics, Investigation, and Response | Chuck Easttom | 2021 | 4 | Jones & Bartlett Learning | 12432183 | 259 | Digital Forensics
 incident-response-and-mandia | Incident Response and Computer Forensics | Kevin Mandia, Chris Prosise, Matt Pepe | 2003 | 2 | McGraw-Hill | 61925 | 000 | Incident Response and Forensics
+guide-to-integrating-forensic-techniques | Guide to Integrating Forensic Techniques into Incident Response | Karen Kent, Suzanne Chevalier, Tim Grance, Hung Dang | 2006 |  | NIST |  |  | Forensic Techniques in Incident Response
 = Blockchain Technology | Every page signs/the page before | prev = hash(page) | rantai
 mastering-bitcoin | Mastering Bitcoin | Andreas M. Antonopoulos, David A. Harding | 2023 | 3 | O’Reilly | 15255062 | fff | 
 mastering-ethereum | Mastering Ethereum | Andreas M. Antonopoulos, Gavin Wood | 2018 |  | O’Reilly | 8507633 | fff | 
@@ -332,6 +340,7 @@ product-design-and-development | Product Design and Development | Karl T. Ulrich
 engineering-design-dym | Engineering Design: A Project-Based Introduction | Clive L. Dym, Patrick Little, Elizabeth J. Orwin | 2013 | 4 | Wiley | 9013137 | 147 | Engineering Design
 systems-engineering-principles-kossiakoff | Systems Engineering Principles and Practice | Alexander Kossiakoff et al. | 2020 | 3 | Wiley | 8725371 | 105 | Systems Engineering
 design-of-business | The Design of Business | Roger L. Martin | 2009 |  | Harvard Business Press | 6280489 | c75 | 
+nasa-systems-engineering-handbook | NASA Systems Engineering Handbook | NASA | 2016 |  | NASA |  |  |
 = Information Technology Capstone Design II | Show it while/it still looks rough | sketch, test, redo | sketsa
 + software-engineering-pressman
 software-project-management | Software Project Management | Bob Hughes, Mike Cotterell, Rajib Mall | 2011 | 5 | Tata McGraw-Hill | 15449693 | 211 | 
