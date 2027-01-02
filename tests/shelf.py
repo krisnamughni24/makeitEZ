@@ -103,10 +103,14 @@ async def classroom(page, expect):
     await page.wait_for_timeout(900)
     drawer = await page.inner_text("#isi")
     expect("A note on a chapter" in drawer and "Linear Algebra Done Right" in drawer, "the Saved drawer misses the textbook or its note")
-    # A book without a summary says so, in the overview and on its own page
+    # A book whose text isn't free has a short overview, and both pages say what it is
     await page.evaluate("()=>{location.hash='calculus-stewart'}")
     await page.wait_for_timeout(900)
-    expect("Summary not available yet." in await page.inner_text(".rinci"), "a textbook without a summary does not say so")
+    expect("Short overview, not a full summary." in await page.inner_text(".rinci"), "the overview of a textbook passes for a summary")
+    await page.click(".aksi a.key")
+    await page.wait_for_timeout(900)
+    text = await page.inner_text(".kep")
+    expect("James Stewart" in text and "not a summary of the whole book" in text and "books.google.com" in await page.get_attribute(".dekn a", "href"), "a textbook misses its short overview or its source")
     await page.fill("#q", "algebra")
     await page.wait_for_timeout(1200)
     expect("Linear Algebra Done Right" in await page.inner_text("#isi"), "the search does not find textbooks")

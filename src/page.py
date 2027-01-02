@@ -34,7 +34,7 @@ lain=collections.defaultdict(list)
 for o in out: lain[o['b']].append(o)
 belum=[i for i in ids if i not in en]
 DATA=[dict(id=d['id'],b=d['b'],a=d['a'],t=GRUP[d['t']],f=d['t'],s=d['s'],n=1+len(lain[d['id']])) for d in buku]
-import sampul,kuliah,artikel
+import sampul,kuliah,artikel,gambaran
 AR,BK,SP,KREF=kuliah.muat(set(ids)); ART=artikel.muat({b[0]:b for b in BK},KREF)  # the Information Engineering room and its long summaries
 s=s.replace('/*SAMPUL*/',J({**sampul.muat(ids),**SP}))
 s=s.replace('JUMLAH',str(n+len(BK))).replace('/*KULIAH*/','const KULIAH='+J(dict(area=AR,buku=BK))+',ARTIKEL='+J(sorted(ART))+';')
@@ -57,6 +57,12 @@ for t in GRUP:
     tulis('en-'+t,{d['id']:dict(r=d['ref'],s=ringkas.get(d['id']),g=[baris(*e[:4],e[4] if len(e)>4 else 0,o.get('ref') if o is not d else 0) for e,o in zip(en[d['id']],G[d['id']])]) for d in B if d['id'] in en})
     tulis('asli-'+t,{d['id']:dict(r=0,g=[baris(*e) for e in semua_asli[d['id']]]) for d in B if d['id'] in semua_asli})
 open(OUT+'data/ref.json','w',encoding='utf8').write('{\n'+',\n'.join(J(i)+':'+J(r) for i,r in [(d['id'],d['ref']) for d in buku]+list(KREF.items()))+'\n}\n')
+GA={}  # area of a textbook: that of its first course, as in core.js
+for k,a in enumerate(AR):
+    for c in a[2]:
+        for b in c[4]: GA.setdefault(BK[b][0],f'k{k}')
+GB,ada=gambaran.muat(GA); assert ada==set(GA)-set(ART),ada^(set(GA)-set(ART))  # a long summary or a short overview for every textbook
+for k,o in GB.items(): open(OUT+'data/gambaran-'+k+'.json','w',encoding='utf8').write('{\n'+',\n'.join(J(i)+':'+J(x) for i,x in o.items())+'\n}\n')
 for i,a in ART.items(): open(OUT+'data/baca-'+i+'.json','w',encoding='utf8').write(J(a)+'\n')
 s=re.sub(r'(\.\d)00(?![0-9])',r'\1',s)
 assert '—' not in s and '–' not in s
