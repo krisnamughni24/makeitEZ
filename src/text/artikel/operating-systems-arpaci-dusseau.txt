@@ -1,0 +1,60 @@
+# Checked against the chapters on ostep.org (version 1.10): preface, 2, 4, 6, 7, 8, 13, 18, 19, 21, 26, 28, 30, 32, 37, 38, 40 and 42
+dek An operating system tells programs **useful lies** about the machine. This book shows how the lies are kept up, one problem at a time.
+sumber https://ostep.org | Every chapter is a free PDF on the authors’ own site:
+
+## The three pieces
+The title nods to Richard Feynman, whose lectures on physics were once collected as *Six Easy Pieces*. Remzi and Andrea Arpaci-Dusseau make do with three: virtualization, concurrency and persistence.
+Most chapters work the same way. First comes a shaded box called the crux, which states one problem in two or three sentences. How do you run many programs on one processor? How do you keep a file intact when the power fails? Then the authors try the obvious answer, show where it breaks, and repair it until it holds.
+The tone is light. The footnotes are full of jokes, and the chapters end with exercises you run on your own computer.
+
+## 1 One processor, many programs
+:: Process | A running program, together with its memory, its registers and its open files.
+:: User mode | The restricted setting in which ordinary programs run.
+:: System call | A request to the operating system, made through a special instruction.
+Your laptop has a few processor cores and runs hundreds of programs. Each program behaves as if the processor were its own. The operating system keeps that up by running one process for a moment, stopping it, and giving the next one a turn.
+The awkward part is staying in charge. Once a program has the processor, the operating system isn't running, so how does it stop anything? The authors call their answer limited direct execution. The program runs straight on the hardware, which is fast, but the hardware is set up beforehand with two safeguards. A program in user mode can't touch the disk or other devices by itself: it has to make a system call. And **a timer interrupts the processor every few milliseconds**, whether the program likes it or not, which puts the operating system back in control.
+
+## 2 Whose turn is it?
+:: Turnaround time | How long a job takes from its arrival until it's finished.
+:: Response time | How long a job waits before it first gets to run.
+Say three jobs arrive together. One needs 100 seconds, the other two need 10 each. If the long one goes first, everybody waits behind it. You know the feeling from the supermarket, stuck behind a full trolley with a bottle of milk in your hand.
+! ostep-urutan.svg | **Figure 1.** The same three jobs in a different order. The average turnaround time drops from 110 seconds to 50.
+Shortest job first is good for turnaround. It's poor for somebody typing at a keyboard, who wants a quick reaction and doesn't care when the big calculation ends. Giving every job a short slice in turn fixes the reaction time and ruins the turnaround. The authors are frank that you can't have both.
+There's a second snag: the operating system doesn't know how long a job will take. The multi-level feedback queue handles that by watching. Every new job starts with the highest priority. Use up your time there and you drop a level. After a while everyone is moved back to the top, so that nobody starves. **The scheduler guesses your future from your recent past.**
+> A multi-level feedback queue needs no advance knowledge of a job's length, because it observes how the job behaves and sets its priority accordingly (Arpaci-Dusseau & Arpaci-Dusseau, 2018, Chapter 8).
+
+## 3 Memory that isn't there
+:: Address space | The memory as a running program sees it.
+:: Page | A block of an address space, always of the same size.
+:: TLB | A small cache on the chip that remembers recent address translations.
+Every program believes it has a large, private memory. Two programs can both use address 100 without ever meeting, because neither address is real. The hardware translates each one to a place in physical memory, and the operating system decides which place.
+Cutting memory into pieces of different sizes leaves awkward gaps. So modern systems cut it into pages of one size, and any page fits in any free slot. The price is a table that says where each page went, and looking something up in that table takes another trip to memory. Done naively, every access would cost two.
+A little cache called the TLB saves the day. Programs tend to use the same addresses again, or the ones next to them, so most translations are already in the cache. When a program jumps around over more pages than the TLB can remember, it gets noticeably slower, **even though the code looks fine.**
+Memory can also run out. Then the operating system moves pages that aren't in use to the disk and fetches them back when they're needed. The program never finds out. It only notices that one instruction took milliseconds.
+
+## 4 When two threads touch one number
+:: Thread | A point of execution inside a program. Threads of one program share its memory.
+:: Race condition | A result that depends on the exact timing of the threads.
+:: Critical section | Code that uses something shared and must not be run by two threads at once.
+Here's the experiment that opens the second part. Two threads each add 1 to a counter, ten million times. You expect 20,000,000. One run in the book ends at 19,345,221, and the next run gives yet another number.
+Nothing is broken. Adding 1 looks like a single step in C, and the processor needs three: read the number, add, write it back. An interrupt can land between any two of them.
+! ostep-balapan.svg | **Figure 2.** Both threads read 50 and both write 51. Two additions took place and the counter went up by one.
+The repair is to let only one thread at a time into that stretch of code. A lock does this, and a good lock needs help from both sides: an instruction that the hardware carries out in one go, and a way for the operating system to put waiting threads to sleep so they don't burn time. Condition variables cover the other common need, which is to wait until something has become true.
+
+## 5 The bugs people really make
+:: Deadlock | Threads that wait for each other in a circle, so none can go on.
+Everyone who learns about concurrency is warned about deadlock. The book looks at a study of 105 real concurrency bugs in large programs, MySQL and Apache among them. Only 31 were deadlocks. The other 74 were simpler, and **97 percent of those came down to two mistakes**: a few steps that should have stayed together were pulled apart, or one thread assumed that another had already done its part.
+For deadlock itself the advice is down to earth. Agree on one order in which locks are taken, and stick to it everywhere.
+
+## 6 Keeping things after the power goes off
+:: Inode | The record of a file: its size, its owner and where its blocks are.
+:: Journaling | Writing down what you're about to change before you change it.
+Memory forgets when the power goes and disks don't, so the third part is about disks and files. A hard disk has to move an arm and wait for the platter to come round. Reading one long stretch is therefore quick, while hopping about is slow. For one of the disks in the book the difference is a factor of almost 200.
+A file is less mysterious than it seems. The data sits in blocks, and an inode says which blocks belong together. A folder is a file too, one that holds a list of names and the numbers of their inodes.
+Adding to a file means changing several of these structures. If the power fails halfway, they contradict each other. Older systems checked the whole disk after a crash, which can take very long on a big one. Journaling asks for a note first.
+! ostep-jurnal.svg | **Figure 3.** The change goes into the journal, closed by an end mark. Only then are the blocks copied to their places.
+After a crash there are two cases. The note has its end mark, and the system does the work again from the note. Or the end mark is missing, and the note is thrown away as if nothing had happened. Either way the structures agree, and **recovery depends on the size of the journal, not the size of the disk.**
+> Journaling reduces recovery after a crash from time proportional to the size of the disk volume to time proportional to the size of the log (Arpaci-Dusseau & Arpaci-Dusseau, 2018, Chapter 42).
+
+## What to take with you
+The same few moves come back in every part. Share a scarce thing by taking turns. Share a roomy thing by cutting it up. Keep answers you'll need again close by. When you have to guess the future, look at the recent past. And write down your plan before you start moving things. You can use these well outside an operating system.
