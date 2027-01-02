@@ -205,7 +205,7 @@ async def main(url):
         await page.click("#papan")
         await page.wait_for_timeout(1200)
         expect(await page.get_attribute("#ruang", "data-ruang") == "ie", "the sign does not lead on to the classroom")
-        expect(await page.inner_text("#papan") == "Information Eng. [UGMxKeio]", "the sign does not name the classroom")
+        expect(await page.inner_text("#papan") == "Information Eng.", "the sign does not name the classroom")
         expect(await swipe(1100, 500) == "ie", "there is no room to the right of the classroom")
         await classroom(page, expect)
         await page.click("#papan")

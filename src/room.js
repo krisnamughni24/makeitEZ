@@ -107,9 +107,7 @@ function ruangan(paksa){ukur();const W=1440+2*GESER,H=854+TURUN+LEGA,k=[RAKATAS,
   $("ruang").dataset.ruang=RUANG;papan();if(paksa||k!==kunciBuku){kunciBuku=k;$("buku").setAttribute("aria-label",RUANG==="ie"?L("Rak Information Engineering. Geser ke kanan atau tekan panah kiri untuk ke fiksi","Information Engineering shelf. Swipe right or press the left arrow for fiction"):RUANG==="fiksi"?L("Rak fiksi. Panah kiri untuk ke nonfiksi, panah kanan untuk ke Information Engineering","Fiction shelf. Press the left arrow for non-fiction, the right arrow for Information Engineering"):L("Rak nonfiksi. Geser ke kiri atau tekan panah kanan untuk ke fiksi","Non-fiction shelf. Swipe left or press the right arrow for fiction"));rakBuku();meja();oyenDiam();clearTimeout(nanti);nanti=setTimeout(()=>(window.requestIdleCallback||setTimeout)(letakSebelah),400)}}
 /* The sign on the top beam, in the middle of the room: a screwed metal plate in the study, lit letter tiles in the music room. Pressing it walks next door.
    During a swipe it names whichever room fills more of the window. */
-/* What the sign of the classroom says: the course and the two universities */
-const TANDA="Information Eng. [UGMxKeio]";
 const namaRuang=k=>k==="ie"?"Information Engineering":k==="fiksi"?L("Fiksi","Fiction"):L("Nonfiksi","Non-fiction");
-function papan(k=RUANG){const e=$("papan"),f=k==="fiksi",n=namaRuang(k),t=k==="ie"?TANDA:n,lalu=namaRuang(KAMAR[(KAMAR.indexOf(k)+1)%3]);e.disabled=kini.v!=="rak";if(e.dataset.k===k&&e.textContent===t)return;e.dataset.k=k;e.innerHTML=f?[...t].map(c=>`<i>${c}</i>`).join(""):t.replace(/\[.*\]/,"<b>$&</b>");
+function papan(k=RUANG){const e=$("papan"),f=k==="fiksi",n=namaRuang(k),t=k==="ie"?"Information Eng.":n,lalu=namaRuang(KAMAR[(KAMAR.indexOf(k)+1)%3]);e.disabled=kini.v!=="rak";if(e.dataset.k===k&&e.textContent===t)return;e.dataset.k=k;e.innerHTML=f?[...t].map(c=>`<i>${c}</i>`).join(""):t;
   e.title=L(`Ke ruang ${lalu}`,`Go to the ${lalu} room`);e.setAttribute("aria-label",L(`Ruang ${n}. Tekan untuk ke ruang ${lalu}`,`${n} room. Press to go to ${lalu}`))}
 let hurufSiap=0;
