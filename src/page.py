@@ -38,7 +38,7 @@ import sampul,kuliah,artikel
 AR,BK,SP,KREF=kuliah.muat(set(ids)); ART=artikel.muat({b[0]:b for b in BK},KREF)  # the Information Engineering room and its long summaries
 s=s.replace('/*SAMPUL*/',J({**sampul.muat(ids),**SP}))
 s=s.replace('JUMLAH',str(n+len(BK))).replace('/*KULIAH*/','const KULIAH='+J(dict(area=AR,buku=BK))+',ARTIKEL='+J(sorted(ART))+';')
-s=s.replace('/*DATA*/','const DATA=['+',\n'.join(J(d) for d in DATA)+'];').replace('/*BAHASA*/','const TEMA_EN='+J({x[0]:x[3] for x in kat})+',GRUP='+J(grup)+',SIT='+J(terjemah.SITUASI)+',NUSANTARA=new Set('+J('sejarah iman karya pramoedya tohari hamka awal lubis mangun leila eka laksmi okky ayu dee hirata fuadi ziggy tereliye yusi mahfud'.split())+'),TERBIT='+J(terjemah.TERBIT)+',ASLI='+J(terjemah.JUDUL)+',ADA=new Set('+J(sorted(b for v in asli.values() for b in v))+'),BELUM=new Set('+J(belum)+');')
+s=s.replace('/*DATA*/','const DATA=['+',\n'.join(J(d) for d in DATA)+'];').replace('/*BAHASA*/','const TEMA_EN='+J({x[0]:x[3] for x in kat})+',GRUP='+J(grup)+',SIT='+J(terjemah.SITUASI)+',NUSANTARA=new Set('+J('sejarah iman karya pramoedya tohari hamka awal lubis mangun leila eka laksmi okky ayu dee hirata fuadi ziggy tereliye yusi mahfud kumala'.split())+'),TERBIT='+J(terjemah.TERBIT)+',ASLI='+J(terjemah.JUDUL)+',ADA=new Set('+J(sorted(b for v in asli.values() for b in v))+'),BELUM=new Set('+J(belum)+');')
 # One idea: [concept, academic, headline, plain, thing to try, own reference, caveat], without the empty tail
 def baris(*v):
     v=[x or 0 for x in v]

@@ -13,7 +13,7 @@ KATEGORI=[
  ("jepang","sastra","Sastra Jepang","Japanese literature","meiji showa jepang perang haruki kini baru misteri"),
  ("tiongkok","sastra","Sastra Tiongkok","Chinese literature","syair cerita luxun minguo kisah wuxia"),
  ("barat","sastra","Sastra Barat","Western literature","barat"),
- ("indonesia","sastra","Sastra Indonesia","Indonesian literature","pramoedya tohari hamka awal lubis mangun leila eka laksmi okky ayu dee hirata fuadi ziggy tereliye yusi mahfud"),
+ ("indonesia","sastra","Sastra Indonesia","Indonesian literature","pramoedya tohari hamka awal lubis mangun leila eka laksmi okky ayu dee hirata fuadi ziggy tereliye yusi mahfud kumala"),
 ]
 GRUP={g:k for k,_,_,_,gs in KATEGORI for g in gs.split()}
 # The first 51 books, by group
