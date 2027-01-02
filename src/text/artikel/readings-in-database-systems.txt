@@ -1,0 +1,49 @@
+# Checked against the free online edition (redbook.io, 5th edition, 2015): the introductions to chapters 1 to 8 and 12
+dek Every few years somebody announces the end of the table. Michael Stonebraker has seen a good many of them come by, **and he knows how it went.**
+sumber http://www.redbook.io/ | The fifth edition is free to read on the editors' site:
+
+## Three people with opinions
+This collection has been around since 1988, and everybody in the field calls it the Red Book. It's a list of the papers about databases you ought to have read. Before each group there's an introduction by somebody who was there when it happened. In this edition they're Peter Bailis, Joseph Hellerstein and Michael Stonebraker.
+You read it for those introductions. They aren't neutral, and the three of them say so. For two of the chapters they even recommend an extra large grain of salt. What follows is what these three thought in 2015, **and they argue it well.**
+
+## 1 What goes around
+:: Relational database | Everything is in tables, and you ask for what you want without saying how to find it.
+:: Hierarchy | Everything hangs under something else, like folders in folders.
+Long ago data hung in trees. Then came the table, and the table won. Around 2005 everyone was sure that the future belonged to XML, which is a tree again. Ten years later hardly anybody talked about it.
+! rb-putar.svg | **Figure 1.** What was going to replace the table, and what became of it, as Stonebraker tells it.
+Then it was the turn of JSON, one more tree. He likes it for data with many gaps, such as the hobbies of your staff. As the shape of everything he calls it a disaster in the making, and he expects it to end up as one kind of column in an ordinary table. He's afraid that **people will go on inventing the same wheel,** because nobody reads how it went the last time.
+
+## 2 Six out of a hundred
+:: Row store | Everything about one sale is kept together.
+:: Column store | All the prices are together, and so are all the dates.
+A chain of shops keeps a table of everything it's ever sold. It's long, with a line for every sale, and it's wide, with a hundred facts on each line. Nobody ever asks for all of it. You want to know what sells in the Northeast when it's snowing, and for that you need about six of the hundred.
+! rb-kolom.svg | **Figure 2.** The same table twice. Green is what has to be read for one question.
+If it's kept by row, you carry a hundred to use six. If it's kept by column, you carry six. And a column full of the same sort of thing can be pressed together much smaller, too. In most real companies it works out 50 to 100 times faster.
+For a cash register, which writes one sale at a time, you want something else again. For years there was one kind of database and it was sold for everything. According to Stonebraker that time is over. **You pick one that suits the question.**
+
+## 3 Two people, one account
+:: Transaction | A few steps that count as one: all of them happen, or none.
+:: Serializable | It comes out as if everybody had gone one after another.
+There's a hundred in the account. You and your sister both take out eighty, at the same moment, in two different places.
+! rb-ganda.svg | **Figure 3.** Both of them looked before either had written anything down.
+A database can prevent that by letting you go one after the other. It takes time, though, so most of them come out of the box with something looser. A few don't offer the strict way at all. Peter Bailis asks developers about it, and very few of them know.
+It went wrong at Flexcoin, a place where you could keep bitcoins. Somebody asked for the same money over and over, very fast, until the exchange was bankrupt. Why doesn't that happen every day? Probably because in most programs there are seldom two people at the same spot at once. **So look up how yours is set.**
+> Most relational databases don't offer serializable transactions by default, and even experts find it hard to work out which errors a weaker setting lets through (cf. Bailis, 2015, Chapter 6).
+
+## 4 Say what, leave how
+:: Query optimizer | The part that looks for a quick way to your answer.
+Which customers in Bandung bought coffee last month? The machine can look for Bandung first and then for coffee, or the other way around. With ten tables there are more ways than it can ever try. So it guesses what each would cost and takes a good one.
+Joseph Hellerstein is honest about that. No optimizer finds the best way, and sometimes its guess is as good as throwing dice. It's one of the most difficult parts to build. And still, **for most questions it does better than you would by hand.**
+
+## 5 The new thing learns the old tricks
+:: MapReduce | A way to divide work on an enormous pile of data among very many computers.
+Google made it to keep up with the web, and soon everyone had it. You had to write out each step yourself. A few years later Google had stopped using it for the very thing it was made for. What came after it got, piece by piece, what databases had had all along: a language to ask your question in, and somebody who plans the route.
+
+## 6 The junk drawer
+:: Data integration | Making one whole out of data from many places.
+:: Data lake | A place where you put all your files first and sort them out later.
+Stonebraker has a rule of thumb. One in ten of your data is wrong: a nickname, an old address, an age that can't be right. Then you've got to decide whether Mike Stonebraker and M.R. Stonebraker are the same man. Two restaurants at one address may be a mistake. It could also be a food court.
+In the nineties, projects like these usually cost twice as much as planned and took twice as long. And that was with about a dozen sources, while a large company has some five thousand. So now people put it all on one heap. He calls that a junk drawer, and he doesn't mind, as long as you know that the sorting is still to come. **That costs far more than the storage.**
+
+## What to take with you
+Two questions for the next time somebody shows you the database of the future. What did people use before, and why did they stop? And which question is it slow at? In the meantime, find out what yours does when two people come at the same moment.

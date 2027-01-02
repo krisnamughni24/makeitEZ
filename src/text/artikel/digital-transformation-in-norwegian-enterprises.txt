@@ -1,0 +1,44 @@
+# Checked against the open access PDF from the publisher (2022): passages from chapters 1 to 3, 5 to 7 and 10 to 12
+dek Norway is always near the top of the lists. These are the stories behind that, and they're **slower and more human** than a list.
+sumber https://link.springer.com/book/10.1007/978-3-031-05276-7 | The publisher offers the book free as open access:
+
+## Three words that aren't the same
+:: Digitization | What used to be on paper is now on a screen.
+:: Digitalization | People arrange their work around it.
+:: Digital transformation | The organization itself becomes a different one, and a better one if it goes well.
+People use these words as if they're the same. Patrick Mikalef and Elena Parmiggiani, from the university in Trondheim, pull them apart. Then they let others tell what happened at companies and government offices in their country, one case in each chapter.
+! no-tiga.svg | **Figure 1.** The same piece of work at a shipyard, three times.
+It's easy to stop at the first word. The paper's gone, **and everyone still does what they did.**
+
+## 1 The folder and the phone
+At the yard of Aker Solutions in Stord, work used to come in a folder. The foreman handed it out, with the drawings, the instructions and the list of materials. Now it's in an app on your own phone. It's called WeBuild, and everyone can see how far a job is.
+At least, that's the idea. In January 2021, 526 people who work there filled in a questionnaire about it.
+! no-corong.svg | **Figure 2.** Making an app is one thing.
+Who did use it? Above all those for whom it fitted their own trade. Where a department had been allowed to say what the app should do, it was used a lot more. A course helped, too. And in some corners of the yard there was hardly any internet. **Without a signal, the best app in the world is a picture.**
+
+## 2 From fifty a week to a thousand
+:: Insourcing | Doing yourself what you used to have done by another company.
+NAV pays the pensions and the benefits in Norway, about a third of everything the state spends. For years, other companies made its software. There was a contract for every change, and everything came in a few enormous deliveries. In 2016 fewer than fifty changes went live in a week.
+! no-rilis.svg | **Figure 3.** Changes that went live at NAV in one week.
+Hulda Brastad Bernhardt describes what they changed. Teams got a subject of their own, and they were allowed to decide. The contracts stopped and they hired people, from 64 programmers of their own to 298. They built one platform on which any team could put its work live when it was ready. And they took small steps in place of one big plan. These things helped each other along.
+Then the country closed because of the virus. In the first months 650 people worked day and night to keep everything going. She thinks they did that **because it had become theirs.**
+> At NAV a changed organization, insourcing, a platform for the teams and an agile way of working strengthened one another between 2016 and 2020 (cf. Bernhardt, 2022, Chapter 7).
+
+## 3 Something you can't copy
+Altinn began in 2003 as the place where companies had to hand in their figures. In 2004 came BankID. The banks compete with each other all day, and still they sat down together and agreed on one way to show who you are. Two years later you could use it at the government's counters, too. By then the tax office was already putting together your tax statement by itself, out of the registers and what the banks knew.
+The state looks deep into your wallet for that. It only works because people let it. They trust that it won't be used for anything else, and there are rules that see to it. Another country can copy the program. **The trust took a lot longer.**
+
+## 4 Nobody on board
+In the North Sea it went in three steps. First everything was decided on the platform itself. If you needed the experts on land, you had to call them during office hours. Then the experts could look along, live. And now there are platforms where nobody lives anymore, and somebody comes to do repairs for a couple of weeks at a time, or a few times a year.
+At first everyone talked about cables and sensors. It turned out to be at least as much about how people work. Who's allowed to press the button? Who's responsible? In the old days an operator walked his round and heard that a pump sounded strange. How do you learn that, **if you've never stood next to it?**
+
+## 5 Selling the wind
+A power company in the middle of Norway has to say today how much wind it's going to sell tomorrow. If it's wrong, that costs money. It used to be sold in blocks of an hour, and it's going toward blocks of fifteen minutes. No person can keep up with that, so a program makes the forecast and does the trading.
+A new wind farm has no past to learn from. They found something for that. It borrows the experience of the older ones until it has some of its own.
+
+## 6 It's never finished
+In the end the editors put all the cases next to each other. It begins with a project. Then the organization around it changes, and after that the companies around the organization. More and more often, that's where the change takes place.
+Some effects only show after years, like the rings in the water after the stone's gone. So go back and look, **even when the party for the new system was a long time ago.**
+
+## What to take with you
+Before the next new system arrives, ask three people who'll have to work with it what it should be able to do. Walk through the building with a phone and see where there's no signal. And ask who'll be allowed to decide something tomorrow that they can't decide today. If that's nobody, you've bought a screen.

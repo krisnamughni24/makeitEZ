@@ -1,0 +1,61 @@
+# Checked against the author's free PDF (version 2.5.1, 2025): passages from chapters 2, 3, 7 and 11 to 17
+dek In the 1970s software came late, and when it came it broke. It's tempting to blame the size. **It was the number of threads between the parts.**
+sumber http://stephendavies.org/blue_wcover.pdf | The author gives the whole book away as a PDF:
+
+## Soft, they said
+:: Software crisis | The years in which programs came late, cost too much and broke when somebody changed them. People usually put it in the 1970s.
+Stephen Davies teaches at the University of Mary Washington. He wrote this book for the step from a small program to a large one, and he tells it as if you're sitting in the front row.
+He begins with something that surprised everyone at the time. Software was supposed to be the easy part. It isn't made of metal, so you type something else and it's different. But the programs came months too late or didn't come at all, and a modest change could set a team back for weeks.
+So what was it? Programs had got longer, that's true. Davies counts something else.
+
+## 1 Count the threads
+:: Dependency | One piece of code counts on another one staying as it is.
+Say there's a piece that works out the sales tax, and a second piece that adds the tax to the price. One day somebody improves the first one, so that it gives you the price with the tax already in it. Nobody tells the second piece. It still adds the price, and now the customer pays double.
+Every time one piece counts on another, there's a thread between them.
+! bp-benang.svg | **Figure 1.** Two programs with the same number of pieces. In the book's own drawing there are 35 in each, with 230 threads on the left and 83 on the right.
+The left one is called spaghetti code. Pull one thread and you don't know what moves. **How long a program is tells you much less than how many threads are in it.**
+
+## 2 A wall with one door
+:: Class | A description of one kind of thing: what it knows and what it can do.
+:: Encapsulation | Hiding how something works, and showing only what others need.
+On the right the pieces live in small groups, and every group has a gatekeeper. Whoever wants something asks there. Such a group is a class. It has an outside that everyone may use and an inside that nobody gets to see. Davies compares it with a living cell. Nothing goes in or out except through the skin.
+A baseball team keeps its players in a list. Next year it may keep them in something quicker, and nobody notices, as long as adding a player still adds a player. So make everything as private as you can until there's a reason not to. **What nobody can see, you're free to change.**
+
+## 3 Nouns instead of orders
+Older programs were a row of orders. First do this, then that, then print it. Here you first ask which things there are. A car, for instance. It knows its make and how much is left in the tank, and it can drive. In the old way the facts lay in one place and the actions in another, and any action could get at any fact. Now they live together.
+Davies calls a good drawing of such a class a blueprint. It has the name, what it knows and what it can do, and not a line of code. If somebody hands you one, he reckons, about seventy percent of the work has been done.
+
+## 4 Tell them all to make a noise
+:: Inheritance | One class is a kind of another one.
+:: Polymorphism | You ask everyone the same thing, and each does it in its own way.
+There are two reasons to build a class on top of another. Maybe you want its work for free and add something to it. Or you want something that can stand in its place. The first is handy. The second, he says, is the real game changer.
+! bp-suara.svg | **Figure 2.** You give one order, and you don't need to know who's listening.
+In a zoo you say "make a noise". The duck quacks and the cow moos.
+```
+for (Animal a : zoo) {
+    a.makeNoise();
+}
+```
+When a new animal arrives, these three lines stay as they are. If you ever see a long row of "if it's a duck, if it's a cow", **somebody forgot that the animals know it themselves.**
+> Subtype polymorphism lets one and the same call do different things for different types of objects, so that the programmer never has to choose between them (cf. Davies, 2025, Chapter 12).
+
+## 5 Underline the nouns
+:: CRC card | A small card for one class: its name, what it's responsible for and who it works with.
+How do you know which classes you need? Rebecca Wirfs-Brock found a way. Write down in ordinary words what the program does, and mark the nouns. Cross out the doubles and the ones that are only a detail of something else. What's left are your candidates.
+Then everyone sits around a table, and each candidate gets a card.
+! bp-kartu.svg | **Figure 3.** One of his cards, for a shop that gets its goods delivered.
+If you can't think of anything to write on it, it probably isn't a class. There's never only one good set. There are quite a few awful ones, though, **and on a table you see that before you've built it.**
+
+## 6 You've written this before
+:: Design pattern | An arrangement that keeps coming back, with a name.
+Some arrangements turn up again and again in programs that have nothing to do with each other. Four people collected them in 1994 and gave them names. A Singleton is a class of which there's only ever one. A Factory is a class that makes the others. Half the use is in the name. You say one word, and your colleague sees the whole drawing.
+
+## 7 One time in twenty
+Two people work on the same program. Git keeps track of the versions and puts their work together by itself, and nineteen times out of twenty that goes well. The other time you've both changed the same line. Then it stops and asks, because it can't know which of you is right. **That's the moment to walk over to the other desk.**
+
+## 8 Build the right thing
+You can build something badly, and you can build the wrong thing. In the first case people complain. In the second nobody even tries it. If you can do only one of the two well, he says, build the right thing. Somebody who complains is using it.
+He admits that nearly every course is about the other one. It's a lot easier to teach.
+
+## What to take with you
+Take something you once made and don't dare to touch anymore. Draw the pieces as circles and the threads as lines, and look for the place where a wall is missing. Before the next one, write a page about what it does and underline the nouns.

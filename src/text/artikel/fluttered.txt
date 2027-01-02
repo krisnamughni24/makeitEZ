@@ -1,0 +1,62 @@
+# Checked against the free online textbook (fluttered-book.github.io, 2025): 24 pages, from the first widgets to testing
+dek You build a phone app out of small pieces that can't remember anything. **Somebody has to,** and that's where it gets interesting.
+sumber https://fluttered-book.github.io/ | The book is a website, free to read and with examples you can run:
+
+## Learn it by making it
+:: Flutter | A kit from Google with which you build one app for Android, the iPhone, the web and the desktop.
+Rasmus Pedersen wrote this for students who've programmed a little and have never made an app. You make a quiz, a photo album, an app for the weather and a place to keep your passwords, and most examples run right on the page. Here and there it says that a page isn't finished yet.
+The code is for Flutter, and it'll look different in a few years. The questions underneath are the same for every app, and this summary is about those.
+
+## 1 Boxes in boxes
+:: Widget | A piece of the screen. Text is one, a button is one, and so is the thing that puts them in the middle.
+Everything you see is a widget, and they sit inside each other like boxes in boxes. There's a button in a column, the column's in the middle, and the middle is part of the page.
+! fl-pohon.svg | **Figure 1.** On the left what you see, on the right what you've written.
+```
+Center(
+  child: Column(
+    children: [Text('Good morning'), StartButton()],
+  ),
+)
+```
+Some widgets don't show anything at all. They only say where the others go. When a piece gets large, or when you need it a second time, give it a name and make it a widget of its own. Then it's easy to find, **and you only have to repair it in one place.**
+
+## 2 Who remembers?
+:: State | What an app has to remember while you're using it: which question you're at, what's in the basket.
+A widget never changes. It's more like a note that says: here comes the third question. When you tap an answer, something has to remember that, so there's a separate object that does nothing else. You change it, you call `setState`, and the app writes a new note.
+That sounds slow. But behind the notes there's a painter, and between the two there's somebody who compares the new note with the old one. Only what's different gets touched. It has to be quick, since a screen that runs smoothly is drawn sixty times a second. **You say what it should look like,** and the kit works out what that changes.
+
+## 3 When others need to know
+:: Immutable | It can't be changed. If you want something else, you make a new one.
+:: Cubit | A small box outside the screen that holds the state and tells everyone when there's a new one.
+Your name is at the top of the screen and also in the settings. You change it in the settings, and the top knows nothing about it. You could hand it on, from parent to child to grandchild, through everything in between that has no use for it.
+It's easier to take the memory out of the screen altogether. It gets a place of its own, and whoever wants to know listens. It never changes the old name. It gives out a whole new one. That seems a waste, but now everyone can see that there's something new, **and nobody finds something changed behind their back.**
+
+## 4 A pile of cards
+:: Route | A screen you can go to.
+Where does the back button take you? Think of the screens as a pile of cards. You only see the top one.
+! fl-tumpuk.svg | **Figure 2.** Go to a screen and it's put on top. Go back and it's taken off.
+Not everything should be piled up. If you hop from one part of the menu to another, you'd have to press back ten times to get out. In that case you swap the top card for the new one.
+
+## 5 What lives somewhere else
+:: Backend | The part of an app that isn't on the phone: the accounts, the data, the files.
+:: JSON | Data written as plain text, with names in it. Most services answer in it.
+Nearly every app gets things from elsewhere. They come in as text, and you can't tell what's in there until you look. So at the door you turn it into an object of your own, and from there on everybody in the app knows what they've got.
+You don't have to build a backend yourself. There are services with accounts, a database and storage in one box. They look a lot alike, but one doesn't fit in place of another, so think before you choose. And never let the app talk straight to the database. Let something stand in between **that decides who may see what.**
+
+## 6 How the message finds you
+:: Push notification | A message that somebody else's computer sends to your phone.
+A phone's address on the network changes all the time, and strangers usually can't get through to it. So how does a message get in?
+! fl-kabar.svg | **Figure 3.** All the apps share one line. On an iPhone it's Apple's, on Android it's Google's.
+If every app kept a line of its own open, your battery wouldn't last. So the phone keeps one. Every message goes to Apple or Google first and comes down that line. Your alarm clock doesn't need any of that. It's on the phone already, and it only has to ask the phone to show something.
+
+## 7 Put together what changes together
+In the beginning you've got a folder for screens, one for data and one for the rest. It looks tidy. Then the app grows, and to change one thing about the basket you have to open all of them. Do it by subject instead. Everything about the basket goes in one folder, and everything about the profile in another.
+> Sorting files by technical layer works for small projects, while sorting them by feature keeps the files you change at the same time within sight of each other (cf. Pedersen, 2025, Folder structure).
+
+## 8 Let the computer tap
+:: Widget test | A test that taps on a screen nobody can see.
+As long as the app's small, you can try everything by hand. Later you skip something, and you read about it in the reviews. So write down what should happen and let the computer check it every time. You need small tests for one function, larger ones for a screen and a few that run the whole app on a real phone. The larger they are, the slower.
+Begin early. In a program that was never made to be tested, **it's very hard to add that afterward.**
+
+## What to take with you
+Open an app that you use every day and look for the boxes. Ask of each one what it has to remember, and who else wants to know. Draw that on a piece of paper before you write anything. You can build it in Flutter then, or in whatever comes after it.

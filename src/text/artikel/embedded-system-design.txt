@@ -1,0 +1,53 @@
+# Checked against the open access PDF from the publisher (4th edition, 2021): passages from chapters 1, 3, 4, 5 and 6
+dek The computer behind your brakes never asks you to wait a moment. **It's tied to the world,** and the world goes on.
+sumber https://link.springer.com/book/10.1007/978-3-030-60910-8 | The publisher offers the fourth edition free as open access:
+
+## The computer you don't see
+:: Embedded system | A computer built into something else, such as a car, a train or a washing machine.
+:: Internet of Things | All the things with sensors and motors in them that can reach each other over a network.
+Mark Weiser once predicted that computers would become invisible, because they'd be inside everything. There's one in the airbag now, one behind the brakes and a few in every train.
+Peter Marwedel taught for years in Dortmund how you build such a thing. His book is a university book, with a lot of mathematics in it, and it's about what lies under the Internet of Things: what each of those devices has to be able to do by itself, before it can talk to the others.
+
+## 1 Round and round
+:: Actuator | A part that does something in the world: a motor, a valve, a lamp.
+Think of the heating in a house. Something feels how warm it is. A small computer compares that with what you want. Something opens a valve. Then it gets warmer, and that's felt again.
+! es-putaran.svg | **Figure 1.** Once around. What the motor does changes what the sensor feels next.
+A program that adds up your expenses gets a question, gives an answer and is finished. This one goes round as long as there's power. It waits until something happens, reacts and waits again. **The world sets the pace.**
+
+## 2 Look often enough
+:: Sampling | Measuring at fixed moments instead of all the time.
+What a sensor feels flows, and a computer only has numbers. So it takes a look now and then and writes down what it sees. But how often?
+! es-intip.svg | **Figure 2.** The gray line is what happened. If you only look at the dots, you'd swear it was the red one.
+You have to look more than twice for each wobble of the fastest thing that matters to you.
+$$ f_s > 2 f_N
+Everything that wobbles faster has to be taken out beforehand, with a filter. Afterward it's too late. **The wrong wave looks exactly like a real one.**
+> Aliasing is avoided only if the sampling rate is more than twice the highest frequency in the signal, so a filter has to remove anything faster before sampling (cf. Marwedel, 2021, Chapter 3).
+
+## 3 Late is wrong
+:: Hard deadline | A moment that can't be missed without a catastrophe.
+If a web page takes two seconds longer, you sigh. An airbag that takes two seconds longer is no use to anyone. So it doesn't help to be quick on average. Much of what makes an ordinary computer fast does just that. It helps nearly always, and once in a while it takes far longer. For a brake you've got to know the slowest time that's possible, and that one has to be good enough.
+And when there are several tasks at once? On one processor there's a rule you can't improve on. Always take the one whose deadline comes first. **No other order keeps the worst delay smaller.**
+
+## 4 How the small one held up the big one
+:: Priority | How urgent a task is. The more urgent one may push the others aside.
+This really happened, in the Pathfinder on Mars. Three tasks share one computer. The least urgent one is busy with a piece of memory that only one may use at a time. The most urgent one needs it too, so it waits. That ought to take a moment.
+Then a third one turns up that's in the middle. It doesn't need the memory at all. It's only more urgent than the first, so it pushes that one aside. And now the most urgent of the three stands still, for as long as the middle one likes.
+! es-mars.svg | **Figure 3.** The urgent task is red. Above it waits for both of the others, and below the small one has borrowed its rank.
+The repair is a lovely idea. **If somebody more important is waiting for you, you borrow their rank until you're done.**
+
+## 5 A very small battery
+A phone battery of 3,600 milliampere-hours holds about 14 watt-hours. A television uses that up in part of an hour. So the most useful thing a small device can do is sleep.
+One of the processors in the book uses 400 milliwatts when it's working and 50 when it's only listening. Asleep it's 0.16. That's 2,500 times less than at work. But it takes a while to wake up, so you need to know when a nap is worth it.
+Some devices collect a little of their own, from light, warmth or movement. Don't expect too much of that.
+
+## 6 You can't add it later
+:: Dependability | You can count on it. It works, it doesn't hurt anyone, and strangers stay out.
+"First we get it working, and then we'll make it safe." According to Marwedel that hardly ever succeeds. If you've divided up the parts in the wrong way, there's no place left for a spare one. Even a perfect design fails when it ends up somewhere nobody had thought of, where it's much colder, for instance.
+And then there are the years after the sale. Cheap cameras and routers stay on for a long time and hardly ever get an update. Thousands of them have been taken over and used to attack others. **Count in the cost of looking after it,** before you decide on the price.
+
+## 7 One thing, and no games
+Your laptop does everything. The computer in a train does one thing, and nobody will ever play a game on it. That's on purpose. Every extra program is one more thing that can go wrong. And memory you aren't using has been paid for all the same.
+You won't find a keyboard on it either. There's a pedal, a knob or a steering wheel, and most people never notice that they're talking to a computer.
+
+## What to take with you
+If you want to build something that feels and does, put four questions on paper before you buy any parts. How often does it have to look? How late may it be? How long does the battery have to last? And what does it do when something breaks? It's much cheaper to change the answers now than the thing later.

@@ -1,0 +1,49 @@
+# Checked against the free online edition (version 4.2, 2020): the introduction, the testing framework, the methodologies, the introduction to business logic and the chapter on reporting
+dek Anyone can start a scanner. This guide is about **what the scanner doesn't see,** and about what you owe the owner afterward.
+sumber https://owasp.org/www-project-web-security-testing-guide/ | The guide is free to read online and as a PDF:
+
+## Somebody asked you to
+:: Ethical hacking | Looking for the weak spots in a system for its owner, with permission.
+:: Scope | What you may test and what you have to leave alone, agreed on beforehand.
+What's the difference between a tester and a burglar? The tester has an appointment. Which doors may you try, on which days, and what's out of bounds? You agree on that with the owner before you begin, and it goes into the report as well. Without it, it's a break-in, however kindly you meant it.
+OWASP is a community that tries to make the web safer, and volunteers have been writing this guide since 2003. The largest part is a long list of things to check, in twelve groups. This summary is about the part that comes before the list: **how to think.**
+
+## 1 No machine knows your shop
+:: Vulnerability | A weak spot that lets somebody do what they shouldn't be able to do.
+A scanner tries every trick it knows, and it does so very fast. That's a fine way to start, and it finds the easy things. But nearly every website is made to measure, so nobody has seen its mistakes before.
+Here's their example. A page asks for a short word. While it was being built, somebody hid a back door in it. If you type one particular row of thirty characters, you're in charge of everything.
+! wt-sandi.svg | **Figure 1.** From outside you'd have to guess. Whoever may read the program sees it at once.
+A scanner could guess for longer than the site will exist. Somebody who's allowed to read the program finds it right away. So if you can get the source code, ask for it. **Reading isn't cheating.**
+
+## 2 What if I skip step two?
+:: Business logic | The rules of the shop itself: pay first, and then it's sent.
+Ordinary users do step one, then two, then three. A tester wonders what happens if you go from one straight to three.
+! wt-lompat.svg | **Figure 2.** Each of the steps works. Nobody had thought of leaving one out.
+No machine finds that, because nothing is broken. You need to know how the shop is supposed to work, and then you have to think of things no normal person would do. These mistakes are among the hardest to find, and often they do the most damage. **The best tool for it is a strange question.**
+
+## 3 Too little, too late
+:: Penetration test | Trying to get in from outside, the way an attacker would.
+Many companies do one thing about security. When everything's finished, they have somebody try to break in. The guide is short about it: that's too little, and it's too late.
+! wt-umur.svg | **Figure 3.** The life of a program, and what you can already look at in each part of it.
+A mistake on a drawing costs an eraser. The same mistake in a finished building costs a wall. So begin when there's hardly anything yet. Sit down with the people who are making it and ask why it works the way it does. You don't need any equipment for that, and it's one of the strongest things you can do. Write down what there is to steal and who'd want it. Read the program. And at the end, yes, try to get in.
+> A penetration test only reveals a sample of the risks in a system, so it should be combined with reviews, threat modeling and code inspection from the first phase on (cf. Saad & Mitchell, 2020, Chapter 2).
+
+## 4 Where did it come from?
+In the nineties it usually went like this. Somebody reported a hole, it was closed, and everyone went on. A while later there was another one just like it, because nobody had asked how it got there.
+Did the person who wrote it not know any better? Then it's about people. Was there no rule for it? Then it's about how they work. Or was there a rule, and did it go wrong all the same? They want you to look at all three, the people, the way of working and the technique. **Who only looks at the technique keeps closing holes.**
+
+## 5 Don't invent your own lock
+Their second example is about somebody who wants to be clever. If you're logged in to one site, you ought to be able to walk on to the next. So he makes a key out of the name and the date, and he scrambles it.
+To a scanner it looks perfect. It's a long row of nonsense, and it's different for everyone. But whoever hears how it's made can make one for anybody. You see that in five minutes when somebody explains it to you, and you never see it from outside. A lock that only holds as long as nobody knows how it was built **isn't much of a lock.**
+
+## 6 A quick look is worse than none
+After a short test that finds nothing, everyone feels safe. They stop looking. That feeling can do as much harm as no test at all, so say clearly what you did and how far you got.
+It works the other way around as well. A tool reports a hundred things, and some of them aren't true. Try each of them yourself before you write it down. If one turns out to be wrong, **people stop believing the other ninety-nine.**
+
+## 7 Half of it is writing
+:: Finding | One weak spot in the report: what it is, how bad it is and how to repair it.
+If nobody understands your report, it doesn't matter how well you tested. There are two readers. The first runs the company and has three minutes. What does this mean for us, and what do we have to do? No difficult words. The second has to repair it and needs everything: what it is, how to see it for yourself, how bad you think it is and why.
+Cover the passwords and the names in your pictures. Lock the report, so that only the people it's for can open it, since it's a map with every weak spot on it. And write down what you couldn't test. It's a photograph of one week. **Nothing found isn't the same as nothing there.**
+
+## What to take with you
+Practice on something of your own, or on a site that was made for practicing, and never on somebody else's without a yes in writing. Then take any form with three steps, one you made yourself, and ask what nobody has thought of. Write one page about what you found, for somebody who doesn't know the word "server".

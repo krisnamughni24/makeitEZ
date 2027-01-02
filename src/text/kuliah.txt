@@ -104,6 +104,7 @@ object-oriented-analysis-booch | Object-Oriented Analysis and Design with Applic
 applying-uml-and-patterns | Applying UML and Patterns | Craig Larman | 2004 | 3 | Prentice Hall | 10181492 | d62 | 
 head-first-object-mclaughlin | Head First Object-Oriented Analysis and Design | Brett D. McLaughlin, Gary Pollice, David West | 2006 |  | O’Reilly | 8658002 | fff | Head First OOAD
 object-oriented-programming-in-c | Object-Oriented Programming in C++ | Robert Lafore | 2002 | 4 | Sams | 410805 | 428 | OOP in C++
+blueprints | Blueprints: Creating, Describing, and Implementing Designs for Larger-Scale Software Projects | Stephen Davies | 2025 |  | University of Mary Washington |  |  | Blueprints
 = Algorithms and Data Structures | Cut it in half,/then again | <i>O</i>(log <i>n</i>) | belah
 introduction-to-algorithms | Introduction to Algorithms | Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein | 2022 | 4 | MIT Press | 13768952 | eed | 
 algorithms | Algorithms | Robert Sedgewick, Kevin Wayne | 2011 | 4 | Addison-Wesley | 7992499 | e23 | 
@@ -151,6 +152,7 @@ designing-connected-products | Designing Connected Products | Claire Rowland et 
 making-things-talk | Making Things Talk | Tom Igoe | 2017 | 3 | Maker Media | 1312556 | fff | 
 iot-fundamentals | IoT Fundamentals: Networking Technologies, Protocols, and Use Cases | David Hanes et al. | 2017 |  | Cisco Press | 9334585 | 689 | IoT Fundamentals
 building-the-internet-of-things | Building the Internet of Things | Maciej Kranz | 2016 |  | Wiley
+embedded-system-design | Embedded System Design: Embedded Systems Foundations of Cyber-Physical Systems, and the Internet of Things | Peter Marwedel | 2021 | 4 | Springer | 1735138 | aa9 | Embedded System Design
 
 @ Data | #d3c1ff
 = Database Technology | Say what you want,/leave out how | SELECT name | tabel
@@ -159,6 +161,7 @@ fundamentals-of-database-systems | Fundamentals of Database Systems | Ramez Elma
 database-systems | Database Systems: The Complete Book | Hector Garcia-Molina, Jeffrey D. Ullman, Jennifer Widom | 2009 | 2 | Pearson | 10144727 | 731 | Database Systems
 database-management-systems | Database Management Systems | Raghu Ramakrishnan, Johannes Gehrke | 2003 | 3 | McGraw-Hill | 55099 | eee | 
 sql-and-relational-theory | SQL and Relational Theory | C. J. Date | 2015 | 3 | O’Reilly | 9278982 | 878 | 
+readings-in-database-systems | Readings in Database Systems | Peter Bailis, Joseph M. Hellerstein, Michael Stonebraker | 2015 | 5 | redbook.io |  |  | 
 = Data Engineering | Messy in,/tidy out | extract, clean, load | alir
 fundamentals-of-data-engineering | Fundamentals of Data Engineering | Joe Reis, Matt Housley | 2022 |  | O’Reilly | 14831765 | fff | 
 + designing-data-intensive-kleppmann
@@ -250,6 +253,7 @@ ios-programming | iOS Programming: The Big Nerd Ranch Guide | Christian Keur, Aa
 kotlin-in-action | Kotlin in Action | Dmitry Jemerov, Svetlana Isakova | 2017 |  | Manning | 14825770 | 322 | 
 flutter-in-action | Flutter in Action | Eric Windmill | 2020 |  | Manning | 9937155 | 022 | 
 react-and-react-native | React and React Native | Mikhail Sakhniuk, Adam Boduch | 2024 | 5 | Packt
+fluttered | Fluttered | Rasmus Pedersen | 2025 |  | fluttered-book.github.io |  |  | 
 = Game Development | Read, move, draw,/sixty times a second | 1/60 s = 16.7 ms | putar
 art-of-game-design | The Art of Game Design: A Book of Lenses | Jesse Schell | 2019 | 3 | CRC Press | 15238649 | b85 | The Art of Game Design
 game-programming-patterns | Game Programming Patterns | Robert Nystrom | 2014 |  | Genever Benning | 15098118 | 776 | 
@@ -295,6 +299,7 @@ hacker-playbook-3-kim | The Hacker Playbook 3 | Peter Kim | 2018 |  | Secure Pla
 gray-hat-hacking | Gray Hat Hacking: The Ethical Hacker’s Handbook | Allen Harper et al. | 2022 | 6 | McGraw-Hill | 13510779 | 888 | Gray Hat Hacking
 web-application-stuttard | The Web Application Hacker’s Handbook | Dafydd Stuttard, Marcus Pinto | 2011 | 2 | Wiley | 15226258 | 111 | Web Application Hacker’s Handbook
 real-world-bug-hunting | Real-World Bug Hunting | Peter Yaworski | 2019 |  | No Starch Press
+web-security-testing-guide | Web Security Testing Guide | Elie Saad, Rick Mitchell | 2020 | 4.2 | OWASP |  |  | 
 = Digital Forensics | Copy the disk first,/touch nothing | before = after | cakram
 digital-evidence-and-casey | Digital Evidence and Computer Crime | Eoghan Casey | 2011 | 3 | Academic Press | 8639507 | 324 | 
 file-system-forensic-analysis | File System Forensic Analysis | Brian Carrier | 2005 |  | Addison-Wesley | 193355 | fff | 
@@ -322,12 +327,14 @@ clean-coder | The Clean Coder | Robert C. Martin | 2011 |  | Prentice Hall | 113
 peopleware | Peopleware: Productive Projects and Teams | Tom DeMarco, Timothy Lister | 2013 | 3 | Addison-Wesley | 14418682 | 776 | Peopleware
 mythical-man-month | The Mythical Man-Month | Frederick P. Brooks | 1995 | Anniversary | Addison-Wesley | 10653425 | 466 | 
 phoenix-project | The Phoenix Project | Gene Kim, Kevin Behr, George Spafford | 2013 |  | IT Revolution Press | 9151976 | fff | 
+things-every-programmer-should-know | 97 Things Every Programmer Should Know | Kevlin Henney | 2010 |  | O’Reilly | 6390636 | b39 | 97 Things Every Programmer
 = Senior Information Technology Project | A topic isn’t/a question yet | topic → question | corong
 craft-of-research | The Craft of Research | Wayne C. Booth, Gregory G. Colomb, Joseph M. Williams, Joseph Bizup, William T. Fitzgerald | 2016 | 4 | University of Chicago Press | 14428502 | da5 | 
 writing-for-computer-science | Writing for Computer Science | Justin Zobel | 2014 | 3 | Springer | 10228492 | 146 | 
 research-design | Research Design: Qualitative, Quantitative, and Mixed Methods Approaches | John W. Creswell, J. David Creswell | 2022 | 6 | SAGE | 15225428 | 235 | Research Design
 design-science-in-hevner | Design Science in Information Systems Research | Alan R. Hevner, Salvatore T. March, Jinsoo Park, Sudha Ram | 2004 | J | MIS Quarterly, 28(1), 75-105 |  |  | Design Science in IS Research
 research-methods-for-saunders | Research Methods for Business Students | Mark Saunders, Philip Lewis, Adrian Thornhill | 2019 | 8 | Pearson | 9788778 | 27b | Research Methods for Business
+social-science-research | Social Science Research: Principles, Methods, and Practices | Anol Bhattacherjee | 2019 | Revised | University of Southern Queensland | 9074377 | 333 | Social Science Research
 = Individual Project | One question,/one honest method | claim ← evidence | tangga
 + craft-of-research
 + research-design
@@ -369,6 +376,7 @@ technology-fallacy | The Technology Fallacy | Gerald C. Kane, Anh Nguyen Phillip
 digital-transformation-rogers | The Digital Transformation Playbook | David L. Rogers | 2016 |  | Columbia University Press | 8258996 | 17b | Digital Transformation Playbook
 digital-transformation | Digital Transformation | Thomas M. Siebel | 2019 |  | RosettaBooks
 competing-in-the-age-of-ai | Competing in the Age of AI | Marco Iansiti, Karim R. Lakhani | 2020 |  | Harvard Business Review Press | 11945684 | 332 | 
+digital-transformation-in-norwegian-enterprises | Digital Transformation in Norwegian Enterprises | Patrick Mikalef, Elena Parmiggiani | 2022 |  | Springer |  |  | Digital Transformation in Norway
 = Information and Communication Technology in Society | The code decides/what you may do | code is law | gerbang
 internet-galaxy | The Internet Galaxy | Manuel Castells | 2001 |  | Oxford University Press | 132864 | 000 | 
 wealth-of-networks | The Wealth of Networks | Yochai Benkler | 2006 |  | Yale University Press | 1162382 | 232 | 

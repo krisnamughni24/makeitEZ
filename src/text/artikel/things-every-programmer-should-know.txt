@@ -1,0 +1,49 @@
+# Checked against the free online edition: 48 of the 97 contributions
+dek It's your first week. You want to show what you can do, and the first thing you hear is that **it shouldn't have been done like that.**
+sumber https://97-things-every-x-should-know.gitbook.io/97-things-every-programmer-should-know/en | All the contributions are free to read online:
+
+## They were new once, too
+Kevlin Henney asked programmers from all over for one piece of advice each, and ninety-seven of them ended up in this book. You can read one while the coffee's getting cold, in any order you like. This summary picks out the ones that help if you've just started somewhere.
+Udi Dahan had his degree in his pocket. He stayed late every day, and he'd noticed that the same few lines were in two places. So he neatly put them together in one. At the review it was turned down. The two places only happened to look alike. Now they were tied to each other by the shoelaces, and neither could take a step without the other. He'd done what he was taught. **He didn't know the house yet.**
+
+## 1 Ask so that somebody can help
+:: Stack trace | The list a program leaves behind, of where it was when it went wrong.
+"I'm getting an error. Do you know what it is?" Nobody does. Ryan Brush calls it the myth of the guru, as if there are people who know without looking. They got good by looking. So do the legwork first. What did you do? What did you expect? What does it say? Bring that along, and the other person can really use what they know.
+And is it the machine's fault? Allan Kelly once found a real mistake in a compiler, and he can remember thinking so a lot more often. Every other time it was his own. **Look at your own work first.**
+
+## 2 "Two weeks. Deal!"
+:: Estimate | What you think it'll take, judging by what you know.
+:: Target | What somebody would like.
+:: Commitment | What you promise.
+Giovanni Asproni writes down a talk you're bound to have one day.
+! pg-tawar.svg | **Figure 1.** After the first answer nobody has estimated anything anymore.
+It feels as if you've agreed on something. But the month was what you knew. The two weeks are a wish of somebody else's that now has your name on it. So next time, ask which of the three they mean. You can give an honest estimate, hear what the target is and only then talk about **what you can promise.**
+> An estimate is a judgment based on data and experience, a target is a business wish and a commitment is a promise, and the last two should rest on the first (cf. Asproni, 2010, Chapter 50).
+
+## 3 Quick now, and dear later
+:: Technical debt | What you still have to repair because you once took the short way.
+You take the short way now and then, because it has to be finished today. Seb Rose compares it with a loan. You get something at once, and from then on you pay interest, since everything you build on top of it gets harder.
+! pg-utang.svg | **Figure 2.** If you pay it back next week, it hardly costs anything.
+Borrowing is allowed. Write it down the same day, and pay it back in the next round. Don't tell yourself that it's only temporary. Klaus Marquardt has seen what happens to temporary things. They work, people use them, and there's always something more urgent. **So they stay.**
+
+## 4 Somebody will read it
+Linda Rising had a student who came to show her his program. She'd never guess what it did, he said, and he was proud of it. She didn't guess. But he had a younger brother who was learning to program, and would he understand it? Of course not, it was hard stuff. And what if that brother gets a job in a few years, and has to repair it?
+Write it for the younger brother. And keep the jokes out. Rod Begbie once filled a page with silly names, late in the evening, just to try out how it looked. The next morning a manager took pictures of it for a presentation. **Assume that everyone gets to see everything.**
+
+## 5 Let them look
+:: Code review | Somebody else reads your work before it's used.
+It feels like an exam. Mattias Karlsson thinks it's for something else: to make sure that more than one person knows how it works. One of you looks at the explanation, another at what happens when something goes wrong, and next week you trade places. He wants the new people there too, because what they've just learned gives them another way of looking. Be kind about it, and bring cake.
+The tester who keeps finding something isn't out to get you, either. At Burk Hufnagel's first job it was Margaret, the secretary. She'd press a few keys and his program would fall over, day after day. When it finally went to the customer, **everything worked.**
+
+## 6 Practice what you can't do yet
+:: Deliberate practice | Doing something over and over to get better at it. Getting it finished doesn't matter for once.
+At work you want it done, so you do it the way you already can. Jon Jagger says that's fine, and that it isn't practice.
+! pg-latih.svg | **Figure 3.** You learn in the middle ring.
+Choose something that's just too difficult. Try it, look at what went wrong and do it again. It isn't always fun. You don't have to sit there all night either. Olve Maudal writes that whoever tries to stay sharp for more than thirty hours a week is probably working too hard. He compares a project with a long run through the dark with a bad map. **Now and then you have to stop and see where you are.**
+
+## 7 Begin with yes
+Alex Miller was looking for edamame in a supermarket. The woman who worked there didn't know what it was either. She could have said that they hadn't got any. She made a few calls, and a little later he was standing in front of it, in the frozen section.
+He'd always thought it was his job to keep odd requests away from his beautiful program. Since then he begins with yes, and then he asks why. There's often something else behind it, and sometimes what they need has been in there all along. If it has to be a no in the end, **at least you know what you're saying no to.**
+
+## What to take with you
+Think of three questions you can ask every week. May I watch how you do that? What could I have done better? Who's going to use this? And leave everything you touch a little tidier than you found it. It's a rule of the Boy Scouts, and you can start with it on your first day.

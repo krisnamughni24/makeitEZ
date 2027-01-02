@@ -1,0 +1,53 @@
+# Checked against the free revised edition (University of Southern Queensland, 2019): passages from chapters 1 to 3, 6 to 11 and 16
+dek You've got a year, a subject and a questionnaire that's almost finished. **Put the questionnaire away for now.**
+sumber https://usq.pressbooks.pub/socialscienceresearch/ | The revised edition is free to read online:
+
+## People aren't voltage
+A final project in IT looks like building something. But as soon as you write that it helps people, you've made a claim about people, and you have to show that it's true. That's where this book begins. Anol Bhattacherjee wrote it for students who have to do research for the first time.
+If two students measure the speed of sound and get different answers, one of them has made a mistake. If they measure how happy somebody is, they may both be right. It depends on the day, on the question and on who's asking. So you have to be **more careful with people than with sound.**
+
+## 1 Find the hole
+:: Research question | What you want to know, put so precisely that you can tell when you've found it.
+:: Literature review | Reading what others have already found.
+A good question is about something real, it matters to more people than you, and you don't know the answer yet. If yes or no would do, it's usually too small. And be careful with whatever everyone's talking about this year. By the time you're finished, they'll be talking about something else.
+Then you read. You want to know what's known already, who the important people are and where there's a gap. Your question belongs in the gap.
+! bh-jalan.svg | **Figure 1.** Three parts. Collecting only comes in the last one.
+He's strict about one mistake. Some people collect first and then wonder what they could do with it. A mountain of data **doesn't make up for a question that wasn't there.**
+
+## 2 From a word to a number
+:: Construct | An idea that you can't see, such as trust, or being clever.
+:: Operationalize | Decide how you're going to measure it.
+How do you measure how clever somebody is? You can't. You take a test score and hope that it comes close. Somewhere between the idea and the number you've made a choice, and a lot goes wrong there without anyone noticing.
+So write down what you mean by the word. Look whether somebody has already made good questions for it, and only make your own if there really aren't any. **It's much more work than it seems.**
+> A proposition links abstract constructs and can't be tested directly, whereas a hypothesis links the variables that stand for them and can be (cf. Bhattacherjee, 2019, Chapter 2).
+
+## 3 Three ways to weigh yourself
+:: Reliable | You get the same answer every time.
+:: Valid | You're measuring what you think you're measuring.
+Ask people to guess your weight and everyone says something else. Stand on a scale and you see the same number each time. Only, somebody has set this one ten pounds too low, to be nice to you.
+! bh-timbang.svg | **Figure 2.** You can count on the second scale completely, and it's wrong.
+Getting the same answer ten times doesn't prove that it's right. You need both. With people that's harder than with scales. Say you want to know how the mood is at a company, and you count how often people joke. On a busy day nobody jokes. **That says something about the day.**
+
+## 4 Who did you ask?
+:: Population | Everyone you want to say something about.
+:: Sample | The ones you really ask.
+You stand in front of a shopping center with your forms, and within an hour you've got fifty. Now you know something about the people who go to that center. About everybody who shops somewhere else you still know nothing.
+! bh-sampel.svg | **Figure 3.** The same town. On the left everyone had the same chance, on the right only whoever came by.
+If you can, draw lots. If you can't, write down who you've missed. And think of the ones who didn't answer. In a survey by post, fifteen to twenty percent is quite normal. Unhappy customers like to tell you about it, and the happy ones don't bother. So it'll look worse than it is. **Who's missing is a result as well.**
+
+## 5 The question chooses the method
+:: Experiment | One group gets it, the other doesn't, and you decide by lot who's in which.
+Does one thing cause the other? Then do an experiment. What do very many people think? Then it's a survey. Why did it go like that at this one company? Go there, talk to people and stay for a while.
+Often it happens the other way around. Somebody's good at surveys, and so everything becomes a survey. And nothing can do it all. In a quiet room you can see very well what causes what, but you don't know whether it goes like that outside. Out in the real world you'd know, **but there it's very hard to keep everything else the same.**
+
+## 6 Every question is a little trap
+"Are you satisfied with the hardware and the software?" And if the one's fine and the other isn't? That has to be two questions. "What do you see as the benefits?" Now you've already decided that there are some. "What's your income?" With the rent you receive, or without? Yours, or your family's?
+One word can make the difference. People are in favor of help for the poor and much less in favor of welfare, even when it's the same thing. Keep it short, ten to fifteen minutes at the most. And let a few people try it before you send it to everyone. **They'll stumble over things you can't see anymore.**
+
+## 7 People who can't say no
+:: Informed consent | They know what it's about, they've said yes, and they can stop whenever they like.
+From 1932 until 1972 the American health service followed almost four hundred poor Black men in Tuskegee who had syphilis. When penicillin turned out to help, they weren't given any. They got treatments that weren't real. Rules were made because of things like that, and most universities have a committee that looks at your plan first.
+Your questionnaire won't do that kind of harm. But if a teacher gives an extra point to everyone who joins in, whoever would rather not is paying for it. And be honest about names. If you could find out who said what, it isn't anonymous. **Then you promise to keep it to yourself,** and you keep that promise.
+
+## What to take with you
+Finish this sentence before you make a form: "I want to know whether ..., and I'll know it when I see ...". If you can't fill in the second half, it's too early to ask anyone anything. Go and read a little more.
