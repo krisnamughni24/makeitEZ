@@ -1,0 +1,49 @@
+# Checked against the author's own PDF (udlbook.github.io, version of February 2026): preface and chapters 1, 3, 4, 8, 11, 12, 18, 20 and 21
+dek The title is half a joke. Nobody really understands deep learning, says the author, and then he shows you **exactly how far we've got.**
+sumber https://udlbook.github.io/udlbook/ | The author keeps the complete PDF on the book's own site, with notebooks to try things out:
+
+## The joke in the title
+Simon Prince used to write about computers that see. When he started on this book in the years of the big networks, he wanted to explain the ideas first and leave the code to others. There isn't a line of it between the chapters, only drawings, formulas and a lot of plain sentences.
+What he can explain, he explains calmly. And what nobody can explain he doesn't hide, and there's a whole chapter about that near the end. **That honesty is the best thing about it.**
+
+## 3 Straight pieces
+:: Hidden unit | A small part that adds one bend to the whole.
+:: Linear region | A piece in which the function is straight.
+What is such a network, if you take the magic out? A line with a bend in it, and another one, and another one. Each unit adds one. With enough bends you can follow any curve, the way you can make a circle out of matches.
+When you put a second network after the first, something nice happens. The first one folds the line back on itself, like a strip of paper, and every bend the second one makes then shows up in all the layers of the fold. In the book's small example six pieces turn into twelve that way. So **depth copies its own work,** and the number of pieces soon passes the number of atoms in the universe.
+
+## 8 More weights than examples
+:: Overfitting | Learning the examples by heart, mistakes included.
+:: Double descent | The error on new data falls, rises and then falls a second time.
+The old wisdom is that a model mustn't get too large. With as many weights as examples it can learn everything by heart, and then it knows nothing about the next case. That's true. But go on.
+! udl-dua.svg | **Figure 1.** Calculated for this page: 60 noisy examples, and networks with one random hidden layer. The peak lies where there are just as many weights as examples.
+Make it larger still, and the error drops again, often to below where it was before. One explanation is that there are now countless ways to hit all the points, and that the learning tends to end up with a smooth one. **Nobody had expected it,** and the word "tends" is where the research is now.
+> Test error can fall again once a model has far more parameters than it needs to fit its training data, a pattern known as double descent (cf. Prince, 2023, Chapter 8).
+
+## 11 Leave the old road open
+:: Residual connection | A bypass: each layer adds something to its input and doesn't replace it.
+For a while there was a riddle. A network of 56 layers did worse than one of 20, and it did worse even on the examples it had been allowed to practice on. So it wasn't learning them by heart. It simply couldn't be trained.
+The remedy is almost silly. Let every layer hand on what it was given, and let it only add a correction. Now a layer that has nothing to say can keep quiet, and the message still arrives. **After that, a hundred layers were no problem.**
+
+## 12 What does "it" mean?
+:: Self-attention | Every word looks at all the other words and takes along what matters.
+The restaurant wouldn't serve a ham sandwich, because it only cooks vegetarian food. What's "it"? You didn't even notice that you had to choose. In this sentence nothing in the grammar tells you whether it's the restaurant or the sandwich.
+So words have to be able to look at each other, also from far away, and how strongly they do so has to depend on the words themselves. That's all the famous transformer does, many times over and all at once. And because a heap of words has no order, **each word gets its place added** before it starts.
+
+## 18 Making a picture out of fog
+:: Diffusion model | First you add noise to a picture until nothing's left of it. Then you learn the way back.
+Blotting a picture out is easy. Add a little noise, and again, and again. Every step back is a small puzzle, and a network can learn to solve it, for you know the answer.
+! udl-kabut.svg | **Figure 2.** From left to right it's only calculation. From right to left somebody has to know what pictures look like.
+Then you begin with pure noise, take all the steps back, and **there's a picture that never existed.**
+
+## 20 It shouldn't work
+Here comes the chapter that the title was about. Prince plays the prosecutor. There are far more weights than examples, and a few thousand examples in a space with so many possibilities are nothing. Between the examples the network could do anything it liked.
+Yet it finds a solution, and it behaves sensibly in the gaps. Even if you mix up all the labels, so that there's nothing to learn, it learns them. You can throw away more than nine tenths of the weights of a well-known network afterwards without doing much harm. What's left can even be trained again from the beginning, but only if it gets the same starting numbers as the first time. With fresh ones it fails.
+He goes through the explanations one by one and says of each what speaks against it. **You close the chapter knowing better what you don't know.**
+
+## 21 And now what do you do with it?
+The last chapter has no formulas. It's about prejudice in the data, decisions that nobody can explain, weapons, work, energy and the few companies that can pay for all this. He doesn't tell you what to think.
+He does take away one excuse. You may feel you're only a small wheel. But you choose what you work on, for whom, and what you say about it. **Every wheel says that it's small.**
+
+## What to take with you
+When somebody tells you with great certainty how these machines think, ask how he knows. The people who know most about it leave a few lines empty.

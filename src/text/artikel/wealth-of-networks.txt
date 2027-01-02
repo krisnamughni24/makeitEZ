@@ -1,0 +1,43 @@
+# Checked against the full text under its Creative Commons license (PDFs listed at cyber.harvard.edu/wealth_of_networks): chapters 1 to 4, 6 to 12
+dek Why do people work on something for nothing, and why is the result so good? A law professor from the days of the first Wikipedia **takes play seriously.**
+sumber http://cyber.law.harvard.edu/wealth_of_networks/Main_Page | The author released the book under a Creative Commons license. The book's own wiki links to the full text:
+
+## 1 Something that wasn't supposed to work
+:: Peer production | People who make something together without a boss and without a price.
+:: Networked information economy | Benkler's name for a world in which ordinary people own the tools for making information.
+In 2006 thousands of strangers wrote an encyclopedia together, and half of the internet ran on programs that had been given away. According to the textbooks that was impossible. Nobody was paid, and nobody was in charge.
+Benkler doesn't call it a miracle. He looks at the bill. What does it cost to make something out of information? First you need what's known already, and using that once more costs nothing. Then you need people with ideas, and there's no shortage of those. And you need expensive machines. **That third thing had just disappeared,** because a billion people had a computer at home.
+
+## 6 What a newspaper used to cost
+James Gordon Bennett started his newspaper in New York in 1835 with five hundred dollars. Fifteen years later you needed a hundred thousand.
+! wn-koran.svg | **Figure 1.** What it took to start a daily paper, in dollars of 2005. Each dotted line stands for ten times as much.
+That's how we got used to it. A few people could afford to speak, and the rest became an audience. Whoever pays for such a machine wants a lot of readers, and **you get a lot of readers by not upsetting anybody.**
+So the great silence of the twentieth century had less to do with laziness than with the price of a printing press.
+
+## 3 Craters on Mars
+:: Modularity | Cutting work into parts that can be done separately.
+:: Granularity | How small the smallest part is.
+NASA had pictures of Mars and wanted the craters marked. That's work for a trained geologist, and it takes months. They put it on a website and let anybody who liked mark a few. All the volunteers together were as good as the geologist.
+More than a third of it came from people who did it once and never returned. And that's the secret. You can only collect small gifts if **the smallest thing you can give is small enough.** Nobody writes a chapter in a coffee break, but most people will fix a comma.
+> Large projects can be peer produced when they're modular and when their modules are small enough to engage people with very little time or motivation (cf. Benkler, 2006, Chapter 4).
+
+## 4 Don't leave money on the table
+:: Crowding out | Payment that drives away the pleasure in doing something.
+You've been to dinner at a friend's house. Before you leave you put a fifty-dollar bill next to your plate. You won't be asked back.
+Money doesn't always make people do more. There's a well-known comparison of blood from people who were paid and blood from people who gave it, and the gifts were the better blood. For a tiny job a tiny payment is even an insult, while a request among friends works well.
+So it isn't that people are saints. They've always had several reasons, **and the market only ever used one of them.**
+
+## 7 Who's watching?
+In 2003 e-mails leaked out of a company that made voting machines, and in them its own people wrote about the problems. An activist put them online. The company threatened to sue. They were taken down here, and students put them up there, and then somewhere else. In the end the state of California took a closer look.
+! wn-jaring.svg | **Figure 2.** On the left you can switch off the middle. Try that on the right.
+With one newspaper it would've ended with a letter from a lawyer. Of course there's a lot of shouting on the net too, and a few sites get nearly all the visitors. Benkler had looked that up. But around each subject smaller circles form, they read each other, and what's good is passed upward. **Compare it with the television we had,** he says, and not with a dream.
+
+## 8 Whose doll is it?
+He typed "Barbie" into two search engines. One sold its best places, and there you got shops. The other counted who linked to whom, and among the shops stood people who thought the doll was bad for girls. It's one word, and two worlds. Which one you see first has been decided by somebody else.
+
+## 11 The fight about the fence
+The second half is about law. Every time copying gets easier, somebody asks for a higher fence, for songs, for seeds, for medicines and for the cable to your house. He takes those battles one by one. What he's asking for is modest: **keep a part of everything open, so that people can still get at it.**
+Nothing here happens by itself. Technology makes something possible, and whether we get it is decided in courts and parliaments.
+
+## What to take with you
+He wrote this before Facebook was in everybody's pocket, and a few large companies have since built their own middle again. You can feel that while reading. Read it all the same, and ask with everything that you get free: who can switch off the middle?

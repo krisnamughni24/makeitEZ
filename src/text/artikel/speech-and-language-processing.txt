@@ -1,0 +1,53 @@
+# Checked against the authors' draft of the third edition (web.stanford.edu/~jurafsky/slp3, August 2026): chapters 1 to 3, 5, 7, 8, 11, 13, 16, 24 and 26
+dek Everybody can talk, and nobody knows how it works. Here's what happened when people tried to **explain it to a machine.**
+sumber https://web.stanford.edu/~jurafsky/slp3/ | This summary follows the draft of the third edition, which the authors offer free, chapter by chapter:
+
+## 1 Would you leave the room, please?
+:: Hallucination | A fluent sentence from a language model that isn't true.
+In 1966 there was a program called ELIZA that played a therapist. If you wrote "I need some help", it took your sentence, turned it around and gave it back. What would it mean to you if you got some help? There was nothing behind it.
+Still, people told it everything. Some even asked its maker to leave the room while they were typing. Jurafsky and Martin put the story right at the beginning, **because it's still the same story.** What talks like a person, we treat like a person.
+So they're strict about today's big models as well. Those make up facts and people who don't exist, and they say "definitely" when they're wrong.
+
+## 2 What's a word?
+:: Token | The piece of text a model really works with. Often smaller than a word.
+:: Byte-pair encoding | Gluing the pair that occurs most often together, again and again.
+Easy, you think: whatever stands between two spaces. But Chinese has no spaces. And what about "don't", "New York" and every name that nobody has used yet?
+These days you let the text itself decide. Start with letters. Look for the two that stand next to each other most often, and glue them. Repeat.
+! slp-potong.svg | **Figure 1.** Worked out on three words. "An" comes first, and soon whole chunks are ready for use.
+This gives you whole words for what's common and bits for what's rare. Nothing is unknown any more, because **every new word can be built out of old pieces.**
+
+## 3 Guessing what comes next
+:: N-gram | A row of n words. You count how often each row occurs.
+:: Language model | Anything that gives each possible next word a probability.
+Count in all of Shakespeare which word follows which, and then let the dice write. With single words you get rubbish. With rows of two it begins to sound like him, and with rows of four it's frighteningly good.
+Too good. After "It cannot be" only six things had ever come, a full stop among them, so the machine was simply copying him. **Good sentences don't prove that somebody has understood anything.** Sometimes they only prove that the book was small.
+Everything that came later is a better answer to the same small question: what's the next word?
+
+## 5 You know a word by its neighbors
+:: Embedding | A word as a point in space. What means nearly the same lies close by.
+You've never heard of ongchoi. Then you read that it's delicious with garlic, that it's superb over rice, and something about leaves and salty sauces. You know enough. It's a vegetable, something like spinach. (If you live in Indonesia, you eat it every week and call it kangkung.)
+! slp-tetangga.svg | **Figure 2.** From the sentences in the book. Nobody explained ongchoi, and its neighbors give it away.
+That was an idea from the 1950s, and it turned out to be all a computer needs. Put every word somewhere in space by its neighbors, and you can calculate with meaning. King minus man plus woman lands near queen.
+But the neighbors come from us. What people have always written about men, women and foreigners **moves into the numbers along with the rest.**
+> Words that occur in similar contexts tend to have similar meanings, so a word can be represented by the company it keeps (cf. Jurafsky & Martin, 2026, Chapter 5).
+
+## 7 "It" looks back
+:: Attention | Letting every word decide which earlier words matter to it.
+The chicken didn't cross the road because it. Stop here. Is "it" the chicken or the road? You don't know yet, and you keep both in your mind.
+A transformer does that too. Each word collects from all the words before it whatever it can use, and it does so again in every layer. By the end "it" isn't the same empty little word any more. **It has become this "it", in this sentence.**
+
+## 8 From parrot to assistant
+:: Instruction tuning | Practicing on thousands of questions with good answers.
+Something that only predicts the next word isn't any help yet. Ask it a question, and it may well answer with another question of the same kind.
+So a second school follows. First it gets examples of a request and a good answer. Then it hears which of two answers people like better. And for problems you can check, such as sums, it's rewarded when the outcome is right. **The knowledge came from the first school, and the manners from the second.**
+
+## 13 No two languages fit
+Is he your brother? In Chinese you can't say that without knowing whether he's older or younger. In English you must say whether it's one or more, and Chinese doesn't care. Each language makes you mention something that the other one leaves open.
+That's why translating is never swapping words. **You have to fill in things that weren't there,** and a machine fills in what it has seen most often.
+
+## 24 The trophy and the suitcase
+The trophy didn't fit into the suitcase because it was too big. What was too big? Now say "too small", and it's the other thing. Nothing in the grammar has changed. You know it because you've packed suitcases.
+Such sentences were a well-known test for a long time. The last part of the book is full of them, about who does what to whom, about how a story hangs together, and about conversations, where "yes" can mean "I heard you" as well as "I agree".
+
+## What to take with you
+Next time a machine surprises you with a beautiful sentence, think of Shakespeare and the six words. And of ELIZA. Ask first **how much of the understanding came from you.**

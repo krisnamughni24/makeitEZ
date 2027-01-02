@@ -1,0 +1,38 @@
+# Checked against MIT Press's own open access text (archive.org, mit_press_book_9780262312103): all four chapters and the guide with questions and answers
+dek Five people wrote this book with one voice. It's about what happens to reading, writing and remembering **when paper isn't the natural place for it any more.**
+sumber https://archive.org/details/mit_press_book_9780262312103 | MIT Press has released the book under a Creative Commons license, as a PDF and an e-book:
+
+## That little line in the title
+:: Humanities | The study of what people make and mean: language, history, art, philosophy.
+Look at how they write it: Digital_Humanities, with an underscore. Between the two words there's a gap that you normally don't see. The authors want you to see it, because that's where the book takes place.
+There are five of them, and they speak with one voice from beginning to end. They're tired of the lament about the crisis in the humanities, too. To them, this is a moment like **the one when the scroll became a book.** Back then it wasn't just the shape that changed. It became possible to leaf through, and so to compare.
+
+## 1 Making is a way of thinking
+:: Design | Here: deciding how something is arranged, and so what you can do with it.
+For a long time the order was fixed. First a scholar thinks, then he writes, and then somebody else makes it look nice. They turn that around. Whoever decides how a catalog is arranged or where a map begins **has already claimed something about the world.**
+So you can't leave it to the technicians. Tools aren't just tools, they say. Every one of them has an opinion about what counts. A table with a column for "author" is at a loss when there were eleven of them, or none.
+And what isn't digital humanities? Having a computer on your desk. Scanning something and putting it online isn't enough either.
+
+## 2 Near and far
+:: Close reading | Reading a small piece slowly, word for word.
+:: Distant reading | Looking at so many texts at once that you see patterns and no sentences.
+Nobody can read fourteen million books. That's how many had been scanned when they wrote this. You can read one of them well, or you can have a machine count in all of them, and for a long time scholars fought about which of the two was real work.
+! dhb-jauh.svg | **Figure 1.** All of *Pride and Prejudice* in one look. Counted for this page: how often each of the two men is named, chapter by chapter.
+You see things here that you can't see from close by. Near the end there's a row of chapters that belongs to Wickham, and Darcy has all but vanished. But why that is, and what it does to Elizabeth, you only find out by reading. So they refuse to choose. **Zoom out to find the place, and zoom in to understand it.**
+> Distant and close reading are complementary scales of inquiry, since patterns found in large corpora still need interpretation (cf. Burdick et al., 2012, Chapter 2).
+Some of the authors' colleagues are more suspicious. A neat chart looks as if nobody had made it. Yet somebody chose what to count.
+
+## 2 Five projects that don't exist
+In the middle there are five plans, worked out in detail, with a team and the tools they'd need. One lays old native maps over those of the conquerors. Another lets young people who grew up in a refugee camp piece their history together again from family photos. They've all been made up.
+It's a clever trick. With a real project you'd talk about what went wrong. With these you think: **why has nobody done that?**
+
+## 3 Who wrote this?
+:: Project | The unit of work here, where it used to be the book or the article.
+A book has an author. A project has a historian, a designer, a programmer, a librarian and three students, and nobody can do it alone. That's good for the work and awkward for the career, for a university likes to know whom to promote.
+So they make a list for the people who have to judge. What did each person do? What was the aim, and how will you know whether it's been reached? Who's looking after it in ten years? That last question hurts the most. **A book can stand in a cupboard for a century. A website needs somebody every month.**
+
+## 4 Out of the building
+The last chapter asks what all this is for. If your readers can answer back, you're no longer writing for your colleagues only. Then an archive isn't a cellar where things are kept safe, but a place where people bring things in as well. The authors hope for it, and they know that it also makes work: somebody has to check, and somebody has to protect the people who are in the photos.
+
+## What to take with you
+Take a book you know well and count something silly in it. How often does it rain? Who never gets to speak? Then go back and read those pages. You need both, and you could've started today.

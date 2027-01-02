@@ -1,0 +1,61 @@
+# Checked against the complete online text (htdp.org, second edition): preface, prologue, parts 1 to 6 and epilogue
+dek "It works!" is the shortest lie in computing. A book for beginners about **what to do before you write a single line.**
+sumber https://htdp.org | The authors keep the whole second edition online, free to read:
+
+## The shortest lie
+Most of us learn to program by fiddling until something comes out. Then we shout that it works, and go on to the next thing. Until somebody types in a zero.
+Four teachers wrote this book against that. They compare it with a crayon sketch in a diner and an oil painting in a museum. Nobody becomes a master from a book, they say, but everybody can learn to design. And because you have to think about the design and not about brackets and commas, they use a small teaching language with hardly any rules. **It's not for programmers only.** They want accountants and doctors to read it too.
+
+## 1 Six steps when you don't know what to do
+:: Signature | One line that says what goes in and what comes out.
+:: Template | The outline of a function, which follows from the shape of the data.
+Here's the heart of the book. Whatever you have to make, you go through these.
+- What kind of things is it about, and how do you write them down as data?
+- What goes in, what comes out, and what's it for? One sentence.
+- Work out a few examples by hand.
+- Draw the outline. It follows from the first step.
+- Fill in the gaps.
+- Turn your examples into tests, and run them.
+Writing the program itself is only step five. Nearly everybody begins there. And if you're stuck, you can see where, because **each step leaves something behind that you or your teacher can look at.**
+> In systematic program design, the structure of the data determines the outline of the function that processes it (cf. Felleisen et al., 2018, Part I).
+
+## 1 What should a ticket cost?
+A man owns the only cinema in town. At five dollars, 120 people come. With every ten cents off, fifteen more do. A show costs him 180 dollars, and four cents for each visitor. What should he ask?
+Don't calculate. Write down four small functions: how many people come, what that brings in, what it costs, and what's left. Each of them is one line, and each of them you can check by hand.
+! hd-bioskop.svg | **Figure 1.** Worked out with the numbers from the book. At two dollars ninety he earns more than twice what he did at five.
+Now the electricity gets dearer, or the town gets bigger. You know which line to change. **A number that means something gets a name, and it stands in one place only.**
+
+## 2 The doll in the doll
+:: Self-reference | A description in which the thing itself occurs again.
+:: Recursion | A function that calls itself on a smaller piece.
+What's a Russian doll? It's either a solid one or a shell with a Russian doll in it. That sentence goes round in a circle and still makes perfect sense, because it stops somewhere.
+! hd-boneka.svg | **Figure 2.** How many dolls? One more than there are in the doll inside.
+```
+; A doll is either
+;  - "solid", or
+;  - (make-shell doll)
+(define (dolls d)
+  (cond
+    [(string? d) 1]
+    [else (+ 1 (dolls (shell-doll d)))]))
+```
+Look at the two halves. The description has two cases, so the function has two. The description mentions itself once, and so does the function, in the same place. You hardly have to think. What people find so hard in recursion is mostly that **somebody showed them the function and not the data.**
+Lists go the same way, and so do family trees and folders with folders in them.
+
+## 3 The second time you copy
+:: Abstraction | One version for everything that was nearly the same.
+You've written a function that picks out the small numbers. Now you need the large ones. So you copy it and change one sign. Then there's a mistake in it, and you've got to remember that there were two.
+Take what's different and make it an input. What's left has to be right only once. They say the best programmers are those who keep going back over their own work for this. **Don't copy. Name.**
+
+## 5 When you do need an idea
+:: Generative recursion | Making a new and easier problem yourself, instead of taking the next piece.
+:: Termination | The reason why it'll stop one day.
+Up to here the data told you what to do. Sometimes that isn't enough, and you need a flash of insight. Look for a name in the phone book by opening it in the middle, for example. The authors call it eureka.
+Then there's a seventh step. Write down why it stops. With dolls that was clear, for they get smaller. With a clever idea you can go round forever, and **whoever reads your program after you deserves a warning.**
+
+## 6 What you forget on the way
+Somebody walks along a road and notes the distance from each village to the next. How far is each one from the start? You can measure the whole road again every time. Or you keep a running total in your pocket.
+Programs forget where they've been as well. If that matters, give them something to carry, and write down in one sentence what it stands for. **That sentence is harder than the code.**
+
+## What to take with you
+In the epilogue they say what they hope remains, whether you become an accountant or a doctor. Say first what goes in and what has to come out. Try an example with your own hands. And never say "it works" if you've tried it only once.

@@ -1,0 +1,46 @@
+# Checked against the authors' open text (github.com/ethereumbook/ethereumbook, second edition): chapters 1 to 3, 5 to 7, 9 to 11 and 13 to 15
+dek One computer that belongs to everybody and can't be switched off. What could you do with it, and **what goes wrong when nobody can reach the switch?**
+sumber https://masteringethereum.xyz | The book is open and under a Creative Commons license. This summary follows its second edition:
+
+## 1 A computer without a room
+:: Blockchain | A list of transactions that thousands of computers keep together, so that nobody can change it alone.
+:: Ether | The money with which you pay on this computer.
+Bitcoin keeps one list: who owns how much. Vitalik Buterin was nineteen when he wondered whether such a list could hold more than that. What if it held small programs, and everybody could check what they'd done?
+So there's one computer that exists thousands of times. Every copy does every step, and they have to agree on the outcome. That's slow and dear, and as a computer it's nothing special. But **no company owns it, and no one person can stop it.**
+Don't use it for what an ordinary database can do, then. It's for people who need to agree and don't trust each other.
+
+## 6 A tank of fuel
+:: Gas | The unit for work. Every step of a program costs some.
+On your own laptop you turn a stuck program off. Here that's impossible, because there's no off switch. And you can't tell beforehand whether a program will ever finish, as Alan Turing proved long ago.
+! eth-gas.svg | **Figure 1.** Whoever starts a program pays for a tank. When it's empty the program stops, finished or not.
+That's the whole solution. You may run anything you like, and you pay for each step. An endless loop is possible, **and it ends when the money does.** What you've already burnt you don't get back.
+
+## 7 Neither smart nor a contract
+:: Smart contract | A program on the blockchain. It does what it says, always and for everybody.
+The name is a mistake that stuck, the authors say. It isn't smart, and no judge ever looks at it. It's a program that somebody has put there and that from that moment on can't be changed.
+Think of a vending machine. Put a coin in, and the can comes out. You don't need to know the owner. But if he filled it with the wrong cans, it'll go on selling those as well.
+It also does nothing on its own. **Somebody has to push the button every time.**
+> A smart contract is an immutable program that runs deterministically, so its outcome is the same for everyone who executes it (cf. Antonopoulos et al., 2025, Chapter 7).
+
+## 9 The man who kept asking
+:: Reentrancy | Calling a program again while it's still busy with your first call.
+Imagine a cashier who first hands you the money and then writes it in the book. You take the money, and before he's picked up his pen you ask again. In his book you still have everything.
+! eth-balik.svg | **Figure 2.** The balance is set to zero on the last line. The attacker never lets it get that far.
+In 2016 somebody did precisely that to a fund called The DAO, which held more than 150 million dollars. The cure costs nothing: **write it down first, and then pay.** But the program was there already, and it couldn't be changed.
+So they changed the world around it. Most people moved to a copy of the list in which it had never happened. Some refused, because what's written is written. Since then there've been two of them, Ethereum and Ethereum Classic.
+
+## 11 A box without windows
+:: Oracle | A service that brings facts from outside onto the blockchain.
+Who won the match? How warm is it in Jakarta? The program can't know, because every copy must get the same answer, and the outside world doesn't wait. It can't even throw a die, for a die that always gives everyone the same number isn't one.
+So somebody has to bring the facts in. Now you've got a computer that nobody needs to trust, **and a messenger that everybody has to trust after all.** The book goes through the ways to soften that, with several messengers or with money that they lose if they lie. It doesn't go away.
+
+## 15 Who may write the next page?
+:: Proof of stake | You put down a deposit. Whoever cheats loses part of it.
+At first this was decided by a race in calculating that ate electricity. In September 2022 they changed the engine while the plane was flying. Now you put in 32 ether and may take a turn at proposing a page, and the others vote.
+If you sign two different pages for the same place, everybody can see it, and a part of your deposit is gone. To turn back a page that's been settled, a third of all the deposits would have to be given up. So it isn't impossible. **It's just far too expensive.**
+
+## Do you need it at all?
+Somewhere in the middle there's a question that more people should've asked: does your project really need a token of its own? Often the honest answer is that it brings in money. The authors love this technology, and it's refreshing that they say so anyway.
+
+## What to take with you
+Code that nobody can change is a promise and a threat. Before you put something where you can't get it back, read it once more as if you were a thief.

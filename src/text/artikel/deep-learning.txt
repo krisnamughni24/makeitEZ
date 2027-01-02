@@ -1,0 +1,57 @@
+# Checked against the complete online text (deeplearningbook.org): chapters 1, 5 to 11, 15 and 20
+dek Chess is easy for a computer and recognizing a face is hard. This book is about **everything we can do and can't explain.**
+sumber https://www.deeplearningbook.org | The authors put every chapter online, free to read in the browser:
+
+## 1 The razor and the man called Fred
+:: Representation | The form in which a problem reaches the computer.
+:: Deep learning | Building difficult ideas out of simpler ones, layer on layer.
+Whatever follows strict rules is child's play for a machine. What a small child does without thinking took decades. Nobody can write down how you recognize your mother's voice on a bad line.
+People tried anyway. For a project called Cyc a whole staff typed in facts about the world, one by one. Then the program read a story about Fred, who's shaving in the morning. People have no electrical parts, it knew. But Fred was holding an electric razor. So it asked whether Fred was still a person while he shaved.
+The way out is to let the computer pick up its knowledge from examples, and to let it find out for itself **what's worth looking at.** Try dividing CCX by VI and you'll feel why that matters. You turn it into 210 and 6 first, because the right form does half the work.
+
+## 5 Learning isn't remembering
+:: Capacity | How many different patterns a model is able to follow.
+:: Generalization | Doing well on cases it has never seen.
+Two things can go wrong. The model can't even handle its own examples, or it handles them perfectly and fails on everything new. The first is too little capacity and the second is too much.
+There's also a sobering theorem. Averaged over all the worlds you could think up, no method beats any other, and the cleverest network does no better than always giving the same answer. Fortunately we live in only one world. **So you have to know something about your problem,** and build that in.
+> A learning algorithm performs well when it makes the training error small and also keeps the gap between training error and test error small (cf. Goodfellow et al., 2016, Chapter 5).
+
+## 6 Folding the paper
+:: Hidden layer | A step in between, whose output nobody has prescribed.
+:: ReLU | The simplest bend there is: negative becomes zero, and the rest stays as it was.
+Take two switches. The lamp is on when exactly one of them is on. Draw the four cases as the corners of a square, and you can't separate the ones from the zeros with a single straight line.
+! dl-lipat.svg | **Figure 1.** The book's own small example, worked out. After two bent units the two ones share one spot.
+Put two units with a bend in between, and the square gets folded. The two ones land on top of each other, and one line is enough. That's all a hidden layer does: **it moves things around until the last step is easy.**
+One layer that's wide enough can imitate nearly any function. It's only a promise that the network exists, though. Nobody promises that you'll find it or that you can pay for it. In practice, many modest layers did better than one enormous one.
+
+## 7 Making it harder on purpose
+:: Regularization | Anything you do to get fewer mistakes on new cases, even if the old ones get worse.
+:: Dropout | Switching off some of the units at random while the network learns.
+You stop training before it's finished, as soon as the mistakes on a separate set begin to rise. You shift the pictures a bit, or add noise. You switch off a random part of the network at every step, so that no unit can rely on a particular neighbor.
+It all sounds like sabotage. But what survives it **rests on more than one leg.**
+Even so, networks remain strange. You can add a change to a photo that no human eye can see, and the computer is suddenly sure that it's looking at something else.
+
+## 8 Downhill in the fog
+:: Gradient descent | Taking a small step each time in the direction in which the error gets smaller.
+:: Saddle point | A place that's flat and goes up in one direction and down in another.
+People used to be afraid that learning would get stuck in some hollow. The authors explain with coins why that happens less than you'd think. In a real hollow the ground has to rise in every direction. See each direction as a toss. With one coin you're often lucky, but a network has millions.
+! dl-koin.svg | **Figure 2.** The chance that all coins show heads. Almost always there's still a direction that goes down.
+So you don't need the lowest point in the landscape. **Low enough is good enough,** and you can get there with rough steps, each of them based on a handful of examples.
+
+## 9 The same small window everywhere
+:: Convolution | Sliding one small set of weights over the whole picture.
+An eye in the left corner looks like an eye in the right corner. Why learn it twice? So let a small window slide over the picture and use the same few numbers at every place.
+The book does the sum for finding the edges in a photo of 320 by 280 dots. With a window it takes about 268,000 calculations. Written out as one big table, you'd have to store over eight billion numbers first.
+For time there's something similar: one step that repeats, and that hands a note to itself. The trouble is that the note fades. Multiply by a bit less than one a hundred times and nothing's left. So they built a cell with small gates, **which learns what it should keep and what it may forget.**
+
+## 11 The chapter without formulas
+Most people skip it, and it's the most useful one. Somebody who uses an ordinary method properly beats somebody who's sloppy with a rare one.
+- Decide first which number has to improve, and how good is good enough.
+- Get something simple working from beginning to end.
+- Measure where it goes wrong before you change anything.
+- Change one thing at a time.
+Their example is the reading of house numbers in street photos. The mistakes the network was surest of turned out to be numbers that had been cut off too tightly. A digit was missing from the picture, so no network could have read it. They cut them wider, and **that helped more than any cleverness.**
+Another tip that'll save you a week: let the network learn one single example. If it can't do even that, the fault is in your program.
+
+## What to take with you
+The book is from 2016. The networks that write and talk came after it, so you won't find them here. What lies under them is here, and that hasn't changed much. Keep the last lesson in any case. Look at the worst mistakes first, with your own eyes.
