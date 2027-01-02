@@ -1,0 +1,55 @@
+# Checked against the authors' book site (algs4.cs.princeton.edu): sections 1.4, 1.5, 2.3 and 3.3
+dek Two programs give the same answer. One takes a second, the other takes a year. **This book is about the difference,** and about seeing it coming.
+sumber https://algs4.cs.princeton.edu/home/ | The authors keep a shorter version of the book online, with all the programs:
+
+## Small choices, large consequences
+:: Algorithm | A precise recipe that always ends with an answer.
+:: Data structure | A way of arranging things so that you can get at them quickly.
+Robert Sedgewick has been working on this since the seventies, and this is the fourth edition of his book, written with Kevin Wayne. Every method is there as a short program that you can run yourself. There are pictures of it at work. And for each one they say what it costs.
+Their approach is that of a laboratory. You don't argue about which program is faster. You measure, you think of a law, you predict, and you **see whether you were right.**
+
+## 1 Double it
+:: Order of growth | How the running time rises when the input gets larger.
+You have a list of numbers. Are there three that add up to zero? Just try every three. With a thousand numbers that's over in a moment.
+! al-ganda.svg | **Figure 1.** What happens when the input doubles, and doubles again, and once more.
+The test takes no theory at all. Run it, give it twice as much, run it again. Is it twice as slow? Fine. Is it eight times as slow? Then you know what's going to happen with a million, and that a faster computer won't save you. Sort the list first and search cleverly, and you've got rid of almost a whole power.
+> Empirical doubling experiments reveal a program's order of growth without mathematical analysis, and so allow running times to be predicted for larger inputs (cf. Sedgewick and Wayne, 2011, Section 1.4).
+
+## 2 Are these two connected?
+:: Union-find | Keeping track of which things belong to the same group.
+:: Root | The one in a group that stands for all of them.
+Friends, computers, islands with bridges between them. Connections keep coming in, and you have to be able to say at any moment whether A can reach B.
+The book goes through it in four tries, and that makes it a lesson in design. First: give everyone in a group the same number. Asking is quick, but joining two groups means going through the whole list. Second: let everyone point to somebody else, up to a leader. Joining is quick now. The chains can get very long, though.
+Third: always hang the small group under the large one. It's one extra line. With a billion things, no one's ever more than thirty steps from the top. Fourth: on the way up, let everybody you pass point straight to the leader. After that it's **as good as immediate.**
+Four times almost the same program, and between the first and the last there's a difference of years.
+
+## 3 Sorting by splitting
+:: Quicksort | Sorting by putting one thing in its place and then doing both sides in the same way.
+:: Recursion | Solving a problem by solving smaller copies of it.
+Tony Hoare thought of it in 1960, and it's still one of the most used programs there are. Pick a number. Put everything that's smaller to the left of it and everything that's larger to the right.
+! al-belah.svg | **Figure 2.** One step of quicksort, carried out as the book describes it.
+That one number is now exactly where it belongs. Nothing has to be moved across it ever again. Now do the left side, and the right side. Even with a million of them, each one is looked at fewer than thirty times on average.
+It has one weak spot. If you happen to pick the smallest one every time, there's nothing to split, and you're back at the slowest method there is. And when would that happen? With a list that was already in order.
+
+## 4 Shuffle first
+The remedy sounds silly. Before you sort, mix everything up. Then no one can hand you a bad list any more, since you've made your own. The authors worked out how often it still goes wrong: you're more likely to be struck by lightning.
+It's a strange and useful thought that **chance can give you certainty.** You'll find it again in hash tables and in many other places.
+There are more of these small improvements. Use a simple method for the last handful of items. Look at three numbers and take the middle one. If there are many equal ones, keep them together in the middle. None of them is hard, and together they make the difference between a program for a lesson and one for daily use.
+
+## 5 A tree that stays straight
+:: Binary search tree | Smaller to the left, larger to the right, at every branch.
+:: Balanced | With all branches about equally long.
+A phone book that's always in order, and into which you can still write new names. A tree does that. At every branch you go left or right, and each time half of it falls away.
+Unless the names come in alphabetical order.
+! al-pohon.svg | **Figure 3.** The same seven numbers in the same order. On the right, the tree was tidied a little after each one.
+Then your tree is a list, and you walk past everyone. The solution allows a branch to hold two names for a while. If it gets too full, it splits and passes the middle one up. So the tree never grows at the bottom. It grows at the top, **and all the leaves stay equally deep.**
+In a program you don't see those double branches. They're hidden in a red link here and there. The rules look like magic when you meet them without the story, and with the story you could've thought of them yourself. With a billion names you need sixty steps at the most, whatever order they came in.
+
+## 6 Worst case, average case, your case
+:: Worst case | The most unpleasant input that anyone could give you.
+:: Amortized | Averaged over a long row of operations, of which a few are expensive.
+How fast is it? It depends on what you ask. In a pacemaker only the worst case counts. For a report that runs at night the average will do. And some methods are cheap a thousand times and expensive once, such as a list that's moved to a larger room when it's full.
+The authors always say which of the three they mean. If somebody gives you a speed without saying that, **ask.**
+
+## What to take with you
+Before you make a program faster, double the input and look at the clock. If the time doubles, leave it alone. If it grows eightfold, stop polishing and look for another idea. An hour with a pencil can be worth more than a new machine.

@@ -1,0 +1,48 @@
+# Checked against the author's free edition (Ohio State University, 3rd ed., 788 pages): preface, sections 1.6, 3.2, 4.1, 4.2, 4.6, 4.7, 4.9 and the ten principles
+dek You want to help, and you can build things. This book is about everything that can still go wrong, **beginning with you.**
+sumber https://ece.osu.edu/humanitarian-engineering-book | The author gives the whole book away on the university's site:
+
+## Engineering with people in it
+:: Humanitarian engineering | Making technology together with people who are short of the basics.
+Kevin Passino teaches electrical engineering in Ohio, and the cover shows him at work on a kitchen stove with a family in Paraguay. His book has almost 800 pages, with poverty, religion, justice and equations side by side.
+The heart of it is the last chapter, which you can read by itself. At the back there are ten principles. Designing comes fourth. The first one is **focus on people:** talk with them, respect them, and try to understand before you pick up a tool.
+
+## 1 The trouble with helping
+:: Humble inquiry | Asking because you don't know and would like to.
+Somebody who asks for help puts himself below you for a moment. Somebody who gives it is suddenly above. Passino takes this from the psychologist Edgar Schein, and it explains a lot of failed projects.
+From up there you answer too soon. You solve the problem you thought you heard. The other one is relieved that somebody's taking care of it, leans back, and isn't there any more when the thing has to be repaired.
+So start by making it level again. Ask questions to which you really don't know the answer. **You know about pumps. They know about everything else.**
+
+## 2 Plans and searches
+In the chapter on development he lets the economists argue. Jeffrey Sachs wants a great push: a country has to get its foot on the ladder before it can climb by itself. William Easterly looks at the 2.3 trillion dollars that have already been spent, and at people who still can't get a medicine of twelve cents. He sets the planners against the searchers, who try something small, see whether it works, and go on from there.
+Passino doesn't choose a side. He does notice which of the two looks most like good engineering: find out what's needed, try it out, measure, improve.
+
+## 3 Who has the say?
+:: Participation | Having a part in what happens, from being told to being in charge.
+"We involved the community" can mean anything. Perhaps there was a meeting where somebody explained what was going to be built.
+! he-ikut.svg | **Figure 1.** Four kinds of taking part. The blocks show the order, they aren't measurements.
+Only in the last one does the project belong to the people themselves. That takes the most time. It can also go wrong in its own way, because in every village there are people who always speak and people who are never asked. **Look for the second kind.**
+> Consultation leaves decisions with outsiders; only when local stakeholders can start, run and control a project does participation amount to empowerment (cf. Passino, 2016, Section 4.2).
+
+## 4 The right size
+:: Appropriate technology | Technology that fits the people, the place and the purse.
+:: Trade-off | Getting more of one thing by accepting less of another.
+Gandhi is often called its father, and E. F. Schumacher made it popular with a book called *Small Is Beautiful*. An appropriate machine is as small as it can be, easy to run, easy to repair with what's for sale nearby, cheap, and easy on its surroundings. It has to survive heat, damp, dust and being dropped.
+Then you have to choose, and here you're in for a surprise.
+! he-pilihan.svg | **Figure 2.** Three of the choices he describes. Where the green dot ends up differs from place to place.
+If the nearest mechanic is a day's travel away, you'd rather have something that's heavy to operate and never breaks. If you can afford only a year, then a pump that lasts a year is a good pump, provided it earns itself back. Sometimes their choice goes against what you were taught, about safety for instance. Passino calls that difficult, and he leaves it difficult.
+
+## 5 In a circle
+:: Assessment | Finding out honestly whether it worked.
+! he-putaran.svg | **Figure 3.** The steps of a project. The last one leads back to the first.
+There's a word in the book for what's left behind when nobody thought about repairs: technology trash. Another common ending is the project that was too large and never got finished.
+So teach while you build, until people can run it and repair it without you. And when do you call it a success? On the day it's finished everything works. Passino suggests asking again a year later.
+If you really want to know whether it helped, you'll need a group that didn't get it. That sounds cold, but without it **you're only telling yourself a story.**
+
+## 6 Everybody's well, nobody's well
+:: Tragedy of the commons | A shared source that's used up because everyone takes a little too much.
+At the end of every chapter there's mathematics, and it's there for a reason. He makes models of a family with an uncertain income, of a well that a whole village draws from, of neighbors who lend each other money. If each of them takes only a little more than comes in, the well runs dry, without any bad intentions.
+The remedy is an agreement on who takes how much. An engineer can help to measure it. **The agreement has to come from them.**
+
+## What to take with you
+The next time you want to fix something for somebody, in a village or in your own family, wait an hour. Ask how they do it now, and why. Ask who'll repair it when you've gone. If you don't know the answer to the last one, you aren't ready to begin.

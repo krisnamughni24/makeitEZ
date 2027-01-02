@@ -1,0 +1,53 @@
+# Checked against the open edition of 2012 (version 1.3, Creative Commons BY-NC-SA): chapters 1 to 6, 9 to 11 and 13. Later editions have newer examples
+dek Two shops buy the same computers. One of them conquers the world and the other goes bankrupt. **So it can't be the computers.**
+sumber https://2012books.lardbucket.org/books/getting-the-most-out-of-information-systems-v1.3/ | An older edition is free under an open license, and this page follows that one:
+
+## More than a machine
+:: Information system | Hardware and software, together with the data, the people and the way they work.
+John Gallaugher teaches at a business school, and he writes the way you'd want a teacher to talk: cases, gossip, a joke here and there. His question is always the same. What did they do with it?
+This summary follows the open edition from around 2012. Netflix still sends DVDs in it, and Facebook has just grown up. **That's not a drawback.** You know how it went on, so you can see which of the ideas held.
+
+## 1 The shop that asks
+:: Point of sale | The till, which also remembers what was sold.
+Gap used to decide months ahead what people would want to wear. If it guessed wrong, the shops were full of things nobody bought. Zara in Spain turned it around. The staff walk around with a small computer and ask: what do you think of it, would you like it longer, or with a round neck? That goes straight to the designers, along with what was sold.
+From idea to shop takes fifteen days on average, and they make only a small batch. If it's gone after three weeks, something else hangs there. If it was a mistake, it was a small one.
+! is-zara.svg | **Figure 1.** Customers keep coming back to see what's new. Figures from chapter 3.
+And now the surprise. Zara spends less on computers than its rivals do. It bought only what helped at the point where it mattered. **Knowing where comes before buying what.**
+
+## 2 What they can't copy
+:: Competitive advantage | Earning more than your rivals for years on end.
+:: Switching costs | What it costs you to go to somebody else.
+If you can buy it, so can the others. So software by itself is never an advantage for long. What can't be bought is a way of working that fits together, a good name, a large scale, or data that you've been gathering for years.
+People like to say that it pays to be first. Gallaugher doesn't think so. Plenty of firms were first and have been forgotten. It depends on **what you build with the time that you've got.**
+> Neither technology nor an early start gives lasting advantage in itself; each matters only when it's used to build resources that rivals can't easily match (cf. Gallaugher, open edition, Chapter 2).
+
+## 3 The row that never ends
+:: Long tail | The endless row of things that each sell only a little.
+:: Collaborative filtering | Recommending what people with the same taste liked.
+A video shop has room for three thousand films. Netflix, with a few warehouses and the post, had 125,000. It turned out that all those films that hardly anybody asks for add up to more than the hits.
+! is-ekor.svg | **Figure 2.** Drawn to show the idea. The thin green part goes on and on.
+But who finds anything among 125,000 titles? So it asked you to rate what you'd seen and looked for people with your taste. The math was clever, and others could have copied it. The millions of ratings they couldn't. And if you left, **you'd have to start all over again somewhere else.**
+
+## 4 Worth more with every friend
+:: Network effect | Something becomes more useful as more people use it.
+The first person with a fax machine had a very expensive paperweight. The second one made it into a fax.
+! is-jaringan.svg | **Figure 3.** Twice as many people give about four times as many connections.
+It isn't only about talking to each other. You also choose the large one because it'll still be there in five years, and because others make things that fit it. So in such a market the leader tends to run away with everything. Whoever wants to get in has to be quick, give something away, or connect to what people already have.
+
+## 5 Cheaper every year
+:: Moore's law | For the same money you get chips that are twice as fast about every eighteen months.
+In 2001 an iPod cost 399 dollars and held a thousand songs. Less than six years later you got forty times as much for fifty dollars less.
+For a manager that means two things. What you've got on the shelf is losing value while you look at it. And what's absurdly expensive today **may be quite normal in five years.** When Amazon began, the largest company database in the world would've fitted on a cheap disk of today. Eight years later it was letting customers search inside thousands of scanned books.
+
+## 6 Rich in data, poor in knowledge
+:: Data warehouse | A separate store where data is made ready for questions.
+Almost every company has more data than it can use. It sits in old systems that don't talk to each other, and the system that runs the till can't be bothered with questions on a Saturday afternoon. So you make a copy that's been cleaned and is meant for looking things up.
+Then it can become remarkably practical. Wal-Mart looked at what people buy before a hurricane. Water and batteries, of course. But also beer, and seven times as many Pop-Tarts as usual.
+
+## 7 The thief in the parking lot
+:: Social engineering | Tricking people into opening the door themselves.
+In Minneapolis a man sat in his car with a laptop and an antenna. The shop's wireless network had a lock that had been known to be broken for years. His gang got away with at least 45 million card numbers.
+It wasn't only the technology. New safety rules were due, and the firm had asked for more time. That's why Gallaugher makes it everybody's business. The same goes for projects. One in three never makes it into use, and the technology is only sometimes to blame.
+
+## What to take with you
+Before you buy anything, finish this sentence: "With this we can, and they can't, because..." If you get stuck after "because", you're about to buy what everybody has.

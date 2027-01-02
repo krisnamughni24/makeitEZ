@@ -1,0 +1,56 @@
+# Checked against the author's own lecture slides for the second edition (heath.cs.illinois.edu/scicomp/notes, chapters 1 to 13)
+dek Your computer can't store a third. It rounds off, billions of times a second, and planes stay in the air all the same. **Here's how that's possible.**
+sumber https://heath.cs.illinois.edu/scicomp/notes/ | The book itself isn't free. The author's slides for every chapter are:
+
+## Close enough
+:: Scientific computing | Solving problems from mathematics and nature with a computer that can only approximate.
+:: Relative error | How wrong you are, compared with the size of the answer.
+What's the surface of the earth? Four times pi times the radius squared. But the earth isn't a sphere. The radius was measured. Pi goes on forever and you had to stop somewhere. And your calculator rounded.
+Michael Heath begins with that example because it's all there. Every answer from a computer is a little wrong, and the art is to know how much. His general recipe fits in a sentence: **replace a hard problem by an easier one with nearly the same answer.** Curved becomes straight, infinite becomes finite. Then check what it cost you.
+
+## 1 Is it the question or the method?
+:: Condition | How strongly the answer reacts to a small change in the question.
+:: Stability | Whether a method makes its own small errors larger.
+If the result is nonsense there are two suspects. It may be the method. It may also be that the question is too delicate for what you know.
+! sc-silang.svg | **Figure 1.** Two lines that you know only roughly. Where do they cross?
+On the right, a tiny shift moves the crossing a long way. No program can repair that, however clever it is. **First ask whether your question can be answered at all.**
+> Accuracy requires both a well-conditioned problem and a stable algorithm; neither can make up for the lack of the other (cf. Heath, 2018, Chapter 1).
+
+## 2 Two errors that pull in opposite directions
+:: Truncation error | The error you make because your formula is an approximation.
+:: Rounding error | The error you make because there are only so many digits.
+You want to know how steep a curve is. Take two points close together and divide. The closer, the better, you'd say.
+! sc-langkah.svg | **Figure 2.** The steepness of a sine, calculated for this page with ordinary computer numbers.
+It goes well for a while. Then the points get so close that their values are the same in almost all their digits, and you're subtracting one rounding from another. The best step is somewhere in the middle, **and smaller makes it worse.**
+
+## 3 Beware of subtracting
+:: Cancellation | Losing digits by subtracting two numbers that are almost equal.
+It happens in more places than you'd think. 192.403 minus 192.275 is 0.128. That's exactly right, and there were six digits and now there are three. What's left is what you were least sure of.
+He shows it with the energy of a helium atom, which was calculated as the difference between two larger numbers. Over the years those two changed by six percent at most. Their difference changed by 144 percent.
+So never calculate something small as the difference between two large things if there's another way. There often is. The formula for quadratic equations that you learned at school has a twin that goes right where the first one goes wrong.
+
+## 4 Guess, look, guess better
+:: Bisection | Cutting the stretch that holds the answer in half, over and over.
+:: Newton's method | Following the slope to the next guess.
+Most equations can't be solved with a formula. So you search. Bisection is the safe way: you know it's between 1 and 3, look in the middle, throw away the half where it can't be. It always works and it's slow.
+Newton follows the slope instead.
+! sc-newton.svg | **Figure 3.** The example from the slides, starting at 3. The third guess is already almost on the answer.
+Close to the answer, every step doubles the number of correct digits: two, four, eight. Start too far away and it can fly off in any direction. Good software does both. **It runs while it can and walks when it has to.**
+
+## 5 A great many unknowns
+:: Linear system | Many simple equations that all have to be true at once.
+Almost every large calculation ends up here, whether it's the weather or a bridge. You learned how to do it at school by getting rid of one unknown at a time, and a computer does just that, in a smart order.
+The time grows with the third power. Twice as many unknowns take eight times as long. So for the really large ones you look at the structure first. In a bridge each joint touches only a few others, so nearly everything in the table is zero. **Skip the zeros and you save most of the work and the memory.**
+
+## 6 Connecting the dots
+:: Interpolation | Drawing a curve that goes exactly through your points.
+:: Least squares | Drawing a simple curve that passes as close as it can.
+You've got eleven measurements. There's always a formula of high degree that goes through every one of them. Try it and it may swing wildly in between, and with more points at equal distances it gets worse. Many short pieces joined smoothly do better.
+And if your measurements contain errors, you don't even want to go through them. Then draw something simple that stays in the neighborhood. **Hitting every point can mean that you've missed the line.**
+
+## 7 When all else fails, throw dice
+:: Monte Carlo | Finding an answer by trying at random, very often.
+Some problems have so many dimensions that no grid will fit in them. Then you pick points at random and take the average. It's slow: one more correct digit takes a hundred times as many points. But it doesn't care how many dimensions there are. The dice are false, by the way. A computer calculates its random numbers, so that you can do the same experiment again tomorrow.
+
+## What to take with you
+Do every important calculation twice: once as it is, and once with the input changed by a hair. If the answers look alike, you can relax. If they don't, you've learned more than the answer would've told you.

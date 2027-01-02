@@ -1,0 +1,58 @@
+# Checked against the publisher's open access PDF (Springer 2026, 371 pages): preface, introduction and chapters 1 to 3, 5, 6, 8, 10 and 13
+dek Everyone talks about what you can do with data. This book is about **the unglamorous months before that,** in which someone makes sure that it's right.
+sumber https://link.springer.com/book/10.1007/978-3-032-18765-9 | The publisher offers the whole book as a free PDF:
+
+## Before the clever part
+:: Data engineer | The person who builds the places and the pipes that data goes through.
+:: Data scientist | The person who gets answers out of it.
+Factories, hospitals and governments have had less than a third of the value that was expected of their data. The editors quote that estimate, and they blame the state in which data arrives: in all sorts of forms, with holes in it and with contradictions.
+The book grew out of a European project in which doctoral students and their supervisors worked together. Each chapter takes one problem and maps out who has tried what. So don't read it from front to back. The order is a help, though. First agree on what you've got, then store it, then prepare it, and only then start to analyze. **Most people begin with the last.**
+
+## 1 Text has the missing piece
+:: Structured data | Data in neat columns.
+:: Unstructured data | Everything else: letters, reports, web pages.
+One table lists diseases and what they can lead to. Another lists diseases and the part of the body they're in. Put them together and half the boxes stay empty, because each of them knows only its own side.
+The missing facts exist. They're written in articles and doctors' reports, in ordinary sentences. The first chapter is about getting them out: recognize the names, recognize how they're connected, and fill in the empty boxes. A language model can do a lot of that now. You still have to check that it found it in the text and **didn't make it up.**
+
+## 2 Who do you believe?
+:: Data fusion | Turning several versions of the same fact into one.
+:: Truth discovery | Working out at the same time what's true and which source is reliable.
+One weather service says 30 degrees in Barcelona and another says 21. You could take the average. Then you've got a number that nobody measured. You could take a vote.
+! ds-suara.svg | **Figure 1.** Based on an example in chapter 2. A vote counts copies as witnesses.
+On the internet everybody copies from everybody, so four voices may be one voice. That's why the newer methods do two things in turn. Whoever is right often gets more weight, and whatever the heavyweights say is more likely to be right. Go around a few times and it settles.
+> Majority voting breaks down when sources depend on each other, so conflict resolution has to estimate source reliability along with the true value (cf. Dejaegere et al., 2026, Chapter 2).
+
+## 3 Share it without giving anyone away
+:: Synthetic data | Invented records that behave like the real ones as a group.
+:: Differential privacy | Adding just enough noise to hide any single person.
+Hospitals have data that could help others, and they're not allowed to hand it over, for good reasons. Leaving out the names isn't enough. Somebody with a rare disease in a small village can be found again.
+So you can let a computer learn what the patients are like as a group, and have it invent new ones. Nobody in the new table exists. The averages and the connections are still there. There's a price: the better you hide people, the vaguer it gets, and **you'll have to choose where you stop.**
+
+## 4 A windmill that never stops talking
+:: Time series | Measurements in the order of time.
+:: Lossy compression | Making something smaller by leaving out a little that you won't miss.
+A large wind turbine can produce 2,500 measurements every ten milliseconds. That's over 321 gigabytes a day, from one turbine. An ordinary database chokes on it, and the connection to the office is too thin.
+So you ask how exact it needs to be.
+! ds-mampat.svg | **Figure 2.** An example made for this page. Nowhere is the line more than a small, agreed distance away from the dots.
+If you agree beforehand how far off you may be, you can keep a few straight lines in place of thousands of dots, and do it in the turbine itself. Researchers have tried making forecasts from data that was thinned out like this, and it works. **Less data, and you know exactly how much less precise.**
+
+## 5 The lake where nothing can be found
+:: Data lake | One large place where everything is kept just as it came in.
+At some point companies stopped tidying first. Throw it all in, we'll see later. Now there are thousands of tables with headings that nobody understands or no heading at all, and somewhere among them is the one you need.
+The search for it is a subject by itself. You don't have words to look for, you have a table, and you want another one that fits with it. Does it have the same kind of things in its columns, so that you can put it underneath? Or does it know something more about the same things, so that you can put it beside yours? Those are different questions. The newest methods look at what a whole column seems to be about.
+
+## 6 Write down what you did
+:: Pipeline | The fixed series of steps from raw data to result.
+:: Provenance | Where something comes from and what's been done to it.
+Anyone who's ever trained a model knows the folder with "final", "final2" and "final_really". Which data went in? With which settings? Six months later nobody knows, and the model is in use.
+Tools exist that keep track of it all, and a chapter compares them. They take work off your hands and they use a lot of computing. Even if you don't use one, you can take over the habit: **a result without its history isn't a result.**
+
+## 7 What a ship doesn't tell you
+:: Trajectory | The path of something that moves, as a row of times and places.
+Large ships send out their position all the time. That was meant to prevent collisions. It turns out that you can also see where people are fishing and estimate how much fuel is burned.
+But the signal has holes in it. There may be no receiver nearby. And some captains switch it off, because they'd rather not be seen.
+! ds-kapal.svg | **Figure 3.** A hole in the data. Filling it with a straight line gives you a ship on land.
+So you need to know something about ships, about islands and depth, before you may fill in anything. That holds for every gap in every table. You can only guess what's missing **if you know what it's about.**
+
+## What to take with you
+Take the last number that somebody showed you and follow it back. Who measured it, was it copied, what was left out, what was filled in? If you get as far as the source, you've found a good data engineer. Thank them, because nobody ever does.

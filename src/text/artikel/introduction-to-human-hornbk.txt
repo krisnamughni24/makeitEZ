@@ -1,0 +1,60 @@
+# Checked against the Oxford Academic edition (2025): chapter 1, the table of contents and the table of principles in chapter 46
+dek You pressed the wrong button and felt stupid. **It probably wasn't you.** In 46 chapters this book explains what it was.
+sumber https://academic.oup.com/book/60808 | The publisher offers the book as open access, chapter by chapter:
+
+## It begins with the other one
+:: Human-computer interaction | The study of how people use computers, and of how to make that better.
+:: User interface | Everything of a machine that you can see, hear and touch.
+Nearly half of the code in a program is there for the part that you see. That was measured in 1992. So it's not a layer of paint that you put on at the end.
+Kasper Hornbæk, Per Ola Kristensson and Antti Oulasvirta wrote it all down in one large textbook, and you can read it for free. It goes from the muscles of your hand to the way an office works. Behind all of it there's one mistake that they want to cure you of. They call it the egocentric fallacy: **thinking that others are like you.**
+
+## 1 What a hand can do
+:: Fitts's law | The time to hit a target depends on how far away it is and how large it is.
+Some of it is as hard as physics. Move your finger to a button, and the time it takes can be predicted.
+! hc-fitts.svg | **Figure 1.** The same movement twice, with the difficulty according to Fitts's law.
+So a button that you need all the time should be large and close. You may laugh at how obvious that is, and then look at the cross you have to hit to get rid of an advertisement.
+Choosing takes time too. It's longer when there are more choices and when you can't tell what's coming. A menu with four clear entries is quicker than one with fourteen, and quicker again **if the thing you want is where you expect it.**
+
+## 2 What a head can hold
+:: Cognitive load | The amount of thinking that something demands of you.
+:: Power law of practice | You get faster by doing, a great deal at first and then less and less.
+We don't see what's there. We see what we expect, and what we're paying attention to. That's why you overlook the warning in the corner that the designer was so pleased with.
+And we learn by doing.
+! hc-latihan.svg | **Figure 2.** The general shape of learning. The numbers differ from task to task.
+Somewhere at the beginning of that curve you decide whether you'll go on. So there are two kinds of good: easy on the first day, and fast after a year. You often can't have both. **Say which of the two you're making.**
+
+## 3 What a person wants
+:: Autonomy, competence, relatedness | Doing it your own way, being good at it, and belonging.
+Nobody gets up in the morning to use an app. They want to send their mother a photo. Good interaction serves that larger aim.
+Under it are needs that we all have. You want to do it in your own way. You want to get better at it. You want to belong. A program that helps with one of these can get away with a lot.
+What you can't do is make an experience. The book is strict about that. You can set the table, and how the evening goes isn't up to you.
+
+## 4 Ask, and above all, look
+:: Field study | Watching people where they really do it.
+:: Think-aloud | Having somebody say what they're thinking while they work.
+You aren't the user. So go and find out, and then you discover that every method is blind in one eye. In an interview people tell you what they think they do. In a laboratory you see exactly what they do, in a room where they'd never do it. A questionnaire reaches a thousand people and asks them only what you'd already thought of.
+> Since no research method maximizes realism, precision and generality at the same time, conclusions about users gain strength when several methods are combined (cf. Hornbæk et al., 2025, Chapter 46).
+Use two or three. And if you have time for only one thing, put somebody in front of it, ask them to think out loud, **and keep your mouth shut.**
+
+## 5 Talking past each other
+:: Vocabulary problem | People use different words for the same thing.
+:: Direct manipulation | Taking hold of the thing itself, seeing at once what happens, and being able to undo it.
+What's the word for getting rid of a file?
+! hc-kata.svg | **Figure 3.** You'll never find the one word that everybody thinks of first.
+That's a good reason for letting people take hold of something and drag it to the trash. You see it go. If it was a mistake, you get it back. In 1981 that was a revolution on an expensive machine from Xerox, and now every toddler with a tablet knows it.
+It isn't always best. Try renaming a thousand photos by hand. Sometimes you'd rather just say what you want.
+
+## 6 Who's driving?
+:: Function allocation | Deciding what the machine does and what the human does.
+:: Mixed initiative | Either of the two may begin.
+The more a machine does by itself, the more this matters. What do you leave to it, how far, and how do you get back to the wheel? A car that does everything until it can't is giving you the most difficult moment on top.
+Look at the two of them together, is the advice, since neither makes sense alone. And see where they are in turn: in a hospital, with other people, other systems and a telephone that rings. Decide beforehand how much risk is acceptable. If you only do that after something has happened, **you'll call it bad luck.**
+
+## 7 Again, and again
+:: Iteration | Making, testing, improving, and starting over.
+:: Design fixation | Being stuck on your first idea.
+Nobody knows at the start what the requirements are. You find out by making something and seeing what people do with it. So make a lot of it, quickly and badly, then choose, and do it again with what's left.
+Your first idea is the dangerous one, because it was yours. There are ways of getting loose from it, and the simplest is to have five more before you're allowed to fall in love.
+
+## What to take with you
+The next time something won't work, stay calm for a moment and look at it as a detective would. What did it want you to think? What did you think? Somewhere between the two there's a small mistake, **and you didn't make it.**

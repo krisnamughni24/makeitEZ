@@ -1,0 +1,50 @@
+# Checked against the open access edition (University of Northern Iowa ScholarWorks, CC BY 4.0): chapters 1 to 5, 9 and 10
+dek A computer shouldn't decide for you. It should **make you decide better.** In 2002 Daniel Power sorted out how that works, and his order still holds.
+sumber https://scholarworks.library.uni.edu/facbook/67/ | The author has made the book free under an open license:
+
+## Help, and no more than that
+:: Decision support system | An interactive program that helps people decide, using data, documents, knowledge or models.
+A cash register records what happened. It does that quickly and without mistakes, and it hasn't an opinion. A decision support system is for the moment after that, when somebody has to choose and isn't sure.
+Power collected everything that had been tried since the sixties and found a great pile of names. He brought it back to one question: where does the help come from?
+! dd-lima.svg | **Figure 1.** His five kinds. Most real systems are a mixture, with one that carries the most weight.
+He adds a warning that hasn't aged. It's no cure-all. Bad data stays bad, and **a manager who doesn't want to know won't know.**
+
+## 1 Look at the desk first
+:: Cycle time | How long something takes from beginning to end.
+At IBM's credit department a request for a loan went past five desks, and that took six days on average. Then somebody timed the work itself. It came to ninety minutes.
+! dd-kredit.svg | **Figure 2.** The case from chapter 3, drawn to scale.
+The rest of the time the form was lying somewhere. Faster computers on each desk would've done nothing at all. They gave the whole decision to one person with a good program, and it was done in four hours.
+So the first thing to draw is **how the decision is made now,** before anybody talks about software. Often that's all you need.
+
+## 2 Seven steps, seven places to trip
+Deciding looks like one moment. Power makes it seven: see that there's a problem, settle who decides, gather information, think of choices, choose, carry it out, and look back.
+It goes wrong at all seven. People solve the wrong problem. They ask six colleagues when it was theirs to decide, or nobody when the others have to carry it out. They go on collecting, because collecting feels like work. And the last step is skipped, since by then there's a new problem.
+A program can help with each step. It can also make things worse. It may give you a confidence that you haven't earned, and it leaves out whatever can't be put into numbers. Nor is more information always the remedy. **You can drown in it and still not know.**
+
+## 3 What if?
+:: Model | A simplified copy of reality that you can turn the knobs of.
+:: What-if analysis | Changing one thing and seeing what else moves.
+:: Sensitivity analysis | Finding out which of your assumptions matter the most.
+This is what models are for. You sell sandwiches for 2.60 and need to sell 60 a day to break even. What if they were 3.20?
+! dd-impas.svg | **Figure 3.** An example made for this page. Each sandwich costs 1.10 and the stall costs 90 a day.
+Then 43 is enough. But will you still sell 43 at that price? The model doesn't know that. Power points out that a break-even sum says nothing about what customers want, so you need a forecast to go with it. A simple one will often do.
+What you should do is pull at every assumption. If the answer hardly moves, leave it alone. If it turns over, **that's where your attention should go.**
+> A model's recommendation should be accepted only after its assumptions have been varied systematically to see how strongly the outcome depends on them (cf. Power, 2002, Chapter 10).
+
+## 4 Patterns aren't reasons
+:: Data mining | Searching large amounts of data for patterns nobody had thought of.
+A chain of shops found that people who buy a camera also buy film. The other way around it wasn't true: selling more film doesn't sell cameras. It matters a great deal which of the two you put in the advertisement.
+It can pay off. A bank chose its customers for an offer in this way, and four times as many of them responded. But the program only tells you what goes with what. Why it does so is up to you, and a poor model gives you poor decisions faster than you'd have made them yourself.
+
+## 5 Build a small one first
+:: Prototype | A quick first version, made to be thrown away or improved.
+You can write down every wish beforehand, have them signed, and build for two years. For something large with a contract that may be right. But people don't know what they want to ask until they've seen the first answer. So make something small, sit next to the person who'll use it, and change it.
+Managers also make things themselves, in a spreadsheet, on a Sunday evening. It's quick, it's cheap, and it has mistakes in it. He's sure of that last part. So if a decision of any size hangs on it, **have somebody else go through the formulas.**
+
+## 6 The screen is the system
+:: Decisional guidance | The ways in which a program steers your choice, on purpose or not.
+For the one who uses it, there's nothing behind the screen. So design that first and the database after it. Give each chart one thing to say. No more than five slices in a pie. Don't let color be the only signal, since not everyone sees it.
+And notice what you're doing. A menu decides what people will think of. What isn't in it will never be chosen. **Every screen leans a little to one side.** You may as well do it knowingly.
+
+## What to take with you
+The next time a program gives you a recommendation, ask it three things, or ask yourself if it won't answer. What did it assume? What would have to change for the answer to turn around? And who decides, if it's wrong?

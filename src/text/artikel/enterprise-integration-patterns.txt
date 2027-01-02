@@ -1,0 +1,54 @@
+# Checked against the authors' website (enterpriseintegrationpatterns.com): introduction, chapter 1, the introduction to chapter 2 and the pages of the patterns named here
+dek A shop sells over the web, by phone and by fax, and **its computers have never met.** Hohpe and Woolf wrote down how you get them to work together.
+sumber https://www.enterpriseintegrationpatterns.com/patterns/messaging/ | The introduction, the first chapter and a page for every pattern are on the authors' own site:
+
+## Nobody planned this mess
+:: Integration | Getting separate systems to act as if they were one.
+A large company has hundreds of applications, sometimes thousands. Thirty websites, three copies of the same accounting package, and countless small programs that some department once bought or made. The authors ask whether somebody should be fired for that, and then defend him. One program that does everything can't be built. And departments like to pick the best tool for their own job.
+Meanwhile the customer doesn't know that there are borders. She calls to change her address and to ask about a payment, and that's already two systems. Placing an order can easily touch six or seven.
+Gregor Hohpe and Bobby Woolf don't promise that it's easy. Anyone who does, they say, **is either very clever, very naive, or has something to sell.**
+
+## 1 Four ways to talk
+:: Shared database | Several programs that read and write the same tables.
+:: Messaging | Putting a small packet of data in a queue that somebody else empties.
+You can write a file that the other reads tonight. You can both use the same database. You can call a function in the other system as if it were your own. Or you can send a message.
+Each of them solves the problem, and each has its price. Files are always a bit late. A shared database means that nobody can change a table without asking everyone. Calling directly is quick, until the other side is down.
+The network makes it harder still. It's slow, it drops out, and at the other end there's a different language on a different machine. And everything changes all the time. The authors weigh the four against each other, and then the rest of the book is about the last one.
+
+## 2 Leave a message
+:: Synchronous | You wait until the other one has answered.
+:: Asynchronous | You send it and go on with your work.
+They explain it with a telephone. If you call and nobody's home, you have to try again. With voice mail you say what you want and hang up.
+! ei-telepon.svg | **Figure 1.** The same conversation twice. The other one isn't there until later.
+The system in between keeps trying until it's arrived. The sender doesn't have to know whether the receiver is on, or even where it is. **That takes some getting used to for a programmer,** because there's no answer on the next line of the program. It may come in a minute, and it may come after another one.
+
+## 3 Know as little as possible about each other
+:: Coupling | How many things two systems take for granted about each other.
+This is the idea that holds the book together. A function in your own program takes a great deal for granted: same language, same machine, always there. Try to do as if a computer on the other side of the world were just like that, and you get something that breaks at the first change.
+So take the assumptions away one at a time. A format that explains itself. An address that stays the same when the machine moves. A queue, so that you don't both have to be there. What you get is slower to understand and **much harder to break.**
+> Loose coupling trades some efficiency and simplicity for tolerance of change, by reducing what communicating systems assume about one another (cf. Hohpe and Woolf, 2003, Chapter 1).
+
+## 4 One common language
+:: Canonical data model | A form that belongs to nobody and that everybody translates to.
+One system has a first name and a last name. The other has a single field. So you need a translator. With two systems that's one. With seven it gets out of hand.
+! ei-bahasa.svg | **Figure 2.** Agree on one form in the middle, and every newcomer has to learn only that.
+Then a program can change its own insides as it likes. You adjust one translator and no one else notices.
+
+## 5 Small steps in a row
+:: Pipes and filters | A chain of small steps, each of which does one thing.
+:: Router | A step that decides where a message goes next.
+The book has a made-up shop with the lovely name Widgets & Gadgets 'R Us. Orders come in three ways, in three formats.
+! ei-pesanan.svg | **Figure 3.** The beginning of the example, simplified. Each box is a pattern with a name.
+Translate each of them to the same order. Check it. Send it on to where it belongs. Since every step has the same kind of entrance and exit, you can put another one in between without touching the rest. Checking and translating can be done by several workers at once when it's busy.
+And **that's what a pattern is:** a good answer to a question that keeps coming back, with a name, so that you can say "put a router there" and everyone knows what you mean.
+
+## 6 What if it goes wrong?
+:: Dead letter channel | The place where messages go that couldn't be delivered.
+:: Idempotent | Doing it twice has the same effect as doing it once.
+:: Correlation identifier | A number that says which question this is the answer to.
+It will. So store a message before you say that it's been sent. Keep what can't be delivered in a place where a human being looks. Give every reply the number of its question.
+And count on getting the same message twice, because a system that keeps trying can't always know that it worked. If "pay 50 dollars" comes in twice, you don't want to pay 100. Make the receiver so that it recognizes the second one and shrugs.
+When it runs, the real work starts. Thousands of messages go by on machines all over the place. The same loose connections that make it strong also make it **hard to see what's going on.** So build in a window: a tap on the line that gives you a copy of everything that passes.
+
+## What to take with you
+Ask of every connection between two systems: what does this one take for granted about the other? Write it down. Every line on that list is something that will break one day. It works for two departments as well.
