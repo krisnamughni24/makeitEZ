@@ -132,7 +132,7 @@ async def main(url):
             await page.goto(url)
             await page.wait_for_timeout(1500)
             for language in ("en",):
-                for name, books in (("fiksi", 249), ("ie", 290), ("fiksi", 249), ("non", 192)):
+                for name, books in (("fiksi", 269), ("ie", 290), ("fiksi", 269), ("non", 192)):
                     before = await page.get_attribute("#ruang", "data-ruang")
                     await page.keyboard.press("ArrowRight" if before == "non" or name == "ie" else "ArrowLeft")
                     await page.wait_for_timeout(300)

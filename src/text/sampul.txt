@@ -308,3 +308,8 @@ gentayangan | 10832309 | 224
 lelaki-harimau | 13531939 | b34
 gadis-kretek | 15772505 | 613
 larung | 11080476 | 532
+dilan-1990 | 15284800 | 69b
+bumi | 12810708 | 153
+matahari | 10956534 | 711
+bintang | 10976102 | 426
+komet | 12002396 | d63

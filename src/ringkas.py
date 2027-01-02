@@ -58,6 +58,7 @@ SUMBER = {
     'YYG': ('Yinyang, a journal of gender studies', 'https://pdfs.semanticscholar.org/'),
     'BSB': ('Basabasi, a review in Indonesian', 'https://basabasi.co/'),
     'AKL': ('University of Auckland', 'https://profiles.auckland.ac.nz/'),
+    'DOI': ('an open study of the book', 'https://doi.org/'),
 }
 
 def muat(ids):
