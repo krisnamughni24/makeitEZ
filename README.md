@@ -23,7 +23,7 @@ The room is made for computers and for tablets held sideways, and it always fits
 
 ## The classroom
 
-- The blackboard lists the courses of one area with a drawing of the key idea. Press a course and its books (at most five) come off the shelf onto the display under the board. Press a label on the shelf to see the courses of that area.
+- The blackboard lists the courses of one area with a drawing of the key idea. Press a course and its books (at most five) come off the shelf onto the display under the board. Press a label on the shelf to see the courses of that area, and press it again for the next course.
 - My display holds five books of your own choice. Put on display is in the overview of every textbook; with five on it already, you choose which one goes back.
 - A book that several courses use stands on the shelf once, and a book on display has left its place, so nothing is there twice.
 - Start reading opens a long summary: the chapters on the left, key terms in the margin, drawings and formulas in the text, and a ruler under the header that fills up as you read. Each chapter can have a note.

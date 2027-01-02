@@ -40,8 +40,9 @@ function gantiPamer(fokus){simpanPamer();const t=$("tulisan");if(!t)return;t.inn
   if(fokus)$("niche").querySelector(fokus)?.focus({preventScroll:true})}
 function segarCelah(){const P=dipajang();for(const e of $("buku").querySelectorAll(".sp"))e.classList.toggle("pajang",P.has(e.dataset.b));miring(0,0)}
 function pilihMk(i){const a=MK[i].a;PAMER={mk:i,saya:false};if(st.theme&&st.theme!==a.k){st.theme=a.k;sorotKategori()}gantiPamer(`[data-mk="${i}"]`)}
-/* A label on the shelf lights its books, as in the other rooms, and writes its courses on the board */
-function pilihArea(k){st.theme=st.theme===k?"":k;sorotKategori();if(st.theme&&(PAMER.saya||MK[PAMER.mk].a.k!==k)){PAMER={mk:AREA.find(a=>a.k===k).mk[0].i,saya:false};gantiPamer()}}
+/* A label on the shelf lights its books and writes its courses on the board. Every further press takes the next course, and after the last one the light goes out. */
+function pilihArea(k){const m=AREA.find(a=>a.k===k).mk,j=m.findIndex(c=>c.i===PAMER.mk),n=j<0?0:PAMER.saya?j:(j+1)%m.length,tamat=j===m.length-1&&!PAMER.saya&&st.theme===k;
+  st.theme=tamat?"":k;sorotKategori();PAMER={mk:m[n].i,saya:false};gantiPamer()}
 function klikIe(b){const D=b.dataset;if(D.mk!==undefined)pilihMk(+D.mk);else if(D.pamer){PAMER.saya=D.pamer==="saya";gantiPamer(`[data-pamer="${D.pamer}"]`)}else if(D.turun){ETAL=ETAL.filter(i=>i!==D.turun);gantiPamer('[data-pamer="saya"]')}else if(D.kat)pilihArea(D.kat);else return false;return true}
 
 /* Overview of a textbook: as for any other book, with its courses in place of a situation, and a place on your display */
