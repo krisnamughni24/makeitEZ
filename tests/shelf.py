@@ -41,7 +41,7 @@ async def main(url):
             await page.goto(url)
             await page.wait_for_timeout(1500)
             for language in ("en",):
-                for name, books in (("fiksi", 225), ("non", 192)):
+                for name, books in (("fiksi", 226), ("non", 192)):
                     await page.keyboard.press("ArrowRight" if name == "fiksi" else "ArrowLeft")
                     await page.wait_for_timeout(300)
                     await page.wait_for_function("!document.querySelector('.lama')")
