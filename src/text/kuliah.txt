@@ -289,7 +289,7 @@ guide-to-computer-nelson | Guide to Computer Forensics and Investigations | Bill
 digital-forensics-investigation-easttom | Digital Forensics, Investigation, and Response | Chuck Easttom | 2021 | 4 | Jones & Bartlett Learning | 12432183 | 259 | Digital Forensics
 incident-response-and-mandia | Incident Response and Computer Forensics | Kevin Mandia, Chris Prosise, Matt Pepe | 2003 | 2 | McGraw-Hill | 61925 | 000 | Incident Response and Forensics
 = Blockchain Technology | Every page signs/the page before | prev = hash(page) | rantai
-mastering-bitcoin | Mastering Bitcoin | Andreas M. Antonopoulos | 2017 | 2 | O’Reilly | 15255062 | fff | 
+mastering-bitcoin | Mastering Bitcoin | Andreas M. Antonopoulos, David A. Harding | 2023 | 3 | O’Reilly | 15255062 | fff | 
 mastering-ethereum | Mastering Ethereum | Andreas M. Antonopoulos, Gavin Wood | 2018 |  | O’Reilly | 8507633 | fff | 
 blockchain-basics | Blockchain Basics | Daniel Drescher | 2017 |  | Apress | 8860819 | 223 | 
 business-blockchain | The Business Blockchain | William Mougayar | 2016 |  | Wiley | 14796056 | 333 | 

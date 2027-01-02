@@ -54,7 +54,7 @@ A file is less mysterious than it seems. The data sits in blocks, and an inode s
 Adding to a file means changing several of these structures. If the power fails halfway, they contradict each other. Older systems checked the whole disk after a crash, which can take very long on a big one. Journaling asks for a note first.
 ! ostep-jurnal.svg | **Figure 3.** The change goes into the journal, closed by an end mark. Only then are the blocks copied to their places.
 After a crash there are two cases. The note has its end mark, and the system does the work again from the note. Or the end mark is missing, and the note is thrown away as if nothing had happened. Either way the structures agree, and **recovery depends on the size of the journal, not the size of the disk.**
-> Journaling reduces recovery after a crash from time proportional to the size of the disk volume to time proportional to the size of the log (Arpaci-Dusseau & Arpaci-Dusseau, 2018, Chapter 42).
+> With journaling, the time needed for recovery after a crash grows with the log and no longer with the whole disk volume (Arpaci-Dusseau & Arpaci-Dusseau, 2018, Chapter 42).
 
 ## What to take with you
 The same few moves come back in every part. Share a scarce thing by taking turns. Share a roomy thing by cutting it up. Keep answers you'll need again close by. When you have to guess the future, look at the recent past. And write down your plan before you start moving things. You can use these well outside an operating system.

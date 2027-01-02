@@ -1,0 +1,69 @@
+# Checked against the book's source text (github.com/munificent/game-programming-patterns): introduction, architecture, command, flyweight, observer, singleton, state, game loop, component, data locality, object pool and spatial partition
+dek How to organize the code of a game **so you can still change it** when the fun turns out to be somewhere else.
+sumber https://gameprogrammingpatterns.com | The whole book can be read free on the author’s site:
+
+## Why a book about organizing code
+Robert Nystrom joined Electronic Arts in 2001, eager to see how the professionals built their games. He found brilliant code for graphics, animation and AI, all hanging from a structure that nobody had given much thought. New features were bolted on wherever they fitted. He wrote the book he had been missing: the tricks that were buried in that code, pulled out and polished.
+It won't teach you 3D mathematics or how to write an opponent. It's about the code in between. One part goes back to patterns from the classic *Design Patterns* book and tests them on games. The rest presents thirteen patterns he found useful himself.
+
+## 1 What good structure is for
+:: Coupling | Two pieces of code are coupled if you can't understand one without the other.
+:: Prototype | Code written only to answer a question about the design.
+Structure only matters if somebody is going to change the code. So Nystrom measures a design by how easily it takes a change, and the slow part of any change is the reading. Before you can touch anything you have to get the relevant pieces into your head. **Good structure keeps the amount you have to know small.**
+It has a price. Flexible code makes few assumptions, and fast code lives on them. If you know there will never be more than 256 enemies, an enemy's number fits in one byte. Leave the question open and it doesn't. His advice is to stay flexible until the design has settled and then tighten things up, since it's easier to make a fun game fast than a fast game fun.
+Sloppy code has its place too. If you only want to know whether an idea plays well, write it quickly and throw it away. Just make sure your boss knows it's going to be thrown away.
+> Nystrom (2014) judges a software design by the effort that a change requires, which makes the design of code that nobody will modify irrelevant.
+
+## 2 The loop that never waits
+:: Game loop | Reads input, updates the world and draws it, over and over, without waiting for the player.
+:: Time step | The amount of game time that passes in one update.
+A word processor sits still until you press a key. A game doesn't. If you put the controller down, the monster keeps chewing on your hero. That's why nearly every game has a loop that looks at the input without waiting for it, moves the world on a little, and draws a picture.
+How big is a little? Take the time since the last picture, and a slow computer makes big jumps while a fast one makes small ones. It sounds fair. Then two players watch the same bullet, one computer updates it fifty times in a second and the other five, the rounding errors add up differently, and the bullet ends up in two different places.
+The way out is to keep the two jobs apart. The world always moves on in steps of the same size. Drawing happens whenever there's time for it.
+! gpp-loop.svg | **Figure 1.** Updates come at a fixed interval, pictures when the computer can manage. On a slow machine the game looks choppier, but it runs at the same speed.
+```
+let behind = 0, last = now();
+while (playing) {
+  behind += now() - last;  last = now();
+  readInput();
+  while (behind >= STEP) { update(); behind -= STEP; }
+  draw();
+}
+```
+He offers this pattern with unusual confidence. You will use it, even if it's hidden inside your engine.
+
+## 3 Turning an action into a thing
+:: Command | A call to a function, wrapped in an object that you can keep, pass on or undo.
+The simplest way to handle a button is to call the function for it: B means jump. Then a player wants to change the buttons, and you're stuck. Make each action an object and the button merely points to one of them. Swap the object and the button does something else.
+It goes further than that. Hand the command the character it should act on, and the same code can steer any character in the game. The computer's opponents can send the same commands as the player. And if a command knows how to do something, it's a small step to let it **undo what it did**, which would otherwise be surprisingly hard.
+
+## 4 A heroine with too many flags
+:: State machine | A fixed set of states, one of them active, with rules for moving from one to the next.
+Press B to jump. But she can jump again in mid-air, so you add a flag for jumping. She can duck, and now she stands up halfway through a jump, so you add another. Then comes the diving attack, and another flag. Every fix breaks something else.
+The trouble is that the flags allow combinations that make no sense, such as ducking and jumping together. Put the code away and draw it. Give each thing she can be doing a box, and each button an arrow.
+! gpp-keadaan.svg | **Figure 2.** The heroine is always in exactly one state. A button without an arrow does nothing, so the double jump is gone.
+In code this can start out as a list of states and one variable. When the states begin to need data of their own, like how long she has been charging an attack, **each state can become a class** with its own code and its own data.
+
+## 5 Building characters from parts
+:: Component | One part of a game object that handles one job, such as physics or sound.
+His example is a Danish baker called Bjørn. He reacts to the controller, bumps into walls, gets drawn and makes noises. Put all that in one class and it grows to thousands of lines, and whoever wants to change the sound has to understand the physics.
+Cut him up by job instead. What's left of Bjørn is a shell that holds his parts.
+! gpp-komponen.svg | **Figure 3.** A bush is only seen. A boulder is also in the way. The baker listens to the player as well. None of them needs a class of its own.
+It also gets you out of a family tree that never quite works. Some things are visible, some are solid, some are both, and no single order of parents and children fits all three. With parts you simply leave out what you don't need. The cost is more wiring, and parts that sometimes have to talk to each other.
+> Nystrom (2014) uses the component pattern to divide one game object into separate classes by domain, so that physics, graphics and input can be changed independently.
+
+## 6 Patterns to be careful with
+:: Singleton | A class with exactly one object that can be reached from anywhere.
+:: Observer | Code that announces an event without knowing who is listening.
+Most of the chapter on the singleton is about how to avoid it. It promises two things at once, a single object and access from everywhere, and the second one is a global variable in a nice suit. Anybody can use it, so it ends up coupled to everything.
+The observer gets a warmer welcome. Think of achievements. One is for falling off a bridge, and you don't want that in the middle of your physics. So the physics code announces that something has started to fall and carries on. The achievement code is listening. **The two can change without asking each other.**
+
+## 7 When it has to be fast
+:: Cache | A small, fast memory on the chip that holds the data next to what you last used.
+:: Object pool | A fixed set of objects that are used again instead of being created and destroyed.
+Processors have become much faster and memory hasn't kept up. A single trip to memory can take hundreds of cycles. Nystrom compares it to an accountant who finishes a box of papers in a minute and waits a day for the next one. It helps if the man from the warehouse brings a whole pallet, but only if the next box happens to be on it.
+So put things that are used together next to each other. He wrote two programs that did exactly the same calculation and differed only in how the data was laid out. One was **fifty times slower.**
+Other chapters in this part save work in other ways. A forest can share one model of a tree and remember only where each tree stands. Sparks from a magic wand can come from a pool that's set aside once. Soldiers on a battlefield can be sorted by place, so that each one only looks at the soldiers nearby and not at the whole army.
+
+## What to take with you
+Use a pattern when you have its problem, and not before. Flexibility that nobody needs is only extra code to read. Nystrom ends his own advice for beginners with the line that suits the subject best: if you want to make something fun, have fun making it.

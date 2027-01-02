@@ -1,0 +1,57 @@
+# Checked against the source of the third edition (github.com/bitcoinbook/bitcoinbook, branch develop): chapters 1, 2, 4, 6, 11, 12 and 13
+dek How thousands of computers that don't trust each other manage to **keep one set of books**, explained for people who program.
+sumber https://github.com/bitcoinbook/bitcoinbook | The text of the third edition is free to read on GitHub:
+
+## The problem with digital money
+:: Double spending | Paying two people with the same money.
+A banknote can't be in two pockets. A file can, since copying it costs nothing. That's why digital money used to need a referee: a bank that keeps the books and refuses your second payment.
+Bitcoin, described in 2008 by somebody who signed as Satoshi Nakamoto, does without the referee. Anyone who wants to can keep a full copy of the books and check each line. What's left is to explain why all those copies stay the same. The book is about the machinery, so you won't learn from it whether buying bitcoins is wise.
+
+## 1 There are no coins
+:: Private key | A secret number, picked at random, that lets you spend.
+:: Public key | A number calculated from the private key. It can be shown to others.
+Nowhere in the system is there a file you could call a coin. There's only a list of transfers, and what you own follows from it. If the list says that an amount was sent to a lock and you have the key, the amount is yours to spend.
+The key is a very large random number. You could make one by tossing a coin 256 times. Going from the private key to the public one is a short calculation, and **nobody knows a practical way back**. So you can prove that you have the key without showing it.
+That makes you the only guard. Nobody can reset your password. The book compares bitcoins to cash or gold: whoever holds the keys, holds the money.
+
+## 2 A payment uses up old money
+:: Output | An amount together with the condition for spending it.
+:: Change | What a payment returns to the person who pays.
+Alice has 100,000 satoshis from an earlier payment and wants to give Bob 75,000 for a podcast. A satoshi is the smallest unit. She can't tear a piece off. She spends the whole amount and sends herself the change, the way you would with a banknote in a shop.
+! btc-transaksi.svg | **Figure 1.** Alice's payment. What goes in must cover what comes out, and the difference goes to whoever records it.
+The fee isn't written anywhere. It's simply **the part that nobody claims.** Every computer on the network looks up the earlier payment, checks the signature, and makes sure that the amount hasn't been spent before.
+
+## 3 Blocks that hold each other in place
+:: Hash | A short fingerprint of any piece of data. Change one letter and the fingerprint is completely different.
+:: Confirmation | A block that contains your payment, and each block added on top of it.
+Payments are gathered into blocks. Each block carries the fingerprint of the block before it, and that one line gives the chain its strength. Change an old payment and its block gets a new fingerprint. Then the next block no longer fits, nor does the one after that.
+! btc-rantai.svg | **Figure 2.** Each block names the fingerprint of the one before. To alter block 101 you would have to redo 102, 103 and everything that came later.
+The authors picture layers of earth. The top few centimeters can still blow away. Dig deeper and nothing has moved for ages. By custom a payment with more than six confirmations counts as **very hard to change.**
+> A change to one block invalidates the reference to it in the next, so rewriting an old entry means repeating the work of every later block (Antonopoulos & Harding, 2023, Chapter 11).
+
+## 4 What mining is for
+:: Proof of work | A puzzle that takes enormous effort to solve and almost none to check.
+:: Difficulty | How hard the puzzle is, adjusted so that a block takes ten minutes on average.
+The word makes you think of gold. The authors find that misleading, because the new bitcoins are only the wages. The job itself is keeping the network honest without anyone in charge.
+Miners compete to add the next block. They try number after number until the fingerprint of their block is small enough. There's no clever shortcut, so a finished block proves that work was done. Checking it takes a single calculation.
+When more machines join, blocks would come too fast. So every 2,016 blocks, which should take two weeks, **each computer adjusts the difficulty for itself.** They all use the same rule on the same history and arrive at the same answer.
+
+## 5 Agreement without a vote
+:: Emergent consensus | Agreement that arises because everyone follows the same simple rules, with no moment at which it's decided.
+Nobody announces which version of the books is the right one. Four habits are enough. Every full participant checks each payment. Miners gather payments into blocks and do the work. Everyone checks each new block. And everyone follows the chain that has the most work in it.
+Now and then two miners finish almost together and there are two versions for a while. As soon as one of them grows longer, everybody moves over.
+The book is open about the weak spot. Whoever controls most of the computing power can rewrite recent blocks, spend the same money twice, or keep certain payments out. It assumes that most miners gain more by playing fair.
+> Agreement in Bitcoin is not decided at any single point. It emerges as many independent nodes apply the same rules on their own (Antonopoulos & Harding, 2023, Chapter 12).
+
+## 6 Money on a timetable
+:: Halving | The moment when the number of new bitcoins per block is cut in half.
+New bitcoins only come into the world as the reward for a block. It started with 50 per block in January 2009. Every 210,000 blocks, about four years, the reward is halved.
+! btc-separuh.svg | **Figure 3.** New bitcoins per block. The steps keep halving until nothing is left to halve.
+Add up that row and you get just under 21 million, and **there will never be more.** After the last one, miners have to live on fees alone.
+
+## 7 Looking after the keys
+The mathematics can hold and you can still lose everything, because a key was mislaid or a thief made a copy of it. The advice in the book is practical. Keep only a small part, perhaps less than five percent, in the wallet on your phone. Put the rest on something that isn't connected to the internet. A key is only a long number, so you can write it on paper or etch it in metal and lock it away.
+And think of the people who come after you. If nobody else can find your keys, the money is gone when you are. Tell somebody you trust where to look.
+
+## What to take with you
+You can forget the currency and still learn something here. A group can keep one history without a leader, as long as checking is cheap and cheating is expensive. The book shows each part of that idea down to the last byte.

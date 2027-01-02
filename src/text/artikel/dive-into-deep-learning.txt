@@ -1,0 +1,63 @@
+# Checked against the book's source text (github.com/d2l-ai/d2l-en): preface, introduction, linear regression, generalization, multilayer perceptrons, dropout, why convolutions, AlexNet, ResNet and attention
+dek Learn deep learning by building it: every idea in this book comes with **an explanation, the formula and code you can run.**
+sumber https://d2l.ai | The whole book, with its code, can be read free online:
+
+## Ideas, context and code
+Aston Zhang, Zachary Lipton, Mu Li and Alexander Smola couldn't find a book that explained things properly, had code that ran, and stayed up to date. So they wrote one as a set of notebooks. You read a page, change a number in the code below it, and see what happens.
+It starts with a line through some points and ends with the models behind today's chatbots. This summary follows that road.
+
+## 1 Programs nobody can write
+:: Model | A program whose behavior is fixed by a set of numbers.
+:: Parameters | Those numbers. The authors call them knobs.
+:: Loss function | A measure of how wrong the model is. Lower is better.
+An online shop can be programmed with rules. If somebody clicks this, add that to the basket. Now try to write the rules for recognizing a spoken word. A microphone delivers about 44,000 numbers a second. You know "Alexa" when you hear it and you can't say how you know.
+What you can do is collect recordings and mark which ones contain the word. Then you set up a program with a great many knobs and let the examples decide how the knobs should stand.
+! d2l-latih.svg | **Figure 1.** Training goes round and round. With random knobs the first guesses are nonsense.
+To know which way to turn a knob, you work out how the error would change if you moved it slightly, and you go in the direction that makes the error smaller. In symbols, with $\eta$ for the size of the step:
+$$ \mathbf{w}\leftarrow\mathbf{w}-\eta\,\frac{\partial L}{\partial\mathbf{w}}
+Using all the examples for every step is slow, and using one at a time is jumpy. **A small random handful works best in practice.**
+
+## 2 Why one layer isn't enough
+:: Layer | A step that mixes its inputs with weights and passes the result on.
+:: Activation function | A small bend that is applied after each layer.
+The simplest model multiplies each input by a weight and adds everything up. The authors use it to estimate the price of a house from its size and age. It assumes that more of something always pushes the answer in the same direction. Body temperature shows where that breaks down: both above and below 37 degrees, the further away you are, the worse.
+You'd think that stacking several of these layers would help. It doesn't by itself. Two straight steps in a row are one straight step, and the formula folds up into a single layer.
+What's missing is a bend between the layers. The most popular one could hardly be simpler. Negative numbers become zero and the rest stay as they are:
+$$ \operatorname{ReLU}(x)=\max(x,0)
+**With that bend in between, depth starts to pay off.**
+
+## 3 Learning or memorizing?
+:: Overfitting | Fitting the examples better than the pattern behind them.
+:: Test set | Examples that are kept away from training and used only to check the result.
+Two students prepare for an exam. Ellie learns the answers to all the old exams by heart. Irene remembers little but is good at seeing patterns. If the old questions come back, Ellie wins easily. With new questions she's lost.
+A model can be an Ellie. That's why you keep some examples apart and never train on them.
+! d2l-hafal.svg | **Figure 2.** The textbook picture of overfitting. The error on the examples keeps falling while the error on new data turns round.
+The book is honest about how neatly this fits. Large networks can learn every single example, even with labels handed out at random, and often do well on new data all the same. Theory hasn't fully caught up. In practice people rely on a handful of tricks: stop early when the labels are noisy, keep the weights small, or switch off random parts of the network during training so that it can't lean on any one of them.
+> Deep networks can usually reproduce their whole training set without error, which sits uneasily with classical explanations of overfitting (Zhang et al., 2023, Chapter 5).
+
+## 4 Seeing with a small window
+:: Convolution | The same small set of weights, applied at every spot in an image.
+Take a photo of a million pixels and connect every pixel to a thousand units in the next layer. That's a billion weights for a single layer, just to tell cats from dogs.
+Two ordinary observations help. A cat is a cat in the left corner and in the right one. And to recognize an ear you only need to look at the area around it. So the network gets a small window, slides it across the picture, and uses the same weights everywhere. **A billion weights become a few hundred.**
+Networks like that existed in 1995. It took until 2012 before one of them, AlexNet, won convincingly. The authors name two things that had been missing: a large collection of labeled pictures, and the chips that had been built for computer games.
+
+## 5 Going deeper without getting lost
+:: Residual block | A group of layers that only learns what should be added to its input.
+More layers should never make things worse, since an extra layer could always pass its input on unchanged. In practice, learning to do nothing turned out to be surprisingly hard.
+ResNet's answer is a shortcut. The input skips over the layers and is added to what comes out. If the best thing to do is nothing, the layers only have to produce zero:
+$$ f(\mathbf{x})=\mathbf{x}+g(\mathbf{x})
+This small addition made very deep networks trainable, and it left its mark on most of the designs that followed.
+
+## 6 Paying attention
+:: Query | What a word is looking for.
+:: Key | What a word offers to be found by.
+:: Value | What it hands over when it's found.
+Early translation programs squeezed a whole sentence into one list of numbers and wrote the translation from that. Long sentences suffered. Attention lets the program look back at all the words each time and decide which ones matter now.
+The authors compare it to a database. You have a query, and you compare it with the keys. An ordinary database returns the one record that fits. Attention returns a mixture of all the values, with more weight for the keys that fit better.
+! d2l-perhatian.svg | **Figure 3.** An example made up for this page. To make sense of "it", the model leans most on "dog".
+$$ \operatorname{Attention}(\mathbf{q})=\sum_{i}\alpha(\mathbf{q},\mathbf{k}_i)\,\mathbf{v}_i
+It began as an addition to older networks. In 2017 the Transformer dropped the older, recurrent part and kept the attention. At the time the book was written, **it was the first thing to try for almost any language task.**
+> In the Transformer, attention alone relates the tokens of input and output to one another, without the recurrent connections of earlier models (Zhang et al., 2023, Chapter 11).
+
+## What to take with you
+Go through the chapters and you'll notice that the recipe hardly changes. Choose a family of models, a way to measure mistakes, and a way to take small steps. Nearly every famous name in the field is a new answer to the first of these. And data still comes before cleverness: when the examples are full of mistakes, no model will save you.
