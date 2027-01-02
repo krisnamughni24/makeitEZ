@@ -47,14 +47,17 @@ const milikku=()=>[...new Set([...saved,...Object.keys(catatan)])].filter(pecah)
 const milikKul=()=>KUL.filter(d=>saved.has(d.id)||Object.keys(catatan).some(k=>k.startsWith(d.id+"/")));
 const cariDi=x=>x.hay??=[x.bk.b,x.bk.a,x.i===1?x.bk.s+" "+SIT[x.bk.id]:"",ASLI[x.bk.id]?.[1]||TERBIT[x.bk.id]||"",x.own?x.ref:"",x.k,x.ak,x.h,x.ez,x.c||"",tema(x.bk.t)].join(" ").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").toLowerCase();
 
-const oleh=d=>L(d.a,d.a.replace(" dkk."," et al.").replace("tokoh:","speaker:").replace("Komisi Komite Sentral PKUS(B)","Commission of the Central Committee of the CPSU(B)"));
+const oleh=d=>L(d.a,d.a.replace(" dkk."," et al.").replace("tokoh:","speaker:").replace("terjemahan ","translated by ").replace("Komisi Komite Sentral PKUS(B)","Commission of the Central Committee of the CPSU(B)"));
 /* Chinese names put the family name first, so a spine shows the whole name */
 const utuh=new Set(DATA.filter(d=>ASLI[d.id]?.[0]==="zh").map(d=>d.a)),surname=a=>/^Harvard/.test(a)?"HBR":/^Ziggy /.test(a)?"Ziggy":a==="World Bank"||a==="Tere Liye"||utuh.has(a)?a:a.startsWith("DAMA")?"DAMA":a.split(/,| dkk| et al/)[0].replace(/ \(.*| Jr\./,"").trim().split(" ").pop(),gaya=d=>SAMPUL[d.id]?9:[0,1,3,2,0,3,1][URUT.indexOf(d)%7];
-/* Real covers: [Open Library cover number, colour of the cover's binding edge, lettering colour].
-   The picture itself is fetched from Open Library when a book is picked up and is never kept here. The spine wears the cover's colour.
+/* Real covers: [where the cover is, colour of the cover's binding edge, lettering colour].
+   A bare number is an Open Library cover; g: is a Google Books volume, m: a picture at Gramedia, k: a picture at Marjin Kiri.
+   The picture itself is fetched from there when a book is picked up and is never kept here. The spine wears the cover's colour.
    Without a picture (no cover known, offline, or a host that blocks outside images) the drawn cover shows. */
 const SAMPUL=/*SAMPUL*/,KENA=new Set,LUPUT=new Set,warna=d=>{const s=SAMPUL[d.id];return s?`--w:#${s[1]};--ti:${s[2]?"#fff":"#1b1c45"};`:""};
-const alamatSampul=id=>`https://covers.openlibrary.org/b/id/${SAMPUL[id][0]}-L.jpg?default=false`,bolehSampul=id=>SAMPUL[id]&&!LUPUT.has(id)&&(KENA.size||LUPUT.size<3);
+const alamatSampul=(id,u="L")=>{const s=String(SAMPUL[id][0]),x=s.slice(2),besar=u==="L";return s[1]!==":"?`https://covers.openlibrary.org/b/id/${s}-${u}.jpg?default=false`:s[0]==="g"?`https://books.google.com/books/publisher/content/images/frontcover/${x}?fife=${besar?"w400-h600":"w200-h300"}`:s[0]==="m"?`https://image.gramedia.net/rs:fit:${besar?400:200}:0/f:webp/plain/https://cdn.gramedia.com/uploads/${x}`:`https://marjinkiri.id/api/media/file/${x}`};
+const asalSampul=(d,cari)=>{const s=String(SAMPUL[d.id][0]),q=encodeURIComponent(d.b.split(/:| \(/)[0]+" "+cari),[n,u]=s[1]!==":"?["Open Library","https://openlibrary.org/search?q="+q]:s[0]==="g"?["Google Books","https://books.google.com/books?id="+s.slice(2)]:s[0]==="m"?["Gramedia","https://www.gramedia.com/search?q="+q]:["Marjin Kiri","https://marjinkiri.id/"];return `<p class="asalsampul" id="asalsampul" style="visibility:hidden">${L("Gambar sampul dari","Cover image from")} <a href="${u}" target="_blank" rel="noopener">${n}</a></p>`};
+const bolehSampul=id=>SAMPUL[id]&&!LUPUT.has(id)&&(KENA.size||LUPUT.size<3);
 const sampulAsli=d=>bolehSampul(d.id)?`<img class="smp" data-smp="${d.id}" src="${alamatSampul(d.id)}" alt="" draggable="false" referrerpolicy="no-referrer"><i class="kilap"></i>`:"";
 const ambilSampul=id=>{if(bolehSampul(id)&&!KENA.has(id)){const i=new Image;i.referrerPolicy="no-referrer";i.onload=()=>KENA.add(id);i.onerror=()=>LUPUT.add(id);i.src=alamatSampul(id)}};
 document.addEventListener("load",e=>{const i=e.target;if(!i.dataset?.smp)return;const r=i.naturalWidth/i.naturalHeight;if(i.naturalWidth<60){LUPUT.add(i.dataset.smp);return i.remove()}KENA.add(i.dataset.smp);i.classList.toggle("utuh",r<.58||r>.8);i.classList.add("on");if($("asalsampul"))$("asalsampul").style.visibility=""},true);

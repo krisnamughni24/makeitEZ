@@ -38,7 +38,7 @@ def muat(terpakai):
         else:
             v+=['']*(9-len(v)); i,b,a,y,e,p,c,w,s=v; assert i not in NO and i not in terpakai,i; assert re.fullmatch('[a-z0-9-]+',i) and not re.search(r'-\d+$',i),i
             NO[i]=len(BK); AR[-1][2][-1][4].append(NO[i]); BK.append([i,b,a,y,edisi(e),p,s or 0]); REF[i]=apa(b,a,y,e,p)
-            if c: h,t=sampul.tinta(''.join(2*x for x in w)); SP[i]=[int(c),h,t]
+            if c: h,t=sampul.tinta(''.join(2*x for x in w)); SP[i]=[sampul.asal(c),h,t]
     J={(b[1].lower(),b[2]) for b in BK}; assert len(J)==len(BK),'a book appears twice'
     for a in AR:
         for c in a[2]: assert len(c[4])==len(set(c[4])) and c[4],c[0]

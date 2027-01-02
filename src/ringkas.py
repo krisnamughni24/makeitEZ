@@ -59,6 +59,11 @@ SUMBER = {
     'BSB': ('Basabasi, a review in Indonesian', 'https://basabasi.co/'),
     'AKL': ('University of Auckland', 'https://profiles.auckland.ac.nz/'),
     'DOI': ('an open study of the book', 'https://doi.org/'),
+    'GB': ('the publisher’s description at Google Books', 'https://books.google.com/books?id='),
+    'CAR': ('Carcanet, home of Anvil Press Poetry', 'https://www.carcanet.co.uk/cgi-bin/indexer?product='),
+    'DBN': ('Judit Gera’s study in Acta Neerlandica, in Dutch', 'https://www.dbnl.org/tekst/'),
+    'AMR': ('Academy of Management Review', 'https://doi.org/'),
+    'HCU': ('Huachiew Chalermprakiet University, a thesis on the novel', 'https://has.hcu.ac.th/jspui/handle/'),
 }
 
 def muat(ids):

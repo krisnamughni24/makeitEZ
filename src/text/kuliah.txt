@@ -77,7 +77,7 @@ signals-and-systems-haykin | Signals and Systems | Simon Haykin, Barry Van Veen 
 linear-systems-and-signals | Linear Systems and Signals | B. P. Lathi | 2005 | 2 | Oxford University Press | 8688498 | 000 | 
 signals-and-systems-ziemer | Signals and Systems | Rodger E. Ziemer, William H. Tranter, D. Ronald Fannin | 1998 | 4 | Prentice Hall | 90721 | 56a | 
 understanding-digital-signal-lyons | Understanding Digital Signal Processing | Richard G. Lyons | 2011 | 3 | Prentice Hall | 86148 | e54 | Understanding DSP
-think-dsp | Think DSP | Allen B. Downey | 2016 |  | O’Reilly |  |  |
+think-dsp | Think DSP | Allen B. Downey | 2016 |  | O’Reilly | g:U8CpDAAAQBAJ | fff |
 = Modeling and Simulation | Build a small one/and let it run | <i>L</i> = <i>λW</i> | antre
 simulation-modeling-and-analysis | Simulation Modeling and Analysis | Averill M. Law | 2015 | 5 | McGraw-Hill | 55509 | ccc | 
 discrete-event-system-simulation | Discrete-Event System Simulation | Jerry Banks, John S. Carson II, Barry L. Nelson, David M. Nicol | 2010 | 5 | Pearson | 8788063 | 423 | 
@@ -132,26 +132,26 @@ computer-networks | Computer Networks | Andrew S. Tanenbaum, Nick Feamster, Davi
 data-and-computer-communications | Data and Computer Communications | William Stallings | 2013 | 10 | Pearson | 9343525 | 011 | 
 internetworking-with-tcp-ip | Internetworking with TCP/IP | Douglas E. Comer | 2013 | 6 | Pearson | 90634 | bbb | 
 tcp-ip-illustrated-volume-1-stevens | TCP/IP Illustrated, Volume 1 | W. Richard Stevens, Kevin R. Fall | 2011 | 2 | Addison-Wesley | 15124861 | fff | 
-computer-networks-peterson | Computer Networks: A Systems Approach | Larry Peterson, Bruce Davie | 2019 | 6 | Systems Approach |  |  |
+computer-networks-peterson | Computer Networks: A Systems Approach | Larry Peterson, Bruce Davie | 2019 | 6 | Systems Approach | g:BvaFreun1W8C | 011 |
 = Distributed Systems | Three clocks,/no shared now | <i>a</i> → <i>b</i> | jam
 distributed-systems-steen | Distributed Systems | Maarten van Steen, Andrew S. Tanenbaum | 2023 | 4 | distributed-systems.net | 11158985 | eee | 
 distributed-systems-coulouris | Distributed Systems: Concepts and Design | George Coulouris, Jean Dollimore, Tim Kindberg, Gordon Blair | 2011 | 5 | Addison-Wesley | 14418706 | 554 | Distributed Systems
 designing-data-intensive-kleppmann | Designing Data-Intensive Applications | Martin Kleppmann | 2017 |  | O’Reilly | 8434671 | fff | 
-understanding-distributed-systems | Understanding Distributed Systems | Roberto Vitillo | 2021 |  | Roberto Vitillo
+understanding-distributed-systems | Understanding Distributed Systems | Roberto Vitillo | 2021 |  | Roberto Vitillo | g:mthMEAAAQBAJ | fff |
 distributed-systems-takada | Distributed Systems: For Fun and Profit | Mikito Takada | 2013 |  | book.mixu.net |  |  |
 = Cloud Computing | Rent the machine,/give it back tonight | pay per hour | awan
 mastering-cloud-computing | Mastering Cloud Computing | Rajkumar Buyya, Christian Vecchiola, S. Thamarai Selvi et al. | 2013 |  | Morgan Kaufmann | 11277233 | 136 | 
-cloud-computing-buyya | Cloud Computing: Principles and Paradigms | Rajkumar Buyya, James Broberg, Andrzej Goscinski | 2011 |  | Wiley |  |  | Cloud Computing
+cloud-computing-buyya | Cloud Computing: Principles and Paradigms | Rajkumar Buyya, James Broberg, Andrzej Goscinski | 2011 |  | Wiley | g:S1NvRRd77rQC | 000 | Cloud Computing
 cloud-computing-marinescu | Cloud Computing: Theory and Practice | Dan C. Marinescu | 2022 | 3 | Morgan Kaufmann | 8370538 | 566 | Cloud Computing
 cloud-computing-erl | Cloud Computing: Concepts, Technology & Architecture | Thomas Erl, Zaigham Mahmood, Ricardo Puttini | 2013 |  | Prentice Hall | 12401603 | 111 | Cloud Computing
-architecting-the-cloud | Architecting the Cloud | Michael J. Kavis | 2014 |  | Wiley
-datacenter-as-a-computer | The Datacenter as a Computer | Luiz André Barroso, Urs Hölzle, Parthasarathy Ranganathan | 2018 | 3 | Morgan & Claypool |  |  |
+architecting-the-cloud | Architecting the Cloud | Michael J. Kavis | 2014 |  | Wiley | g:NcrDAgAAQBAJ | 337 |
+datacenter-as-a-computer | The Datacenter as a Computer | Luiz André Barroso, Urs Hölzle, Parthasarathy Ranganathan | 2018 | 3 | Morgan & Claypool | g:-YmbEAAAQBAJ | ca6 |
 = Internet of Things Systems | Things that feel/and phone home | sensor → hub → cloud | sensor
 internet-of-things | Internet of Things: A Hands-On Approach | Arshdeep Bahga, Vijay Madisetti | 2014 |  | VPT | 9988396 | 4bc | Internet of Things
 designing-connected-products | Designing Connected Products | Claire Rowland et al. | 2015 |  | O’Reilly | 13478488 | fff | 
 making-things-talk | Making Things Talk | Tom Igoe | 2017 | 3 | Maker Media | 1312556 | fff | 
 iot-fundamentals | IoT Fundamentals: Networking Technologies, Protocols, and Use Cases | David Hanes et al. | 2017 |  | Cisco Press | 9334585 | 689 | IoT Fundamentals
-building-the-internet-of-things | Building the Internet of Things | Maciej Kranz | 2016 |  | Wiley
+building-the-internet-of-things | Building the Internet of Things | Maciej Kranz | 2016 |  | Wiley | g:HfB4DQAAQBAJ | fff |
 embedded-system-design | Embedded System Design: Embedded Systems Foundations of Cyber-Physical Systems, and the Internet of Things | Peter Marwedel | 2021 | 4 | Springer | 1735138 | aa9 | Embedded System Design
 
 @ Data | #d3c1ff
@@ -161,22 +161,22 @@ fundamentals-of-database-systems | Fundamentals of Database Systems | Ramez Elma
 database-systems | Database Systems: The Complete Book | Hector Garcia-Molina, Jeffrey D. Ullman, Jennifer Widom | 2009 | 2 | Pearson | 10144727 | 731 | Database Systems
 database-management-systems | Database Management Systems | Raghu Ramakrishnan, Johannes Gehrke | 2003 | 3 | McGraw-Hill | 55099 | eee | 
 sql-and-relational-theory | SQL and Relational Theory | C. J. Date | 2015 | 3 | O’Reilly | 9278982 | 878 | 
-readings-in-database-systems | Readings in Database Systems | Peter Bailis, Joseph M. Hellerstein, Michael Stonebraker | 2015 | 5 | redbook.io |  |  | 
+readings-in-database-systems | Readings in Database Systems | Peter Bailis, Joseph M. Hellerstein, Michael Stonebraker | 2015 | 5 | redbook.io | g:7a48qSMuVcUC | ecd |
 = Data Engineering | Messy in,/tidy out | extract, clean, load | alir
 fundamentals-of-data-engineering | Fundamentals of Data Engineering | Joe Reis, Matt Housley | 2022 |  | O’Reilly | 14831765 | fff | 
 + designing-data-intensive-kleppmann
 data-warehouse-toolkit | The Data Warehouse Toolkit | Ralph Kimball, Margy Ross | 2013 | 3 | Wiley | 8514030 | fff | 
 streaming-systems | Streaming Systems | Tyler Akidau, Slava Chernyak, Reuven Lax | 2018 |  | O’Reilly | 8508647 | fff | 
-data-engineering-for-data-science | Data Engineering for Data Science | Gilles Dejaegere, Alberto Abelló, Kristian Torp et al. | 2026 |  | Springer
+data-engineering-for-data-science | Data Engineering for Data Science | Gilles Dejaegere, Alberto Abelló, Kristian Torp et al. | 2026 |  | Springer | g:0LDeEQAAQBAJ | 245 |
 = Big Data and Analytics | Split the pile,/count in parallel | map, then reduce | pecah
 mining-of-massive-datasets | Mining of Massive Datasets | Jure Leskovec, Anand Rajaraman, Jeffrey D. Ullman | 2020 | 3 | Cambridge University Press | 13265899 | a7a | 
 data-mining | Data Mining: Concepts and Techniques | Jiawei Han, Jian Pei, Hanghang Tong | 2022 | 4 | Morgan Kaufmann | 13548546 | 765 | Data Mining
 introduction-to-data-mining | Introduction to Data Mining | Pang-Ning Tan, Michael Steinbach, Anuj Karpatne, Vipin Kumar | 2018 | 2 | Pearson | 193626 | 889 | 
 data-science-for-business | Data Science for Business | Foster Provost, Tom Fawcett | 2013 |  | O’Reilly | 7440864 | fff | 
-data-mining-and-machine-learning | Data Mining and Machine Learning: Fundamental Concepts and Algorithms | Mohammed J. Zaki, Wagner Meira Jr. | 2020 | 2 | Cambridge University Press |  |  | Data Mining and Machine Learning
+data-mining-and-machine-learning | Data Mining and Machine Learning: Fundamental Concepts and Algorithms | Mohammed J. Zaki, Wagner Meira Jr. | 2020 | 2 | Cambridge University Press | g:oafDDwAAQBAJ | 79c | Data Mining and Machine Learning
 = Decision Support Systems | Change one number,/watch the answer | what if? | pohon
 decision-support-and-turban | Decision Support and Business Intelligence Systems | Efraim Turban, Ramesh Sharda, Dursun Delen | 2011 | 9 | Prentice Hall | 12710568 | 2ac | DSS and Business Intelligence
-business-intelligence-analytics-sharda | Business Intelligence, Analytics, Data Science, and AI | Ramesh Sharda, Dursun Delen, Efraim Turban | 2023 | 5 | Pearson |  |  | Business Intelligence and AI
+business-intelligence-analytics-sharda | Business Intelligence, Analytics, Data Science, and AI | Ramesh Sharda, Dursun Delen, Efraim Turban | 2023 | 5 | Pearson | g:3mjxzwEACAAJ | 686 | Business Intelligence and AI
 decision-support-systems-power | Decision Support Systems: Concepts and Resources for Managers | Daniel J. Power | 2002 |  | Quorum Books | 1907132 | ddd | Decision Support Systems
 decision-support-systems-keen | Decision Support Systems: An Organizational Perspective | Peter G. W. Keen, Michael S. Scott Morton | 1978 |  | Addison-Wesley |  |  | Decision Support Systems
 
@@ -218,7 +218,7 @@ clean-architecture | Clean Architecture | Robert C. Martin | 2017 |  | Prentice 
 software-architecture-in-practice | Software Architecture in Practice | Len Bass, Paul Clements, Rick Kazman | 2021 | 4 | Addison-Wesley | 15126588 | 9a9 | 
 fundamentals-of-software-richards | Fundamentals of Software Architecture | Mark Richards, Neal Ford | 2025 | 2 | O’Reilly | 10193363 | fff | 
 software-systems-architecture | Software Systems Architecture | Nick Rozanski, Eóin Woods | 2011 | 2 | Addison-Wesley | 8997652 | 997 | 
-art-of-systems-architecting | The Art of Systems Architecting | Mark W. Maier, Eberhardt Rechtin | 2009 | 3 | CRC Press
+art-of-systems-architecting | The Art of Systems Architecting | Mark W. Maier, Eberhardt Rechtin | 2009 | 3 | CRC Press | g:5O71EAAAQBAJ | 111 |
 architecture-of-open-source-applications | The Architecture of Open Source Applications, Volume II | Amy Brown, Greg Wilson | 2012 |  | aosabook.org | 15223991 | 246 | Architecture of Open Source Applications
 = Application and Information Integration | Two systems,/one queue between | send → queue → read | antrean
 enterprise-integration-patterns | Enterprise Integration Patterns | Gregor Hohpe, Bobby Woolf | 2003 |  | Addison-Wesley | 14857292 | 233 | 
@@ -242,7 +242,7 @@ test-driven-development-percival | Test-Driven Development with Python | Harry P
 
 @ Apps and interaction | #ffa394
 = Web Application Development | Ask politely,/get a page back | GET → 200 OK | web
-full-stack-web-hundhausen | Full-Stack Web Development from the Ground Up | Christopher D. Hundhausen | 2025 |  | Elsevier |  |  | Full-Stack Web Development
+full-stack-web-hundhausen | Full-Stack Web Development from the Ground Up | Christopher D. Hundhausen | 2025 |  | Elsevier | g:NkomEQAAQBAJ | 111 | Full-Stack Web Development
 learning-web-design | Learning Web Design | Jennifer Niederst Robbins | 2018 | 5 | O’Reilly | 6752833 | 231 | 
 javascript | JavaScript: The Definitive Guide | David Flanagan | 2020 | 7 | O’Reilly | 10229384 | fff | JavaScript
 web-development-with-brown | Web Development with Node and Express | Ethan Brown | 2019 | 2 | O’Reilly | 8513971 | fff | Web Dev with Node and Express
@@ -252,7 +252,7 @@ android-programming | Android Programming: The Big Nerd Ranch Guide | Bill Phill
 ios-programming | iOS Programming: The Big Nerd Ranch Guide | Christian Keur, Aaron Hillegass | 2020 | 7 | Big Nerd Ranch | 11655465 | 122 | iOS Programming
 kotlin-in-action | Kotlin in Action | Dmitry Jemerov, Svetlana Isakova | 2017 |  | Manning | 14825770 | 322 | 
 flutter-in-action | Flutter in Action | Eric Windmill | 2020 |  | Manning | 9937155 | 022 | 
-react-and-react-native | React and React Native | Mikhail Sakhniuk, Adam Boduch | 2024 | 5 | Packt
+react-and-react-native | React and React Native | Mikhail Sakhniuk, Adam Boduch | 2024 | 5 | Packt | g:QxAEEQAAQBAJ | 001 |
 fluttered | Fluttered | Rasmus Pedersen | 2025 |  | fluttered-book.github.io |  |  | 
 = Game Development | Read, move, draw,/sixty times a second | 1/60 s = 16.7 ms | putar
 art-of-game-design | The Art of Game Design: A Book of Lenses | Jesse Schell | 2019 | 3 | CRC Press | 15238649 | b85 | The Art of Game Design
@@ -268,13 +268,13 @@ visualization-analysis-and-design | Visualization Analysis and Design | Tamara M
 information-visualization | Information Visualization: Perception for Design | Colin Ware | 2020 | 4 | Morgan Kaufmann | 14599595 | cee | Information Visualization
 fundamentals-of-data-visualization | Fundamentals of Data Visualization | Claus O. Wilke | 2019 |  | O’Reilly | 9173250 | 27a |
 = Human-Computer Interaction | If the door needs a sign,/fix the door | PUSH? | pintu
-introduction-to-human-hornbk | Introduction to Human-Computer Interaction | Kasper Hornbæk, Per Ola Kristensson, Antti Oulasvirta | 2025 |  | Oxford University Press |  |  | Introduction to HCI
+introduction-to-human-hornbk | Introduction to Human-Computer Interaction | Kasper Hornbæk, Per Ola Kristensson, Antti Oulasvirta | 2025 |  | Oxford University Press | g:3kSGEQAAQBAJ | bbb | Introduction to HCI
 human-computer-interaction | Human-Computer Interaction | Alan Dix, Janet Finlay, Gregory D. Abowd, Russell Beale | 2004 | 3 | Pearson | 90474 | 8dc | 
 interaction-design | Interaction Design: Beyond Human-Computer Interaction | Helen Sharp, Yvonne Rogers, Jenny Preece | 2019 | 5 | Wiley | 15417956 | d84 | Interaction Design
 about-face | About Face: The Essentials of Interaction Design | Alan Cooper, Robert Reimann, David Cronin, Christopher Noessel | 2014 | 4 | Wiley | 812295 | ddd | About Face
 design-of-everyday-things | The Design of Everyday Things | Don Norman | 2013 | Rev. | Basic Books | 15106734 | fd1 | 
 = Digital Humanities | Read a library/by counting it | words per year | hitung
-digital-humanities-coursebook | The Digital Humanities Coursebook | Johanna Drucker, Francesca Albrezzi | 2021 |  | Routledge |  |  | Digital Humanities Coursebook
+digital-humanities-coursebook | The Digital Humanities Coursebook | Johanna Drucker, Francesca Albrezzi | 2021 |  | Routledge | g:Im4ZEAAAQBAJ | 669 | Digital Humanities Coursebook
 digital-humanities | Digital_Humanities | Anne Burdick, Johanna Drucker, Peter Lunenfeld, Todd Presner, Jeffrey Schnapp | 2012 |  | MIT Press | 15753688 | 495 | 
 debates-in-the-digital-humanities | Debates in the Digital Humanities | Matthew K. Gold, Lauren F. Klein | 2016 |  | University of Minnesota Press | 15753866 | 322 | 
 macroanalysis | Macroanalysis: Digital Methods and Literary History | Matthew L. Jockers | 2013 |  | University of Illinois Press | 9042359 | eee | Macroanalysis
@@ -288,7 +288,7 @@ security-engineering | Security Engineering | Ross Anderson | 2020 | 3 | Wiley |
 computer-security-bishop | Computer Security: Art and Science | Matt Bishop | 2018 | 2 | Addison-Wesley | 134855 | 772 | Computer Security
 computer-and-information-vacca | Computer and Information Security Handbook | John R. Vacca (Editor) | 2017 | 3 | Morgan Kaufmann | 8509633 | 666 | Information Security Handbook
 = Data Security and Integrity | Change one letter/and the seal breaks | hash(a) ≠ hash(b) | segel
-database-security-and-auditing | Database Security and Auditing: Protecting Data Integrity and Accessibility | Hassan A. Afyouni | 2005 |  | Course Technology |  |  | Database Security and Auditing
+database-security-and-auditing | Database Security and Auditing: Protecting Data Integrity and Accessibility | Hassan A. Afyouni | 2005 |  | Course Technology | 4640760 | db2 | Database Security and Auditing
 + security-engineering
 + security-in-computing
 + computer-security-stallings
@@ -298,7 +298,7 @@ penetration-testing | Penetration Testing: A Hands-On Introduction to Hacking | 
 hacker-playbook-3-kim | The Hacker Playbook 3 | Peter Kim | 2018 |  | Secure Planet | 15560856 | 223 | 
 gray-hat-hacking | Gray Hat Hacking: The Ethical Hacker’s Handbook | Allen Harper et al. | 2022 | 6 | McGraw-Hill | 13510779 | 888 | Gray Hat Hacking
 web-application-stuttard | The Web Application Hacker’s Handbook | Dafydd Stuttard, Marcus Pinto | 2011 | 2 | Wiley | 15226258 | 111 | Web Application Hacker’s Handbook
-real-world-bug-hunting | Real-World Bug Hunting | Peter Yaworski | 2019 |  | No Starch Press
+real-world-bug-hunting | Real-World Bug Hunting | Peter Yaworski | 2019 |  | No Starch Press | g:Y1v6DwAAQBAJ | 663 |
 web-security-testing-guide | Web Security Testing Guide | Elie Saad, Rick Mitchell | 2020 | 4.2 | OWASP |  |  | 
 = Digital Forensics | Copy the disk first,/touch nothing | before = after | cakram
 digital-evidence-and-casey | Digital Evidence and Computer Crime | Eoghan Casey | 2011 | 3 | Academic Press | 8639507 | 324 | 
@@ -347,7 +347,7 @@ product-design-and-development | Product Design and Development | Karl T. Ulrich
 engineering-design-dym | Engineering Design: A Project-Based Introduction | Clive L. Dym, Patrick Little, Elizabeth J. Orwin | 2013 | 4 | Wiley | 9013137 | 147 | Engineering Design
 systems-engineering-principles-kossiakoff | Systems Engineering Principles and Practice | Alexander Kossiakoff et al. | 2020 | 3 | Wiley | 8725371 | 105 | Systems Engineering
 design-of-business | The Design of Business | Roger L. Martin | 2009 |  | Harvard Business Press | 6280489 | c75 | 
-nasa-systems-engineering-handbook | NASA Systems Engineering Handbook | NASA | 2016 |  | NASA |  |  |
+nasa-systems-engineering-handbook | NASA Systems Engineering Handbook | NASA | 2016 |  | NASA | 13337254 | 123 |
 = Information Technology Capstone Design II | Show it while/it still looks rough | sketch, test, redo | sketsa
 + software-engineering-pressman
 software-project-management | Software Project Management | Bob Hughes, Mike Cotterell, Rajib Mall | 2011 | 5 | Tata McGraw-Hill | 15449693 | 211 | 
@@ -374,9 +374,9 @@ democratizing-innovation | Democratizing Innovation | Eric von Hippel | 2005 |  
 leading-digital | Leading Digital | George Westerman, Didier Bonnet, Andrew McAfee | 2014 |  | Harvard Business Review Press | 7344149 | d63 | 
 technology-fallacy | The Technology Fallacy | Gerald C. Kane, Anh Nguyen Phillips, Jonathan R. Copulsky, Garth R. Andrus | 2019 |  | MIT Press | 8801681 | fff | 
 digital-transformation-rogers | The Digital Transformation Playbook | David L. Rogers | 2016 |  | Columbia University Press | 8258996 | 17b | Digital Transformation Playbook
-digital-transformation | Digital Transformation | Thomas M. Siebel | 2019 |  | RosettaBooks
+digital-transformation | Digital Transformation | Thomas M. Siebel | 2019 |  | RosettaBooks | g:qjPEwwEACAAJ | eee |
 competing-in-the-age-of-ai | Competing in the Age of AI | Marco Iansiti, Karim R. Lakhani | 2020 |  | Harvard Business Review Press | 11945684 | 332 | 
-digital-transformation-in-norwegian-enterprises | Digital Transformation in Norwegian Enterprises | Patrick Mikalef, Elena Parmiggiani | 2022 |  | Springer |  |  | Digital Transformation in Norway
+digital-transformation-in-norwegian-enterprises | Digital Transformation in Norwegian Enterprises | Patrick Mikalef, Elena Parmiggiani | 2022 |  | Springer | g:Ith1EAAAQBAJ | 268 | Digital Transformation in Norway
 = Information and Communication Technology in Society | The code decides/what you may do | code is law | gerbang
 internet-galaxy | The Internet Galaxy | Manuel Castells | 2001 |  | Oxford University Press | 132864 | 000 | 
 wealth-of-networks | The Wealth of Networks | Yochai Benkler | 2006 |  | Yale University Press | 1162382 | 232 | 
@@ -394,4 +394,4 @@ design-for-the-real-world | Design for the Real World | Victor Papanek | 1971 | 
 humanitarian-engineering | Humanitarian Engineering: Creating Technologies That Help People | Kevin M. Passino | 2016 | 3 | Bede Publishing |  |  | Humanitarian Engineering
 + small-is-beautiful
 appropriate-technology | Appropriate Technology: Problems and Promises | Nicolas Jequier | 1976 |  | OECD Development Centre | 9558104 | 333 | Appropriate Technology
-engineering-for-sustainable-unesco | Engineering for Sustainable Development | UNESCO | 2021 |  | UNESCO |  |  | Engineering for Sustainability
+engineering-for-sustainable-unesco | Engineering for Sustainable Development | UNESCO | 2021 |  | UNESCO | g:HwcjEAAAQBAJ | fee | Engineering for Sustainability

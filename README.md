@@ -13,7 +13,7 @@ The room is made for computers and for tablets held sideways, and it always fits
 - The three rooms lie side by side: non-fiction, fiction, Information Engineering. The sign on the top beam names the room you are in. Press it to walk to the next one, or swipe left and right. A finger, the mouse, two fingers on a trackpad and the left and right arrow keys all work, and a short pull falls back. A book always opens in the room it belongs to.
 - Pick a book and it floats out for an overview in front of the blurred room. Start reading always opens the first idea: the site does not keep track of what you have opened.
 - The open book lies on a workbench. The breadboard has one LED per idea, and in the music room it is a piano with one key per idea. The arrow keys turn the pages.
-- The phone shows a short summary of the open book. 455 of the 461 books have one, each with a link to its main source; for the other six it says that the summary is not available yet.
+- The phone shows a short summary of the open book. Every one of the 461 books has one, each with a link to its main source.
 - The espresso cup opens a note on the current idea. Notes and saved ideas are kept in the red Saved drawer, in the browser's own storage.
 - The button at the right end of the top beam opens the room in full screen.
 - The switch turns the lamp on for day and off for night.
@@ -96,7 +96,7 @@ python3 src/page.py
 Textbooks are in `src/text/kuliah.txt`. Under an area (`@ name | colour`) comes a course (`= course | headline for the board | formula | drawing`), and under the course its books:
 
 ```
-book-id | Title | Authors | year | edition | publisher | Open Library cover number | colour of the edge | short title for the spine
+book-id | Title | Authors | year | edition | publisher | place of the cover | colour of the edge | short title for the spine
 + book-id
 ```
 
@@ -162,15 +162,15 @@ The textbooks and courses come from the owner's own reading list. Years, edition
 
 ## About the covers
 
-Real covers come from [Open Library](https://openlibrary.org), straight from its cover service, one at a time when a book is picked up, and five at a time for the display in the classroom. No cover image is kept in this repository: `src/text/sampul.txt` and `src/text/kuliah.txt` hold only the cover number and the colour of the binding edge, which the spine on the shelf wears. The covers belong to their publishers and designers. The edition shown may differ from the one cited.
+Most real covers come from [Open Library](https://openlibrary.org). Where it had none, they come from Google Books, from the Indonesian bookshop Gramedia or from the publisher Marjin Kiri. They are loaded straight from there, one at a time when a book is picked up, and five at a time for the display in the classroom. No cover image is kept in this repository: `src/text/sampul.txt` and `src/text/kuliah.txt` hold only the place of the cover and the colour of the binding edge, which the spine on the shelf wears. The covers belong to their publishers and designers. The edition shown may differ from the one cited.
 
-314 of the 461 books in the first two rooms and 257 of the 290 textbooks have one. Each was looked at before it went on the list: title-page scans, blank cloth, study guides and covers of other books were left out. A book without one, a computer that is offline or a host that blocks outside images gets the cover drawn by the site.
+431 of the 461 books in the first two rooms and 279 of the 290 textbooks have one. A bare number in those lists is an Open Library cover, `g:` a Google Books volume, `m:` a picture at Gramedia and `k:` one at Marjin Kiri. A few show an older title or the English translation, such as *9 dari Nadira* for *Nadira* and *The Weaverbirds* for *Burung-Burung Manyar*. Each was looked at before it went on the list: title-page scans, blank cloth, study guides and covers of other books were left out. A book without one, a computer that is offline or a host that blocks outside images gets the cover drawn by the site.
 
 ## About the summaries
 
 The summaries on the phone were written for this site, in English and with AI help. Each one names its main source and links to it:
 
-- 335 name a publisher, a reference work, a study or the text itself: the Ensiklopedia Sastra Indonesia of Badan Bahasa, the Stanford Encyclopedia of Philosophy, Encyclopedia.com (Gale), ChinaKnowledge, the Marxists Internet Archive, Aozora Bunko, Project Gutenberg, and the pages of publishers such as Penguin Random House, New Directions, Macmillan, Princeton, Columbia, Routledge, Pearson and Gramedia. Details that the source page leaves out come from general knowledge of the book, so check those before citing.
+- 378 name a publisher, a reference work, a study or the text itself: the Ensiklopedia Sastra Indonesia of Badan Bahasa, the Stanford Encyclopedia of Philosophy, Encyclopedia.com (Gale), ChinaKnowledge, the Marxists Internet Archive, Aozora Bunko, Project Gutenberg, and the pages of publishers such as Penguin Random House, New Directions, Macmillan, Princeton, Columbia, Routledge, Pearson and Gramedia. Details that the source page leaves out come from general knowledge of the book, so check those before citing.
 - Some of these say "Background" and not "Main source". There no good page about the book itself was found, and the link leads to a page about the author. In `ringkas.txt` the source of these starts with `~`.
 - 83 belong to books that [F15 Library](https://www.f15library.com) also covers, and link to its longer version in Indonesian. Nothing was copied or translated from that site: its terms ask not to republish its texts, so only the list of books it covers was used.
 

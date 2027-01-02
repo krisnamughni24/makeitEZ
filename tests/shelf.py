@@ -231,9 +231,22 @@ async def main(url):
         await page.goto(url + "#arus-balik-2")
         await page.wait_for_selector(".hpkaki")
         expect((await page.inner_text(".hpkaki")).startswith("Background: Ensiklopedia Sastra Indonesia"), "a page about the author is not marked as background")
+        # Every book has a summary now, so take one away to see the plain line
+        ids = await page.evaluate("[...document.querySelectorAll('.sp')].map(e=>e.dataset.b)")
+        written = open(os.path.join(ROOT, "src/text/ringkas.txt"), encoding="utf8").read()
+        expect(ids and all(f"\n{i} | " in written for i in ids), f"books without a summary: {[i for i in ids if f'{chr(10)}{i} | ' not in written]}")
+
+        async def without(route):
+            answer = await route.fetch()
+            shelf = await answer.json()
+            del shelf["dithyrambs"]["s"]
+            await route.fulfill(response=answer, json=shelf)
+        await page.route("**/data/en-nietzsche.json*", without)
         await page.goto(url + "#dithyrambs-2")
+        await page.reload()
         await page.wait_for_timeout(1500)
         expect(await page.inner_text(".hpkosong") == "Summary not available yet.", "a book without a summary does not say so")
+        await page.unroute("**/data/en-nietzsche.json*")
         await page.goto(url + "#nudge-3")
         await page.wait_for_timeout(1500)
         expect("choice architect" in await page.inner_text(".hpisi"), "the summary of Nudge is missing")
@@ -265,10 +278,12 @@ async def main(url):
                 await request.abort()
             else:
                 await request.fulfill(body=dot, content_type="image/png")
-        known = re.findall(r"(?m)^([\w-]+) \| (\d+) \|", open(os.path.join(ROOT, "src/text/sampul.txt"), encoding="utf8").read())
+        covers = open(os.path.join(ROOT, "src/text/sampul.txt"), encoding="utf8").read()
+        known = re.findall(r"(?m)^([\w-]+) \| (\d+) \|", covers)
+        elsewhere = {k[0]: (b, k) for b, k in re.findall(r"(?m)^([\w-]+) \| ([gmk]:\S+) \|", covers)}
         GAGAL = f"/{known[1][1]}-"
-        drawn = next(b for b in await page.evaluate("[...document.querySelectorAll('.sp')].map(e=>e.dataset.b)") if b not in dict(known))
-        await page.route("**://covers.openlibrary.org/**", cover)
+        drawn = next(b for b in await page.evaluate("[...document.querySelectorAll('.sp')].map(e=>e.dataset.b)") if f"\n{b} |" not in covers)
+        await page.route(re.compile(r"^https://(covers\.openlibrary\.org|books\.google\.com|image\.gramedia\.net|marjinkiri\.id)/"), cover)
         await page.goto(url)
         await page.wait_for_timeout(900)
         expect(not asked, "a cover was asked for before a book was picked up")
@@ -278,6 +293,13 @@ async def main(url):
             expect(await page.locator("#tempat .smp.on").count() == shown, f"{book} {'does not show' if shown else 'shows'} a real cover")
             expect(await page.locator("#tempat .dp b").count() == 1, f"{book} has no drawn cover underneath")
         expect(all(known[k][1] in " ".join(asked) for k in (0, 1)) and len({u for u in asked}) == 2, f"covers asked for: {sorted(set(asked))}")
+        # The other three places a cover can come from, each with its own credit
+        for place, name in (("g", "Google Books"), ("m", "Gramedia"), ("k", "Marjin Kiri")):
+            book, where = elsewhere[place]
+            await page.goto(url + f"#{book}")
+            await page.wait_for_timeout(1500)
+            expect(await page.locator("#tempat .smp.on").count() == 1, f"{book} does not show its cover from {name}")
+            expect(where[2:] in asked[-1] and name in await page.inner_text("#asalsampul"), f"{book} asked for {asked[-1]} or does not name {name}")
 
         # The key numbers stay readable in the longest book
         for idea in (1, 6, 36, 40):
