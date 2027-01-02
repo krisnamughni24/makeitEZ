@@ -8,12 +8,6 @@ sumber http://cyber.law.harvard.edu/wealth_of_networks/Main_Page | The author re
 In 2006 thousands of strangers wrote an encyclopedia together, and half of the internet ran on programs that had been given away. According to the textbooks that was impossible. Nobody was paid, and nobody was in charge.
 Benkler doesn't call it a miracle. He looks at the bill. What does it cost to make something out of information? First you need what's known already, and using that once more costs nothing. Then you need people with ideas, and there's no shortage of those. And you need expensive machines. **That third thing had just disappeared,** because a billion people had a computer at home.
 
-## 6 What a newspaper used to cost
-James Gordon Bennett started his newspaper in New York in 1835 with five hundred dollars. Fifteen years later you needed a hundred thousand.
-! wn-koran.svg | **Figure 1.** What it took to start a daily paper, in dollars of 2005. Each dotted line stands for ten times as much.
-That's how we got used to it. A few people could afford to speak, and the rest became an audience. Whoever pays for such a machine wants a lot of readers, and **you get a lot of readers by not upsetting anybody.**
-So the great silence of the twentieth century had less to do with laziness than with the price of a printing press.
-
 ## 3 Craters on Mars
 :: Modularity | Cutting work into parts that can be done separately.
 :: Granularity | How small the smallest part is.
@@ -26,6 +20,12 @@ More than a third of it came from people who did it once and never returned. And
 You've been to dinner at a friend's house. Before you leave you put a fifty-dollar bill next to your plate. You won't be asked back.
 Money doesn't always make people do more. There's a well-known comparison of blood from people who were paid and blood from people who gave it, and the gifts were the better blood. For a tiny job a tiny payment is even an insult, while a request among friends works well.
 So it isn't that people are saints. They've always had several reasons, **and the market only ever used one of them.**
+
+## 6 What a newspaper used to cost
+James Gordon Bennett started his newspaper in New York in 1835 with five hundred dollars. Fifteen years later you needed a hundred thousand.
+! wn-koran.svg | **Figure 1.** What it took to start a daily paper, in dollars of 2005. Each dotted line stands for ten times as much.
+That's how we got used to it. A few people could afford to speak, and the rest became an audience. Whoever pays for such a machine wants a lot of readers, and **you get a lot of readers by not upsetting anybody.**
+So the great silence of the twentieth century had less to do with laziness than with the price of a printing press.
 
 ## 7 Who's watching?
 In 2003 e-mails leaked out of a company that made voting machines, and in them its own people wrote about the problems. An activist put them online. The company threatened to sue. They were taken down here, and students put them up there, and then somewhere else. In the end the state of California took a closer look.
