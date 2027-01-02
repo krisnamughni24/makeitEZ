@@ -1,0 +1,47 @@
+# Checked against the 1999 PDF on the author's site (lessig.org): preface and chapters 1 to 4, 7, 10 and 15 to 17
+dek An argument from 1999 that still stings: **the way software is built governs you**, and nobody asked you to vote on it.
+sumber https://lessig.org/images/resources/1999-Code.pdf | The author offers the 1999 edition as a free PDF:
+
+## Two lawless places
+In the early nineties Lawrence Lessig taught in Chicago and traveled around eastern Europe. Communism had fallen, and many people there believed that freedom would come by itself as long as the state kept out. What he saw was that freedom needs institutions, and somebody has to build them.
+A few years later he was teaching the law of cyberspace, and his students said the same things about the internet. No government could ever reach it. Lessig thought they were wrong in an interesting way. He expected the net to become **an almost perfect instrument of control** if everyone just let it happen, and business would be as busy building it as governments.
+He's a lawyer with an opinion, and this is his case. Near the end he takes on those who disagree with him.
+
+## 1 The net has no nature
+:: Architecture | The way a place is built, and what that allows and prevents.
+:: Regulability | How far behavior in a place can be controlled by whoever is in charge.
+"The internet can't be regulated." People used to say that as if it were a law of physics. Lessig compares two universities. At Chicago in those days you plugged in your computer and were on the network, and nobody asked who you were. At Harvard your machine had to be registered first, and what happened could be traced.
+! lz-kampus.svg | **Figure 1.** The same technology and the same purpose. In one place you can be found, in the other you can't.
+Nothing in the nature of networks made the difference. Somebody had decided it. So whoever says the net *is* free should say that it **was built that way, and can be rebuilt.**
+
+## 2 Four things that hold you back
+:: Norm | An unwritten rule that the people around you enforce.
+What keeps a person from smoking? The law does, in certain places and below a certain age. So do other people, who give you a look if you light up in their car. So does the price. And so does the thing itself, because a cigarette with a strong smell is harder to hide than one without.
+! lz-titik.svg | **Figure 2.** Lessig's drawing of somebody under four pressures. He calls the one in the middle a pathetic dot.
+The four work together, and they can work on each other. A government that wants people to wear seat belts can make it a duty. It can also pay for a campaign, give insurers a reason to offer a discount, or oblige factories to build cars that won't start without one.
+> Lessig (1999) distinguishes four constraints on behavior, namely law, social norms, the market and architecture, and argues that the regulation of a person is the sum of all four.
+
+## 3 When the road does the policing
+Of these four, architecture is the strange one. It doesn't need your consent or even your attention.
+! lz-sekolah.svg | **Figure 3.** All three are meant to slow you down. Only the last one works on people who don't care.
+A speed bump does what it's for, and hardly anyone minds. But the same trick serves other ends. Lessig repeats the story that the city planner Robert Moses had bridges built so low that buses couldn't pass, which kept people who depended on buses, many of them Black, away from the beaches. No law said so. **You could look at the bridge and not see the rule.**
+
+## 4 Code is law
+:: Code | Here both the laws that parliaments make and the software that programmers write.
+In cyberspace architecture means software. It decides whether you need a name, whether what you say is kept, whether you can make a copy and who can read along. You can't break those rules in the way you break a law. You simply find that it doesn't work.
+He speaks of two kinds of code: the kind made on the East Coast, in Washington, and the kind made on the West Coast, in Silicon Valley. What worries him is the moment when the first discovers the second. A government can't watch millions of users. It can lean on a handful of companies.
+It needn't be perfect either. A little fence is enough to keep a cow in the meadow, though the cow could walk right through it. **Small controls that are always there** will move a great many people.
+
+## 5 Old rights, new questions
+:: Latent ambiguity | A question that an old rule leaves open, because nobody could have asked it at the time.
+He imagines a program that creeps into computers, looks for one stolen document and reports only if it finds it. Nobody notices, and nobody innocent is bothered. Is that an unreasonable search?
+The American constitution forbids such searches, and its authors were thinking of soldiers who turned a house upside down. Were they protecting people from being disturbed? Or from being looked at by the state at all? In their day it came to the same thing. Now you have to choose, and **the old text doesn't choose for you.**
+Copyright has the same problem, the other way round. The law always left room: you could lend a book, quote from it, read it twice. Software can settle each of those to the last detail, and then the room is gone without any law having changed.
+
+## 6 What should be done?
+Lessig doesn't want the state to take over the internet. He wants people to see that choices are being made, and to make them together. He puts some hope in open software, since rules that everyone can read are harder to abuse.
+Others thought then, and think now, that the cure is worse than the disease. Every invitation to the legislator, they say, will be used for more than you intended, and the market and the engineers do better if they're left alone. He answers them in his last chapter: if you do nothing, somebody still decides. **You've only given up your say.**
+> For Lessig (1999), leaving cyberspace to itself is also a choice, since its architecture is always made by someone and embeds values whether or not these have been discussed.
+
+## What to take with you
+You don't have to agree with him to use his question. The next time something on a screen doesn't work the way you'd like, ask whether that's a fault, a law, or a decision. If it's a decision, whose was it? And where could you have said something about it?

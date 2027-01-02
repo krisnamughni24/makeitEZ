@@ -1,0 +1,61 @@
+# Checked against the author's PDFs of the third edition (cl.cam.ac.uk/~rja14/book.html): chapters 1, 2, 3, 4, 6, 8, 10, 12 and 28
+dek Why clever locks fail: because somebody protected the wrong thing, asked too much of people, or **never paid for the damage.**
+sumber https://www.cl.cam.ac.uk/~rja14/book.html | All chapters of the third edition are free on the author’s page:
+
+## Building for bad days
+Ross Anderson describes his field as building systems that stay dependable in the face of malice, error and mischance. The order is deliberate. An ordinary engineer plans for bad luck. Here there's also somebody out there who is trying to make it go wrong, and he only has to succeed once.
+The book is thick because the subject touches everything: banks, hospitals, prisons, nuclear weapons, your front door. Each time he asks what really went wrong, and the answer is rarely that the mathematics gave way.
+
+## 1 Four things that have to fit
+:: Policy | What you're trying to achieve.
+:: Mechanism | The means to do it, such as locks, codes and access rules.
+:: Assurance | How much you can rely on those means.
+:: Incentive | Why the people involved would do their part, on either side.
+His first drawing has four corners, and most of the book can be hung on it.
+! se-empat.svg | **Figure 1.** If one corner is missing, the other three don't help.
+He takes the hijackings of September 11 as an example. The guards at the airport did their job. Small knives were allowed on board at the time. So the policy failed, and a better scanner would have changed nothing.
+He's hard on what came after. People in charge like measures that you can see, since being seen to act is rewarded. Others have called that security theater. **Ask of every measure which attack it stops**, and who would bother to make that attack.
+
+## 2 Know who you're up against
+:: Threat model | A description of who might attack, what they want and what they can do.
+You can't protect yourself against everybody. A spy agency, a gang of swindlers and an angry former partner have different aims and different means. Anderson goes through them one by one, and includes bullies and stalkers, whom engineers tend to forget.
+By his estimate crime on the internet now makes up about half of all crime. Most of it is a business. Somebody who has to earn a living from it goes for what's cheap and works on thousands of people. That makes it **predictable, and so you can do something about it.**
+
+## 3 People are not the weak link
+:: Phishing | Luring somebody to a false website to get their password.
+:: Mental model | The picture that a user has of how something works.
+In one test, 102 employees of the American tax service got a phone call from a stranger who asked them to change their password to one he gave them. 62 did it.
+You can laugh at those people. Anderson looks at the system they were working in. We ask everyone to remember dozens of passwords, to check addresses they don't understand, and to distrust every message while answering all of them within the hour. People who have work to do find a way around that.
+Attackers look for the gap between what you think is happening and what really is. So designers should look for it first. **If the safe way is more trouble than the unsafe way, you've built the unsafe way.**
+> Anderson (2020) treats usability as a security property, since attacks increasingly exploit the difference between the user's mental model of a system and its actual behavior.
+
+## 4 Talking to a stranger
+:: Protocol | The agreed steps by which two parties convince each other of something.
+:: Man in the middle | Somebody who sits between two parties and passes their messages on.
+A protocol needn't have anything to do with computers. In a restaurant the waiter shows you the bottle, opens it in front of you and lets you taste. Each step makes some trick impossible.
+Trouble starts when the steps don't say what everybody believes they say. Electronic car keys were hard to copy and theft went down. Then came keys that open the door when you walk up to it, and theft went up again.
+! se-tengah.svg | **Figure 2.** The key is in the hall at home. Somebody passes the messages along, and the car believes that the key is next to it.
+So ask two questions about every protocol. What does it assume, and is that true here? **Many of them were sound where they were invented** and failed when somebody took them somewhere else.
+
+## 5 Who pays when it goes wrong?
+:: Externality | A cost that you cause and somebody else bears.
+:: Information asymmetry | When one side knows something important and the other doesn't.
+This is the part Anderson is best known for. Around 2000 he and others began to see that many failures have an economic cause. If those who guard a system aren't the ones who suffer when it fails, you can expect trouble.
+Your computer sends spam to others, and you don't notice. The maker of a cheap camera saves on updates, and its customers can't tell.
+! se-lemon.svg | **Figure 3.** A famous example by George Akerlof. Buyers can't tell good from bad, so they won't pay more than the average. The owners of good cars keep theirs at home.
+With software it's the same. A buyer can't see whether it's safe, so he won't pay extra for the promise, and **the careful maker prices himself out of the market.** Some measures are even designed to put the blame on the customer.
+> Security failures are attributed at least as often to misaligned incentives as to technical defects, in particular where those who maintain a system do not bear the cost of its failure (Anderson, 2020, Chapter 8).
+
+## 6 The bookkeeper's secret
+:: Dual control | An arrangement in which an important step takes two people.
+:: Least privilege | Giving everyone only the access that their work requires.
+One of the oldest security systems in the world is a pair of books. Everything that's sold is written down twice, by different people. At the end of the day the two have to match. To steal, you need an accomplice.
+That idea from medieval trade still works, and it's directed at the danger nobody likes to talk about: your own people. Most of them are honest. But with enough employees there's always one who isn't, or who is in difficulties, and **a good system doesn't lead anyone into temptation.**
+
+## 7 Keeping it up for twenty years
+:: Assurance | Evidence that a system does what it should, now and later.
+We used to know two ways to make something safe. A phone was patched every month. A car was tested endlessly before it was sold and then left alone. Now cars are on the internet, so they need both.
+Who will still be patching the software of your car in twenty years? Or that of a pacemaker? If nobody does, we'll be throwing away perfectly good machines because of their software. Anderson considered this one of the great questions of the years to come.
+
+## What to take with you
+Pick something you use: the lock on your bike, the login at work, the cash register on the corner. Who would want to get around it, and how? Who notices? Who pays? After a while you can't stop asking. That's the habit he wanted to pass on.

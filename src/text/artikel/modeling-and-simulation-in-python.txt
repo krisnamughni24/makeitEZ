@@ -1,0 +1,55 @@
+# Checked against the notebooks (github.com/AllenDowney/ModSimPy): chapters 1 to 5, 7, 8, 10 to 16, 20, 21 and 23
+dek Build a small version of the world on your computer, let it run, and see **what it can and can't tell you** about the real one.
+sumber https://allendowney.github.io/ModSimPy | The book is free to read as notebooks:
+
+## Would a penny kill you?
+You may have heard it: drop a penny from the Empire State Building and it will go through somebody's skull. Allen Downey begins with this story because you can check it without hurting anyone.
+Leave out the air and the sum takes two lines. The penny falls for 8.8 seconds and arrives at 86 meters per second. That sounds deadly. But you left out the air, and here the air matters a great deal.
+! ms-koin.svg | **Figure 1.** Two models of the same penny. In the second it soon stops going faster and lands like a thrown pebble.
+The first model wasn't calculated wrongly. It left out the one thing that decides the matter. **Choosing what to leave out is the real work**, and the book is about learning to do that.
+
+## 1 What a model is for
+:: Abstraction | Deciding which parts of reality go into the model and which don't.
+:: Validation | Comparing what the model says with measurements.
+! ms-model.svg | **Figure 2.** You only learn something at the red arrow, where the two sides meet.
+More detail isn't always better. If you want to know why the Earth's orbit is an ellipse, treat the Earth and the Sun as two points. Put in all the other planets and your orbit gets more precise, and the explanation disappears in the crowd.
+So first ask what you need it for: to predict, to explain or to design something. **A model isn't true or false. It's good enough for a purpose, or it isn't.**
+> A simpler model can be preferable to a more realistic one, since leaving out nonessential features makes the explanation it offers clearer (Downey, 2023, Chapter 1).
+
+## 2 Twelve bicycles
+:: State | Everything the model needs to remember from one moment to the next.
+:: Parameter | A number you can set before the model runs.
+:: Parameter sweep | Running the model many times while changing one number.
+Two colleges share twelve bikes, and students ride from one to the other. Every minute there's a certain chance that somebody turns up. That's the whole model, and it's a few lines of Python.
+It soon does something silly: one rack gets a negative number of bikes. Good. You've found an assumption you didn't know you'd made. Repair it, run it again and look for the next one. Downey recommends this way of working. Begin with something too simple that runs, and **improve it where it bothers you.**
+Then the fun starts. Count how many students find an empty rack. Change the number of arrivals and count again. Do that for a whole row of values and you've a graph that helps the people who have to decide how many bikes to buy.
+
+## 3 How many people will there be?
+:: Carrying capacity | The number at which a population stops growing.
+:: Projection | What will happen if the model is right and nothing else changes.
+In 1968 a famous book predicted mass starvation within twenty years. It didn't come, at any rate not as predicted. What can a model say about such a question?
+He takes the world population since 1950 and tries three rules. The same number is added every year. Or the same percentage. Or the percentage goes down as it gets more crowded. The third fits best by far.
+That isn't much of a surprise, he says. It has two numbers you can adjust and the others have one. Give a model enough knobs and it will fit anything. It's only convincing if there's also a reason why growth should slow down. And he prefers to speak of a projection and not a prediction, because **nobody has promised that the rule will still hold in 2100.**
+
+## 4 An illness goes round the campus
+:: SIR model | Dividing people into those who can catch it, those who have it and those who are over it.
+Every year ninety new students come to his college, and one of them brings something along. In the model you can catch it, have it or have had it. Suppose that you meet somebody every three days in a way that could pass it on, and that you're infectious for four. Then almost half the class has had it by the end of the semester.
+Now you can ask what if. What if some of them are immune from the start?
+! ms-sakit.svg | **Figure 3.** The same model with three starting points. With 40 percent immune the illness hardly gets going.
+Immune students don't catch it, and they don't pass it on either, so the others are protected too. The model makes you see that, and it takes three lines to add.
+One discovery comes from playing with the numbers. Whether something spreads depends on how often people meet and on how long they're infectious, but when you plot everything, the points fall on a single curve. **Only the ratio between the two counts.** A table of numbers has turned into an insight.
+> In the SIR model, the share of the population that is eventually infected can be expressed as a function of one dimensionless quantity, the ratio of the contact rate to the recovery rate (Downey, 2023, Chapter 14).
+
+## 5 When do you add the milk?
+You buy coffee on the way to work and want it as hot as possible when you arrive in half an hour. Do you put the milk in now or later?
+Hot things cool faster than lukewarm ones. So coffee without milk loses more heat on the way, and coffee with milk less. On the other hand the milk warms up in its little carton. Everyone has an opinion and the model has an answer. With his numbers it's best to wait until the end.
+What you take away isn't the coffee. The same few lines describe a house in winter or a hot engine. **Learn to see the same shape in different things**, and one model serves you many times.
+
+## 6 Things that move
+:: Differential equation | A rule that says how fast something changes at each moment.
+:: Optimization | Looking for the setting that gives the best result.
+In the last part time no longer goes in jumps. The model says how fast everything is changing at any moment, and the computer puts all those small changes together. That gives you the penny with air, and a baseball that has to clear a wall 310 feet away.
+At what angle should you hit it? For plain distance, a textbook without air says 45 degrees, but here there is air, and a wall. You let the computer try the angles and pick the best one, and then you ask the more interesting question: **how sure am I of the numbers I put in?**
+
+## What to take with you
+Make it simple, make it run, look at where it's wrong, and add one thing. Draw the result, because you'll see more in a graph than in a column of figures. And when somebody shows you a prediction, ask what was left out. There's always something, and sometimes it's the air.
