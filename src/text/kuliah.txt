@@ -355,7 +355,7 @@ competing-in-the-age-of-ai | Competing in the Age of AI | Marco Iansiti, Karim R
 = Information and Communication Technology in Society | The code decides/what you may do | code is law | gerbang
 internet-galaxy | The Internet Galaxy | Manuel Castells | 2001 |  | Oxford University Press | 132864 | 000 | 
 wealth-of-networks | The Wealth of Networks | Yochai Benkler | 2006 |  | Yale University Press | 1162382 | 232 | 
-code-and-other-laws-of-cyberspace | Code and Other Laws of Cyberspace | Lawrence Lessig | 1999 |  | Basic Books |  | 8b8 | 
+code-and-other-laws-of-cyberspace | Code and Other Laws of Cyberspace | Lawrence Lessig | 1999 |  | Basic Books | 298753 | ce3 | 
 shallows | The Shallows | Nicholas Carr | 2010 |  | W. W. Norton | 8138392 | fff | 
 weapons-of-math-destruction | Weapons of Math Destruction | Cathy O’Neil | 2016 |  | Crown | 8165878 | fe3 | 
 = Sustainable Future Skills | A floor, a ceiling,/room to live between | needs < use < limits | donat
