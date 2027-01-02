@@ -1,0 +1,48 @@
+# Checked against the author's free edition (MIT): chapters 1 to 6, 8, 9 and 11
+dek We think that companies invent things and that we buy them. Eric von Hippel counted, **and it's often the other way around.**
+sumber https://web.mit.edu/evhippel/www/democ1.htm | The author offers the whole book free on his university page:
+
+## Straps on a surfboard
+:: User innovation | An invention by somebody who wants to use it.
+On Hawaii in 1978 a few windsurfers were having trouble with jumping. They flew off their boards in the air. One of them remembered an old experimental board with straps for your feet, and tried it on the waves. Within days there were boards on the beach with all kinds of straps.
+Twenty years later more than a million people were windsurfing, and a large part of the boards in the shops had those ideas in them. No factory had thought of it. Von Hippel has collected such stories for decades at MIT, and then he did what few people do with stories. **He counted.**
+
+## 1 More often than you'd think
+He put together the studies of mountain bikers, surgeons, librarians and printers of circuit boards. Between 10 and nearly 40 percent of the users had changed something themselves or made something new.
+With a certain kind of building panel somebody traced all the improvements back to where they came from.
+! vh-papan.svg | **Figure 1.** Who thought of the 34 improvements to a building panel. Figures from chapter 4.
+The makers of the panels did their best. But the builders were standing on the roof, with the rain coming in.
+
+## 2 The ones out in front
+:: Lead user | Somebody who already has the need that others will have later, and who'd gain a lot by solving it.
+Not every user invents something. It's a certain kind. They're ahead of the rest, so they run into problems that nobody else has yet. And it matters so much to them that they can't wait.
+! vh-depan.svg | **Figure 2.** Drawn to show the idea. At the front there are too few people for a company to notice.
+That's why market research doesn't find them. If you ask a hundred average customers, you hear what's wrong with the thing they've got. **The next one is in somebody's garage.**
+
+## 3 What you can't explain
+:: Sticky information | Knowledge that's hard to pass on to somebody else.
+Why don't they just ask the manufacturer? Because they'd have to explain it, and that's harder than it looks. You know exactly how the board feels on a wave. The factory knows exactly what polyester can do. It's a lot of work to get one of the two across to the other.
+So each invents with what it has. Users come up with something that can do a thing that wasn't possible before. Companies make what's there stronger, cheaper and easier. **You need both,** and it goes wrong when one thinks it can do the other's job.
+> Since need-related and solution-related knowledge are both costly to transfer, innovations tend to arise where the information they depend on already resides (cf. von Hippel, 2005, Chapter 5).
+
+## 4 They give it away
+:: Free revealing | Telling everyone how it works, without asking for anything.
+Economists found this the hardest part to believe. Somebody has spent months on something and then shows everybody how it's done.
+It makes sense, though. Keeping it secret hardly ever works for long. A patent costs a lot and brings in little. And if you show it, others improve it, you get a good name, and the thing you need may be made in a factory one day. Then you can buy it. Free software works like that, and so did the beach. **They weren't competitors. They wanted to jump higher.**
+
+## 5 Go and look for them
+The company 3M tried it out. Some teams worked as usual. Others first went looking for lead users, also in completely different fields, and thought further together with them.
+! vh-3m.svg | **Figure 3.** Expected yearly sales per project idea, as 3M's own managers estimated them. Figures from chapter 9.
+It was an estimate, and von Hippel says so. But more than eight times is a lot, and there was something else. The usual teams improved what was there. The others came up with **whole new kinds of products.**
+
+## 6 Hand over the tools
+:: Toolkit | A set of building blocks with which customers can design something themselves.
+Some manufacturers have stopped guessing. Makers of chips gave their customers the software to design their own, and then only made them. A supplier of flavors did the same for the food industry. The customer tries and fails and tries again, at home, as often as needed.
+A good set lets you try things out at once. It speaks your language and not that of the factory. And it only lets you make what can be made. **The mistakes are yours, and so is the idea.**
+
+## 7 Who's in the way?
+If users invent this much, then a lot of rules are aimed at the wrong people. Patents and copyright protect whoever wants to sell something. Somebody who wants to open up a machine and change it is often breaking the law, even if it's his own.
+He shows that everyone's better off when users invent alongside companies. So leave them room, he asks of governments, and count what they do. In the official figures on innovation they don't appear. **What isn't measured seems not to exist.**
+
+## What to take with you
+Look at how people misuse your product. The sticker they put on it, the piece they sawed off, the spreadsheet next to your program. Don't be offended. Ask if you can take a picture, and ask what it's for.

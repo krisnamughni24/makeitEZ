@@ -112,6 +112,7 @@ computer-architecture | Computer Architecture: A Quantitative Approach | John L.
 structured-computer-organization | Structured Computer Organization | Andrew S. Tanenbaum, Todd Austin | 2012 | 6 | Pearson | 10719757 | 433 | 
 computer-organization-and-stallings | Computer Organization and Architecture | William Stallings | 2018 | 11 | Pearson | 88603 | 134 | 
 digital-design-and-harris | Digital Design and Computer Architecture | David Money Harris, Sarah L. Harris | 2021 | RISC-V | Morgan Kaufmann | 12436911 | ddd | 
+dive-into-systems | Dive into Systems | Suzanne J. Matthews, Tia Newhall, Kevin C. Webb | 2022 |  | No Starch Press | 13835185 | 2a5 |
 = Operating Systems | Take turns and/nobody waits long | A B C A B C | giliran
 operating-system-concepts | Operating System Concepts | Abraham Silberschatz, Peter B. Galvin, Greg Gagne | 2018 | 10 | Wiley | 7298708 | 8ac | 
 modern-operating-systems | Modern Operating Systems | Andrew S. Tanenbaum, Herbert Bos | 2022 | 5 | Pearson | 9378438 | 312 | 
@@ -124,17 +125,20 @@ computer-networks | Computer Networks | Andrew S. Tanenbaum, Nick Feamster, Davi
 data-and-computer-communications | Data and Computer Communications | William Stallings | 2013 | 10 | Pearson | 9343525 | 011 | 
 internetworking-with-tcp-ip | Internetworking with TCP/IP | Douglas E. Comer | 2013 | 6 | Pearson | 90634 | bbb | 
 tcp-ip-illustrated-volume-1-stevens | TCP/IP Illustrated, Volume 1 | W. Richard Stevens, Kevin R. Fall | 2011 | 2 | Addison-Wesley | 15124861 | fff | 
+computer-networks-peterson | Computer Networks: A Systems Approach | Larry Peterson, Bruce Davie | 2019 | 6 | Systems Approach |  |  |
 = Distributed Systems | Three clocks,/no shared now | <i>a</i> → <i>b</i> | jam
 distributed-systems-steen | Distributed Systems | Maarten van Steen, Andrew S. Tanenbaum | 2023 | 4 | distributed-systems.net | 11158985 | eee | 
 distributed-systems-coulouris | Distributed Systems: Concepts and Design | George Coulouris, Jean Dollimore, Tim Kindberg, Gordon Blair | 2011 | 5 | Addison-Wesley | 14418706 | 554 | Distributed Systems
 designing-data-intensive-kleppmann | Designing Data-Intensive Applications | Martin Kleppmann | 2017 |  | O’Reilly | 8434671 | fff | 
 understanding-distributed-systems | Understanding Distributed Systems | Roberto Vitillo | 2021 |  | Roberto Vitillo
+distributed-systems-takada | Distributed Systems: For Fun and Profit | Mikito Takada | 2013 |  | book.mixu.net |  |  |
 = Cloud Computing | Rent the machine,/give it back tonight | pay per hour | awan
 mastering-cloud-computing | Mastering Cloud Computing | Rajkumar Buyya, Christian Vecchiola, S. Thamarai Selvi et al. | 2013 |  | Morgan Kaufmann | 11277233 | 136 | 
 cloud-computing-buyya | Cloud Computing: Principles and Paradigms | Rajkumar Buyya, James Broberg, Andrzej Goscinski | 2011 |  | Wiley |  |  | Cloud Computing
 cloud-computing-marinescu | Cloud Computing: Theory and Practice | Dan C. Marinescu | 2022 | 3 | Morgan Kaufmann | 8370538 | 566 | Cloud Computing
 cloud-computing-erl | Cloud Computing: Concepts, Technology & Architecture | Thomas Erl, Zaigham Mahmood, Ricardo Puttini | 2013 |  | Prentice Hall | 12401603 | 111 | Cloud Computing
 architecting-the-cloud | Architecting the Cloud | Michael J. Kavis | 2014 |  | Wiley
+datacenter-as-a-computer | The Datacenter as a Computer | Luiz André Barroso, Urs Hölzle, Parthasarathy Ranganathan | 2018 | 3 | Morgan & Claypool |  |  |
 = Internet of Things Systems | Things that feel/and phone home | sensor → hub → cloud | sensor
 internet-of-things | Internet of Things: A Hands-On Approach | Arshdeep Bahga, Vijay Madisetti | 2014 |  | VPT | 9988396 | 4bc | Internet of Things
 designing-connected-products | Designing Connected Products | Claire Rowland et al. | 2015 |  | O’Reilly | 13478488 | fff | 
@@ -218,6 +222,7 @@ software-quality | Software Quality: Concepts and Practice | Daniel Galin | 2018
 managing-the-software-process | Managing the Software Process | Watts S. Humphrey | 1989 |  | Addison-Wesley | 134238 | 833 | 
 + code-complete
 continuous-delivery | Continuous Delivery | Jez Humble, David Farley | 2010 |  | Addison-Wesley | 6998977 | 444 | 
+site-reliability-engineering | Site Reliability Engineering | Betsy Beyer, Chris Jones, Jennifer Petoff, Niall Richard Murphy | 2016 |  | O’Reilly | 9196682 | 269 |
 = Software Testing | Try to break it/before they do | 3, 4, 8 is no triangle | segitiga
 art-of-software-testing | The Art of Software Testing | Glenford J. Myers, Corey Sandler, Tom Badgett | 2012 | 3 | Wiley | 6397980 | 111 | 
 foundations-of-software-testing | Foundations of Software Testing | Dorothy Graham, Erik van Veenendaal, Isabel Evans, Rex Black | 2008 | Rev. | Cengage | 2031871 | 7ab | 
@@ -250,6 +255,7 @@ fundamentals-of-computer-graphics | Fundamentals of Computer Graphics | Steve Ma
 real-time-rendering | Real-Time Rendering | Tomas Akenine-Möller, Eric Haines, Naty Hoffman | 2018 | 4 | CRC Press | 812140 | eee | 
 visualization-analysis-and-design | Visualization Analysis and Design | Tamara Munzner | 2014 |  | CRC Press | 10495741 | 556 | 
 information-visualization | Information Visualization: Perception for Design | Colin Ware | 2020 | 4 | Morgan Kaufmann | 14599595 | cee | Information Visualization
+fundamentals-of-data-visualization | Fundamentals of Data Visualization | Claus O. Wilke | 2019 |  | O’Reilly | 9173250 | 27a |
 = Human-Computer Interaction | If the door needs a sign,/fix the door | PUSH? | pintu
 introduction-to-human-hornbk | Introduction to Human-Computer Interaction | Kasper Hornbæk, Per Ola Kristensson, Antti Oulasvirta | 2025 |  | Oxford University Press |  |  | Introduction to HCI
 human-computer-interaction | Human-Computer Interaction | Alan Dix, Janet Finlay, Gregory D. Abowd, Russell Beale | 2004 | 3 | Pearson | 90474 | 8dc | 
@@ -332,6 +338,7 @@ software-project-management | Software Project Management | Bob Hughes, Mike Cot
 + engineering-design-pahl
 + product-design-and-development
 lean-product-playbook | The Lean Product Playbook | Dan Olsen | 2015 |  | Wiley | 14816612 | eee | 
+shape-up | Shape Up | Ryan Singer | 2019 |  | Basecamp | 12600273 | 222 |
 
 @ Business and society | #a6f07c
 = Information Management | Data is cheap,/meaning is work | data → decision | piramida
@@ -346,6 +353,7 @@ technology-ventures | Technology Ventures: From Idea to Enterprise | Thomas H. B
 + lean-startup
 startup-owner-s-manual | The Startup Owner’s Manual | Steve Blank, Bob Dorf | 2012 |  | K&S Ranch | 8742256 | eee | 
 crossing-the-chasm | Crossing the Chasm | Geoffrey A. Moore | 2014 | 3 | HarperBusiness | 8982180 | e53 | 
+democratizing-innovation | Democratizing Innovation | Eric von Hippel | 2005 |  | MIT Press | 149322 | 344 |
 = Digital Transformation | Tools run ahead,/habits walk behind | tech > habits | dua
 leading-digital | Leading Digital | George Westerman, Didier Bonnet, Andrew McAfee | 2014 |  | Harvard Business Review Press | 7344149 | d63 | 
 technology-fallacy | The Technology Fallacy | Gerald C. Kane, Anh Nguyen Phillips, Jonathan R. Copulsky, Garth R. Andrus | 2019 |  | MIT Press | 8801681 | fff | 

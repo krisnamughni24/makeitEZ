@@ -1,0 +1,55 @@
+# Checked against the free online edition (clauswilke.com/dataviz): chapters 1 to 4, 7, 9, 10, 16, 17, 19 to 26 and 29
+dek A chart can be correct and still tell a lie. Claus Wilke shows hundreds of them, good and bad, and **puts a label on every bad one.**
+sumber https://clauswilke.com/dataviz/ | The author keeps the whole book free on his own site:
+
+## Ugly, bad and wrong
+Claus Wilke is a biologist who has made figures for more than twenty years. In his book he prints his failures too, with a stamp in the corner. **Ugly** is a matter of taste. **Bad** means that it's hard to read or that it puts you on the wrong track. **Wrong** means that the mathematics isn't right.
+It's a useful order. People argue about ugly and overlook wrong. And there's hardly any software in the book, on purpose. Every few years the programs change, he says, and a good figure stays a good figure.
+
+## 1 A chart is a translation
+:: Aesthetic | Anything about a mark that you can change: place, length, color, size, shape.
+:: Scale | The agreement on which value gets which place or color.
+A pie, a map and a cloud of dots look like three different things. They're all doing the same: taking a number and turning it into something you can see.
+Once you look at it that way, you don't choose from a menu any more. You ask what should become the place, what the color, and whether the size is still free. Place is the strongest. We see at once which of two dots is higher. **Which of two greens is greener** takes a while.
+
+## 2 The ink has to be right
+:: Proportional ink | If you show a number as an area or a length, the area has to fit the number.
+Here are two towns. In one of them people earn a little more.
+! wl-nol.svg | **Figure 1.** An example made for this page. The same two numbers, 62 and 74, twice.
+On the left it looks like three times as much. The number at the top is right, and the bar says something else. So on an ordinary scale, bars begin at zero. Always.
+A line or a dot is different. It shows a place, and there you may look more closely. That's the whole rule, and with that you can judge nearly every chart in the paper.
+
+## 3 Color has three jobs
+:: Qualitative scale | Colors that are equally strong, for groups without an order.
+:: Sequential scale | From light to dark, for more and less.
+You use it to tell groups apart, to show an amount, or to draw attention. Those need different colors, and most trouble comes from mixing them up. Telling apart works for three to five groups. With ten, the reader goes back and forth to the legend and gives up.
+! wl-sorot.svg | **Figure 2.** An example made for this page. On the left you don't know where to look.
+About 8 percent of men have trouble with some colors, mostly red and green. So never let color do it alone. Give the lines a name, give the dots another shape. **It gets better for everyone else too.**
+
+## 4 Show the whole crowd
+:: Distribution | How often each value occurs.
+Around 1,300 passengers were on the Titanic, and of 756 we know how old they were. You could give the average age. Then you've got one number and no people. Draw how many there were of each age, and you see children, and young men, and how few were old.
+He's strict about averages with a little line through them, which you find in every scientific article. They hide whether there were five or five thousand, whether there were two groups, and what the line even means. If there aren't too many, **just draw them all.**
+
+## 5 Perhaps, in dots
+:: Uncertainty | How far off it might be.
+Nobody has a feeling for "a chance of 15 percent". But everybody has reached into a bag at some time.
+! wl-mungkin.svg | **Figure 3.** An example made for this page. Twenty equally likely outcomes, and three of them are bad.
+Three balls out of twenty. Now you know whether you'd do it. It's called a quantile dotplot, and research showed that people make better decisions with it than with a smooth curve.
+> Showing uncertainty as countable outcomes supports more accurate judgments than error bars, whose meaning readers frequently misinterpret (cf. Wilke, 2019, Chapter 16).
+
+## 6 Stay flat
+A bar chart with depth in it, a pie lying on its side. It's in every presentation, and according to Wilke nearly all of it should go. What's in front looks larger. What's at the back disappears. And the depth doesn't mean anything, **so it's only in the way.**
+He's milder about pies than most. For a half, a third or a quarter they work well. With seven slices, take bars.
+
+## 7 Larger letters
+If you remember one thing from the book, he writes, let it be this: your letters are too small. Nearly every program makes them too small, and you don't see it, since you've got the figure full size on your screen. Shrink it to what it'll be on the page. **Now read the axis.**
+He also turns against the advice to leave out everything that isn't data. With too little to hold on to, a figure floats. A thin grid in light gray bothers nobody.
+
+## 8 One figure, one point
+:: Story arc | Opening, challenge, action, resolution.
+Stephen Hawking was told at 21 that he had two years to live. You want to know how it went on. That's all a story is, says Wilke: tension, and then the tension goes.
+A row of figures can do that as well. First show what everybody knows, then what doesn't fit, then what you found. And never throw your most complicated chart at people first. Show them a simple part of it, let them get used to it, **and then the rest.**
+
+## What to take with you
+Take the last chart you made, and put it on your phone at arm's length. Can you read the letters? Do the bars begin at zero? Can you say in one sentence what it shows? If that last one is hard, the chart isn't the problem yet.

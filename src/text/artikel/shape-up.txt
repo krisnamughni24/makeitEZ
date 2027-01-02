@@ -1,0 +1,52 @@
+# Checked against the free online edition (basecamp.com/shapeup): all chapters and the first three appendices
+dek The project that never ends and the list that only gets longer. A small software company **threw the list away** and explains what it does now.
+sumber https://basecamp.com/shapeup | The company offers the whole book free online:
+
+## Six weeks, and then it's finished
+:: Cycle | A fixed period of work, here always six weeks.
+Ryan Singer worked for years on Basecamp, a program in which other companies keep their projects. Their own projects used to drag on as well. So they tried things out, and what remained is this little book.
+The heart of it is a fixed length. Six weeks is long enough to make something real and short enough to feel the end from the first day. After that come two weeks without any plan, to breathe, to repair things and to talk about what's next.
+! su-siklus.svg | **Figure 1.** One turn: six weeks of building and two weeks of cool-down.
+It isn't a method with special roles and daily meetings. **It's mostly about what you decide before you begin.**
+
+## 1 How much is it worth to us?
+:: Appetite | The time you're willing to spend on something.
+:: Estimate | The time somebody thinks it'll take.
+Usually you think up a plan and then ask how long it'll take. Singer turns it around. You say first how much time it's worth, and then you look for a version that fits.
+! su-selera.svg | **Figure 2.** The same two things, in the opposite order.
+There's always a better version if you've got more time. So "good" only means something when you know what you're willing to give for it. He compares it with dinner. Ten courses would be the best, but if you're hungry and in a hurry, **a hot dog is perfect.**
+
+## 2 What's really the matter?
+A customer asked for a calendar. To build a real one takes half a year, and only a tenth of their customers had ever used the old one. So somebody called her. When had she missed it?
+At the office there was a large calendar on the wall, in chalk, for the meeting rooms. She was working at home when a client called, and she had to drive through the traffic to look at it. There was no free spot. That was all. She wanted to see where there was room. So they made a simple grid with dots in it, and that fitted into six weeks.
+Don't ask what somebody wants to have. Ask **what was happening when they wanted it.**
+
+## 3 Draw with a thick pen
+:: Shaping | Working out an idea until it's clear what belongs to it and what doesn't.
+:: Fat marker sketch | A drawing with a pen so thick that you can't put in any details.
+"A calendar, please" is too vague, and nobody knows when it's finished. A worked-out design is too precise, and the people who have to make it can only color it in. In between there's something you could call shaped. It's rough, the main idea has been solved, and it says where it stops.
+Use a pen that's too thick for details. Write down which screens there are, what you can do there and where it takes you. Then go looking for the places in which you could lose a month. He calls them rabbit holes. **Fill them in now,** or write down that you won't go there.
+> Work that's defined at the right level of abstraction fixes the boundaries and the core solution, while leaving the detailed design to those who carry it out (cf. Singer, 2019, Chapter 2).
+
+## 4 No list
+:: Betting table | A short meeting in which the company decides what the next six weeks are for.
+:: Circuit breaker | If it isn't finished in time, it stops.
+They don't keep a list of wishes. It grows, somebody has to keep it tidy, and every time you look at it you feel guilty. Who finds something important can bring it up again. **What's really important comes back by itself.**
+So at the table there are only a few well-shaped ideas, and a handful of people who choose. They call it a bet. You put in six weeks, you know what you can win, and you can't lose more than that. If it isn't done by then, it doesn't get more time. That sounds hard, and it's meant to protect you: whatever took twice as long was probably the wrong plan.
+
+## 5 Give away the whole thing
+A team is one designer and one or two programmers. They get the project and no list of tasks. Nobody cuts it into pieces for them.
+In the first days it's quiet, and managers find that difficult. Leave them alone. They're finding out what it really involves, since most of the work only shows itself when you've started. Singer's advice is to get one small piece completely finished in the first week, with a screen and with everything behind it. Then you've got something that works, **and you can see what's left.**
+
+## 6 Up the hill and down again
+:: Hill chart | A drawing of a hill, on which each part of the work has a dot.
+"How far are you?" "Eighty percent." That doesn't mean a thing. Work has two halves, like a hill. First you climb, and you don't know yet how it has to be done. From the top you see everything, and then it's only doing.
+! su-bukit.svg | **Figure 3.** His example is a dinner party. On the left you're still wondering what to cook, and on the right you're chopping.
+Each part of the project has a dot on the hill. If a dot doesn't move for a week, there's somebody who's stuck and hasn't said so. Nobody needs to ask for a report. And you begin with the part that's the furthest down on the left, **because that's where the surprises are.**
+
+## 7 Compare it with yesterday
+When are you finished? If you hold it up against how beautiful it could've been, never. Hold it up against what customers have now. Is it better? Then it can go out.
+On the way, everyone keeps thinking of things that would be nice. Put a mark in front of those, and do them if there's time. There usually isn't. He calls that hammering on the scope, and he sees it as the real work. **A fixed end forces you to choose,** and you do that better than a list would.
+
+## What to take with you
+For the next thing you begin, first write down how much time it's worth to you. Then make it small enough. And agree with yourself that it stops on that day, finished or not. You'll be surprised what you can do without.

@@ -1,0 +1,52 @@
+# Checked against the free online edition (book.mixu.net/distsys): chapters 1 to 5
+dek One computer knows what it's just done. Two computers have to believe each other. **That's where all the trouble begins,** and this little book is the friendliest way in.
+sumber https://book.mixu.net/distsys/ | The author keeps the whole book free online:
+
+## The same job, with more of them
+:: Distributed system | Several computers that together do what one could do, if only it were large enough.
+:: Node | One of those computers.
+Everything you do with many computers you'd rather do with one. It's simpler. But at some point there's too much data, or too many people, or a bigger machine costs more than ten ordinary ones.
+Mikito Takada wrote five short chapters about what you're getting into then. According to him it all comes down to two facts. News can't travel faster than light. And things that are separate break down separately.
+! tk-jarak.svg | **Figure 1.** One way through a glass fiber, calculated for this page. No money in the world makes this shorter.
+The rest is a matter of living with that. You'll find no recipes in it, **you'll find the questions** that you can ask of any system.
+
+## 1 Cut it up or copy it
+:: Partitioning | Each node has a different part of the data.
+:: Replication | Several nodes have the same data.
+There are only two things you can do with data that has to be in many places. Cut it up, so that nobody has too much to do. Or copy it, so that there's always one nearby and it's no disaster when one breaks.
+Copying, he says, is the cause of all your problems and the solution to them. The moment there are two copies, they can be different. Then you have to decide what you'll promise. Will everyone always see the same? Or is it all right if it takes a moment? **The stronger the promise, the slower it gets.**
+
+## 2 What came first?
+:: Total order | For any two events you know which came first.
+:: Partial order | For some of them you know, and for others it can't be said.
+On one computer things happen one after the other, like people going through a door. With two computers there are two doors. Each has its own clock, and no two clocks are the same.
+! tk-urut.svg | **Figure 2.** Three nodes and the messages between them. About the two green ones nobody can say which was first.
+What you can know is this: a message is sent before it arrives. Leslie Lamport built a kind of clock on that, which only counts and doesn't tell the time. With a slightly larger one you can even see that two things happened **without knowing of each other.** Then you know that you may have to choose between them.
+
+## 3 Dead, or only slow?
+:: Failure detector | A rule for deciding that another node is gone.
+:: Consensus | Getting everyone to agree on one value.
+You ask something and there's no answer. Has the other one crashed? Is the cable broken? Or is it just busy? You can't tell, and however long you wait, it stays a guess.
+It's been proved that this is a real limit. If messages can take any amount of time, then there's no method that always brings everybody to agreement when one of them may fail. In practice you choose a time and say: after this I'll assume you're dead. Too short, and you bury the living. **Too long, and everyone's waiting for a corpse.**
+
+## 4 When the cable's cut
+:: Partition | Both halves are running, and they can't reach each other.
+:: CAP theorem | During such a break you have to choose between being right and being reachable.
+Half of your computers can't see the other half. On both sides there are customers.
+! tk-putus.svg | **Figure 3.** There's one seat left. What do you say on the right?
+If both sides go on selling, you'll have sold the seat twice. If the right side stops, it's out of order, and there's nothing wrong with it. There's no third way. So it isn't a question for a programmer. **What's worse for you, a closed shop or an angry customer?** For a bank that's a different answer than for a shopping cart.
+> Under a network partition, replicas that cannot communicate must either refuse operations or risk divergence, so consistency and availability become competing design goals (cf. Takada, 2013, Chapter 2).
+
+## 5 Ask the majority
+:: Quorum | The number of nodes that have to agree before something counts.
+If you want to be right, the most common way is to vote. Something counts when more than half of them have written it down. Two halves can't both have a majority, so there can never be two truths. And if one or two fail, the rest go on.
+For that reason there are usually three or five of them, and seldom four. You do pay for it every time: **nobody's allowed to go faster than the middle one.**
+
+## 6 Let them differ, and settle it later
+:: Eventual consistency | If nothing new comes in, all copies will be the same after a while.
+:: Conflict-free data type | Data made in such a way that the order of the changes doesn't matter.
+The other road is that of Amazon's shopping cart. Always say yes. Put it on whichever node you can reach and sort it out afterward. If the two carts differ, put them together. Something you'd thrown out may come back, and that's cheaper than a customer who can't buy.
+It works best if the order doesn't matter at all. Adding up is like that: 3 and 5 or 5 and 3. So look for things that you can only add to, and build with those. Then the nodes don't have to wait for each other, **and they'll still agree in the end.**
+
+## What to take with you
+For every piece of data that's in two places, ask what happens if the two are different for a minute. Often the answer is: nothing. Then don't pay for more. And where it isn't nothing, you now know which question to ask the salesman.

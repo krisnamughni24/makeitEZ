@@ -1,0 +1,56 @@
+# Checked against the free online edition (diveintosystems.org): chapters 4, 5, 11 and 14
+dek Your program is right, and it's five times slower than it could be. **The reason is in a layer you've never looked at.** This book takes you down there.
+sumber https://diveintosystems.org/book/ | The authors offer the whole book free on its own site:
+
+## Under the floor
+:: Computer system | The hardware and the operating system together, as your program sees them.
+You can program for years without knowing what happens underneath. That's what all those layers are for. But there comes a day when something's strange or slow, and then you have to lift the floor.
+Suzanne Matthews, Tia Newhall and Kevin Webb teach at American colleges, and they wrote this for people who've had one programming course. They go down slowly. First C, then numbers, then gates, and only then a processor. **Each step explains the one above it.**
+
+## 1 A computer used to be a person
+:: Stored program | Instructions kept in the same memory as the data.
+For two hundred years a computer was somebody who computed. Often it was a woman, and there was a time when heavy work was measured in kilo-girls: what a thousand of them could do in an hour.
+During the war machines took over. One of them, the British Colossus, helped to read coded messages and was kept secret for decades. What we have now goes back to an idea from just after that. Put the instructions in the memory as well, among the numbers. Then you don't need to rebuild the machine for another job. **You only give it other numbers.**
+
+## 2 The same bits, another story
+:: Two's complement | The usual way to write negative numbers in bits.
+:: Overflow | A result that doesn't fit in the space you've got.
+Four bits, 1011. Is that eleven? It can also be minus five. It depends on how you agreed to read it, and the computer has no opinion. Even adding works the same either way, which is why it was chosen.
+But a row of bits has an end. In 1996 the first Ariane 5 blew up 39 seconds after the start, because a number was put in a space where it didn't fit. The code had worked well in an older rocket. Nobody had asked **how large the number could get.**
+
+## 3 Four steps, over and over
+:: Fetch, decode, execute, write back | Get the instruction, see what it says, do it, put the answer away.
+:: Pipelining | Beginning the next one before this one is finished.
+A processor does only this, a few billion times per second. Get, look, do, put away. The authors build one from simple switches, and afterward there's no magic left in it.
+The speed comes from a trick that you know from doing the laundry.
+! dv-cucian.svg | **Figure 1.** Three loads of wash. You don't wait with the second until the first is in the closet.
+It isn't perfect. Sometimes the next step depends on an answer that isn't there yet. Then the processor guesses, and it's nearly always right. If it isn't, it throws the work away and begins again.
+
+## 4 Far away is slow
+:: Memory hierarchy | From small and fast close by to large and slow far away.
+:: Cache | A small store close to the processor, with what you've just been using.
+The admiral and computer pioneer Grace Hopper used to hand out pieces of wire, just under a foot long. That's how far electricity can get in a billionth of a second. So distance inside a computer counts.
+You can't have a memory that's both large and fast. What you can do is make several and keep what you need close by. It works because programs are predictable. What you've just used you'll probably use again, and so you will with **what's lying next to it.**
+> Because programs exhibit temporal and spatial locality, a small cache can serve most memory accesses and hide much of the cost of slower storage (cf. Matthews et al., 2022, Chapter 11).
+
+## 5 Walk along the row
+Now the slow program from the beginning. You want the average of a large table. You can go through it row by row or column by column. It's the same sum with the same number of steps.
+! dv-baris.svg | **Figure 2.** The memory hands over a whole row at a time. On the left you use all of it, on the right one box.
+With a table of 5,000 by 5,000 the authors measured a difference of 4.6 times. They only swapped two lines. No course on algorithms would have told you. **How fast something is also depends on where it is.**
+
+## 6 More hands
+:: Core | One processor among several on the same chip.
+:: Amdahl's law | The part that can't be shared decides how fast it can get.
+Around the turn of the century the old way of getting faster came to an end. The chips got too hot. So now you get several processors in place of a better one, and it's your job to give them all something to do.
+In 1967 Gene Amdahl had already worked out how far that gets you.
+! dv-amdahl.svg | **Figure 3.** Ten seconds of work, and one second of it can't be shared.
+With ten cores you're five times faster, and with a thousand not even ten times. So look for that one second first. Three cooks don't make **an egg** boil any faster.
+
+## 7 Two hands on one counter
+:: Race condition | A result that depends on who happens to be first.
+:: Mutex | A key that only one of them can have at a time.
+Let two threads each add one to the same number. Both of them read 7. Both write 8. One of the two has disappeared, and the next time it goes well. That's what makes it so nasty: **you can't find it by trying.**
+So you put a lock on it. Then they have to wait for each other, and too many locks make it slow again, or they end up each waiting for the other's key. The best solution is often to let each count for itself and add it up at the end.
+
+## What to take with you
+Before you make a program cleverer, look at how it walks through its data. Next to each other, in order, as few strange jumps as you can. It costs nothing, and it works on every computer there is.

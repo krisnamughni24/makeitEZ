@@ -1,0 +1,50 @@
+# Checked against the free online edition (sre.google/sre-book): the preface, chapters 1, 3, 5, 6, 9, 11, 15, 22, 26 and 28
+dek Google asked programmers to keep its websites running. They were lazy in the right way, **and a new profession came out of it.**
+sumber https://sre.google/sre-book/table-of-contents/ | Google offers the whole book free online:
+
+## Two teams that want opposite things
+:: Site reliability engineering | What you get when programmers run the service.
+Whoever builds something wants to change it. Whoever has to keep it running would rather that nobody touched it. In most companies those are two departments, and they fight.
+Google put programmers on the second job. They can't stand doing the same thing by hand twice, so they write something that does it for them. In this book they tell how that went, chapter by chapter, each by somebody else. They have a motto too: hope is not a strategy. It's about computers, and **you could run a hospital ward or a kitchen with half of it.**
+
+## 1 A hundred percent is the wrong goal
+:: Availability | The share of the time, or of the questions, in which it works.
+Except for a pacemaker or the brakes of a car. For nearly everything else the last little bit is wasted. Your customer's Wi-Fi fails more often than you do, so they can't tell 99.99 from 100 percent.
+And it's expensive. One step further up can cost a hundred times as much as the one before.
+! sr-sembilan.svg | **Figure 1.** How long you may be out of order in three months. Calculated for a quarter of 90 days.
+So first decide how good it has to be. That's a question for the people who know what it's worth, and an engineer can tell them what it costs.
+
+## 2 A budget for mistakes
+:: Error budget | The amount of failure you've allowed yourself.
+This is the best idea in the book. If you've agreed on 99.99 percent, you may be down for thirteen minutes in a quarter. You can spend them.
+As long as there's something left, the builders may put in new things as fast as they like. When it's gone, they stop and repair first. Nobody has to win an argument any more, since both teams are looking at the same number. And somebody who never uses any of it **is probably being too careful.**
+> An error budget turns reliability into a shared, measurable resource, aligning developers' interest in change with operators' interest in stability (cf. Beyer et al., 2016, Chapter 3).
+
+## 3 Work that leaves nothing behind
+:: Toil | Work by hand that keeps coming back, that a machine could do, and after which nothing has improved.
+Answering a ticket, restarting a server, adding one more account. It isn't hard and it has to be done. But tomorrow it's there again, and with twice as many customers it's twice as much.
+So there's a limit: at most half of your time. The other half is for making sure that it doesn't come back. Without that rule toil takes all of it, quietly, **because there's always something urgent.**
+
+## 4 Only wake me if I can do something
+:: Four golden signals | How long it takes, how much is asked, how much goes wrong, and how full it is.
+If you can measure only four things, take those.
+! sr-sinyal.svg | **Figure 2.** The four from chapter 6, with what they'd mean in a restaurant.
+An alarm that goes off without your having to do anything is worse than none. After a week of that nobody gets out of bed. So somebody should only be called for something that's urgent, that matters to users, and that needs a brain. At most two cases in a shift, they say. Then there's time to do it properly and to write down what it was.
+
+## 5 It was fine until we changed something
+Some 70 percent of the breakdowns came from a change that somebody had made. You can't stop changing. You can do it in small steps: first one machine, then one percent, then a tenth. Look each time whether the signals stay quiet. **And make sure you can go back with one button.**
+For the same reason they like simple programs. Every line that you throw away is a line that can't break.
+
+## 6 The falling dominoes
+:: Cascading failure | One goes down, the others get its work, and then they go down as well.
+Three servers each have as much to do as they can just about handle. One of them fails.
+! sr-domino.svg | **Figure 3.** An example made for this page. The line is what one server can take.
+It gets worse, because everyone who gets no answer tries again, all at the same moment. So leave room. Learn to say no, since a quick "not now" is better than a slow nothing. And if you try again, wait a bit longer each time, with a little chance in it, **so that you don't all come back together.**
+
+## 7 No one to blame
+:: Postmortem | A report after a breakdown: what happened, why, and what we're going to do about it.
+After every serious case they write it all down, and nobody's name is in it as the guilty one. It's the system that allowed one wrong command to do so much. If you punish people, they'll keep their mouths shut the next time, and you'll learn nothing.
+New colleagues play old disasters again in a game with the lovely name Wheel of Misfortune. And about backups they've got one piece of wisdom. Nobody wants a backup. **What people want is to get it back.** So practice that.
+
+## What to take with you
+For something that you look after, write down how often it may go wrong. Not "never". A number. Then see whether you're above or below it, and spend your time on that. You'll worry about less, and about the right things.

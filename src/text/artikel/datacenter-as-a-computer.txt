@@ -1,0 +1,49 @@
+# Checked against the publisher's open access PDF (third edition, 2018): chapters 1 to 8
+dek Your question to a search engine goes to a building the size of a few soccer fields. **That building is the computer.** Three people who built them tell how you design one.
+sumber https://link.springer.com/book/10.1007/978-3-031-01761-2 | The publisher offers the whole book as a free PDF:
+
+## A computer you can walk into
+:: Warehouse-scale computer | A whole building full of servers that work as one machine.
+:: Data center | The building, with its power and its cooling.
+An ordinary data center is a kind of apartment building. Every company has its own machines there, and they've got nothing to do with each other. At Google it's different. Thousands of machines are at work on the same thing, and a program runs on all of them at once.
+So Luiz Barroso, Urs Hölzle and Parthasarathy Ranganathan say: stop seeing a lot of computers. See one, which happens to have a roof. Then you begin to think differently about everything, about parts that fail and about electricity. **The cloud is that building, rented out by the hour.**
+
+## 1 Something's always broken
+:: Mean time between failures | How long it goes well on average.
+Suppose you could buy a server that breaks down only once in thirty years. They don't exist, but suppose. With ten thousand of them, one breaks down every day.
+So it's no use buying better ones. You buy ordinary machines and write the software in such a way that it doesn't matter when one of them drops out. It's the most important step in the book. **You move reliability from the thing to the way in which the things work together.** And then you can also pull one out yourself, on a quiet afternoon, to replace it.
+
+## 2 The slowest one decides
+:: Tail latency | How long the slowest few answers take.
+A server answers in a hundredth of a second. One time in a hundred it takes a whole second. That's fine, isn't it?
+! dk-ekor.svg | **Figure 1.** Calculated from the example in chapter 2, in which each server is slow one time in a hundred.
+But for one search you ask a hundred servers, and you have to wait for the last. Then 63 of every 100 searches are slow. An average tells you nothing here. What counts is **how bad the bad moments are,** and the larger you get, the more often you have one.
+> In services that fan out to many machines, rare slow responses dominate overall latency, so tail behavior matters more than averages (cf. Barroso et al., 2018, Chapter 2).
+
+## 3 Half of it went to the cooling
+:: PUE | All the power that goes into the building, divided by what the computers use.
+A computer turns electricity into heat, and then you need electricity again to get rid of the heat. In 2006 most buildings used at least twice as much for that as for the computing itself.
+! dk-listrik.svg | **Figure 2.** What gets used besides the computers, for every unit that they use. Figures from chapter 5.
+Much of the gain came from simple things. Keep the cold air and the warm air apart. Let it be warmer in there, since a server can take it. Use the air from outside when it's cool enough. The very large ones have hardly anything left to gain there, **so now you have to look inside the box.**
+
+## 4 Busy doing nothing
+:: Energy proportional | Using half the power for half the work.
+Most servers in such a building are between 10 and 50 percent busy. They have to be, because there has to be room when everyone comes at the same time.
+And that's just where a server is at its worst. In one of their measurements a machine at a tenth of its load did only about half as much for each watt as when it was working flat out. It's like a car that's nearly as thirsty in front of a red light. The chips have improved a lot since the authors first complained about it. Memory, disks and network lag behind, **and they're running too.**
+
+## 5 It's mostly us
+What makes a service fail? You'd think of a broken disk. In a study of three internet services the largest cause was people: a wrong setting, a mistake while changing something. The machines themselves were to blame for 10 to 25 percent.
+It fits with the rest. Against broken machines they'd already done everything. A wrong setting, on the other hand, goes to ten thousand machines at once, neatly and without a single error. **That's the disadvantage of one large computer.**
+
+## 6 Made to measure
+:: Accelerator | A chip that can do one thing, and does that very fast.
+For years ordinary processors got faster by themselves, and you only had to wait. That's over. Meanwhile the work for machine learning is growing faster than ever.
+So now they make chips for one kind of sum. Google called its own the TPU, and it does little else than multiply large tables. Everything that isn't needed for that has been left out. In a building this size it pays to have your own chip made. In a smaller one it doesn't, and that's one more reason **why the large ones get larger.**
+
+## 7 What does it cost?
+:: Total cost of ownership | Everything together: buying, building, power and repairs.
+People look at the price of the server. In one of the authors' examples that's 36 percent. The building and its installations are 44, and the electricity is 19.
+So a cheap server that uses a lot of power isn't cheap. And an empty building is very expensive, because you've paid for it already. The best way to save money is to **fill what you've got.** That's less exciting than a new machine, and it's true for more than computers.
+
+## What to take with you
+If you depend on ten things, work out how often all ten are in order at the same time. It's less often than you think. Then make sure that you can do without one of them. That's the whole secret of the building.

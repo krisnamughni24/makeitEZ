@@ -1,0 +1,56 @@
+# Checked against the open edition (book.systemsapproach.org): chapters 1, 2, 3, 5, 6, 8 and 9
+dek You send a photo and it arrives. **Nobody along the way ever promised that.** Two engineers show why it works all the same.
+sumber https://book.systemsapproach.org/ | The authors keep the whole book online under an open license:
+
+## Suppose you had to build it
+:: Packet | A small piece of your data with an address on it.
+:: Protocol | An agreement on who says what, and when.
+Most books about networks tell you what there is. This one gives you an assignment: build a network that could grow until it covers the world, and that carries things nobody has thought of yet. What would you need?
+Then it goes from the cable up. At every step there's a problem first and only after that a solution, and you notice how often the solution is a compromise. Larry Peterson and Bruce Davie call it the systems approach. **You learn the reasons, so that you can still use them when the technology has changed.**
+
+## 1 Sharing a line
+:: Statistical multiplexing | Everyone uses the same line, but only when they have something to send.
+In the old telephone network you had a line to yourself as long as the call lasted, also while you were both silent. Computers are silent nearly all the time and then suddenly need everything.
+So cut what they say into packets and let whoever has one go next. Nobody reserves anything. One line can serve hundreds, as long as they don't all start at the same moment.
+And if they do? Then there's a queue, and when the queue is full the next packet is thrown away. That sounds careless. It's the price of being able to share, and everything in the rest of the book has to live with it.
+
+## 2 Wide and long
+:: Bandwidth | How much fits through in a second.
+:: Latency | How long it takes until the first bit is there.
+Think of a pipe. Bandwidth is how thick it is, and latency is how long. They've got nothing to do with each other. A line across America with 50 milliseconds in it can have 280 kilobytes under way at any moment, sent and not yet received.
+If you buy a faster connection, you buy a thicker pipe. **It doesn't get any shorter.** A small web page needs a few trips back and forth before you see anything, and on a long line you're mostly waiting for those.
+
+## 3 Don't wait for an answer
+:: Acknowledgment | A short message back: I've got it.
+:: Sliding window | The number of packets that you may have under way at once.
+How do you get something reliable out of a line that loses things? Send a packet, wait until the other side says it has arrived, and send it again if that takes too long. It works. It also leaves the line empty most of the time.
+! nt-tunggu.svg | **Figure 1.** The example from section 2.5: one round trip takes 45 milliseconds, and eight packets would fit in it.
+So you keep several under way, and every answer that comes back allows you to send the next one. That's the sliding window. It's hidden in nearly everything you do online, and it also settles how fast the other side can take it.
+
+## 4 A narrow waist
+:: Best effort | The network tries, and that's all it says.
+:: End-to-end argument | Put a function where it can be done completely, which is usually at the ends.
+In the middle of the internet there's one very simple agreement: here's a packet, here's an address, do what you can. It may get lost or come twice. Nobody will tell you.
+! nt-pinggang.svg | **Figure 2.** All sorts of things above it, all sorts of things below it, and one thin agreement between them.
+Because it asks so little, it runs over anything, from a glass fiber to the phone in your pocket. Because it offers so little, you can build anything on top. Whoever needs certainty makes it at the ends, in the two computers that are talking.
+> The Internet owes its adaptability to a deliberately minimal common layer, which lets applications and link technologies evolve independently of one another (cf. Peterson and Davie, 2019, Section 1.3).
+
+## 5 Nobody has the map
+:: Router | A machine that passes packets on in the right direction.
+:: Routing | Finding out together which direction that is.
+There's no office where somebody knows the whole internet. Every router has a list: for that part of the world, go to this neighbor. It's enough to know the next step.
+They make those lists themselves, by talking to each other. In one method you tell your neighbors everything you think you know. In the other you tell everyone only about your neighbors, and that turns out to be much more stable. With the first method, two routers can go on convincing each other that a place still exists, each time one step further away. The remedy was a modest one. **They agreed that sixteen is infinity.**
+
+## 6 Slowing down together
+:: Congestion | More coming in than can go out.
+In the late eighties the internet came to a halt. Packets were lost in full queues, so everybody sent them again, and the queues got fuller.
+Van Jacobson's answer needed no traffic police. Every sender looks after itself. As long as things go well, you send a little more each time. If something gets lost, you assume that it's crowded and go back to half.
+! nt-gergaji.svg | **Figure 3.** One sender, calculated for this page with the rules of section 6.3. Each fall is a lost packet.
+It looks like a saw, and it's going on right now behind your video. Millions of computers that don't know each other each take half a step back. **The whole thing keeps running because of that.**
+
+## 7 The boring one wins
+Ethernet has been the usual way to connect computers in a building for more than thirty years. It wasn't the cleverest idea. It was cheap, there was hardly anything to set up, and you could add a computer without asking anyone. Newer versions are a thousand times faster and still understand the old ones.
+The authors advise you to remember that when somebody comes along with something better. **Easy to manage and cheap to start** has beaten clever more often than engineers like.
+
+## What to take with you
+When something's slow, ask which of the two it is: too little room, or too far away. For the first you can pay. For the second you have to do with fewer trips, and that's a question of design.
