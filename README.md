@@ -4,7 +4,7 @@
 
 A personal reading archive, shown as three rooms with teak shelves: a study around the desk of a hardware, robotics and IoT engineer for non-fiction, a music room next door for fiction, and a classroom with textbooks on information engineering. In the first two rooms every idea appears twice on the same spread: an academic paraphrase with an APA citation on the left, and the same idea in plain words on the right. In the classroom a book opens as one long summary.
 
-The study and the music room hold 424 books and 8,839 ideas, at least 20 per book. The classroom holds 266 textbooks for 58 courses. The site is in English. Books first written in another language, Indonesian included, can show that text too.
+The study and the music room hold 424 books and 8,839 ideas, at least 20 per book. The classroom holds 290 textbooks for 58 courses. The site is in English. Books first written in another language, Indonesian included, can show that text too.
 
 The room is made for computers and for tablets held sideways, and it always fits one screen without scrolling. Smaller windows get a short message instead.
 
