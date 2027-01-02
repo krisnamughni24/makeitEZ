@@ -1,0 +1,17 @@
+{
+"D Tv=\\lambda v": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>T</mi><mi>v</mi><mo>=</mo><mi>λ</mi><mi>v</mi></mrow></math>",
+"D \\dim V=\\dim\\operatorname{null}T+\\dim\\operatorname{range}T": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>dim</mi><mo>⁡</mo><mi>V</mi><mo>=</mo><mi>dim</mi><mo>⁡</mo><mi mathvariant=\"normal\">null</mi><mo>⁡</mo><mi>T</mi><mo>+</mo><mi>dim</mi><mo>⁡</mo><mi mathvariant=\"normal\">range</mi><mo>⁡</mo><mi>T</mi></mrow></math>",
+"D a+bx+cx^2+dx^3": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>d</mi><msup><mi>x</mi><mn>3</mn></msup></mrow></math>",
+"D v,\\;Tv,\\;T^2v,\\;\\ldots,\\;T^nv": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>v</mi><mo separator=\"true\">,</mo><mtext>  </mtext><mi>T</mi><mi>v</mi><mo separator=\"true\">,</mo><mtext>  </mtext><msup><mi>T</mi><mn>2</mn></msup><mi>v</mi><mo separator=\"true\">,</mo><mtext>  </mtext><mo>…</mo><mo separator=\"true\">,</mo><mtext>  </mtext><msup><mi>T</mi><mi>n</mi></msup><mi>v</mi></mrow></math>",
+"D v=\\langle v,e_1\\rangle e_1+\\cdots+\\langle v,e_n\\rangle e_n": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mrow><mi>v</mi><mo>=</mo><mo stretchy=\"false\">⟨</mo><mi>v</mi><mo separator=\"true\">,</mo><msub><mi>e</mi><mn>1</mn></msub><mo stretchy=\"false\">⟩</mo><msub><mi>e</mi><mn>1</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><mo stretchy=\"false\">⟨</mo><mi>v</mi><mo separator=\"true\">,</mo><msub><mi>e</mi><mi>n</mi></msub><mo stretchy=\"false\">⟩</mo><msub><mi>e</mi><mi>n</mi></msub></mrow></math>",
+"I (2x+y,\\;x+2y)": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo stretchy=\"false\">(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>y</mi><mo separator=\"true\">,</mo><mtext>  </mtext><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi><mo stretchy=\"false\">)</mo></mrow></math>",
+"I (x,y)": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo stretchy=\"false\">(</mo><mi>x</mi><mo separator=\"true\">,</mo><mi>y</mi><mo stretchy=\"false\">)</mo></mrow></math>",
+"I T": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>T</mi></mrow></math>",
+"I T-\\lambda I": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>T</mi><mo>−</mo><mi>λ</mi><mi>I</mi></mrow></math>",
+"I U": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>U</mi></mrow></math>",
+"I V": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>V</mi></mrow></math>",
+"I n": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>n</mi></mrow></math>",
+"I n+1": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math>",
+"I v": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>v</mi></mrow></math>",
+"I x^2+1": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></math>"
+}

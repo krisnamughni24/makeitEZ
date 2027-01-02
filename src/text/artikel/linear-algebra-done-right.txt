@@ -1,0 +1,65 @@
+# Checked against the fourth edition (LADR4e.pdf): both prefaces and the statements 1.20, 2.26, 2.34, 3.21, 4.12, 5.5, 5.19, 5.27, 6.30, 6.61, 7.29, 7.70, 7.111, 8.22 and 9.55
+dek A second course in linear algebra that studies **what a map does to a space** and leaves determinants for the last chapter.
+sumber https://linear.axler.net | The electronic edition is free to read under a Creative Commons BY-NC licence:
+
+## Why this book exists
+Most linear algebra courses hand you the determinant early. You learn a recipe for a 2 by 2 box of numbers, then a longer one for 3 by 3, and soon you're using it to hunt for eigenvalues without quite knowing why that works.
+Sheldon Axler wrote this book because he finds determinants hard to motivate. He keeps them for chapter 9 and proves what comes before without them. What you study is the linear map itself: something that takes a vector in and gives a vector back.
+It's meant as your second meeting with the subject, though it does start from the beginning. His advice to students is to slow down. If a page took you less than an hour, you probably went too fast.
+
+## 1 Vector spaces
+:: Vector space | A set whose members can be added and multiplied by a number, with the usual rules of arithmetic.
+You may have met vectors as arrows. Axler begins with lists of numbers and then asks for much less. A vector space is any collection whose members can be added together and multiplied by a number, as long as a handful of familiar rules hold. Order of adding doesn't matter, there's a zero, every member has an opposite.
+That short list lets a lot of things in. Lists of numbers qualify, and so do polynomials and functions. **If you can add two of them and stretch one, you can treat them as vectors.** Prove something once for vector spaces and you have it for all of these.
+
+## 2 Basis and dimension
+:: Span | Everything you can build from a list of vectors by stretching and adding.
+:: Basis | A list that spans the space and has no spare member.
+Take a few vectors and combine them in every way you can. All the places you can reach are their span. If none of them could have been built from the others, the list is linearly independent. A list that reaches everything and has nobody spare is a basis.
+! lada-basis.svg | **Figure 1.** Three lists in the plane. Only the middle one is a basis.
+A space has many bases, and they all have the same length. That length is its dimension. The plane has dimension 2. Polynomials of degree at most 3 have dimension 4, since each one is fixed by four numbers:
+$$ a+bx+cx^2+dx^3
+
+## 3 Linear maps
+:: Null space | The vectors that the map sends to zero.
+:: Range | The vectors that the map can produce.
+A linear map respects adding and stretching. Add first and then apply the map, or apply it first and then add: you end up in the same place. A matrix is how you write the map down once you've picked a basis. Pick another basis and the numbers change, while the map stays what it was.
+Two questions are worth asking about any map. What does it send to zero, and what can it produce? The main theorem of the chapter ties the answers together:
+$$ \dim V=\dim\operatorname{null}T+\dim\operatorname{range}T
+Read it as bookkeeping. **Every dimension you start with either comes out the other side or gets flattened to zero.** A photograph takes three dimensions and keeps two, which is why it can't tell you how far away the chair was.
+> For a linear map $T$ on a finite-dimensional space $V$, the dimension of $V$ equals the dimension of the null space plus the dimension of the range (Axler, 2024, Chapter 3).
+
+## 4 Polynomials
+This is a short chapter that collects tools, with no linear algebra in it. You'll need one of them very soon: over the complex numbers, every polynomial that isn't constant has a zero. Over the real numbers you can be unlucky, and $x^2+1$ is the standard example.
+
+## 5 Eigenvalues and eigenvectors
+:: Operator | A linear map from a space to itself.
+:: Eigenvector | A nonzero vector that the operator only stretches, shrinks or flips.
+:: Eigenvalue | The number it is multiplied by.
+Apply an operator to a space and most vectors turn. A few keep their line and only get longer, shorter or flipped. Those are the eigenvectors, and the number they're multiplied by is the eigenvalue.
+$$ Tv=\lambda v
+! lada-eigen.svg | **Figure 2.** The operator sends $(x,y)$ to $(2x+y,\;x+2y)$. The orange arrow turns. The green one keeps its direction and becomes three times as long, so its eigenvalue is 3.
+Then comes the proof that gives the book its title. Axler shows that every operator on a finite-dimensional complex space has an eigenvalue, and no determinant is involved. Take a nonzero vector and keep applying the operator to it:
+$$ v,\;Tv,\;T^2v,\;\ldots,\;T^nv
+In a space of dimension $n$, these $n+1$ vectors can't all be independent. So some combination of them is zero, and that combination is a polynomial in $T$. Over the complex numbers the polynomial breaks into factors $T-\lambda I$, and at least one factor has to flatten something. **That factor's *λ* is your eigenvalue.**
+> Every operator on a nonzero finite-dimensional complex vector space has an eigenvalue, a result that can be proved with linear dependence and polynomials and without determinants (Axler, 2024, Chapter 5).
+
+## 6 Inner product spaces
+:: Orthonormal basis | A basis of vectors with length 1, each at a right angle to the others.
+Up to here nobody could say how long a vector is. The inner product brings in length and right angles. With an orthonormal basis, finding coordinates stops being work, because each one is a single inner product:
+$$ v=\langle v,e_1\rangle e_1+\cdots+\langle v,e_n\rangle e_n
+The reward is a clean answer to a practical question. You have a point and a flat surface, and you want the closest spot on the surface. Drop a perpendicular. Fitting a straight line through scattered measurements is the same problem in a space with more dimensions.
+! lada-proyeksi.svg | **Figure 3.** The closest point to $v$ in the subspace $U$ is its orthogonal projection. Any other path to $U$ is longer.
+
+## 7 Operators on inner product spaces
+:: Self-adjoint | An operator that equals its own adjoint. With real numbers and an orthonormal basis, its matrix is symmetric.
+Some operators are a pleasure to work with. If an operator is self-adjoint, the spectral theorem gives you an orthonormal basis made of its eigenvectors. In that basis all it does is stretch along each axis.
+Most maps aren't so tidy, and the singular value decomposition covers the rest. Choose one orthonormal list for what goes in and another for what comes out, and **any linear map becomes a set of stretches.** The fourth edition gives this topic more room than the earlier ones did.
+
+## 8 Operators on complex spaces
+An operator can be short of eigenvectors, with too few to make a basis. Axler's repair is the generalized eigenvector, which $T-\lambda I$ sends to zero after several rounds if one round isn't enough. On a complex space there are always enough of these, and they lead to the Jordan form.
+
+## 9 Determinants, at last
+:: Determinant | On a complex space, the product of the eigenvalues, each counted as often as it occurs.
+By the time the determinant arrives you already know the eigenvalues, so it has little left to prove. Axler builds it from alternating multilinear forms. On a complex space it turns out to be the product of the eigenvalues, and its size tells you how much the operator changes volume.
+Go back to Figure 2. The eigenvalues are 3 and 1, so the determinant is 3, and the slanted shape has three times the area of the square it came from.

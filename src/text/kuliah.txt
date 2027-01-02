@@ -1,0 +1,372 @@
+# The Information Engineering room. @ area | name | label colour
+# = course | headline on the board (/ breaks the line) | formula | drawing (see src/papan.js)
+# book id | title | authors | year | edition | publisher | Open Library cover number | colour of the binding edge | shorter title for the spine
+# + id: a book that already stands under an earlier course. A book appears on the shelf once.
+
+@ Mathematics | #ffe84d
+= Algebra | The green arrow/only gets longer | <i>Tv</i> = 3<i>v</i> | eigen
+linear-algebra-and-lay | Linear Algebra and Its Applications | David C. Lay, Steven R. Lay, Judi J. McDonald | 2021 | 6 | Pearson | 13805410 | 69b | 
+introduction-to-linear-algebra | Introduction to Linear Algebra | Gilbert Strang | 2023 | 6 | Wellesley-Cambridge Press | 15116672 | 579 | 
+linear-algebra-done-right | Linear Algebra Done Right | Sheldon Axler | 2024 | 4 | Springer | 14675828 | eea | 
+contemporary-abstract-algebra | Contemporary Abstract Algebra | Joseph A. Gallian | 2021 | 10 | CRC Press | 12441916 | e76 | 
+abstract-algebra | Abstract Algebra | David S. Dummit, Richard M. Foote | 2004 | 3 | Wiley | 304744 | a31 | 
+= Calculus | Zoom in and/a curve is straight | <i>f</i>′(<i>x</i>) = d<i>y</i>/d<i>x</i> | singgung
+calculus-stewart | Calculus: Early Transcendentals | James Stewart, Daniel Clegg, Saleem Watson | 2021 | 9 | Cengage | 9372219 | b22 | Calculus
+thomas-calculus | Thomas’ Calculus | George B. Thomas, Maurice D. Weir, Joel Hass | 2014 | 13 | Pearson | 12383108 | ccb | 
+calculus-spivak | Calculus | Michael Spivak | 2008 | 4 | Publish or Perish | 10431964 | 222 | 
+calculus-apostol | Calculus | Tom M. Apostol | 1967 | 2 | Wiley | 13345876 | 320 | 
+calculus-adams | Calculus: A Complete Course | Robert A. Adams, Christopher Essex | 2018 | 9 | Pearson | 15451825 | 111 | Calculus
+= Multivariable Calculus | Walk uphill by/the steepest way | ∇<i>f</i> | kontur
++ calculus-stewart
++ thomas-calculus
+vector-calculus-marsden | Vector Calculus | Jerrold E. Marsden, Anthony Tromba | 2012 | 6 | W. H. Freeman | 455909 | 543 | 
+vector-calculus-colley | Vector Calculus | Susan J. Colley | 2012 | 4 | Pearson | 88634 | 335 | 
+vector-calculus-linear-hubbard | Vector Calculus, Linear Algebra, and Differential Forms | John H. Hubbard, Barbara Burke Hubbard | 2015 | 5 | Matrix Editions | 12132976 | 862 | Vector Calculus and Differential Forms
+= Differential Equations | Know the slope,/draw the path | <i>y</i>′ = <i>ky</i> | medan
+elementary-differential-equations-boyce | Elementary Differential Equations and Boundary Value Problems | William E. Boyce, Richard C. DiPrima, Douglas B. Meade | 2017 | 11 | Wiley | 304748 | 28b | Elementary Differential Equations
+a-first-course-zill | A First Course in Differential Equations with Modeling Applications | Dennis G. Zill | 2018 | 11 | Cengage | 363906 | 112 | A First Course in Differential Equations
+differential-equations-and-edwards | Differential Equations and Boundary Value Problems | C. Henry Edwards, David E. Penney, David Calvis | 2015 | 5 | Pearson | 84081 | cde | Differential Equations and BVPs
+fundamentals-of-differential-nagle | Fundamentals of Differential Equations | R. Kent Nagle, Edward B. Saff, Arthur D. Snider | 2018 | 9 | Pearson | 10119503 | 000 | 
+elementary-differential-equations | Elementary Differential Equations | William F. Trench | 2000 |  | Brooks/Cole | 363854 | 000 | 
+= Discrete Mathematics | Seven bridges,/no round trip | Σ deg = 2¦<i>E</i>¦ | jembatan
+discrete-mathematics-and-rosen | Discrete Mathematics and Its Applications | Kenneth H. Rosen | 2019 | 8 | McGraw-Hill | 10375823 | ba9 | 
+discrete-mathematics-with-epp | Discrete Mathematics with Applications | Susanna S. Epp | 2020 | 5 | Cengage | 14855782 | 89b | 
+discrete-and-combinatorial-grimaldi | Discrete and Combinatorial Mathematics | Ralph P. Grimaldi | 2004 | 5 | Addison-Wesley | 136031 | 069 | 
+discrete-mathematics-johnsonbaugh | Discrete Mathematics | Richard Johnsonbaugh | 2018 | 8 | Pearson | 2322297 | 247 | 
+discrete-mathematics-levin | Discrete Mathematics: An Open Introduction | Oscar Levin | 2025 | 4 | CRC Press | 10673699 | 199 | Discrete Mathematics
+= Probability and Random Variables | Rare and common/under one hill | <i>P</i>(<i>a</i> < <i>X</i> < <i>b</i>) | lonceng
+a-first-course-in-probability | A First Course in Probability | Sheldon M. Ross | 2019 | 10 | Pearson | 10287064 | 553 | 
+introduction-to-probability | Introduction to Probability | Joseph K. Blitzstein, Jessica Hwang | 2019 | 2 | CRC Press | 10453053 | b34 | 
+probability-and-statistics-devore | Probability and Statistics for Engineering and the Sciences | Jay L. Devore | 2016 | 9 | Cengage | 8709884 | 359 | Probability and Statistics for Engineering
+probability-random-variables-papoulis | Probability, Random Variables, and Stochastic Processes | Athanasios Papoulis, S. Unnikrishna Pillai | 2002 | 4 | McGraw-Hill | 1088652 | 64a | Probability and Stochastic Processes
+introduction-to-probability-models | Introduction to Probability Models | Sheldon M. Ross | 2019 | 12 | Academic Press | 8778971 | 233 | 
+= Statistics | One line through/a cloud of points | <i>ŷ</i> = <i>a</i> + <i>bx</i> | sebar
+openintro-statistics | OpenIntro Statistics | David M. Diez, Christopher D. Barr, Mine Çetinkaya-Rundel | 2019 | 4 | OpenIntro | 10793380 | 000 | 
+statistics | Statistics | David Freedman, Robert Pisani, Roger Purves | 2007 | 4 | W. W. Norton | 252677 | eed | 
+applied-statistics-and-montgomery | Applied Statistics and Probability for Engineers | Douglas C. Montgomery, George C. Runger | 2018 | 7 | Wiley | 306725 | b22 | Applied Statistics for Engineers
++ probability-and-statistics-devore
+introduction-to-the-moore | Introduction to the Practice of Statistics | David S. Moore, George P. McCabe, Bruce A. Craig | 2021 | 10 | W. H. Freeman | 11531671 | bba | Practice of Statistics
+= Numerical Methods | Guess, correct,/guess again | <i>x</i> − <i>f</i>/<i>f</i>′ | newton
+numerical-methods-for-engineers | Numerical Methods for Engineers | Steven C. Chapra, Raymond P. Canale | 2021 | 8 | McGraw-Hill | 13806692 | c83 | 
+numerical-analysis-burden | Numerical Analysis | Richard L. Burden, J. Douglas Faires, Annette M. Burden | 2016 | 10 | Cengage | 1273890 | 58b | 
+numerical-analysis-sauer | Numerical Analysis | Timothy Sauer | 2018 | 3 | Pearson | 10252876 | 268 | 
+scientific-computing | Scientific Computing: An Introductory Survey | Michael T. Heath | 2018 | 2 | SIAM | 63060 | 222 | Scientific Computing
+numerical-mathematics-and-cheney | Numerical Mathematics and Computing | Ward Cheney, David Kincaid | 2013 | 7 | Cengage | 363945 | fff | 
+
+@ Science and signals | #8ee8ee
+= Basic Physics | Flying forward,/falling down | <i>y</i> = <i>vt</i> − ½<i>gt</i>² | peluru
+fundamentals-of-physics | Fundamentals of Physics | David Halliday, Robert Resnick, Jearl Walker | 2022 | 12 | Wiley | 1246724 | a65 | 
+university-physics-with-young | University Physics with Modern Physics | Hugh D. Young, Roger A. Freedman | 2020 | 15 | Pearson | 13750816 | fff | University Physics
+physics-for-scientists-serway | Physics for Scientists and Engineers | Raymond A. Serway, John W. Jewett | 2019 | 10 | Cengage | 10231643 | 112 | 
+physics-for-scientists-knight | Physics for Scientists and Engineers: A Strategic Approach | Randall D. Knight | 2023 | 5 | Pearson | 12763320 | dcb | Physics for Scientists and Engineers
+modern-physics | Modern Physics | Kenneth S. Krane | 2020 | 4 | Wiley | 12432071 | 095 | 
+= Basic Science Laboratory | A number needs/its plus or minus | 9.8 ± 0.2 | galat
+an-introduction-to-error-analysis | An Introduction to Error Analysis | John R. Taylor | 1997 | 2 | University Science Books | 714276 | a02 | Error Analysis
+data-reduction-and-bevington | Data Reduction and Error Analysis for the Physical Sciences | Philip R. Bevington, D. Keith Robinson | 2003 | 3 | McGraw-Hill | 63522 | 356 | Data Reduction and Error Analysis
+practical-physics | Practical Physics | G. L. Squires | 2001 | 4 | Cambridge University Press | 10671935 | 889 | 
+experiments-in-modern-physics | Experiments in Modern Physics | Adrian C. Melissinos, Jim Napolitano | 2003 | 2 | Academic Press | 8370638 | 344 | 
+art-of-experimental-physics | The Art of Experimental Physics | Daryl W. Preston, Eric R. Dietz | 1991 |  | Wiley | 307193 | 7bb | 
+= Signals and Systems | Every beat is/a pile of waves | Σ <i>a</i> sin <i>kωt</i> | kotak
+signals-and-systems-oppenheim | Signals and Systems | Alan V. Oppenheim, Alan S. Willsky, S. Hamid Nawab | 1997 | 2 | Prentice Hall | 13832168 | 714 | 
+signals-and-systems-haykin | Signals and Systems | Simon Haykin, Barry Van Veen | 2003 | 2 | Wiley | 301471 | 456 | 
+linear-systems-and-signals | Linear Systems and Signals | B. P. Lathi | 2005 | 2 | Oxford University Press | 8688498 | 000 | 
+signals-and-systems-ziemer | Signals and Systems | Rodger E. Ziemer, William H. Tranter, D. Ronald Fannin | 1998 | 4 | Prentice Hall | 90721 | 56a | 
+understanding-digital-signal-lyons | Understanding Digital Signal Processing | Richard G. Lyons | 2011 | 3 | Prentice Hall | 86148 | e54 | Understanding DSP
+= Modeling and Simulation | Build a small one/and let it run | <i>L</i> = <i>λW</i> | antre
+simulation-modeling-and-analysis | Simulation Modeling and Analysis | Averill M. Law | 2015 | 5 | McGraw-Hill | 55509 | ccc | 
+discrete-event-system-simulation | Discrete-Event System Simulation | Jerry Banks, John S. Carson II, Barry L. Nelson, David M. Nicol | 2010 | 5 | Pearson | 8788063 | 423 | 
+simulation-with-arena | Simulation with Arena | W. David Kelton, Randall P. Sadowski, Nancy B. Zupick | 2015 | 6 | McGraw-Hill | 1076338 | 566 | 
+systems-simulation | Systems Simulation: The Art and Science | Robert E. Shannon | 1975 |  | Prentice-Hall |  |  | System Simulation
+modeling-and-simulation-in-python | Modeling and Simulation in Python | Allen B. Downey | 2023 |  | No Starch Press | 15274951 | dc7 | 
+
+@ Programming | #a6f07c
+= Fundamentals of Programming | Do it again/until it’s done | while not done | ulang
+starting-out-with-python | Starting Out with Python | Tony Gaddis | 2021 | 5 | Pearson | 2384057 | ffe | 
+python-crash-course | Python Crash Course | Eric Matthes | 2023 | 3 | No Starch Press | 8245395 | feb | 
+think-python | Think Python | Allen B. Downey | 2024 | 3 | O’Reilly | 15274954 | fff | 
+how-to-design-programs | How to Design Programs | Matthias Felleisen, Robert Bruce Findler, Matthew Flatt, Shriram Krishnamurthi | 2018 | 2 | MIT Press | 8835540 | 759 | 
+c-programming-language | The C Programming Language | Brian W. Kernighan, Dennis M. Ritchie | 1988 | 2 | Prentice Hall | 6684943 | fff | 
+= Fundamentals of Programming Laboratory | Break it small,/fix it small | expected 4, got 5 | kutu
+c-programming | C Programming: A Modern Approach | K. N. King | 2008 | 2 | W. W. Norton | 15200460 | dda | C Programming
++ python-crash-course
++ think-python
+starting-out-with-c | Starting Out with C++: From Control Structures through Objects | Tony Gaddis | 2017 | 9 | Pearson | 10121746 | fff | Starting Out with C++
+java | Java: How to Program | Paul Deitel, Harvey Deitel | 2017 | 11 | Pearson | 15111444 | 048 | Java
+= Object-Oriented Programming | One plan,/many cats | cat = Cat(“Oyen”) | kelas
+object-oriented-software-meyer | Object-Oriented Software Construction | Bertrand Meyer | 1997 | 2 | Prentice Hall | 91282 | fa1 | 
+object-oriented-analysis-booch | Object-Oriented Analysis and Design with Applications | Grady Booch et al. | 2007 | 3 | Addison-Wesley | 581987 | c98 | Object-Oriented Analysis and Design
+applying-uml-and-patterns | Applying UML and Patterns | Craig Larman | 2004 | 3 | Prentice Hall | 10181492 | d62 | 
+head-first-object-mclaughlin | Head First Object-Oriented Analysis and Design | Brett D. McLaughlin, Gary Pollice, David West | 2006 |  | O’Reilly | 8658002 | fff | Head First OOAD
+object-oriented-programming-in-c | Object-Oriented Programming in C++ | Robert Lafore | 2002 | 4 | Sams | 410805 | 428 | OOP in C++
+= Algorithms and Data Structures | Cut it in half,/then again | <i>O</i>(log <i>n</i>) | belah
+introduction-to-algorithms | Introduction to Algorithms | Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein | 2022 | 4 | MIT Press | 13768952 | eed | 
+algorithms | Algorithms | Robert Sedgewick, Kevin Wayne | 2011 | 4 | Addison-Wesley | 7992499 | e23 | 
+algorithm-design-manual | The Algorithm Design Manual | Steven S. Skiena | 2020 | 3 | Springer | 14433167 | c21 | 
+data-structures-and-weiss | Data Structures and Algorithm Analysis in C++ | Mark Allen Weiss | 2013 | 4 | Pearson | 193887 | a67 | Data Structures in C++
+algorithms-unlocked | Algorithms Unlocked | Thomas H. Cormen | 2013 |  | MIT Press | 8126209 | 238 | 
+
+@ Computer systems | #ffbe6b
+= Computer Architecture | Start the next one/before this one ends | fetch, decode, run | pipa
+computer-organization-and-design | Computer Organization and Design: The Hardware/Software Interface | David A. Patterson, John L. Hennessy | 2020 | 6 | Morgan Kaufmann | 7262339 | 125 | Computer Organization and Design
+computer-architecture | Computer Architecture: A Quantitative Approach | John L. Hennessy, David A. Patterson | 2019 | 6 | Morgan Kaufmann | 6480750 | 654 | Computer Architecture
+structured-computer-organization | Structured Computer Organization | Andrew S. Tanenbaum, Todd Austin | 2012 | 6 | Pearson | 10719757 | 433 | 
+computer-organization-and-stallings | Computer Organization and Architecture | William Stallings | 2018 | 11 | Pearson | 88603 | 134 | 
+digital-design-and-harris | Digital Design and Computer Architecture | David Money Harris, Sarah L. Harris | 2021 | RISC-V | Morgan Kaufmann | 12436911 | ddd | 
+= Operating Systems | Take turns and/nobody waits long | A B C A B C | giliran
+operating-system-concepts | Operating System Concepts | Abraham Silberschatz, Peter B. Galvin, Greg Gagne | 2018 | 10 | Wiley | 7298708 | 8ac | 
+modern-operating-systems | Modern Operating Systems | Andrew S. Tanenbaum, Herbert Bos | 2022 | 5 | Pearson | 9378438 | 312 | 
+operating-systems-arpaci-dusseau | Operating Systems: Three Easy Pieces | Remzi H. Arpaci-Dusseau, Andrea C. Arpaci-Dusseau | 2018 |  | Arpaci-Dusseau Books | 10401368 | 000 | Operating Systems
+operating-systems-stallings | Operating Systems: Internals and Design Principles | William Stallings | 2018 | 9 | Pearson | 14553834 | 111 | Operating Systems
+understanding-the-linux-kernel | Understanding the Linux Kernel | Daniel P. Bovet, Marco Cesati | 2005 | 3 | O’Reilly | 15113578 | fff | 
+= Computer Networks | Cut the letter up,/post every piece | data → packets | paket
+computer-networking | Computer Networking: A Top-Down Approach | James F. Kurose, Keith W. Ross | 2020 | 8 | Pearson | 14561983 | 976 | Computer Networking
+computer-networks | Computer Networks | Andrew S. Tanenbaum, Nick Feamster, David J. Wetherall | 2021 | 6 | Pearson | 11661605 | 976 | 
+data-and-computer-communications | Data and Computer Communications | William Stallings | 2013 | 10 | Pearson | 9343525 | 011 | 
+internetworking-with-tcp-ip | Internetworking with TCP/IP | Douglas E. Comer | 2013 | 6 | Pearson | 90634 | bbb | 
+tcp-ip-illustrated-volume-1-stevens | TCP/IP Illustrated, Volume 1 | W. Richard Stevens, Kevin R. Fall | 2011 | 2 | Addison-Wesley | 15124861 | fff | 
+= Distributed Systems | Three clocks,/no shared now | <i>a</i> → <i>b</i> | jam
+distributed-systems-steen | Distributed Systems | Maarten van Steen, Andrew S. Tanenbaum | 2023 | 4 | distributed-systems.net | 11158985 | eee | 
+distributed-systems-coulouris | Distributed Systems: Concepts and Design | George Coulouris, Jean Dollimore, Tim Kindberg, Gordon Blair | 2011 | 5 | Addison-Wesley | 14418706 | 554 | Distributed Systems
+designing-data-intensive-kleppmann | Designing Data-Intensive Applications | Martin Kleppmann | 2017 |  | O’Reilly | 8434671 | fff | 
+understanding-distributed-systems | Understanding Distributed Systems | Roberto Vitillo | 2021 |  | Roberto Vitillo
+= Cloud Computing | Rent the machine,/give it back tonight | pay per hour | awan
+mastering-cloud-computing | Mastering Cloud Computing | Rajkumar Buyya, Christian Vecchiola, S. Thamarai Selvi et al. | 2013 |  | Morgan Kaufmann | 11277233 | 136 | 
+cloud-computing-buyya | Cloud Computing: Principles and Paradigms | Rajkumar Buyya, James Broberg, Andrzej Goscinski | 2011 |  | Wiley |  |  | Cloud Computing
+cloud-computing-marinescu | Cloud Computing: Theory and Practice | Dan C. Marinescu | 2022 | 3 | Morgan Kaufmann | 8370538 | 566 | Cloud Computing
+cloud-computing-erl | Cloud Computing: Concepts, Technology & Architecture | Thomas Erl, Zaigham Mahmood, Ricardo Puttini | 2013 |  | Prentice Hall | 12401603 | 111 | Cloud Computing
+architecting-the-cloud | Architecting the Cloud | Michael J. Kavis | 2014 |  | Wiley
+= Internet of Things Systems | Things that feel/and phone home | sensor → hub → cloud | sensor
+internet-of-things | Internet of Things: A Hands-On Approach | Arshdeep Bahga, Vijay Madisetti | 2014 |  | VPT | 9988396 | 4bc | Internet of Things
+designing-connected-products | Designing Connected Products | Claire Rowland et al. | 2015 |  | O’Reilly | 13478488 | fff | 
+making-things-talk | Making Things Talk | Tom Igoe | 2017 | 3 | Maker Media | 1312556 | fff | 
+iot-fundamentals | IoT Fundamentals: Networking Technologies, Protocols, and Use Cases | David Hanes et al. | 2017 |  | Cisco Press | 9334585 | 689 | IoT Fundamentals
+building-the-internet-of-things | Building the Internet of Things | Maciej Kranz | 2016 |  | Wiley
+
+@ Data | #d3c1ff
+= Database Technology | Say what you want,/leave out how | SELECT name | tabel
+database-system-concepts | Database System Concepts | Abraham Silberschatz, Henry F. Korth, S. Sudarshan | 2019 | 7 | McGraw-Hill | 10385525 | 69b | 
+fundamentals-of-database-systems | Fundamentals of Database Systems | Ramez Elmasri, Shamkant B. Navathe | 2016 | 7 | Pearson | 9405794 | a76 | 
+database-systems | Database Systems: The Complete Book | Hector Garcia-Molina, Jeffrey D. Ullman, Jennifer Widom | 2009 | 2 | Pearson | 10144727 | 731 | Database Systems
+database-management-systems | Database Management Systems | Raghu Ramakrishnan, Johannes Gehrke | 2003 | 3 | McGraw-Hill | 55099 | eee | 
+sql-and-relational-theory | SQL and Relational Theory | C. J. Date | 2015 | 3 | O’Reilly | 9278982 | 878 | 
+= Data Engineering | Messy in,/tidy out | extract, clean, load | alir
+fundamentals-of-data-engineering | Fundamentals of Data Engineering | Joe Reis, Matt Housley | 2022 |  | O’Reilly | 14831765 | fff | 
++ designing-data-intensive-kleppmann
+data-warehouse-toolkit | The Data Warehouse Toolkit | Ralph Kimball, Margy Ross | 2013 | 3 | Wiley | 8514030 | fff | 
+streaming-systems | Streaming Systems | Tyler Akidau, Slava Chernyak, Reuven Lax | 2018 |  | O’Reilly | 8508647 | fff | 
+data-engineering-for-data-science | Data Engineering for Data Science | Gilles Dejaegere, Alberto Abelló, Kristian Torp et al. | 2026 |  | Springer
+= Big Data and Analytics | Split the pile,/count in parallel | map, then reduce | pecah
+mining-of-massive-datasets | Mining of Massive Datasets | Jure Leskovec, Anand Rajaraman, Jeffrey D. Ullman | 2020 | 3 | Cambridge University Press | 13265899 | a7a | 
+data-mining | Data Mining: Concepts and Techniques | Jiawei Han, Jian Pei, Hanghang Tong | 2022 | 4 | Morgan Kaufmann | 13548546 | 765 | Data Mining
+introduction-to-data-mining | Introduction to Data Mining | Pang-Ning Tan, Michael Steinbach, Anuj Karpatne, Vipin Kumar | 2018 | 2 | Pearson | 193626 | 889 | 
+data-science-for-business | Data Science for Business | Foster Provost, Tom Fawcett | 2013 |  | O’Reilly | 7440864 | fff | 
+data-mining-and-machine-learning | Data Mining and Machine Learning: Fundamental Concepts and Algorithms | Mohammed J. Zaki, Wagner Meira Jr. | 2020 | 2 | Cambridge University Press |  |  | Data Mining and Machine Learning
+= Decision Support Systems | Change one number,/watch the answer | what if? | pohon
+decision-support-and-turban | Decision Support and Business Intelligence Systems | Efraim Turban, Ramesh Sharda, Dursun Delen | 2011 | 9 | Prentice Hall | 12710568 | 2ac | DSS and Business Intelligence
+business-intelligence-analytics-sharda | Business Intelligence, Analytics, Data Science, and AI | Ramesh Sharda, Dursun Delen, Efraim Turban | 2023 | 5 | Pearson |  |  | Business Intelligence and AI
+decision-support-systems-power | Decision Support Systems: Concepts and Resources for Managers | Daniel J. Power | 2002 |  | Quorum Books | 1907132 | ddd | Decision Support Systems
+decision-support-systems-keen | Decision Support Systems: An Organizational Perspective | Peter G. W. Keen, Michael S. Scott Morton | 1978 |  | Addison-Wesley |  |  | Decision Support Systems
+
+@ Artificial intelligence | #ffb3d6
+= Artificial Intelligence | Look ahead,/then pick a move | <i>f</i> = <i>g</i> + <i>h</i> | cari
+artificial-intelligence-russell | Artificial Intelligence: A Modern Approach | Stuart Russell, Peter Norvig | 2021 | 4 | Pearson | 14646381 | 9a8 | Artificial Intelligence
+artificial-intelligence-poole | Artificial Intelligence: Foundations of Computational Agents | David L. Poole, Alan K. Mackworth | 2023 | 3 | Cambridge University Press | 9555473 | 247 | Artificial Intelligence
+artificial-intelligence-nilsson | Artificial Intelligence: A New Synthesis | Nils J. Nilsson | 1998 |  | Morgan Kaufmann | 784179 | 157 | Artificial Intelligence
+artificial-intelligence-luger | Artificial Intelligence: Structures and Strategies for Complex Problem Solving | George F. Luger | 2009 | 6 | Addison-Wesley | 2384072 | c35 | Artificial Intelligence
+artificial-intelligence-rich | Artificial Intelligence | Elaine Rich, Kevin Knight, Shivashankar B. Nair | 2009 | 3 | Tata McGraw-Hill | 55159 | 112 | 
+= Deep Learning | Feel the slope,/step downhill | <i>v</i>′ = <i>v</i> − <i>η</i>∇<i>C</i> | lembah
+deep-learning | Deep Learning | Ian Goodfellow, Yoshua Bengio, Aaron Courville | 2016 |  | MIT Press | 8183675 | 677 | 
+dive-into-deep-learning | Dive into Deep Learning | Aston Zhang, Zachary C. Lipton, Mu Li, Alexander J. Smola | 2023 |  | Cambridge University Press | 14599340 | 9aa | 
+understanding-deep-learning | Understanding Deep Learning | Simon J. D. Prince | 2023 |  | MIT Press | 15275026 | 389 | 
+neural-networks-and-deep-learning | Neural Networks and Deep Learning | Michael Nielsen | 2015 |  | Determination Press
+hands-on-machine-geron | Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow | Aurélien Géron | 2022 | 3 | O’Reilly | 9388208 | fff | Hands-On Machine Learning
+= Natural Language Processing | Words that travel/together are kin | king − man + woman | kata
+speech-and-language-processing | Speech and Language Processing | Daniel Jurafsky, James H. Martin | 2009 | 2 | Prentice Hall | 85431 | eed | 
+natural-language-processing-bird | Natural Language Processing with Python | Steven Bird, Ewan Klein, Edward Loper | 2009 |  | O’Reilly | 10635537 | fff | NLP with Python
+foundations-of-statistical-manning | Foundations of Statistical Natural Language Processing | Christopher D. Manning, Hinrich Schütze | 1999 |  | MIT Press | 150322 | 334 | Foundations of Statistical NLP
+neural-network-methods-goldberg | Neural Network Methods for Natural Language Processing | Yoav Goldberg | 2017 |  | Morgan & Claypool | 14559587 | cb7 | Neural Network Methods for NLP
+natural-language-processing-tunstall | Natural Language Processing with Transformers | Lewis Tunstall, Leandro von Werra, Thomas Wolf | 2022 |  | O’Reilly | 14559602 | fff | NLP with Transformers
+= Image Processing and Computer Vision | A picture is/a grid of numbers | 0 … 255 | piksel
+digital-image-processing | Digital Image Processing | Rafael C. Gonzalez, Richard E. Woods | 2018 | 4 | Pearson | 10084695 | 057 | 
+computer-vision-szeliski | Computer Vision: Algorithms and Applications | Richard Szeliski | 2022 | 2 | Springer | 13223357 | 189 | Computer Vision
+computer-vision-forsyth | Computer Vision: A Modern Approach | David A. Forsyth, Jean Ponce | 2012 | 2 | Pearson | 84618 | 964 | Computer Vision
+multiple-view-geometry-hartley | Multiple View Geometry in Computer Vision | Richard Hartley, Andrew Zisserman | 2004 | 2 | Cambridge University Press | 14759985 | 28b | Multiple View Geometry
+computer-vision-prince | Computer Vision: Models, Learning, and Inference | Simon J. D. Prince | 2012 |  | Cambridge University Press | 8258805 | 246 | Computer Vision
+
+@ Software engineering | #86eec0
+= Software Engineering | Writing it once,/changing it forever | build, change, repeat | siklus
+software-engineering-sommerville | Software Engineering | Ian Sommerville | 2016 | 10 | Pearson | 13234686 | 877 | 
+software-engineering-pressman | Software Engineering: A Practitioner’s Approach | Roger S. Pressman, Bruce R. Maxim | 2020 | 9 | McGraw-Hill | 9357157 | 944 | Software Engineering
+software-engineering-at-google | Software Engineering at Google | Titus Winters, Tom Manshreck, Hyrum Wright | 2020 |  | O’Reilly | 15272143 | fff | 
+code-complete | Code Complete | Steve McConnell | 2004 | 2 | Microsoft Press | 461500 | 888 | 
+clean-architecture | Clean Architecture | Robert C. Martin | 2017 |  | Prentice Hall | 15093860 | 123 | 
+= System Design | Every arrow/can fail | client → cache → store | panah
++ designing-data-intensive-kleppmann
+software-architecture-in-practice | Software Architecture in Practice | Len Bass, Paul Clements, Rick Kazman | 2021 | 4 | Addison-Wesley | 15126588 | 9a9 | 
+fundamentals-of-software-richards | Fundamentals of Software Architecture | Mark Richards, Neal Ford | 2025 | 2 | O’Reilly | 10193363 | fff | 
+software-systems-architecture | Software Systems Architecture | Nick Rozanski, Eóin Woods | 2011 | 2 | Addison-Wesley | 8997652 | 997 | 
+art-of-systems-architecting | The Art of Systems Architecting | Mark W. Maier, Eberhardt Rechtin | 2009 | 3 | CRC Press
+= Application and Information Integration | Two systems,/one queue between | send → queue → read | antrean
+enterprise-integration-patterns | Enterprise Integration Patterns | Gregor Hohpe, Bobby Woolf | 2003 |  | Addison-Wesley | 14857292 | 233 | 
+enterprise-application-integration | Enterprise Application Integration | David S. Linthicum | 2000 |  | Addison-Wesley | 10048112 | 4ac | 
+soa-principles-of-service-design | SOA Principles of Service Design | Thomas Erl | 2007 |  | Prentice Hall | 8904756 | 144 | 
+api-design-patterns | API Design Patterns | JJ Geewax | 2021 |  | Manning | 13561796 | 022 | 
+building-microservices | Building Microservices | Sam Newman | 2021 | 2 | O’Reilly | 13165796 | fff | 
+= Software Quality | Catch it early,/fix it cheap | found early < found late | naik
+software-quality-engineering | Software Quality Engineering: Testing, Quality Assurance, and Quantifiable Improvement | Jeff Tian | 2005 |  | Wiley | 6393769 | dba | Software Quality Engineering
+software-quality | Software Quality: Concepts and Practice | Daniel Galin | 2018 |  | Wiley | 8509061 | 112 | Software Quality
+managing-the-software-process | Managing the Software Process | Watts S. Humphrey | 1989 |  | Addison-Wesley | 134238 | 833 | 
++ code-complete
+continuous-delivery | Continuous Delivery | Jez Humble, David Farley | 2010 |  | Addison-Wesley | 6998977 | 444 | 
+= Software Testing | Try to break it/before they do | 3, 4, 8 is no triangle | segitiga
+art-of-software-testing | The Art of Software Testing | Glenford J. Myers, Corey Sandler, Tom Badgett | 2012 | 3 | Wiley | 6397980 | 111 | 
+foundations-of-software-testing | Foundations of Software Testing | Dorothy Graham, Erik van Veenendaal, Isabel Evans, Rex Black | 2008 | Rev. | Cengage | 2031871 | 7ab | 
+xunit-test-patterns | xUnit Test Patterns | Gerard Meszaros | 2007 |  | Addison-Wesley | 87721 | 222 | 
+lessons-learned-in-kaner | Lessons Learned in Software Testing | Cem Kaner, James Bach, Bret Pettichord | 2002 |  | Wiley | 300601 | 135 | Lessons in Software Testing
+test-driven-development-percival | Test-Driven Development with Python | Harry Percival | 2017 | 2 | O’Reilly | 8508810 | fff | 
+
+@ Apps and interaction | #ffa394
+= Web Application Development | Ask politely,/get a page back | GET → 200 OK | web
+full-stack-web-hundhausen | Full-Stack Web Development from the Ground Up | Christopher D. Hundhausen | 2025 |  | Elsevier |  |  | Full-Stack Web Development
+learning-web-design | Learning Web Design | Jennifer Niederst Robbins | 2018 | 5 | O’Reilly | 6752833 | 231 | 
+javascript | JavaScript: The Definitive Guide | David Flanagan | 2020 | 7 | O’Reilly | 10229384 | fff | JavaScript
+web-development-with-brown | Web Development with Node and Express | Ethan Brown | 2019 | 2 | O’Reilly | 8513971 | fff | Web Dev with Node and Express
+eloquent-javascript | Eloquent JavaScript | Marijn Haverbeke | 2024 | 4 | No Starch Press | 14820601 | fd1 | 
+= Mobile Application Development | One thumb,/one thing at a time | 44 pt to press | ibujari
+android-programming | Android Programming: The Big Nerd Ranch Guide | Bill Phillips, Chris Stewart, Kristin Marsicano | 2017 | 3 | Big Nerd Ranch | 13494368 | ccd | Android Programming
+ios-programming | iOS Programming: The Big Nerd Ranch Guide | Christian Keur, Aaron Hillegass | 2020 | 7 | Big Nerd Ranch | 11655465 | 122 | iOS Programming
+kotlin-in-action | Kotlin in Action | Dmitry Jemerov, Svetlana Isakova | 2017 |  | Manning | 14825770 | 322 | 
+flutter-in-action | Flutter in Action | Eric Windmill | 2020 |  | Manning | 9937155 | 022 | 
+react-and-react-native | React and React Native | Mikhail Sakhniuk, Adam Boduch | 2024 | 5 | Packt
+= Game Development | Read, move, draw,/sixty times a second | 1/60 s = 16.7 ms | putar
+art-of-game-design | The Art of Game Design: A Book of Lenses | Jesse Schell | 2019 | 3 | CRC Press | 15238649 | b85 | The Art of Game Design
+game-programming-patterns | Game Programming Patterns | Robert Nystrom | 2014 |  | Genever Benning | 15098118 | 776 | 
+game-engine-architecture | Game Engine Architecture | Jason Gregory | 2018 | 3 | CRC Press | 13010368 | 348 | 
+game-design-workshop | Game Design Workshop | Tracy Fullerton | 2019 | 4 | CRC Press | 834366 | cd3 | 
+mathematics-for-3d-lengyel | Mathematics for 3D Game Programming and Computer Graphics | Eric Lengyel | 2012 | 3 | Course Technology | 14854365 | 332 | Mathematics for 3D Game Programming
+= Computer Graphics and Visualization | Follow the light/backwards | eye → ball → lamp | sinar
+computer-graphics | Computer Graphics: Principles and Practice | John F. Hughes et al. | 2013 | 3 | Addison-Wesley | 6480823 | cca | Computer Graphics
+fundamentals-of-computer-graphics | Fundamentals of Computer Graphics | Steve Marschner, Peter Shirley | 2021 | 5 | CRC Press | 8652125 | d42 | 
+real-time-rendering | Real-Time Rendering | Tomas Akenine-Möller, Eric Haines, Naty Hoffman | 2018 | 4 | CRC Press | 812140 | eee | 
+visualization-analysis-and-design | Visualization Analysis and Design | Tamara Munzner | 2014 |  | CRC Press | 10495741 | 556 | 
+information-visualization | Information Visualization: Perception for Design | Colin Ware | 2020 | 4 | Morgan Kaufmann | 14599595 | cee | Information Visualization
+= Human-Computer Interaction | If the door needs a sign,/fix the door | PUSH? | pintu
+introduction-to-human-hornbk | Introduction to Human-Computer Interaction | Kasper Hornbæk, Per Ola Kristensson, Antti Oulasvirta | 2025 |  | Oxford University Press |  |  | Introduction to HCI
+human-computer-interaction | Human-Computer Interaction | Alan Dix, Janet Finlay, Gregory D. Abowd, Russell Beale | 2004 | 3 | Pearson | 90474 | 8dc | 
+interaction-design | Interaction Design: Beyond Human-Computer Interaction | Helen Sharp, Yvonne Rogers, Jenny Preece | 2019 | 5 | Wiley | 15417956 | d84 | Interaction Design
+about-face | About Face: The Essentials of Interaction Design | Alan Cooper, Robert Reimann, David Cronin, Christopher Noessel | 2014 | 4 | Wiley | 812295 | ddd | About Face
+design-of-everyday-things | The Design of Everyday Things | Don Norman | 2013 | Rev. | Basic Books | 15106734 | fd1 | 
+= Digital Humanities | Read a library/by counting it | words per year | hitung
+digital-humanities-coursebook | The Digital Humanities Coursebook | Johanna Drucker, Francesca Albrezzi | 2021 |  | Routledge |  |  | Digital Humanities Coursebook
+digital-humanities | Digital_Humanities | Anne Burdick, Johanna Drucker, Peter Lunenfeld, Todd Presner, Jeffrey Schnapp | 2012 |  | MIT Press | 15753688 | 495 | 
+debates-in-the-digital-humanities | Debates in the Digital Humanities | Matthew K. Gold, Lauren F. Klein | 2016 |  | University of Minnesota Press | 15753866 | 322 | 
+macroanalysis | Macroanalysis: Digital Methods and Literary History | Matthew L. Jockers | 2013 |  | University of Illinois Press | 9042359 | eee | Macroanalysis
+distant-reading | Distant Reading | Franco Moretti | 2013 |  | Verso | 10453048 | 056 | 
+
+@ Security | #b9d4ff
+= Cybersecurity | Think like the thief,/then buy the lock | secret, whole, open | gembok
+security-in-computing | Security in Computing | Charles P. Pfleeger, Shari Lawrence Pfleeger, Lizzie Coles-Kemp | 2023 | 6 | Addison-Wesley | 7321886 | 222 | 
+computer-security-stallings | Computer Security: Principles and Practice | William Stallings, Lawrie Brown | 2023 | 5 | Pearson | 9696558 | 721 | Computer Security
+security-engineering | Security Engineering | Ross Anderson | 2020 | 3 | Wiley | 14571987 | aba | 
+computer-security-bishop | Computer Security: Art and Science | Matt Bishop | 2018 | 2 | Addison-Wesley | 134855 | 772 | Computer Security
+computer-and-information-vacca | Computer and Information Security Handbook | John R. Vacca (Editor) | 2017 | 3 | Morgan Kaufmann | 8509633 | 666 | Information Security Handbook
+= Data Security and Integrity | Change one letter/and the seal breaks | hash(a) ≠ hash(b) | segel
+database-security-and-auditing | Database Security and Auditing: Protecting Data Integrity and Accessibility | Hassan A. Afyouni | 2005 |  | Course Technology |  |  | Database Security and Auditing
++ security-engineering
++ security-in-computing
++ computer-security-stallings
+cryptography-and-network-security | Cryptography and Network Security: Principles and Practice | William Stallings | 2022 | 8 | Pearson | 8513352 | fff | Cryptography and Network Security
+= Ethical Hacking | Break in with/permission, then report | ask, test, tell | kaca
+penetration-testing | Penetration Testing: A Hands-On Introduction to Hacking | Georgia Weidman | 2014 |  | No Starch Press | 8514158 | 257 | Penetration Testing
+hacker-playbook-3-kim | The Hacker Playbook 3 | Peter Kim | 2018 |  | Secure Planet | 15560856 | 223 | 
+gray-hat-hacking | Gray Hat Hacking: The Ethical Hacker’s Handbook | Allen Harper et al. | 2022 | 6 | McGraw-Hill | 13510779 | 888 | Gray Hat Hacking
+web-application-stuttard | The Web Application Hacker’s Handbook | Dafydd Stuttard, Marcus Pinto | 2011 | 2 | Wiley | 15226258 | 111 | Web Application Hacker’s Handbook
+real-world-bug-hunting | Real-World Bug Hunting | Peter Yaworski | 2019 |  | No Starch Press
+= Digital Forensics | Copy the disk first,/touch nothing | before = after | cakram
+digital-evidence-and-casey | Digital Evidence and Computer Crime | Eoghan Casey | 2011 | 3 | Academic Press | 8639507 | 324 | 
+file-system-forensic-analysis | File System Forensic Analysis | Brian Carrier | 2005 |  | Addison-Wesley | 193355 | fff | 
+guide-to-computer-nelson | Guide to Computer Forensics and Investigations | Bill Nelson, Amelia Phillips, Christopher Steuart | 2018 | 6 | Cengage | 12640571 | 557 | Guide to Computer Forensics
+digital-forensics-investigation-easttom | Digital Forensics, Investigation, and Response | Chuck Easttom | 2021 | 4 | Jones & Bartlett Learning | 12432183 | 259 | Digital Forensics
+incident-response-and-mandia | Incident Response and Computer Forensics | Kevin Mandia, Chris Prosise, Matt Pepe | 2003 | 2 | McGraw-Hill | 61925 | 000 | Incident Response and Forensics
+= Blockchain Technology | Every page signs/the page before | prev = hash(page) | rantai
+mastering-bitcoin | Mastering Bitcoin | Andreas M. Antonopoulos | 2017 | 2 | O’Reilly | 15255062 | fff | 
+mastering-ethereum | Mastering Ethereum | Andreas M. Antonopoulos, Gavin Wood | 2018 |  | O’Reilly | 8507633 | fff | 
+blockchain-basics | Blockchain Basics | Daniel Drescher | 2017 |  | Apress | 8860819 | 223 | 
+business-blockchain | The Business Blockchain | William Mougayar | 2016 |  | Wiley | 14796056 | 333 | 
+blockchain-revolution | Blockchain Revolution | Don Tapscott, Alex Tapscott | 2016 |  | Portfolio | 13122372 | fff | 
+
+@ Projects and research | #ffe84d
+= Junior Information Technology Project | Small and working/beats big and planned | build, show, learn | putaran
+pragmatic-programmer | The Pragmatic Programmer | David Thomas, Andrew Hunt | 2019 | 2 | Addison-Wesley | 15111148 | 334 | 
+clean-code | Clean Code | Robert C. Martin | 2008 |  | Prentice Hall | 8065615 | 222 | 
++ software-engineering-at-google
+lean-startup | The Lean Startup | Eric Ries | 2011 |  | Crown Business | 15277299 | 09f | 
+art-of-project-management | The Art of Project Management | Scott Berkun | 2005 |  | O’Reilly | 389008 | bcc | 
+= Internship | Adding people to/a late job delays it | <i>n</i>(<i>n</i> − 1)/2 | orang
++ pragmatic-programmer
+clean-coder | The Clean Coder | Robert C. Martin | 2011 |  | Prentice Hall | 11311437 | 222 | 
+peopleware | Peopleware: Productive Projects and Teams | Tom DeMarco, Timothy Lister | 2013 | 3 | Addison-Wesley | 14418682 | 776 | Peopleware
+mythical-man-month | The Mythical Man-Month | Frederick P. Brooks | 1995 | Anniversary | Addison-Wesley | 10653425 | 466 | 
+phoenix-project | The Phoenix Project | Gene Kim, Kevin Behr, George Spafford | 2013 |  | IT Revolution Press | 9151976 | fff | 
+= Senior Information Technology Project | A topic isn’t/a question yet | topic → question | corong
+craft-of-research | The Craft of Research | Wayne C. Booth, Gregory G. Colomb, Joseph M. Williams, Joseph Bizup, William T. Fitzgerald | 2016 | 4 | University of Chicago Press | 14428502 | da5 | 
+writing-for-computer-science | Writing for Computer Science | Justin Zobel | 2014 | 3 | Springer | 10228492 | 146 | 
+research-design | Research Design: Qualitative, Quantitative, and Mixed Methods Approaches | John W. Creswell, J. David Creswell | 2022 | 6 | SAGE | 15225428 | 235 | Research Design
+design-science-in-hevner | Design Science in Information Systems Research | Alan R. Hevner, Salvatore T. March, Jinsoo Park, Sudha Ram | 2004 | J | MIS Quarterly, 28(1), 75-105 |  |  | Design Science in IS Research
+research-methods-for-saunders | Research Methods for Business Students | Mark Saunders, Philip Lewis, Adrian Thornhill | 2019 | 8 | Pearson | 9788778 | 27b | Research Methods for Business
+= Individual Project | One question,/one honest method | claim ← evidence | tangga
++ craft-of-research
++ research-design
++ writing-for-computer-science
++ design-science-in-hevner
+research-methods-trochim | The Research Methods Knowledge Base | William M. K. Trochim, James P. Donnelly, Kanika Arora | 2016 | 2 | Cengage | 734699 | 459 | Research Methods Knowledge Base
+= Information Technology Capstone Design I | Many ideas first,/one choice later | open, then close | berlian
+engineering-design-pahl | Engineering Design: A Systematic Approach | Gerhard Pahl, Wolfgang Beitz, Jörg Feldhusen, Karl-Heinrich Grote | 2007 | 3 | Springer | 1018254 | 322 | Engineering Design
+product-design-and-development | Product Design and Development | Karl T. Ulrich, Steven D. Eppinger, Maria C. Yang | 2019 | 7 | McGraw-Hill | 14087409 | 569 | 
+engineering-design-dym | Engineering Design: A Project-Based Introduction | Clive L. Dym, Patrick Little, Elizabeth J. Orwin | 2013 | 4 | Wiley | 9013137 | 147 | Engineering Design
+systems-engineering-principles-kossiakoff | Systems Engineering Principles and Practice | Alexander Kossiakoff et al. | 2020 | 3 | Wiley | 8725371 | 105 | Systems Engineering
+design-of-business | The Design of Business | Roger L. Martin | 2009 |  | Harvard Business Press | 6280489 | c75 | 
+= Information Technology Capstone Design II | Show it while/it still looks rough | sketch, test, redo | sketsa
++ software-engineering-pressman
+software-project-management | Software Project Management | Bob Hughes, Mike Cotterell, Rajib Mall | 2011 | 5 | Tata McGraw-Hill | 15449693 | 211 | 
++ engineering-design-pahl
++ product-design-and-development
+lean-product-playbook | The Lean Product Playbook | Dan Olsen | 2015 |  | Wiley | 14816612 | eee | 
+
+@ Business and society | #a6f07c
+= Information Management | Data is cheap,/meaning is work | data → decision | piramida
+management-information-systems | Management Information Systems: Managing the Digital Firm | Kenneth C. Laudon, Jane P. Laudon | 2021 | 17 | Pearson | 12417083 | eee | Management Information Systems
+information-systems | Information Systems: A Manager’s Guide to Harnessing Technology | John Gallaugher | 2021 |  | FlatWorld | 15519948 | 567 | Information Systems
+business-driven-information-baltzan | Business Driven Information Systems | Paige Baltzan | 2020 | 7 | McGraw-Hill | 10323739 | 954 | 
+principles-of-information-systems | Principles of Information Systems | Ralph M. Stair, George W. Reynolds | 2018 | 13 | Cengage | 10566975 | 542 | 
+dama-dmbok | DAMA-DMBOK: Data Management Body of Knowledge | DAMA | 2017 | 2 | Technics Publications | 10206808 | 258 | DAMA-DMBOK
+= Technology Entrepreneurship | Mind the gap after/the first fans | early fans ¦ everyone | jurang
+disciplined-entrepreneurship | Disciplined Entrepreneurship | Bill Aulet | 2013 |  | Wiley | 14861363 | fff | 
+technology-ventures | Technology Ventures: From Idea to Enterprise | Thomas H. Byers, Richard C. Dorf, Andrew J. Nelson | 2019 | 5 | McGraw-Hill | 6966222 | eee | Technology Ventures
++ lean-startup
+startup-owner-s-manual | The Startup Owner’s Manual | Steve Blank, Bob Dorf | 2012 |  | K&S Ranch | 8742256 | eee | 
+crossing-the-chasm | Crossing the Chasm | Geoffrey A. Moore | 2014 | 3 | HarperBusiness | 8982180 | e53 | 
+= Digital Transformation | Tools run ahead,/habits walk behind | tech > habits | dua
+leading-digital | Leading Digital | George Westerman, Didier Bonnet, Andrew McAfee | 2014 |  | Harvard Business Review Press | 7344149 | d63 | 
+technology-fallacy | The Technology Fallacy | Gerald C. Kane, Anh Nguyen Phillips, Jonathan R. Copulsky, Garth R. Andrus | 2019 |  | MIT Press | 8801681 | fff | 
+digital-transformation-rogers | The Digital Transformation Playbook | David L. Rogers | 2016 |  | Columbia University Press | 8258996 | 17b | Digital Transformation Playbook
+digital-transformation | Digital Transformation | Thomas M. Siebel | 2019 |  | RosettaBooks
+competing-in-the-age-of-ai | Competing in the Age of AI | Marco Iansiti, Karim R. Lakhani | 2020 |  | Harvard Business Review Press | 11945684 | 332 | 
+= Information and Communication Technology in Society | The code decides/what you may do | code is law | gerbang
+internet-galaxy | The Internet Galaxy | Manuel Castells | 2001 |  | Oxford University Press | 132864 | 000 | 
+wealth-of-networks | The Wealth of Networks | Yochai Benkler | 2006 |  | Yale University Press | 1162382 | 232 | 
+code-and-other-laws-of-cyberspace | Code and Other Laws of Cyberspace | Lawrence Lessig | 1999 |  | Basic Books | 298755 | 257 | 
+shallows | The Shallows | Nicholas Carr | 2010 |  | W. W. Norton | 8138392 | fff | 
+weapons-of-math-destruction | Weapons of Math Destruction | Cathy O’Neil | 2016 |  | Crown | 8165878 | fe3 | 
+= Sustainable Future Skills | A floor, a ceiling,/room to live between | needs < use < limits | donat
+sustainability | Sustainability: A Comprehensive Foundation | Tom Theis, Jonathan Tomkin | 2012 |  | Connexions | 15127973 | 58b | Sustainability
+age-of-sustainable-development | The Age of Sustainable Development | Jeffrey D. Sachs | 2015 |  | Columbia University Press | 11974172 | 234 | 
+doughnut-economics | Doughnut Economics | Kate Raworth | 2017 |  | Random House Business | 15199469 | 566 | 
+small-is-beautiful | Small Is Beautiful: Economics as if People Mattered | E. F. Schumacher | 1973 |  | Blond & Briggs | 15773904 | fff | Small Is Beautiful
+sustainability-revolution | The Sustainability Revolution | Andres R. Edwards | 2005 |  | New Society | 656916 | 871 | 
+= Appropriate Technology Implementation | The right size/for the village | cheap, near, fixable | roda
+design-for-the-real-world | Design for the Real World | Victor Papanek | 1971 |  | Pantheon Books | 13011269 | 976 | 
+humanitarian-engineering | Humanitarian Engineering: Creating Technologies That Help People | Kevin M. Passino | 2016 | 3 | Bede Publishing |  |  | Humanitarian Engineering
++ small-is-beautiful
+appropriate-technology | Appropriate Technology: Problems and Promises | Nicolas Jequier | 1976 |  | OECD Development Centre | 9558104 | 333 | Appropriate Technology
+engineering-for-sustainable-unesco | Engineering for Sustainable Development | UNESCO | 2021 |  | UNESCO |  |  | Engineering for Sustainability

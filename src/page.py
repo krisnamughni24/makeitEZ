@@ -21,8 +21,8 @@ kat=[(k,r,i,e,[g for g in gs.split() if g in used]) for k,r,i,e,gs in KATEGORI];
 lem=[dict(id=r,t={x[0]:x[2] for x in kat if x[1]==r}) for r in ('non','sastra')]
 R=lambda f:open(P+f,encoding='utf8').read()
 isi=', '.join(x[3] for x in kat).lower().replace('russian','Russian').replace('japanese','Japanese').replace('chinese','Chinese').replace('western','Western').replace('indonesian','Indonesian')
-js='{\n'+'\n'.join(R(f+'.js').strip() for f in 'core art meong musik room oyen bench hp app'.split())+'\n}'
-s=R('shell.html').replace('ISIRAK',isi).replace('JUMLAH',str(n)).replace('CSSCODE',R('style.css').strip()).replace('JSCODE',js).replace('/*LEMARI*/',J(lem))
+js='{\n'+'\n'.join(R(f+'.js').strip() for f in 'core art meong musik room papan ie oyen bench hp artikel app'.split())+'\n}'
+s=R('shell.html').replace('ISIRAK',isi).replace('CSSCODE',R('style.css').strip()).replace('JSCODE',js).replace('/*LEMARI*/',J(lem))
 import build,terjemah
 out=build.lama()+rec
 lead=re.findall(r'\bh:"((?:[^"\\]|\\.)*)"',data); awal=dict(zip(ids,re.findall(r'\bak:"((?:[^"\\]|\\.)*)"',data))); ideas={i:[awal[i]] for i in ids}
@@ -34,7 +34,10 @@ lain=collections.defaultdict(list)
 for o in out: lain[o['b']].append(o)
 belum=[i for i in ids if i not in en]
 DATA=[dict(id=d['id'],b=d['b'],a=d['a'],t=GRUP[d['t']],f=d['t'],s=d['s'],n=1+len(lain[d['id']])) for d in buku]
-import sampul; s=s.replace('/*SAMPUL*/',J(sampul.muat(ids)))
+import sampul,kuliah,artikel
+AR,BK,SP,KREF=kuliah.muat(set(ids)); ART=artikel.muat({b[0]:b for b in BK},KREF)  # the Information Engineering room and its long summaries
+s=s.replace('/*SAMPUL*/',J({**sampul.muat(ids),**SP}))
+s=s.replace('JUMLAH',str(n+len(BK))).replace('/*KULIAH*/','const KULIAH='+J(dict(area=AR,buku=BK))+',ARTIKEL='+J(sorted(ART))+';')
 s=s.replace('/*DATA*/','const DATA=['+',\n'.join(J(d) for d in DATA)+'];').replace('/*BAHASA*/','const TEMA_EN='+J({x[0]:x[3] for x in kat})+',GRUP='+J(grup)+',SIT='+J(terjemah.SITUASI)+',NUSANTARA=new Set('+J('sejarah iman karya pramoedya tohari hamka awal lubis mangun leila eka laksmi okky ayu dee hirata fuadi ziggy tereliye yusi mahfud'.split())+'),TERBIT='+J(terjemah.TERBIT)+',ASLI='+J(terjemah.JUDUL)+',ADA=new Set('+J(sorted(b for v in asli.values() for b in v))+'),BELUM=new Set('+J(belum)+');')
 # One idea: [concept, academic, headline, plain, thing to try, own reference, caveat], without the empty tail
 def baris(*v):
@@ -53,7 +56,8 @@ for t in GRUP:
     tulis('id-'+t,{d['id']:dict(r=d['ref'],g=[baris(o['k'],o['ak'],o['h'],o['ez'],o.get('c'),o.get('ref') if o is not d else 0,o.get('n')) for o in G[d['id']]]) for d in B})
     tulis('en-'+t,{d['id']:dict(r=d['ref'],s=ringkas.get(d['id']),g=[baris(*e[:4],e[4] if len(e)>4 else 0,o.get('ref') if o is not d else 0) for e,o in zip(en[d['id']],G[d['id']])]) for d in B if d['id'] in en})
     tulis('asli-'+t,{d['id']:dict(r=0,g=[baris(*e) for e in semua_asli[d['id']]]) for d in B if d['id'] in semua_asli})
-open(OUT+'data/ref.json','w',encoding='utf8').write('{\n'+',\n'.join(J(d['id'])+':'+J(d['ref']) for d in buku)+'\n}\n')
+open(OUT+'data/ref.json','w',encoding='utf8').write('{\n'+',\n'.join(J(i)+':'+J(r) for i,r in [(d['id'],d['ref']) for d in buku]+list(KREF.items()))+'\n}\n')
+for i,a in ART.items(): open(OUT+'data/baca-'+i+'.json','w',encoding='utf8').write(J(a)+'\n')
 s=re.sub(r'(\.\d)00(?![0-9])',r'\1',s)
 assert '—' not in s and '–' not in s
 open(OUT+'index.html','w',encoding='utf8').write(s)

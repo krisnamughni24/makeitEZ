@@ -2,24 +2,32 @@
 
 # MakeItEZ
 
-A personal reading archive, shown as two rooms with teak shelves: a study around the desk of a hardware, robotics and IoT engineer for non-fiction, and a music room next door for fiction. Every idea appears twice on the same spread: an academic paraphrase with an APA citation on the left, and the same idea in plain words on the right.
+A personal reading archive, shown as three rooms with teak shelves: a study around the desk of a hardware, robotics and IoT engineer for non-fiction, a music room next door for fiction, and a classroom with textbooks on information engineering. In the first two rooms every idea appears twice on the same spread: an academic paraphrase with an APA citation on the left, and the same idea in plain words on the right. In the classroom a book opens as one long summary.
 
-Right now it holds 424 books and 8,839 ideas, at least 20 per book. The site is in English. Books first written in another language, Indonesian included, can show that text too.
+The study and the music room hold 424 books and 8,839 ideas, at least 20 per book. The classroom holds 266 textbooks for 58 courses. The site is in English. Books first written in another language, Indonesian included, can show that text too.
 
 The room is made for computers and for tablets held sideways, and it always fits one screen without scrolling. Smaller windows get a short message instead.
 
 ## Around the rooms
 
-- The two rooms lie side by side. The sign on the top beam names the room you are in. Press it to walk to the other one, or swipe: left for fiction, right for non-fiction. A finger, the mouse, two fingers on a trackpad and the left and right arrow keys all work, and a short pull falls back. A book always opens in the room it belongs to.
+- The three rooms lie side by side: non-fiction, fiction, Information Engineering. The sign on the top beam names the room you are in. Press it to walk to the next one, or swipe left and right. A finger, the mouse, two fingers on a trackpad and the left and right arrow keys all work, and a short pull falls back. A book always opens in the room it belongs to.
 - Pick a book and it floats out for an overview in front of the blurred room. Start reading always opens the first idea: the site does not keep track of what you have opened.
 - The open book lies on a workbench. The breadboard has one LED per idea, and in the music room it is a piano with one key per idea. The arrow keys turn the pages.
 - The phone shows a short summary of the open book. 418 of the 424 books have one, each with a link to its main source; for the other six it says that the summary is not available yet.
 - The espresso cup opens a note on the current idea. Notes and saved ideas are kept in the red Saved drawer, in the browser's own storage.
 - The button at the right end of the top beam opens the room in full screen.
 - The switch turns the lamp on for day and off for night.
-- Press Oyen the cat and he fetches a random book. In the study he drives his rover to the shelf and rides the scissor lift up; in the music room he goes on a flying carpet. Press again to skip the ride.
+- Press Oyen the cat and he fetches a random book. In the study he drives his rover to the shelf and rides the scissor lift up; in the music room he goes on a flying carpet, and in the classroom on a paper plane. Press again to skip the ride.
 - A category label on the shelf highlights the books of that category.
 - The search box takes a title, an author, a situation or any words from an idea. Closing a book that was opened from the results, or from the Saved drawer, leads back to the same place in that list.
+
+## The classroom
+
+- The blackboard lists the courses of one area with a drawing of the key idea. Press a course and its books (at most five) come off the shelf onto the display under the board. Press a label on the shelf to see the courses of that area.
+- My display holds five books of your own choice. Put on display is in the overview of every textbook; with five on it already, you choose which one goes back.
+- A book that several courses use stands on the shelf once, and a book on display has left its place, so nothing is there twice.
+- Start reading opens a long summary: the chapters on the left, key terms in the margin, drawings and formulas in the text, and a ruler under the header that fills up as you read. Each chapter can have a note.
+- A long summary is only written when the full text of the book is free to read, and it is checked against that text. The other books say that the summary is not available yet.
 
 ## Run it
 
@@ -45,11 +53,15 @@ Then visit http://localhost:8000. Vercel, Netlify and GitHub Pages can serve the
 | `src/core.js` | Data, languages, saved state and small helpers. |
 | `src/art.js` | Drawings: Oyen, the robot arm, the tools and the lamp. |
 | `src/musik.js` | Drawings for the music room: everything on and around the music desk. |
-| `src/room.js` | Both rooms: how the books are placed, and the desks. |
+| `src/room.js` | The rooms: how the books are placed, and the two desks. |
 | `src/oyen.js` | Oyen's ride to a random book, by rover or by carpet. |
 | `src/bench.js` | The open book, its controls and the notes. |
 | `src/hp.js` | The phone with the book's summary. |
 | `src/text/ringkas.txt`, `src/ringkas.py` | The summaries, one line per book as `id \| source \| summary`, and the script that checks them. |
+| `src/ie.js`, `src/papan.js` | The classroom: blackboard, display and overview of a textbook, and the 58 chalk drawings. |
+| `src/artikel.js`, `src/artikel.py`, `src/rumus.mjs` | The long summary page, the script that builds it from text, and the one that turns formulas into MathML. |
+| `src/text/kuliah.txt`, `src/kuliah.py` | Areas, courses and textbooks, and the script that checks them. |
+| `src/text/artikel/` | The long summaries and their drawings, one text file per book. |
 | `src/app.js` | Overview, lists, search, addresses and events. |
 | `src/tema.py` | The 11 categories readers see, and the small groups behind them that name the data files. |
 | `src/text/buku*.txt` | Books and their ideas, one idea per line. |
@@ -79,6 +91,34 @@ python3 src/page.py
 
 `buku.py` prints a `BAD` line for each formatting mistake. `page.py` lists headlines that are used twice.
 
+## Add a textbook or a long summary
+
+Textbooks are in `src/text/kuliah.txt`. Under an area (`@ name | colour`) comes a course (`= course | headline for the board | formula | drawing`), and under the course its books:
+
+```
+book-id | Title | Authors | year | edition | publisher | Open Library cover number | colour of the edge | short title for the spine
++ book-id
+```
+
+The second form is for a book that another course already lists. The build stops when a title with the same authors is listed twice.
+
+A long summary is `src/text/artikel/<book-id>.txt`:
+
+```
+# A note for whoever edits this, not shown
+dek One sentence under the title, with a **highlighted** part
+sumber https://where-the-book-is-free | Sentence in front of the link:
+
+## 1 Chapter title
+:: Term | Its meaning, shown in the margin
+A paragraph with $inline math$, `code` and **highlighter**.
+> An academic sentence with a citation.
+$$ a formula on its own line
+! drawing.svg | **Figure 1.** Caption
+```
+
+Formulas need Node and KaTeX, but only when a new one appears: the results are kept in `rumus.json`. Point `KATEX` to a folder that has `node_modules/katex`.
+
 ## How the shelf fills itself
 
 `susun()` in `src/room.js` measures every title, gives each book the thickness its title needs, and fills the bays in category order. A category starts where the last one stopped, marked by a small label on the board. Nothing has to be placed by hand when a book is added. Categories marked `sastra` in `src/tema.py` go to the music room, all others to the study. `ukur()` sets the scale from the height of the window and widens the side shelves until they reach its edges. Narrow windows get one or two extra rows, so the spines stay readable.
@@ -98,7 +138,7 @@ pip install playwright && playwright install chromium
 python3 tests/shelf.py
 ```
 
-The first two read the built data: no idea twice, and every citation the same in each language and in line with its reference. The last one opens both rooms at seven screen sizes and walks through the main paths.
+The first two read the built data: no idea twice, and every citation the same in each language and in line with its reference. The last one opens the three rooms at seven screen sizes and walks through the main paths.
 
 ## About the text
 
@@ -118,11 +158,13 @@ No idea should appear twice. `python3 tests/duplicates.py` stops on a repeated b
 
 The other academic versions are paraphrases, not quotations. They were written with AI help from articles, publisher pages, official documents and general knowledge of each book, and have not been checked against the books page by page. Check the original before citing.
 
+The textbooks and courses come from the owner's own reading list. Years, editions and publishers come from Open Library and general knowledge and were not each checked against the book, so look at the title page before citing. Three pairs on the list turned out to be one book and share a place: *Distributed Systems: Principles and Paradigms* is an earlier edition of *Distributed Systems*, *Decision Support Systems and Intelligent Systems* of *Decision Support and Business Intelligence Systems*, and *Designing Science Research* is the article *Design Science in Information Systems Research*. The long summaries were written with AI help from the full texts.
+
 ## About the covers
 
-Real covers come from [Open Library](https://openlibrary.org), straight from its cover service, one at a time when a book is picked up. No cover image is kept in this repository: `src/text/sampul.txt` holds only the cover number and the colour of the binding edge, which the spine on the shelf wears. The covers belong to their publishers and designers. The edition shown may differ from the one cited.
+Real covers come from [Open Library](https://openlibrary.org), straight from its cover service, one at a time when a book is picked up, and five at a time for the display in the classroom. No cover image is kept in this repository: `src/text/sampul.txt` and `src/text/kuliah.txt` hold only the cover number and the colour of the binding edge, which the spine on the shelf wears. The covers belong to their publishers and designers. The edition shown may differ from the one cited.
 
-303 of the 424 books have one. Each was looked at before it went on the list: title-page scans, blank cloth, study guides and covers of other books were left out. A book without one, a computer that is offline or a host that blocks outside images gets the cover drawn by the site.
+303 of the 424 books in the first two rooms and 245 of the 266 textbooks have one. Each was looked at before it went on the list: title-page scans, blank cloth, study guides and covers of other books were left out. A book without one, a computer that is offline or a host that blocks outside images gets the cover drawn by the site.
 
 ## About the summaries
 

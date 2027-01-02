@@ -1,4 +1,4 @@
-"""Browser check for the two rooms: the study (non-fiction) and the music room (fiction).
+"""Browser check for the three rooms: the study (non-fiction), the music room (fiction) and the classroom (textbooks).
 
 Fails if the page throws, a book is missing, a spine is clipped, two shelf labels overlap, the room, the overview
 or the workbench does not fit one screen, a page of the open book overflows, the first visit
@@ -26,6 +26,86 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+async def classroom(page, expect):
+    """The board, the display and the long summaries. Starts and ends in the classroom."""
+    display = lambda: page.evaluate("[...document.querySelectorAll('.muk')].map(e=>e.dataset.b)")
+    gone = lambda: page.evaluate("[...document.querySelectorAll('.sp')].filter(e=>e.classList.contains('pajang')).map(e=>e.dataset.b).sort()")
+    missing = await page.evaluate("[...document.querySelectorAll('.sp')].map(e=>e.dataset.b).filter((b,i,a)=>a.indexOf(b)!==i)")
+    expect(not missing, f"twice on the shelf: {missing}")
+    areas = await page.evaluate("[...document.querySelectorAll('[data-kat]')].map(e=>e.dataset.kat)")
+    expect(len(areas) == 11, f"{len(areas)} areas in the classroom")
+    courses, seen = 0, set()
+    for area in areas:
+        await page.click(f'[data-kat="{area}"]')
+        await page.wait_for_timeout(120)
+        for number in await page.evaluate("[...document.querySelectorAll('#tulisan [data-mk]')].map(e=>e.dataset.mk)"):
+            await page.click(f'[data-mk="{number}"]')
+            await page.wait_for_timeout(60)
+            shown = await display()
+            courses += 1
+            seen |= set(shown)
+            expect(1 <= len(shown) <= 5 and sorted(shown) == await gone(), f"course {number}: a book on display is still on the shelf")
+            out = await page.evaluate("""(()=>{const t=document.querySelector('.tulis'),q=t.getBoundingClientRect();
+              return [...t.querySelectorAll('li,h3,.kpr,.inti p')].filter(e=>{const r=e.getBoundingClientRect();return r.bottom>q.bottom+3||r.right>q.right+3||r.top<q.top-3}).map(e=>e.textContent.slice(0,40))})()""")
+            expect(not out, f"course {number}: runs off the board: {out}")
+    expect(courses == 58 and len(seen) == 266, f"{courses} courses show {len(seen)} books")
+    # My display: five of your own, and a sixth asks which one goes back
+    mine = ["understanding-deep-learning", "game-programming-patterns", "linear-algebra-done-right", "code-complete", "sicp"]
+    everything = await page.evaluate("[...document.querySelectorAll('.sp')].map(e=>e.dataset.b)")
+    mine = [b for b in mine if b in everything]
+    mine += [b for b in everything if b not in mine][: 6 - len(mine)]
+    for place, book in enumerate(mine):
+        await page.evaluate("h=>{location.hash=h}", book)
+        await page.wait_for_timeout(700)
+        await page.click("[data-pajang]")
+        await page.wait_for_timeout(150)
+        expect(await page.locator("#tukar button").count() == (5 if place == 5 else 0), f"book {place + 1}: the question which one goes back is wrong")
+    await page.locator("#tukar button").first.click()
+    await page.wait_for_timeout(200)
+    await page.keyboard.press("Escape")
+    await page.wait_for_timeout(1200)
+    expect(sorted(await display()) == sorted(mine[1:]) == await gone(), f"my display holds {await display()}")
+    await page.locator("[data-turun]").first.click()
+    await page.wait_for_timeout(500)
+    expect(len(await display()) == 4, "a book does not go back to the shelf")
+    # The long summary: contents, ruler, a note, saving, and the way back
+    await page.evaluate("()=>{location.hash='linear-algebra-done-right'}")
+    await page.wait_for_timeout(900)
+    await page.click(".ov .key")
+    await page.wait_for_selector(".art .bd")
+    await page.wait_for_timeout(500)
+    expect(await page.evaluate("location.hash") == "#linear-algebra-done-right-1", "Start reading does not open the summary")
+    for chapter in (6, 3):
+        await page.click(f'.isi2 [data-bab="{chapter}"]')
+        await page.wait_for_timeout(1300)
+        top = await page.evaluate(f"document.querySelector('#bab{chapter}').getBoundingClientRect().top")
+        expect(90 < top < 160, f"chapter {chapter} stands at {top:.0f}px")
+        expect(await page.evaluate("document.querySelector('.isi2 a.on').dataset.bab") == str(chapter), f"chapter {chapter} is not marked in the contents")
+    expect(await page.evaluate("parseFloat(document.querySelector('#rul i').style.width)") > 3, "the ruler does not fill")
+    wide = await page.evaluate("[...document.querySelectorAll('.bdi .rm,.bdi figure,.bdi pre')].filter(e=>e.scrollWidth>e.clientWidth+1).length")
+    expect(not wide, f"{wide} formulas or figures are wider than the column")
+    await page.click('[data-catat="3"]')
+    await page.fill("#notaisi", "A note on a chapter")
+    await page.click("#notatutup")
+    await page.click(".ak [data-simpan]")
+    await page.goto(page.url.split("#")[0] + "#tersimpan")
+    await page.wait_for_timeout(900)
+    drawer = await page.inner_text("#isi")
+    expect("A note on a chapter" in drawer and "Linear Algebra Done Right" in drawer, "the Saved drawer misses the textbook or its note")
+    # A book without a summary says so, in the overview and on its own page
+    await page.evaluate("()=>{location.hash='calculus-stewart'}")
+    await page.wait_for_timeout(900)
+    expect("Summary not available yet." in await page.inner_text(".rinci"), "a textbook without a summary does not say so")
+    await page.fill("#q", "algebra")
+    await page.wait_for_timeout(1200)
+    expect("Linear Algebra Done Right" in await page.inner_text("#isi"), "the search does not find textbooks")
+    await page.fill("#q", "")
+    await page.evaluate("()=>{location.hash=''}")
+    await page.wait_for_timeout(1200)
+    if await page.get_attribute("#ruang", "data-ruang") != "ie":
+        expect(False, "closing the search left the classroom")
+
+
 async def main(url):
     errors = []
 
@@ -41,8 +121,9 @@ async def main(url):
             await page.goto(url)
             await page.wait_for_timeout(1500)
             for language in ("en",):
-                for name, books in (("fiksi", 232), ("non", 192)):
-                    await page.keyboard.press("ArrowRight" if name == "fiksi" else "ArrowLeft")
+                for name, books in (("fiksi", 232), ("ie", 266), ("fiksi", 232), ("non", 192)):
+                    before = await page.get_attribute("#ruang", "data-ruang")
+                    await page.keyboard.press("ArrowRight" if before == "non" or name == "ie" else "ArrowLeft")
                     await page.wait_for_timeout(300)
                     await page.wait_for_function("!document.querySelector('.lama')")
                     await page.wait_for_timeout(300)
@@ -52,9 +133,11 @@ async def main(url):
                     expect(not room["clipped"], f"{where}: clipped {room['clipped']}")
                     expect(not room["overlap"], f"{where}: labels overlap {room['overlap']}")
                     expect(room["wide"] <= width, f"{where}: page is {room['wide']}px wide")
+                    gap = await page.evaluate("document.querySelector('#q').getBoundingClientRect().left-document.querySelector('#papan').getBoundingClientRect().right")
+                    expect(gap > 4, f"{where}: the sign is {gap:.0f}px away from the search box")
                     expect(await page.evaluate(SCREEN), f"{where}: the room does not fit one screen")
                 longest = await page.evaluate("[...document.querySelectorAll('.sp')].map(e=>[e.getAttribute('aria-label').length,e.dataset.b]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(e=>e[1])")
-                for address in [*longest, longest[0] + "-1", "the-setting-sun", "the-setting-sun-5"]:
+                for address in [*longest, longest[0] + "-1", "the-setting-sun", "the-setting-sun-5", "human-computer-interaction", "linear-algebra-done-right"]:
                     await page.evaluate("h=>{location.hash=h}", address)
                     await page.wait_for_timeout(700)
                     expect(await page.evaluate(SCREEN), f"{where}: #{address} does not fit one screen")
@@ -100,6 +183,12 @@ async def main(url):
         await page.wait_for_timeout(1200)
         expect(await page.get_attribute("#ruang", "data-ruang") == "fiksi", "the sign does not lead to the music room")
         expect(await page.inner_text("#papan") == "Fiction", "the sign does not name the music room")
+        await page.click("#papan")
+        await page.wait_for_timeout(1200)
+        expect(await page.get_attribute("#ruang", "data-ruang") == "ie", "the sign does not lead on to the classroom")
+        expect(await page.inner_text("#papan") == "Information Engineering", "the sign does not name the classroom")
+        expect(await swipe(1100, 500) == "ie", "there is no room to the right of the classroom")
+        await classroom(page, expect)
         await page.click("#papan")
         await page.wait_for_timeout(1200)
         expect(await page.get_attribute("#ruang", "data-ruang") == "non", "the sign does not lead back to the study")
